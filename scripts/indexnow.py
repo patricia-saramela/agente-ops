@@ -22,7 +22,7 @@ from pathlib import Path
 HOST = "agente-ops.vercel.app"
 BASE = f"https://{HOST}/"
 KEY = "445ff3de7f244851aa83aadf91d8aefa"
-ENDPOINT = "https://api.indexnow.org/indexnow"
+ENDPOINT = "https://www.bing.com/indexnow"
 ROOT = Path(__file__).resolve().parent.parent
 
 
