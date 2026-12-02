@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Carousel, Carrossel, Centered Carousel, Slideshow · Design System</title>
-<meta name="description" content="Carousel (carrossel, Centered Carousel, Slideshow) no Design System: lista horizontal de cards com setas e bullets. Quando usar cada um, props e regras.">
+<meta name="description" content="Carousel, Centered Carousel e Slideshow: itens por página, peek, setas, bullets, autoplay, limite de itens, acessibilidade e diferenças entre Figma e código.">
 <link rel="canonical" href="https://agente-ops.vercel.app/componente-carousel.html">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;color:#1a1a1a;max-width:1100px;margin:0 auto;padding:24px}
@@ -14,17 +14,24 @@ table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.92em}th,td{bo
 th{background:#f3eef7}code{background:#f2f2f2;padding:0 3px;border-radius:3px;font-size:.92em}
 blockquote{border-left:4px solid #c9b3dc;margin:.6em 0;padding:.2em 1em;background:#faf7fc}
 .cat{color:#666;margin-top:-.6em;font-size:.9em}.nota{color:#555;font-size:.9em}.meta{background:#f6f6f6;padding:10px 14px;border-radius:6px}
-nav ul{columns:3;font-size:.92em}nav li{break-inside:avoid}section.familia{border-top:4px solid #eee;margin-top:2em}
+nav.sumario ol{columns:2;font-size:.92em}nav.sumario li{break-inside:avoid}
+dt{font-weight:600;margin-top:.9em}dd{margin-left:0}
 sub{color:#777}
-.voltar{font-size:.9em}.resumo{font-size:1.08em}.desc{color:#555}</style>
+.voltar{font-size:.9em}.resumo{font-size:1.08em}</style>
 <script type="application/ld+json">
 [
  {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Carousel (Carousel, Centered Carousel, Slideshow)",
-  "description": "Carousel (carrossel, Centered Carousel, Slideshow) no Design System: lista horizontal de cards com setas e bullets. Quando usar cada um, props e regras.",
+  "description": "Carousel, Centered Carousel e Slideshow: itens por página, peek, setas, bullets, autoplay, limite de itens, acessibilidade e diferenças entre Figma e código.",
+  "keywords": "carousel, carrossel, centered carousel, slideshow, items per page, page offset, peek, bullets, autoplay, setas do carrossel, galeria de imagens",
+  "audience": {
+   "@type": "Audience",
+   "audienceType": "Designers de produto"
+  },
   "inLanguage": "pt-BR",
+  "dateModified": "2026-12-02",
   "url": "https://agente-ops.vercel.app/componente-carousel.html",
   "isPartOf": {
    "@type": "WebSite",
@@ -49,254 +56,433 @@ sub{color:#777}
     "item": "https://agente-ops.vercel.app/componente-carousel.html"
    }
   ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "No Carousel, se mudar os controles (chevrons) de posição, ainda é preciso manter os do meio?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não há documentação sobre isso. Por enquanto, ao usar um controle customizado, mantenha a duplicidade dos controles. O componente deve receber melhorias."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "As setas do Carousel ficam sobre os cards na documentação, mas não no componente do Figma.",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O comportamento é responsivo. Abaixo de 1024px (celular e tablet), cards e setas encostam na borda direita; acima de 1024px, os cards respeitam as margens do Responsive Layout e as setas se posicionam em relação aos cards. No Figma, o componente desktop está ajustado para 1368px; para 1024px, ajuste o Horizontal gap da camada para -20. No celular e no tablet, use a biblioteca Mobile, que não mostra setas (dispositivos touch). Obs.: Slideshow é outro componente, diferente do Carousel."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O componente Carousel do Figma limita a 5 slides. Como colocar 7?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "A documentação não recomenda mais de 5 itens no Carousel, por isso o limite. Se o produto aprovar mais itens (liderança + Pesquisa e Evolução), não quebre o componente: use o Carousel normalmente, posicione os itens extras ao lado e deixe um comentário para o dev indicando que fazem parte do Carousel."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Há limite de itens no Carousel?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não há limite técnico, mas a recomendação do Design System é não usar mais de 5 páginas. Para muitos itens, consulte Pesquisa e Evolução."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Para fotos do produto, quero mostrar uma imagem por vez no Carousel, sem o pedaço da próxima. Posso desligar o \"Peek\"?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não desligue camadas manualmente. Use o Slideshow, variação do Carousel sem o preview do próximo item."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O Slideshow pode ocupar a largura total da tela, sem margem?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim: o Slideshow sempre segue a largura da tela, e não se adiciona margem."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Que componente usar para galeria com zoom de imagens do produto?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Há o Slideshow e o Carousel, mas nenhum tem a tira de miniaturas embaixo (evolução encaminhada ao time Core). A lupa/zoom no desktop é feita no código, não vem do componente."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso fazer um carousel com Boxed Rows + Snap Cards?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "É uma composição nova: alinhe com o time de Pesquisa e Evolução (que estudava essas aplicações de Snap Card) para manter consistência com as outras jornadas."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Fizemos alterações no Carousel e no Main Navigation para o conceito. Como encaminhar?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Separe as solicitações por componente e por funcionalidade, explicando meta, objetivo e impacto, e abra-as pelo formulário de melhorias/novos componentes."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Quantos itens posso pôr no Carousel?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não há limite técnico, mas a recomendação é até 5 páginas."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Quantos itens aparecem por página?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Por padrão, 1 no mobile, 2 no tablet e de 1 a 3 no desktop. Pode ser configurado, inclusive com decimais."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual a diferença entre Carousel e Slideshow?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O Carousel mostra um pedaço do próximo item (peek) e pode ter vários itens por página. O Slideshow mostra um item por vez, na largura total, sem peek."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Quanto do próximo item aparece (peek)?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "36px no Regular e 64px no Large, no mobile e no tablet."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Quanto tempo cada página fica no autoplay?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "5 segundos por padrão. O tempo pode ser trocado."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Onde ficam as setas do Carousel?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Numa linha abaixo dos itens, à direita, junto dos bullets e do botão de autoplay."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual o espaço entre os itens?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "8px no mobile e no tablet, 16px no desktop."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O Carousel tem miniaturas ou zoom?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. O zoom é feito no código, fora do componente."
+    }
+   }
+  ]
  }
 ]
 </script>
 </head>
 <body>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
+<main>
+<article>
 <h1>Carousel (Carousel, Centered Carousel, Slideshow)</h1>
-<p class="resumo">O Carousel é uma lista horizontal de itens, geralmente cards, que o usuário percorre arrastando ou pelas setas, agrupados em páginas. Use para mostrar várias ofertas ou conteúdos num espaço pequeno. O Centered Carousel destaca um item no centro, e o Slideshow mostra um item por vez na largura toda, como banners.</p>
-<p class="cat">Parte 5 · Referência por componente</p><p>Cada página de componente tem: <strong>Resumo</strong>; <strong>Regras que não aparecem no Figma</strong>; <strong>Comportamento no código</strong> (o que acontece de fato na tela); <strong>No Figma</strong> (propriedades e diferenças Desktop × Mobile); e <strong>Dúvidas reais respondidas pelo suporte</strong>. Legenda: 🎨 muda o visual; ♿ acessibilidade; ⚠️ ponto de atenção; ℹ️ informação.</p><section class="familia" id="c-carousel">
-<p class="cat">Componentes</p>
-<h3>Resumo</h3>
-<h4>Carousel</h4>
-<p>Lista horizontal de itens (geralmente cards) que o usuário percorre arrastando ou pelas setas. Os itens são agrupados em <strong>páginas</strong>: cada página mostra alguns itens lado a lado, e a quantidade muda por tamanho de tela. Pode ter bullets de paginação e passar sozinho (autoplay).</p>
-<p>O Carousel tem três variações:</p>
-<table><thead><tr><th>Variação</th><th>Quando usar</th><th>Documentação</th></tr></thead><tbody>
-<tr><td><code>Carousel</code></td><td>Vários itens por página, configuráveis por tamanho de tela.</td><td>Este arquivo</td></tr>
-<tr><td><code>CenteredCarousel</code></td><td>Um item em destaque no centro, com as pontas dos vizinhos aparecendo (no celular).</td><td>centered-carousel</td></tr>
-<tr><td><code>Slideshow</code></td><td>Um item por vez ocupando toda a largura, como banners.</td><td>slideshow</td></tr>
-</tbody></table>
-<p>As peças que montam os controles (bullets, setas, botão de autoplay e o contexto para controles personalizados) estão em carousel-controls.</p>
-<h4>Controles do Carousel (PageBullets / CarouselPageControls / CarouselAutoplayControl / CarouselContextProvider)</h4>
-<p>Subcomponentes do Carousel. São as peças que o <code>Carousel</code>, o <code>CenteredCarousel</code> e o <code>Slideshow</code> usam para montar os controles, exportadas para quem precisa de <strong>controles personalizados</strong> (ex.: bullets e setas num rodapé fixo, fora do carrossel).</p>
+<p class="resumo">O <strong>Carousel</strong> é uma lista horizontal de itens (geralmente cards) que o usuário percorre arrastando ou pelas setas, página por página. O <strong>Centered Carousel</strong> mostra um item centralizado por vez no mobile. O <strong>Slideshow</strong> mostra um item por vez, na largura total, sem o pedaço do próximo.</p>
+<div class="meta">
+<p><strong>No Figma:</strong> <code>Carousel [D]</code>, <code>Centered Carousel [D]</code> e <code>Slideshow [D]</code> na biblioteca Desktop; <code>Carousel</code> na biblioteca Mobile.<br>
+<strong>No código (nomes para o handoff):</strong> <code>Carousel</code>, <code>CenteredCarousel</code> e <code>Slideshow</code>.<br>
+<strong>Também chamado de:</strong> carrossel, slider de cards, galeria, slideshow, banner rotativo.<br>
+<strong>Atualizado em:</strong> 02/12/2026.</p>
+<p>Legenda: 🎨 muda o visual · ♿ acessibilidade · ⚠️ ponto de atenção · ℹ️ informação.</p>
+</div>
+
+<nav class="sumario" aria-label="Nesta página">
+<h2 id="sumario">Nesta página</h2>
+<ol>
+<li><a href="#quando-usar">Quando usar cada tipo de Carousel</a></li>
+<li><a href="#anatomia">Anatomia do Carousel</a></li>
+<li><a href="#medidas">Itens por página, espaçamento e peek</a></li>
+<li><a href="#autoplay">Autoplay do Carousel e do Slideshow</a></li>
+<li><a href="#bullets">Bullets (indicadores de página)</a></li>
+<li><a href="#acessibilidade">Acessibilidade do Carousel</a></li>
+<li><a href="#figma">Carousel no Figma (Desktop e Mobile)</a></li>
+<li><a href="#divergencias">Diferenças entre Figma e código (pontos de atenção no handoff)</a></li>
+<li><a href="#handoff">Handoff: o que informar para quem desenvolve</a></li>
+<li><a href="#suporte">Dúvidas reais respondidas pelo suporte</a></li>
+<li><a href="#faq">Perguntas frequentes sobre o Carousel</a></li>
+<li><a href="#historico">Histórico de mudanças do Carousel</a></li>
+</ol>
+</nav>
+
+<section id="quando-usar">
+<h2>Quando usar cada tipo de Carousel</h2>
+<table>
+<thead><tr><th>Componente</th><th>Use quando</th></tr></thead>
+<tbody>
+<tr><td><strong>Carousel</strong></td><td>Há vários itens do mesmo tipo (cards, ofertas, produtos) e não cabem todos na tela. No mobile, um pedaço do próximo item (peek) indica que há mais.</td></tr>
+<tr><td><strong>Centered Carousel</strong></td><td>Um item de cada vez, centralizado, com os vizinhos aparecendo nas laterais no mobile; três por vez no desktop.</td></tr>
+<tr><td><strong>Slideshow</strong></td><td>Um item por vez na largura total, sem preview do próximo: fotos do produto, banners de destaque.</td></tr>
+</tbody>
+</table>
+<h3>Não use Carousel quando</h3>
 <ul>
-<li><strong><code>CarouselContextProvider</code></strong>: envolve o carrossel e os controles personalizados. Dá acesso ao estado e às ações do carrossel (próxima página, página atual, etc.).
-</li>
-<li><strong><code>useCarouselContext</code></strong> / <strong><code>CarouselContextConsumer</code></strong>: leem esse estado dentro do <code>CarouselContextProvider</code> (hook ou render prop).
-</li>
-<li><strong><code>PageBullets</code></strong>: os bullets de paginação.
-</li>
-<li><strong><code>CarouselPageControls</code></strong>: as setas de anterior/próximo.
-</li>
-<li><strong><code>CarouselAutoplayControl</code></strong>: o botão de pausar/retomar o autoplay.
-</li></ul>
-<h4>CenteredCarousel</h4>
-<p>Variação do Carousel com <strong>um item em destaque no centro</strong>. No celular e no tablet, mostra um item por vez centralizado, com as pontas do anterior e do próximo aparecendo dos lados. No desktop, mostra três itens. As setas avançam um item por vez. Usado para destacar itens um a um, como planos ou produtos em vitrine.</p>
-<h4>Slideshow</h4>
-<p>Variação do Carousel que mostra <strong>um item por vez, ocupando toda a largura</strong>. No celular e no tablet, encosta nas bordas da tela. As setas, o botão de autoplay e os bullets ficam <strong>sobre</strong> o item, na parte de baixo. Usado para banners e destaques em sequência, geralmente com imagens ou <code>Hero</code>.</p>
-<h3>Regras que não aparecem no Figma (pontos de atenção no handoff)</h3>
-<h4>Carousel</h4><ul>
-<li>⚠️ <strong>Itens por página:</strong> informe quantos itens aparecem por página em cada tamanho de tela. No Desktop, o Figma não tem essa opção.
-</li>
-<li>⚠️ <strong>Autoplay:</strong> informe o tempo de cada página e se o carrossel volta ao início. No código, o autoplay pausa sozinho quando o carrossel sai da tela e para quando o usuário interage.
-</li>
-<li>⚠️ <strong>Uma página só:</strong> no código, quando todos os itens cabem numa página, as setas e os bullets somem.
-</li>
-<li>⚠️ <strong>Dev Mode no Desktop:</strong> o trecho de código que o Figma Desktop mostra no Dev Mode traz um exemplo fixo de itens por página (2 no celular e 10 no desktop), que não vem do design.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><p>Nenhuma combinação de variantes do Figma conflita com o código.</p>
-<h4>CenteredCarousel</h4><ul>
-<li>⚠️ <strong>Layout fixo:</strong> no código, o CenteredCarousel mostra 1 item centralizado no celular e no tablet e 3 itens no desktop. Não dá para mudar a quantidade de itens.
-</li>
-<li>⚠️ <strong>Sem autoplay:</strong> nem no Figma nem no código o CenteredCarousel passa sozinho. Para passar sozinho, use o Carousel ou o Slideshow.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><p>Nenhuma combinação de variantes do Figma conflita com o código.</p>
-<h4>Slideshow</h4><ul>
-<li>⚠️ <strong>Acessibilidade:</strong> o Slideshow não aceita um nome para o leitor de tela. Se a sequência precisar ser identificada, coloque um título visível antes dela.
-</li>
-<li>⚠️ <strong>Autoplay:</strong> informe o tempo de cada item e se o slideshow volta ao início.
-</li>
-<li>⚠️ <strong>Largura:</strong> no celular e no tablet, o Slideshow encosta nas bordas da tela.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><p>Nenhuma combinação de variantes do Figma conflita com o código.</p>
-<h3>Comportamento no código (versão 18.0.0)</h3>
-<p class="nota">Tabelas de propriedades sem as props só técnicas. "Padrão" é o valor usado quando nada é informado.</p>
-<h4>Carousel</h4><h5>Propriedades</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>withBullets</code></td><td>sim/não</td><td></td><td>🎨 Mostra os bullets de paginação.</td></tr>
-<tr><td><code>withControls</code></td><td>sim/não</td><td><code>true</code></td><td>🎨 Mostra os controles abaixo dos itens: botão de autoplay à esquerda (se houver <code>autoplay</code>), bullets no centro e setas de anterior/próximo à direita. Com <code>false</code>, só os bullets (se houver) aparecem, centralizados.</td></tr>
-<tr><td><code>autoplay</code></td><td></td><td></td><td>🎨 Passa as páginas sozinho. <code>true</code> usa 5 segundos por página; no objeto, <code>time</code> é o intervalo em milissegundos e <code>loop</code> volta ao início depois da última página.¹</td></tr>
-<tr><td><code>itemsPerPage</code></td><td></td><td><code>{mobile: 1, tablet: 2, desktop: {small: 1, medium: 2, large: 3}}</code></td><td>Quantos itens aparecem por página. O valor vale para todas as telas. No desktop, <code>small</code>/<code>medium</code>/<code>large</code> dependem da largura do contêiner (ex.: coluna de um <code>GridLayout</code>). Aceita decimais (ex.: <code>1.2</code>) para mostrar parte do próximo item.²</td></tr>
-<tr><td><code>mobilePageOffset</code></td><td><code>'regular' | 'large'</code></td><td><code>'regular'</code></td><td>Quanto do próximo item aparece na borda da tela no celular e no tablet. <code>'large'</code> mostra mais (64px).</td></tr>
-<tr><td><code>itemStyle</code></td><td></td><td></td><td>Estilo aplicado ao contêiner de cada item.</td></tr>
-<tr><td><code>itemClassName</code></td><td></td><td></td><td>Classe CSS aplicada ao contêiner de cada item.</td></tr>
-<tr><td><code>items</code> (obrigatória)</td><td></td><td></td><td>Itens do carrossel, na ordem de exibição.</td></tr>
-<tr><td><code>itemsToScroll</code></td><td>número</td><td></td><td>Quantos itens avançam a cada clique nas setas. Sem ela, avança uma página inteira.</td></tr>
-<tr><td><code>free</code></td><td>sim/não</td><td></td><td>Rolagem livre: o carrossel para onde o usuário soltar, sem encaixar no início de um item.</td></tr>
-</tbody></table>
-<p>¹ ℹ️ <strong>Autoplay:</strong></p>
-<ul>
-<li>Pausa sozinho quando o carrossel sai da tela ou a aba do navegador fica oculta, e volta quando aparece de novo.
-</li>
-<li>Para totalmente quando o usuário clica nas setas, arrasta o carrossel ou usa o teclado nele.
-</li>
-<li>Sem <code>loop</code>, para na última página; o botão de autoplay vira "recomeçar".
-</li>
-<li>Não inicia se o sistema do usuário pedir menos animações (<code>prefers-reduced-motion</code>).
-</li>
-<li>O botão de pausar/retomar só aparece com <code>withControls</code>.
-</li></ul>
-<p>² ℹ️ <strong>Páginas:</strong> o número de páginas é o total de itens dividido pelos itens por página (arredondando para baixo os decimais). Quando há só uma página num tamanho de tela, as setas e os bullets somem nesse tamanho.</p>
-<p>ℹ️ O componente não aceita <code>children</code>: os itens vêm de <code>items</code>.</p>
-<p>ℹ️ Para o leitor de tela, o carrossel é uma região (<code>role="region"</code>) com uma lista (<code>role="list"</code>), e cada item é um <code>listitem</code>. As setas anunciam a página de destino (ex.: "Página seguinte, 2 de 4").</p>
-<p>⚠️ A prop <code>renderBullets</code> está depreciada e não foi documentada. Para bullets ou controles personalizados, use o <code>CarouselContextProvider</code> (ver carousel-controls).</p>
-<h5>Diferença entre Carousel, CenteredCarousel e Slideshow</h5><table><thead><tr><th>Aspecto</th><th><code>Carousel</code></th><th><code>CenteredCarousel</code></th><th><code>Slideshow</code></th></tr></thead><tbody>
-<tr><td><strong>Itens por página</strong></td><td>Configurável (<code>itemsPerPage</code>); padrão 1 / 2 / 1–3 (celular / tablet / desktop)</td><td>Fixo: 1 no celular e tablet, 3 no desktop</td><td>Sempre 1, na largura toda</td></tr>
-<tr><td><strong>Aparência</strong></td><td>Itens lado a lado, com espaço entre eles; a ponta do próximo item aparece no celular</td><td>Item centralizado, com as pontas dos vizinhos dos dois lados (celular/tablet); sem espaço entre itens</td><td>Item ocupa toda a largura (encosta nas bordas da tela no celular/tablet); setas e bullets ficam <strong>sobre</strong> o item</td></tr>
-<tr><td><strong>Avanço nas setas</strong></td><td>Uma página (ou <code>itemsToScroll</code>)</td><td>Um item</td><td>Um item</td></tr>
-<tr><td><strong>Autoplay</strong></td><td>Sim</td><td>Não</td><td>Sim</td></tr>
-<tr><td><strong>Props exclusivas</strong></td><td><code>itemsPerPage</code>, <code>itemsToScroll</code>, <code>mobilePageOffset</code>, <code>free</code>, <code>autoplay</code></td><td></td><td><code>initialPageIndex</code>, <code>inverseBullets</code>, <code>autoplay</code></td></tr>
-<tr><td><strong>Não tem</strong></td><td></td><td><code>autoplay</code> e as props de layout do <code>Carousel</code></td><td><code>itemStyle</code>, <code>itemClassName</code>, <code>aria-label</code>, <code>aria-labelledby</code></td></tr>
-<tr><td><strong><code>onPageChange</code></strong></td><td>Recebe <code>{pageIndex, shownItemIndexes}</code></td><td>Recebe <code>{pageIndex, shownItemIndexes}</code></td><td>Recebe só o índice (<code>number</code>)</td></tr>
-</tbody></table>
-<p>ℹ️ São <strong>componentes irmãos</strong>: o <code>Carousel</code> e o <code>CenteredCarousel</code> usam a mesma base interna (o <code>CenteredCarousel</code> é um <code>Carousel</code> com layout fixo), e o <code>Slideshow</code> tem implementação própria, mas os três compartilham os mesmos controles (bullets, setas, autoplay).</p>
-<h4>Controles do Carousel (PageBullets / CarouselPageControls / CarouselAutoplayControl / CarouselContextProvider)</h4><h5>Propriedades</h5><h6>CarouselContextProvider</h6>
-<table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>children</code> (obrigatória)</td><td></td><td></td><td>Conteúdo com o carrossel e os controles personalizados. Deve conter <strong>um</strong> carrossel.</td></tr>
-</tbody></table>
-<h6>Valores de useCarouselContext / CarouselContextConsumer</h6>
-<table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>bulletsProps</code></td><td></td><td></td><td>Props prontas para passar ao <code>PageBullets</code> (<code>&lt;PageBullets {...bulletsProps} /&gt;</code>).</td></tr>
-<tr><td><code>pageControlsProps</code></td><td></td><td></td><td>Props prontas para passar ao <code>CarouselPageControls</code>, junto com <code>goPrev</code> e <code>goNext</code>. Não é preenchido pelo <code>Slideshow</code>.¹</td></tr>
-<tr><td><code>autoplayControlProps</code></td><td></td><td></td><td>Props prontas para passar ao <code>CarouselAutoplayControl</code>. Não é preenchido pelo <code>Slideshow</code>.¹</td></tr>
-</tbody></table>
-<p>¹ ℹ️ <strong>Slideshow:</strong> com o <code>Slideshow</code>, o contexto só traz <code>goPrev</code>, <code>goNext</code>, <code>goToPage</code> e <code>bulletsProps</code>.</p>
-<h6>PageBullets</h6>
-<table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>currentIndex</code> (obrigatória)</td><td>número</td><td></td><td>Índice da página atual (bullet destacado).</td></tr>
-<tr><td><code>numPages</code> (obrigatória)</td><td></td><td></td><td>Total de páginas. Com objeto, cada tamanho de tela mostra a sua quantidade (sem <code>tablet</code>, usa o valor de <code>mobile</code>).</td></tr>
-</tbody></table>
-<p>ℹ️ Com mais de 5 páginas, só 5 bullets aparecem por vez; os das pontas ficam menores e a fila acompanha a página atual. As cores se adaptam ao fundo (<code>ThemeVariant</code>).</p>
-<h6>CarouselPageControls</h6>
-<table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>bleedLeft</code></td><td>sim/não</td><td></td><td>🎨 Remove o espaço interno à esquerda da seta anterior, alinhando com o conteúdo.</td></tr>
-<tr><td><code>bleedRight</code></td><td>sim/não</td><td></td><td>🎨 Remove o espaço interno à direita da seta próxima.</td></tr>
-<tr><td><code>prevArrowEnabled</code> (obrigatória)</td><td>sim/não</td><td></td><td>Habilita a seta de anterior.</td></tr>
-<tr><td><code>nextArrowEnabled</code> (obrigatória)</td><td>sim/não</td><td></td><td>Habilita a seta de próximo.</td></tr>
-<tr><td><code>pagesCount</code></td><td>número</td><td></td><td>♿ Total de páginas. Com <code>currentPageIndex</code>, o rótulo das setas inclui a página de destino (ex.: "Página seguinte, 2 de 4").</td></tr>
-<tr><td><code>currentPageIndex</code></td><td>número</td><td></td><td>♿ Índice da página atual. Usado com <code>pagesCount</code> no rótulo das setas.</td></tr>
-</tbody></table>
-<h6>CarouselAutoplayControl</h6>
-<table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>bleedLeft</code></td><td>sim/não</td><td><code>false</code></td><td>🎨 Remove o espaço interno à esquerda do botão.</td></tr>
-<tr><td><code>bleedRight</code></td><td>sim/não</td><td><code>false</code></td><td>🎨 Remove o espaço interno à direita do botão.</td></tr>
-<tr><td><code>isAutoplayEnabled</code> (obrigatória)</td><td>sim/não</td><td></td><td>Estado do autoplay. Ligado, mostra o ícone de pausar; desligado, o de reproduzir.</td></tr>
-<tr><td><code>isAtLastPage</code> (obrigatória)</td><td>sim/não</td><td></td><td>Com o autoplay desligado na última página, mostra o ícone de recomeçar.</td></tr>
-</tbody></table>
-<p>ℹ️ Os rótulos das setas e do botão de autoplay para o leitor de tela vêm do tema e já são traduzidos (ex.: "Página anterior", "Pausar carrossel automático").</p>
-<p>⚠️ <code>useCarouselContext</code> e <code>CarouselContextConsumer</code> só funcionam dentro de um <code>CarouselContextProvider</code>. Fora dele, chamar <code>goNext</code>, <code>goPrev</code> ou <code>goToPage</code> gera um erro.</p>
-<h4>CenteredCarousel</h4><h5>Propriedades</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>withBullets</code></td><td>sim/não</td><td></td><td>🎨 Mostra os bullets de paginação.</td></tr>
-<tr><td><code>withControls</code></td><td>sim/não</td><td><code>true</code></td><td>🎨 Mostra os controles abaixo dos itens: bullets no centro e setas de anterior/próximo à direita. Com <code>false</code>, só os bullets (se houver) aparecem, centralizados.</td></tr>
-<tr><td><code>itemStyle</code></td><td></td><td></td><td>Estilo aplicado ao contêiner de cada item.</td></tr>
-<tr><td><code>itemClassName</code></td><td></td><td></td><td>Classe CSS aplicada ao contêiner de cada item.</td></tr>
-<tr><td><code>items</code> (obrigatória)</td><td></td><td></td><td>Itens do carrossel, na ordem de exibição.</td></tr>
-</tbody></table>
-<p>ℹ️ O layout é fixo: 1 item por página no celular e no tablet, 3 no desktop, sem espaço entre os itens. Não aceita <code>itemsPerPage</code>, <code>itemsToScroll</code>, <code>mobilePageOffset</code>, <code>free</code> nem <code>autoplay</code>.</p>
-<p>ℹ️ Quando há só uma página num tamanho de tela, as setas e os bullets somem nesse tamanho.</p>
-<p>ℹ️ O componente não aceita <code>children</code>: os itens vêm de <code>items</code>.</p>
-<p>⚠️ A prop <code>renderBullets</code> está depreciada e não foi documentada. Para bullets ou controles personalizados, use o <code>CarouselContextProvider</code> (ver carousel-controls).</p>
-<h5>Diferença entre Carousel, CenteredCarousel e Slideshow</h5><table><thead><tr><th>Aspecto</th><th><code>Carousel</code></th><th><code>CenteredCarousel</code></th><th><code>Slideshow</code></th></tr></thead><tbody>
-<tr><td><strong>Itens por página</strong></td><td>Configurável (<code>itemsPerPage</code>); padrão 1 / 2 / 1–3 (celular / tablet / desktop)</td><td>Fixo: 1 no celular e tablet, 3 no desktop</td><td>Sempre 1, na largura toda</td></tr>
-<tr><td><strong>Aparência</strong></td><td>Itens lado a lado, com espaço entre eles; a ponta do próximo item aparece no celular</td><td>Item centralizado, com as pontas dos vizinhos dos dois lados (celular/tablet); sem espaço entre itens</td><td>Item ocupa toda a largura (encosta nas bordas da tela no celular/tablet); setas e bullets ficam <strong>sobre</strong> o item</td></tr>
-<tr><td><strong>Avanço nas setas</strong></td><td>Uma página (ou <code>itemsToScroll</code>)</td><td>Um item</td><td>Um item</td></tr>
-<tr><td><strong>Autoplay</strong></td><td>Sim</td><td>Não</td><td>Sim</td></tr>
-<tr><td><strong>Props exclusivas</strong></td><td><code>itemsPerPage</code>, <code>itemsToScroll</code>, <code>mobilePageOffset</code>, <code>free</code>, <code>autoplay</code></td><td></td><td><code>initialPageIndex</code>, <code>inverseBullets</code>, <code>autoplay</code></td></tr>
-<tr><td><strong>Não tem</strong></td><td></td><td><code>autoplay</code> e as props de layout do <code>Carousel</code></td><td><code>itemStyle</code>, <code>itemClassName</code>, <code>aria-label</code>, <code>aria-labelledby</code></td></tr>
-<tr><td><strong><code>onPageChange</code></strong></td><td>Recebe <code>{pageIndex, shownItemIndexes}</code></td><td>Recebe <code>{pageIndex, shownItemIndexes}</code></td><td>Recebe só o índice (<code>number</code>)</td></tr>
-</tbody></table>
-<p>ℹ️ São <strong>componentes irmãos</strong>: o <code>Carousel</code> e o <code>CenteredCarousel</code> usam a mesma base interna (o <code>CenteredCarousel</code> é um <code>Carousel</code> com layout fixo), e o <code>Slideshow</code> tem implementação própria, mas os três compartilham os mesmos controles (bullets, setas, autoplay).</p>
-<h4>Slideshow</h4><h5>Propriedades</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>withBullets</code></td><td>sim/não</td><td></td><td>🎨 Mostra os bullets de paginação.</td></tr>
-<tr><td><code>inverseBullets</code></td><td>sim/não</td><td><code>true</code></td><td>🎨 Bullets em cor clara, para fundos escuros (imagens). Com <code>false</code>, usa as cores padrão.</td></tr>
-<tr><td><code>withControls</code></td><td>sim/não</td><td><code>true</code></td><td>🎨 Mostra os controles sobre o item, na parte de baixo: botão de autoplay à esquerda (se houver <code>autoplay</code>), bullets no centro e setas de anterior/próximo à direita. Com <code>false</code>, só os bullets (se houver) aparecem, centralizados.</td></tr>
-<tr><td><code>items</code> (obrigatória)</td><td></td><td></td><td>Itens do slideshow, um por página.</td></tr>
-<tr><td><code>autoplay</code></td><td></td><td></td><td>Passa os itens sozinho. <code>true</code> usa 5 segundos por item; no objeto, <code>time</code> é o intervalo em milissegundos e <code>loop</code> volta ao início depois do último item.¹</td></tr>
-</tbody></table>
-<p>¹ ℹ️ <strong>Autoplay:</strong></p>
-<ul>
-<li>Pausa sozinho quando o slideshow sai da tela ou a aba do navegador fica oculta, e volta quando aparece de novo.
-</li>
-<li>Para de vez quando o usuário clica nas setas.
-</li>
-<li>Sem <code>loop</code>, para no último item; o botão de autoplay vira "recomeçar".
-</li>
-<li>Não inicia se o sistema do usuário pedir menos animações (<code>prefers-reduced-motion</code>).
-</li>
-<li>O botão de pausar/retomar só aparece com <code>withControls</code>.
-</li></ul>
-<p>ℹ️ Com um único item, as setas, o autoplay e os bullets não aparecem.</p>
-<p>ℹ️ O componente não aceita <code>children</code>: os itens vêm de <code>items</code>.</p>
-<p>⚠️ Diferente do <code>Carousel</code>, o <code>Slideshow</code> não aceita <code>aria-label</code> nem <code>aria-labelledby</code>. Se a sequência precisar de um nome para o leitor de tela, coloque um título visível antes dela.</p>
-<h5>Diferença entre Carousel, CenteredCarousel e Slideshow</h5><table><thead><tr><th>Aspecto</th><th><code>Carousel</code></th><th><code>CenteredCarousel</code></th><th><code>Slideshow</code></th></tr></thead><tbody>
-<tr><td><strong>Itens por página</strong></td><td>Configurável (<code>itemsPerPage</code>); padrão 1 / 2 / 1–3 (celular / tablet / desktop)</td><td>Fixo: 1 no celular e tablet, 3 no desktop</td><td>Sempre 1, na largura toda</td></tr>
-<tr><td><strong>Aparência</strong></td><td>Itens lado a lado, com espaço entre eles; a ponta do próximo item aparece no celular</td><td>Item centralizado, com as pontas dos vizinhos dos dois lados (celular/tablet); sem espaço entre itens</td><td>Item ocupa toda a largura (encosta nas bordas da tela no celular/tablet); setas e bullets ficam <strong>sobre</strong> o item</td></tr>
-<tr><td><strong>Avanço nas setas</strong></td><td>Uma página (ou <code>itemsToScroll</code>)</td><td>Um item</td><td>Um item</td></tr>
-<tr><td><strong>Autoplay</strong></td><td>Sim</td><td>Não</td><td>Sim</td></tr>
-<tr><td><strong>Props exclusivas</strong></td><td><code>itemsPerPage</code>, <code>itemsToScroll</code>, <code>mobilePageOffset</code>, <code>free</code>, <code>autoplay</code></td><td></td><td><code>initialPageIndex</code>, <code>inverseBullets</code>, <code>autoplay</code></td></tr>
-<tr><td><strong>Não tem</strong></td><td></td><td><code>autoplay</code> e as props de layout do <code>Carousel</code></td><td><code>itemStyle</code>, <code>itemClassName</code>, <code>aria-label</code>, <code>aria-labelledby</code></td></tr>
-<tr><td><strong><code>onPageChange</code></strong></td><td>Recebe <code>{pageIndex, shownItemIndexes}</code></td><td>Recebe <code>{pageIndex, shownItemIndexes}</code></td><td>Recebe só o índice (<code>number</code>)</td></tr>
-</tbody></table>
-<p>ℹ️ São <strong>componentes irmãos</strong>: o <code>Carousel</code> e o <code>CenteredCarousel</code> usam a mesma base interna (o <code>CenteredCarousel</code> é um <code>Carousel</code> com layout fixo), e o <code>Slideshow</code> tem implementação própria, mas os três compartilham os mesmos controles (bullets, setas, autoplay).</p>
-<h3>No Figma: propriedades e diferenças Desktop × Mobile</h3>
-<h4>Carousel</h4><p><strong>Figma:</strong> biblioteca Desktop › Carousel [D] · biblioteca Mobile › Carousel</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><table><thead><tr><th>Propriedade</th><th>Desktop</th><th>Mobile</th><th>Diferença</th></tr></thead><tbody>
-<tr><td>Página atual</td><td><code>Current page</code>: <code>First</code> · <code>Middle</code> · <code>Last</code></td><td><code>Current slide</code>: <code>#1</code> a <code>#5</code></td><td>Nome e valores diferentes: o Desktop indica a posição (primeira, do meio, última) e o Mobile o número do item</td></tr>
-<tr><td><code>Nº of slides</code></td><td>Não existe</td><td><code>3</code> · <code>4</code> · <code>5</code></td><td>Só o Mobile define a quantidade de itens</td></tr>
-<tr><td><code>Items per page</code></td><td>Não existe</td><td><code>1</code> · <code>2</code></td><td>Só o Mobile define quantos itens aparecem por página</td></tr>
-<tr><td><code>Page Offset (mobile only)</code></td><td>Não existe</td><td><code>Regular</code> · <code>Large</code></td><td>Só o Mobile tem; no código, esse recurso também só vale no celular e no tablet</td></tr>
-</tbody></table>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td><code>Show bullets</code></td><td>ligado/desligado</td><td><code>withBullets</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Controls</code></td><td>ligado/desligado</td><td><code>withControls</code></td><td>✅</td><td>No código, os controles vêm ligados por padrão.</td></tr>
-<tr><td><code>Autoplay</code></td><td>ligado/desligado</td><td><code>autoplay</code></td><td>⚠️</td><td>No código, o autoplay também define o tempo de cada página (padrão: 5 segundos) e se volta ao início depois da última página (<code>loop</code>).</td></tr>
-<tr><td><code>Current page</code></td><td><code>First</code> · <code>Middle</code> · <code>Last</code></td><td><code>initialActiveItem</code></td><td>⚠️</td><td>No código, é o <strong>número do item</strong> que deve aparecer primeiro (o primeiro é <code>0</code>); o carrossel abre na página que contém esse item.</td></tr>
-<tr><td><code>Items per page</code></td><td><code>1</code> · <code>2</code></td><td><code>itemsPerPage</code></td><td>⚠️</td><td>Só no Mobile. No código, aceita qualquer número (inclusive decimais, como <code>1.2</code>, para mostrar parte do próximo item) e pode variar por tamanho de tela. Padrão: 1 no celular, 2 no tablet e de 1 a 3 no desktop.</td></tr>
-<tr><td><code>Nº of slides</code></td><td><code>3</code> · <code>4</code> · <code>5</code></td><td>quantidade de itens em <code>items</code></td><td>⚠️</td><td>Só no Mobile. No código, não há limite de itens.</td></tr>
-<tr><td><code>Page Offset (mobile only)</code></td><td><code>Regular</code> · <code>Large</code></td><td><code>mobilePageOffset</code></td><td>✅</td><td>Quanto do próximo item aparece na borda da tela.</td></tr>
-<tr><td><code>Theme context</code></td><td><code>Default</code> · <code>Brand</code> · <code>Negative</code></td><td>sem prop</td><td>⚠️</td><td>No código os controles mudam de cor sozinhos conforme o <strong>fundo onde estão</strong>. O código também tem os fundos <code>Alternative</code> e <code>Media</code>, que não existem no Figma.</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
-<h4>CenteredCarousel</h4><p><strong>Figma:</strong> biblioteca Desktop › Centered Carousel [D]</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><table><thead><tr><th>Propriedade</th><th>Desktop</th><th>Mobile</th><th>Diferença</th></tr></thead><tbody>
-<tr><td>Centered Carousel</td><td>Existe</td><td>Sem ligação de código</td><td>O Design System só liga ao código o Centered Carousel do Desktop</td></tr>
-</tbody></table>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td><code>Show bullets</code></td><td>ligado/desligado</td><td><code>withBullets</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Controls</code></td><td>ligado/desligado</td><td><code>withControls</code></td><td>✅</td><td>No código, os controles vêm ligados por padrão.</td></tr>
-<tr><td><code>Current page</code></td><td><code>#1</code> a <code>#4</code></td><td><code>initialActiveItem</code></td><td>⚠️</td><td>No código, é o número do item que aparece primeiro, começando em <code>0</code> (<code>#1</code> = <code>0</code>). Não há limite de itens.</td></tr>
-<tr><td><code>Theme context</code></td><td><code>Default</code> · <code>Brand</code> · <code>Negative</code></td><td>sem prop</td><td>⚠️</td><td>No código os controles mudam de cor sozinhos conforme o <strong>fundo onde estão</strong>. O código também tem os fundos <code>Alternative</code> e <code>Media</code>, que não existem no Figma.</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
-<h4>Slideshow</h4><p><strong>Figma:</strong> biblioteca Desktop › Slideshow [D]</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><table><thead><tr><th>Propriedade</th><th>Desktop</th><th>Mobile</th><th>Diferença</th></tr></thead><tbody>
-<tr><td>Slideshow</td><td>Existe</td><td>Sem ligação de código</td><td>O Design System só liga ao código o Slideshow do Desktop</td></tr>
-</tbody></table>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td><code>Show bullets</code></td><td>ligado/desligado</td><td><code>withBullets</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Controls</code></td><td>ligado/desligado</td><td><code>withControls</code></td><td>✅</td><td>No código, os controles vêm ligados por padrão.</td></tr>
-<tr><td><code>Autoplay</code></td><td>ligado/desligado</td><td><code>autoplay</code></td><td>⚠️</td><td>No código, o autoplay também define o tempo de cada item (padrão: 5 segundos) e se volta ao início depois do último (<code>loop</code>).</td></tr>
-<tr><td><code>Current Slide</code></td><td><code>#1</code> a <code>#5</code></td><td><code>initialPageIndex</code></td><td>✅</td><td>No código começa em <code>0</code> (<code>#1</code> = <code>0</code>).</td></tr>
-<tr><td><code>Nº of Slides</code></td><td><code>3</code> · <code>4</code> · <code>5</code></td><td>quantidade de itens em <code>items</code></td><td>⚠️</td><td>No código, não há limite de itens. Com um item só, as setas, o autoplay e os bullets não aparecem.</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
-<h3>Dúvidas reais respondidas pelo suporte</h3>
-<p><strong>Dúvida:</strong> No Carousel, se mudar os controles (chevrons) de posição, ainda é preciso manter os do meio? <strong>Resposta:</strong> Não há documentação sobre isso. Por enquanto, ao usar um controle customizado, <strong>mantenha a duplicidade dos controles</strong>. O componente deve receber melhorias.</p>
-<p><sub>Ref. #22 · 06/2024 · ⚠️ limitação atual</sub></p>
-<p><strong>Dúvida:</strong> As setas do Carousel ficam sobre os cards na documentação, mas não no componente do Figma. <strong>Resposta:</strong> O comportamento é <strong>responsivo</strong>. Abaixo de 1024px (celular e tablet), cards e setas encostam na borda direita; acima de 1024px, os cards respeitam as margens do Responsive Layout e as setas se posicionam em relação aos cards. No Figma, o componente desktop está ajustado para 1368px; para 1024px, ajuste o <strong>Horizontal gap</strong> da camada para <strong>-20</strong>. No celular e no tablet, use a biblioteca <strong>Mobile</strong>, que <strong>não mostra setas</strong> (dispositivos touch). Obs.: <strong>Slideshow</strong> é outro componente, diferente do Carousel.</p>
-<p><sub>Ref. #196 · 03/2025</sub></p>
-<p><strong>Dúvida:</strong> O componente Carousel do Figma limita a 5 slides. Como colocar 7? <strong>Resposta:</strong> A documentação <strong>não recomenda mais de 5 itens</strong> no Carousel, por isso o limite. Se o produto aprovar mais itens (liderança + Pesquisa e Evolução), <strong>não quebre o componente</strong>: use o Carousel normalmente, posicione os itens extras ao lado e deixe um comentário para o dev indicando que fazem parte do Carousel.</p>
-<p><sub>Ref. #374 · 06/2025</sub></p>
-<p><strong>Dúvida:</strong> O Slideshow pode ocupar a largura total da tela, sem margem? <strong>Resposta:</strong> Sim: o <strong>Slideshow sempre segue a largura da tela</strong>, e não se adiciona margem.</p>
-<p><sub>Ref. #638 · 10/2025</sub></p>
-<p><strong>Dúvida:</strong> Há limite de itens no Carousel? <strong>Resposta:</strong> Não há limite técnico, mas a recomendação do Design System é <strong>não usar mais de 5 páginas</strong>. Para muitos itens, consulte Pesquisa e Evolução.</p>
-<p><sub>Ref. #749 · 12/2025</sub></p>
-<p><strong>Dúvida:</strong> Para fotos do produto, quero mostrar uma imagem por vez no Carousel, sem o pedaço da próxima. Posso desligar o "Peek"? <strong>Resposta:</strong> Não desligue camadas manualmente. Use o <strong>Slideshow</strong>, variação do Carousel <strong>sem o preview</strong> do próximo item.</p>
-<p><sub>Ref. #938 · 03/2026</sub></p>
-<p><strong>Dúvida:</strong> Que componente usar para galeria com zoom de imagens do produto? <strong>Resposta:</strong> Há o <strong>Slideshow</strong> e o <strong>Carousel</strong>, mas nenhum tem a tira de miniaturas embaixo (evolução encaminhada ao time Core). A lupa/zoom no desktop é feita no código, não vem do componente.</p>
-<p><sub>Ref. #1021 · 05/2026 · ⚠️ limitação atual</sub></p>
+<li>A informação de todos os itens é importante: itens fora da tela têm menos chance de serem vistos. Prefira uma lista ou um grid.</li>
+<li>Há mais de 5 páginas: o Design System recomenda no máximo 5 (ver <a href="#suporte">suporte</a>).</li>
+<li>Os itens são de tipos muito diferentes entre si.</li>
+<li>Precisa de miniaturas (thumbnails) embaixo ou de zoom: o componente não tem.</li>
+</ul>
 </section>
+
+<section id="anatomia">
+<h2>Anatomia do Carousel</h2>
+<table>
+<thead><tr><th>Parte</th><th>Descrição</th></tr></thead>
+<tbody>
+<tr><td>Itens</td><td>Qualquer conteúdo; normalmente <a href="componente-card.html">Cards</a>. Todos com a mesma altura.</td></tr>
+<tr><td>Peek (page offset)</td><td>Pedaço do próximo item visível na borda, no mobile e no tablet.</td></tr>
+<tr><td>Bullets</td><td>Indicadores de página. Opcionais.</td></tr>
+<tr><td>Controles</td><td>Setas de página anterior e seguinte. Ligados por padrão.</td></tr>
+<tr><td>Botão de autoplay</td><td>Play/pausa (ou recomeçar, na última página), quando o autoplay está ligado.</td></tr>
+</tbody>
+</table>
+<ul>
+<li>ℹ️ Com controles, a linha abaixo dos itens fica assim: botão de autoplay à esquerda, bullets no meio e setas à direita. Sem controles, só os bullets, centralizados.</li>
+<li>ℹ️ Controles e bullets só aparecem quando há mais de uma página naquele tamanho de tela.</li>
+</ul>
+</section>
+
+<section id="medidas">
+<h2>Itens por página, espaçamento e peek</h2>
+<table>
+<thead><tr><th>Ponto</th><th>Mobile</th><th>Tablet</th><th>Desktop</th></tr></thead>
+<tbody>
+<tr><td>Itens por página (padrão)</td><td>1</td><td>2</td><td>1 a 3, conforme a largura do container</td></tr>
+<tr><td>Espaço entre itens</td><td>8px</td><td>8px</td><td>16px</td></tr>
+<tr><td>Peek Regular</td><td>36px</td><td>36px</td><td>—</td></tr>
+<tr><td>Peek Large</td><td>64px</td><td>64px</td><td>—</td></tr>
+</tbody>
+</table>
+<ul>
+<li>📏 Itens por página aceita qualquer número, inclusive decimais (por exemplo, 1,2 para mostrar parte do próximo), e pode mudar por tamanho de tela.</li>
+<li>📏 No mobile e no tablet, os itens encostam na borda direita da tela. No desktop, respeitam as margens do layout.</li>
+<li>📏 O espaço entre itens pode ser trocado.</li>
+<li>ℹ️ Rolagem livre (sem parar em cada página) é possível no código.</li>
+</ul>
+<h3>Centered Carousel e Slideshow</h3>
+<ul>
+<li>📏 <strong>Centered Carousel:</strong> 1 item por vez no mobile e no tablet, 3 no desktop; sem espaço entre itens; avança um item por vez.</li>
+<li>📏 <strong>Slideshow:</strong> 1 item por vez, sempre na largura total da tela, sem margem. Com um item só, não aparecem setas, autoplay nem bullets.</li>
+</ul>
+</section>
+
+<section id="autoplay">
+<h2>Autoplay do Carousel e do Slideshow</h2>
+<ul>
+<li>⏱️ Cada página fica <strong>5 segundos</strong> por padrão; o tempo pode ser trocado.</li>
+<li>🔁 Por padrão o autoplay para na última página. Pode ser configurado para voltar ao início (loop).</li>
+<li>⏯️ Com controles ligados, aparece um botão de pausar/retomar; na última página, ele vira "recomeçar".</li>
+<li>✋ O autoplay para quando o usuário interage com as setas.</li>
+<li>ℹ️ O Centered Carousel não tem autoplay.</li>
+</ul>
+</section>
+
+<section id="bullets">
+<h2>Bullets (indicadores de página)</h2>
+<ul>
+<li>🎨 Bullet ativo em <code>controlActivated</code>; inativos em <code>control</code>. Em fundo Brand e Negative, as cores trocam sozinhas.</li>
+<li>📏 Com muitas páginas, no máximo 5 bullets ficam visíveis; os das pontas diminuem para indicar que há mais.</li>
+<li>ℹ️ No Slideshow, os bullets ficam sobre a imagem, em cor clara, por padrão.</li>
+</ul>
+</section>
+
+<section id="acessibilidade">
+<h2>Acessibilidade do Carousel</h2>
+<ul>
+<li>♿ O carrossel é uma <strong>região</strong> com nome (pode ser trocado) e os itens são anunciados como <strong>lista</strong>.</li>
+<li>♿ As setas são anunciadas como "Página anterior" e "Página seguinte", com o número da página.</li>
+<li>♿ A seta desabilitada (primeira ou última página) continua alcançável pelo teclado.</li>
+<li>♿ O botão de autoplay é anunciado como "Pausar carrossel automático" e equivalentes.</li>
+<li>♿ Autoplay em movimento pode atrapalhar leitura: sempre deixe o controle de pausa disponível.</li>
+</ul>
+</section>
+
+<section id="figma">
+<h2>Carousel no Figma (Desktop e Mobile)</h2>
+<h3>Carousel: propriedades e equivalente no código</h3>
+<table>
+<thead><tr><th>Propriedade no Figma</th><th>Valores</th><th>No código</th><th>Status</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td><code>Show bullets</code></td><td>liga/desliga</td><td>bullets</td><td>✅</td><td></td></tr>
+<tr><td><code>Controls</code></td><td>liga/desliga</td><td>controles</td><td>✅</td><td>No código vêm ligados por padrão.</td></tr>
+<tr><td><code>Autoplay</code></td><td>liga/desliga</td><td>autoplay</td><td>⚠️</td><td>No código também define o tempo e o loop.</td></tr>
+<tr><td><code>Current page</code> (Desktop)</td><td>First · Middle · Last</td><td>item inicial</td><td>⚠️</td><td>No código é o número do item que aparece primeiro (o primeiro é 0).</td></tr>
+<tr><td><code>Current slide</code> (Mobile)</td><td>#1 a #5</td><td>item inicial</td><td>⚠️</td><td>#1 = item 0.</td></tr>
+<tr><td><code>Items per page</code> (Mobile)</td><td>1 · 2</td><td>itens por página</td><td>⚠️</td><td>No código, qualquer número e por tamanho de tela.</td></tr>
+<tr><td><code>Nº of slides</code> (Mobile)</td><td>3 · 4 · 5</td><td>quantidade de itens</td><td>⚠️</td><td>No código não há limite.</td></tr>
+<tr><td><code>Page Offset (mobile only)</code> (Mobile)</td><td>Regular · Large</td><td>peek</td><td>✅</td><td>Só vale no mobile e no tablet.</td></tr>
+<tr><td><code>Theme context</code></td><td>Default · Brand · Negative</td><td>sem propriedade</td><td>⚠️</td><td>No código os controles mudam de cor conforme o fundo; também há Alternative e Media.</td></tr>
+</tbody>
+</table>
+<h3>Centered Carousel e Slideshow: propriedades</h3>
+<table>
+<thead><tr><th>Componente</th><th>Propriedade no Figma</th><th>Valores</th><th>No código</th></tr></thead>
+<tbody>
+<tr><td>Centered Carousel</td><td><code>Show bullets</code>, <code>Controls</code></td><td>liga/desliga</td><td>Iguais.</td></tr>
+<tr><td>Centered Carousel</td><td><code>Current page</code></td><td>#1 a #4</td><td>Item inicial (#1 = 0); sem limite de itens.</td></tr>
+<tr><td>Slideshow</td><td><code>Show bullets</code>, <code>Controls</code>, <code>Autoplay</code></td><td>liga/desliga</td><td>Iguais; autoplay com tempo e loop.</td></tr>
+<tr><td>Slideshow</td><td><code>Current Slide</code></td><td>#1 a #5</td><td>Página inicial (#1 = 0).</td></tr>
+<tr><td>Slideshow</td><td><code>Nº of Slides</code></td><td>3 · 4 · 5</td><td>Sem limite.</td></tr>
+<tr><td>Centered Carousel</td><td><code>Theme context</code></td><td>Default · Brand · Negative</td><td>Sem propriedade: a cor dos controles vem do fundo.</td></tr>
+<tr><td>Slideshow</td><td>—</td><td>sem <code>Theme context</code></td><td>Desenhado só para fundo Default; no código os controles se ajustam ao fundo.</td></tr>
+</tbody>
+</table>
+<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver <a href="#divergencias">Diferenças entre Figma e código</a>).</p>
+<h3>Diferenças entre Desktop e Mobile no Figma</h3>
+<table>
+<thead><tr><th>Ponto</th><th>Desktop</th><th>Mobile</th></tr></thead>
+<tbody>
+<tr><td>Página inicial</td><td><code>Current page</code>: First · Middle · Last</td><td><code>Current slide</code>: #1 a #5</td></tr>
+<tr><td>Quantidade de itens</td><td>Não existe</td><td><code>Nº of slides</code>: 3 · 4 · 5</td></tr>
+<tr><td>Itens por página</td><td>Não existe</td><td><code>Items per page</code>: 1 · 2</td></tr>
+<tr><td>Peek</td><td>Não existe</td><td><code>Page Offset (mobile only)</code>: Regular · Large</td></tr>
+<tr><td>Centered Carousel e Slideshow</td><td>Ligados ao código</td><td>Sem ligação com o código</td></tr>
+<tr><td>Largura de referência</td><td>1368px</td><td>375px</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="divergencias">
+<h2>Diferenças entre Figma e código (pontos de atenção no handoff)</h2>
+<table>
+<thead><tr><th>#</th><th>Tema</th><th>No Figma</th><th>No código</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr id="dif-limite"><td>1</td><td>Quantidade de itens</td><td>No máximo 5 (Mobile e Slideshow).</td><td>Sem limite técnico (recomendação: até 5 páginas).</td><td>Para mais itens aprovados, use o componente e posicione os extras ao lado, com comentário para o dev.</td></tr>
+<tr id="dif-items-per-page"><td>2</td><td>Itens por página</td><td>1 ou 2, só no Mobile.</td><td>Qualquer número, inclusive decimal, por tamanho de tela. Padrão: 1 no mobile, 2 no tablet, 1 a 3 no desktop.</td><td>Informe quantos itens por página em cada tamanho de tela.</td></tr>
+<tr id="dif-pagina-inicial"><td>3</td><td>Página inicial</td><td>Desktop: First, Middle, Last. Mobile: #1 a #5.</td><td>Número do item inicial, começando em 0; o carrossel abre na página que contém esse item. O trecho do Dev Mode do Desktop transforma First, Middle e Last em itens 0, 1 e 2.</td><td>Informe qual item deve aparecer primeiro.</td></tr>
+<tr id="dif-autoplay"><td>4</td><td>Autoplay</td><td>Liga/desliga.</td><td>Tempo por página (padrão 5 segundos) e loop configuráveis; botão de pausa.</td><td>Informe tempo e se volta ao início.</td></tr>
+<tr id="dif-peek"><td>5</td><td>Peek</td><td>Regular e Large, só no Mobile.</td><td>Regular 36px e Large 64px, no mobile e no tablet.</td><td>Use o Mobile como referência para celular e tablet.</td></tr>
+<tr id="dif-controles"><td>6</td><td>Posição dos controles</td><td>Desktop ajustado para 1368px; em 1024px é preciso ajustar o gap da camada. Documentações antigas mostravam setas sobre os cards.</td><td>Setas, bullets e autoplay ficam numa linha abaixo dos itens, em qualquer tamanho de tela, quando há mais de uma página.</td><td>Siga o código: não desenhe setas sobre os cards.</td></tr>
+<tr id="dif-theme"><td>7</td><td><code>Theme context</code></td><td>Default, Brand, Negative.</td><td>Não é propriedade: cores dos controles vêm do fundo. Também há Alternative e Media.</td><td>Indique em que fundo o carrossel fica.</td></tr>
+<tr id="dif-mobile-sem-codigo"><td>8</td><td>Centered Carousel e Slideshow no Mobile</td><td>Sem ligação com o código.</td><td>Mesmo componente em todas as telas.</td><td>Use o Desktop como referência de propriedades.</td></tr>
+<tr id="dif-gap-livre"><td>9</td><td>Espaço entre itens e rolagem livre</td><td>Fixos.</td><td>Espaço configurável; rolagem livre opcional.</td><td>Informe se precisar de algo diferente do padrão.</td></tr>
+<tr id="dif-dev-mode"><td>10</td><td>Trecho de código no Dev Mode</td><td>—</td><td>Mostra itens de exemplo (Media Cards, círculos ou imagens); no Desktop, itens por página fixos de exemplo.</td><td>Informe itens reais e itens por página.</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ Sem diferença: bullets e controles liga/desliga, peek Regular e Large.</p>
+</section>
+
+<section id="handoff">
+<h2>Handoff: o que informar para quem desenvolve</h2>
+<ul>
+<li>Qual componente: <strong>Carousel</strong>, <strong>Centered Carousel</strong> ou <strong>Slideshow</strong>.</li>
+<li>Os <strong>itens</strong> (normalmente cards) e a quantidade esperada.</li>
+<li><strong>Itens por página</strong> no mobile, no tablet e no desktop.</li>
+<li><strong>Peek</strong> (Regular ou Large).</li>
+<li><strong>Bullets</strong> e <strong>controles</strong>: ligados ou não.</li>
+<li><strong>Autoplay</strong>: tempo e se volta ao início.</li>
+<li>O <strong>item inicial</strong>, se não for o primeiro.</li>
+<li>O <strong>nome do carrossel</strong> para o leitor de tela.</li>
+</ul>
+</section>
+
+<section id="suporte">
+<h2>Dúvidas reais respondidas pelo suporte</h2>
+<dl>
+<dt>No Carousel, se mudar os controles (chevrons) de posição, ainda é preciso manter os do meio?</dt>
+<dd>Não há documentação sobre isso. Por enquanto, ao usar um controle customizado, mantenha a duplicidade dos controles. O componente deve receber melhorias.<br><sub>Ref. #22 · 06/2024 · ⚠️ limitação atual</sub></dd>
+<dt>As setas do Carousel ficam sobre os cards na documentação, mas não no componente do Figma.</dt>
+<dd>O comportamento é responsivo. Abaixo de 1024px (celular e tablet), cards e setas encostam na borda direita; acima de 1024px, os cards respeitam as margens do Responsive Layout e as setas se posicionam em relação aos cards. No Figma, o componente desktop está ajustado para 1368px; para 1024px, ajuste o Horizontal gap da camada para -20. No celular e no tablet, use a biblioteca Mobile, que não mostra setas (dispositivos touch). Obs.: Slideshow é outro componente, diferente do Carousel.<br><sub>Ref. #196 · 03/2025</sub></dd>
+<dt>O componente Carousel do Figma limita a 5 slides. Como colocar 7?</dt>
+<dd>A documentação não recomenda mais de 5 itens no Carousel, por isso o limite. Se o produto aprovar mais itens (liderança + Pesquisa e Evolução), não quebre o componente: use o Carousel normalmente, posicione os itens extras ao lado e deixe um comentário para o dev indicando que fazem parte do Carousel.<br><sub>Ref. #374 · 06/2025</sub></dd>
+<dt>Há limite de itens no Carousel?</dt>
+<dd>Não há limite técnico, mas a recomendação do Design System é não usar mais de 5 páginas. Para muitos itens, consulte Pesquisa e Evolução.<br><sub>Ref. #749 · 12/2025</sub></dd>
+<dt>Para fotos do produto, quero mostrar uma imagem por vez no Carousel, sem o pedaço da próxima. Posso desligar o "Peek"?</dt>
+<dd>Não desligue camadas manualmente. Use o Slideshow, variação do Carousel sem o preview do próximo item.<br><sub>Ref. #938 · 03/2026</sub></dd>
+<dt>O Slideshow pode ocupar a largura total da tela, sem margem?</dt>
+<dd>Sim: o Slideshow sempre segue a largura da tela, e não se adiciona margem.<br><sub>Ref. #638 · 10/2025</sub></dd>
+<dt>Que componente usar para galeria com zoom de imagens do produto?</dt>
+<dd>Há o Slideshow e o Carousel, mas nenhum tem a tira de miniaturas embaixo (evolução encaminhada ao time Core). A lupa/zoom no desktop é feita no código, não vem do componente.<br><sub>Ref. #1021 · 05/2026 · ⚠️ limitação atual</sub></dd>
+<dt>Posso fazer um carousel com Boxed Rows + Snap Cards?</dt>
+<dd>É uma composição nova: alinhe com o time de Pesquisa e Evolução (que estudava essas aplicações de Snap Card) para manter consistência com as outras jornadas.<br><sub>Ref. #193 · 03/2025</sub></dd>
+<dt>Fizemos alterações no Carousel e no Main Navigation para o conceito. Como encaminhar?</dt>
+<dd>Separe as solicitações por componente e por funcionalidade, explicando meta, objetivo e impacto, e abra-as pelo formulário de melhorias/novos componentes.<br><sub>Ref. #509 · 09/2025</sub></dd>
+</dl>
+<p class="nota">Outras dúvidas: <a href="suporte-guias-e-duvidas.html">Suporte: guias e dúvidas</a>.</p>
+</section>
+
+<section id="faq">
+<h2>Perguntas frequentes sobre o Carousel</h2>
+<dl>
+<dt>Quantos itens posso pôr no Carousel?</dt>
+<dd>Não há limite técnico, mas a recomendação é até 5 páginas.</dd>
+<dt>Quantos itens aparecem por página?</dt>
+<dd>Por padrão, 1 no mobile, 2 no tablet e de 1 a 3 no desktop. Pode ser configurado, inclusive com decimais.</dd>
+<dt>Qual a diferença entre Carousel e Slideshow?</dt>
+<dd>O Carousel mostra um pedaço do próximo item (peek) e pode ter vários itens por página. O Slideshow mostra um item por vez, na largura total, sem peek.</dd>
+<dt>Quanto do próximo item aparece (peek)?</dt>
+<dd>36px no Regular e 64px no Large, no mobile e no tablet.</dd>
+<dt>Quanto tempo cada página fica no autoplay?</dt>
+<dd>5 segundos por padrão. O tempo pode ser trocado.</dd>
+<dt>Onde ficam as setas do Carousel?</dt>
+<dd>Numa linha abaixo dos itens, à direita, junto dos bullets e do botão de autoplay.</dd>
+<dt>Qual o espaço entre os itens?</dt>
+<dd>8px no mobile e no tablet, 16px no desktop.</dd>
+<dt>O Carousel tem miniaturas ou zoom?</dt>
+<dd>Não. O zoom é feito no código, fora do componente.</dd>
+</dl>
+</section>
+
+<section id="historico">
+<h2>Histórico de mudanças do Carousel</h2>
+<h3>Componentes no código</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>14.23.0</td><td>Peek Large.</td></tr>
+<tr><td>14.42.0</td><td>Controles externos ao carrossel.</td></tr>
+<tr><td>16.25.0</td><td>Slideshow aceita imagens com cantos arredondados.</td></tr>
+<tr><td>16.32.0</td><td>Mudanças visuais e de acessibilidade no Carousel, Centered Carousel e Slideshow.</td></tr>
+<tr><td>16.38.0</td><td>Melhoria do nome das setas para o leitor de tela.</td></tr>
+<tr><td>16.47.0</td><td>Seta desabilitada alcançável pelo teclado.</td></tr>
+</tbody>
+</table>
+<h3>Bibliotecas do Figma</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>4.11.0</td><td>Criação do Carousel.</td></tr>
+<tr><td>11.3.0</td><td>Peek de 40px.</td></tr>
+<tr><td>12.2.0</td><td>Documentação de controles customizados.</td></tr>
+<tr><td>18.0.0</td><td>Acessibilidade dos controles.</td></tr>
+<tr><td>19.0.0</td><td>Texto padrão dos botões anterior/seguinte.</td></tr>
+<tr><td>19.2.1</td><td>Comportamento dos controles ao redimensionar.</td></tr>
+<tr><td>20.5.0</td><td>Mostrar todos os slides, não só os visíveis.</td></tr>
+</tbody>
+</table>
+</section>
+</article>
+</main>
 <nav class="vizinhos" aria-label="Outros componentes"><p><a href="componente-card.html" rel="prev">← Card</a> · <a href="index.html#componentes">Todos os componentes</a> · <a href="componente-credit-card.html" rel="next">Cartão de crédito →</a></p></nav>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
-</body></html>
+</body>
+</html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Badge, Badges, Indicador de notificação, Contador · Design System</title>
-<meta name="description" content="Badge (badges, indicador de notificação, contador) no Design System: ponto ou número sobre um ícone ou botão. Regras, props no código e diferenças no Figma.">
+<meta name="description" content="Badge no Design System: ponto ou número de notificação, regra do +9, cores, posição sobre ícones e avatares, acessibilidade e diferenças entre Figma e código.">
 <link rel="canonical" href="https://agente-ops.vercel.app/componente-badge.html">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;color:#1a1a1a;max-width:1100px;margin:0 auto;padding:24px}
@@ -14,17 +14,24 @@ table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.92em}th,td{bo
 th{background:#f3eef7}code{background:#f2f2f2;padding:0 3px;border-radius:3px;font-size:.92em}
 blockquote{border-left:4px solid #c9b3dc;margin:.6em 0;padding:.2em 1em;background:#faf7fc}
 .cat{color:#666;margin-top:-.6em;font-size:.9em}.nota{color:#555;font-size:.9em}.meta{background:#f6f6f6;padding:10px 14px;border-radius:6px}
-nav ul{columns:3;font-size:.92em}nav li{break-inside:avoid}section.familia{border-top:4px solid #eee;margin-top:2em}
+nav.sumario ol{columns:2;font-size:.92em}nav.sumario li{break-inside:avoid}
+dt{font-weight:600;margin-top:.9em}dd{margin-left:0}
 sub{color:#777}
-.voltar{font-size:.9em}.resumo{font-size:1.08em}.desc{color:#555}</style>
+.voltar{font-size:.9em}.resumo{font-size:1.08em}</style>
 <script type="application/ld+json">
 [
  {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Badge",
-  "description": "Badge (badges, indicador de notificação, contador) no Design System: ponto ou número sobre um ícone ou botão. Regras, props no código e diferenças no Figma.",
+  "description": "Badge no Design System: ponto ou número de notificação, regra do +9, cores, posição sobre ícones e avatares, acessibilidade e diferenças entre Figma e código.",
+  "keywords": "badge, badges, indicador de notificação, contador, ponto de notificação, +9, Non-numeric, notificações",
+  "audience": {
+   "@type": "Audience",
+   "audienceType": "Designers de produto"
+  },
   "inLanguage": "pt-BR",
+  "dateModified": "2026-12-02",
   "url": "https://agente-ops.vercel.app/componente-badge.html",
   "isPartOf": {
    "@type": "WebSite",
@@ -49,52 +56,262 @@ sub{color:#777}
     "item": "https://agente-ops.vercel.app/componente-badge.html"
    }
   ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "O Badge com número fica esticado no Snap Card. É bug?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Usar Badge no Snap Card não está previsto na documentação nem no Master: seria um novo padrão de uso. Valide com o lead e com Pesquisa e Evolução."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual o número máximo que o Badge mostra?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "9. Qualquer número acima de 9 aparece como \"+9\"."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O que acontece com o Badge quando o número é 0?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O badge some."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O Badge pode ter texto?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. Só ponto ou número. Para texto, use Tag."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso mudar a cor do Badge?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. A cor é fixa (token badge) em todos os fundos."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O leitor de tela lê o número do Badge?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. A quantidade precisa estar no texto lido do elemento onde o badge está."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Onde posso usar o Badge?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sobre ícones, Avatar, Chip, Tag e na Row de listas. Em outros componentes (por exemplo, Snap Card) seria um novo padrão de uso, a validar com o lead e com Pesquisa e Evolução."
+    }
+   }
+  ]
  }
 ]
 </script>
 </head>
 <body>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
+<main>
+<article>
 <h1>Badge</h1>
-<p class="resumo">O Badge é um indicador de notificação: um ponto ou um número dentro de um círculo, sozinho ou no canto superior direito de outro elemento. Use para avisar que há novidades ou pendências, como mensagens não lidas num ícone.</p>
-<p class="cat">Parte 5 · Referência por componente</p><p>Cada página de componente tem: <strong>Resumo</strong>; <strong>Regras que não aparecem no Figma</strong>; <strong>Comportamento no código</strong> (o que acontece de fato na tela); <strong>No Figma</strong> (propriedades e diferenças Desktop × Mobile); e <strong>Dúvidas reais respondidas pelo suporte</strong>. Legenda: 🎨 muda o visual; ♿ acessibilidade; ⚠️ ponto de atenção; ℹ️ informação.</p><section class="familia" id="c-badge">
-<p class="cat">Componentes</p>
-<h3>Resumo</h3>
-<p>Indicador de notificação: um ponto ou um número em um círculo. Pode aparecer sozinho ou sobrepondo outro elemento (como um ícone ou um botão), no canto superior direito dele. Usado para avisar que há novidades ou pendencias.</p>
-<h3>Regras que não aparecem no Figma (pontos de atenção no handoff)</h3>
-<h4>Badge</h4><ul>
-<li>⚠️ <strong>Badge sobre outro elemento:</strong> no código, o badge ganha uma borda quando está sobre outro elemento ou sobre fundo <code>Brand</code>, <code>Negative</code> ou <code>Media</code>.
-</li>
-<li>⚠️ <strong>Acessibilidade:</strong> o badge não é lido pelo leitor de tela. Se a contagem for importante, inclua no handoff o texto que o elemento deve anunciar (ex.: "Carrinho com 2 itens").
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><table><thead><tr><th>Combinação</th><th>Figma</th><th>Código</th></tr></thead><tbody>
-<tr><td><code>+9</code> + <code>Non-numeric</code></td><td>Não existe</td><td>Um badge com número não pode ser ponto ao mesmo tempo. ✅ Igual.</td></tr>
-<tr><td>Valor <code>0</code></td><td>Não existe</td><td>Com <code>value={0}</code>, o badge <strong>some</strong>. ✅ Coerente: não há variante de zero no Figma.</td></tr>
-</tbody></table>
-<h3>Comportamento no código (versão 18.0.0)</h3>
-<p class="nota">Tabelas de propriedades sem as props só técnicas. "Padrão" é o valor usado quando nada é informado.</p>
-<h4>Badge</h4><h5>Propriedades</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>value</code></td><td>número</td><td></td><td>🎨 Número exibido. Quando não preenchido mostra só um ponto. Acima de 9: mostra <code>+9</code>. Quando <code>0</code>: esconde o badge (e mostra só o <code>children</code>, se houver).</td></tr>
-<tr><td><code>right</code></td><td></td><td></td><td>🎨 Distância do badge até a borda direita do <code>children</code>. Substitui a posição padrão.</td></tr>
-<tr><td><code>top</code></td><td></td><td></td><td>🎨 Distância do badge até o topo do <code>children</code>. Substitui a posição padrão.</td></tr>
-<tr><td><code>children</code></td><td></td><td></td><td>Elemento sobre o qual o badge aparece. Sem <code>children</code>, o badge é exibido sozinho.</td></tr>
-</tbody></table>
-<p>⚠️ O badge é <strong>decorativo</strong> e não é lido pelo leitor de tela. Para que a informação seja acessível, coloque-a no rótulo do elemento filho (ex.: <code>aria-label="Carrinho com 2 itens"</code>).</p>
-<p>O badge ganha uma borda quando tem <code>children</code> ou quando está sobre fundo <code>brand</code>, <code>negative</code> ou <code>media</code>.</p>
-<h3>No Figma: propriedades e diferenças Desktop × Mobile</h3>
-<h4>Badge</h4><p><strong>Figma:</strong> biblioteca Desktop › Badge [D] · biblioteca Mobile › Badge</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><p>Desktop e Mobile têm as mesmas propriedades e valores.</p>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td><code>Non-numeric</code></td><td><code>True</code> · <code>False</code></td><td><code>value</code> vazio</td><td>✅</td><td>Badge em forma de ponto, sem número. No código, é o badge sem <code>value</code>.</td></tr>
-<tr><td>Número (variante com <code>Non-numeric=False</code>)</td><td>número</td><td><code>value</code></td><td>✅</td><td></td></tr>
-<tr><td><code>+9</code></td><td><code>True</code> · <code>False</code></td><td><code>value</code> maior que 9</td><td>✅</td><td>O código mostra <code>+9</code> para qualquer número acima de 9.</td></tr>
-<tr><td><code>Theme context</code></td><td><code>Default</code> · <code>Brand</code> · <code>Negative</code></td><td>sem prop</td><td>⚠️</td><td>No código o badge muda de cor sozinho conforme o <strong>fundo onde está</strong>. O código também tem os fundos <code>Alternative</code> e <code>Media</code>, que não existem no Figma.</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
-<h3>Dúvidas reais respondidas pelo suporte</h3>
-<p><strong>Dúvida:</strong> O Badge com número fica esticado no Snap Card. É bug? <strong>Resposta:</strong> Usar Badge no Snap Card não está previsto na documentação nem no Master: seria um <strong>novo padrão de uso</strong>. Valide com o lead e com Pesquisa e Evolução.</p>
-<p><sub>Ref. #166 · 02/2025</sub></p>
+<p class="resumo">O <strong>Badge</strong> é um indicador pequeno de notificação: um <strong>ponto</strong> (há novidade) ou um <strong>número</strong> (quantas novidades). Aparece sozinho ou sobre outro elemento, como um ícone, um avatar ou um chip.</p>
+<div class="meta">
+<p><strong>No Figma:</strong> <code>Badge [D]</code> na biblioteca Desktop; <code>Badge</code> na biblioteca Mobile.<br>
+<strong>No código (nomes para o handoff):</strong> <code>Badge</code>.<br>
+<strong>Também chamado de:</strong> badges, indicador de notificação, contador, bolinha de notificação.<br>
+<strong>Atualizado em:</strong> 02/12/2026.</p>
+<p>Legenda: 🎨 muda o visual · ♿ acessibilidade · ⚠️ ponto de atenção · ℹ️ informação.</p>
+</div>
+
+<nav class="sumario" aria-label="Nesta página">
+<h2 id="sumario">Nesta página</h2>
+<ol>
+<li><a href="#quando-usar">Quando usar e quando não usar o Badge</a></li>
+<li><a href="#tipos">Tipos de Badge: ponto e número</a></li>
+<li><a href="#posicao">Posição e borda do Badge</a></li>
+<li><a href="#cores">Cores do Badge</a></li>
+<li><a href="#acessibilidade">Acessibilidade do Badge</a></li>
+<li><a href="#figma">Badge no Figma (Desktop e Mobile)</a></li>
+<li><a href="#divergencias">Diferenças entre Figma e código (pontos de atenção no handoff)</a></li>
+<li><a href="#handoff">Handoff: o que informar para quem desenvolve</a></li>
+<li><a href="#suporte">Dúvidas reais respondidas pelo suporte</a></li>
+<li><a href="#faq">Perguntas frequentes sobre o Badge</a></li>
+<li><a href="#historico">Histórico de mudanças do Badge</a></li>
+</ol>
+</nav>
+
+<section id="quando-usar">
+<h2>Quando usar e quando não usar o Badge</h2>
+<h3>Use o Badge quando</h3>
+<ul>
+<li>Precisa avisar que há algo novo ou pendente num item (mensagens, notificações, atualizações).</li>
+<li>A quantidade importa e é pequena (o badge mostra até 9; acima disso, "+9").</li>
+</ul>
+<h3>Não use o Badge quando</h3>
+<ul>
+<li>Precisa de um rótulo com texto (por exemplo, "Novo" ou "Promoção"): use <a href="componente-tag.html">Tag</a>.</li>
+<li>A quantidade exata acima de 9 é importante: mostre o número em texto.</li>
+<li>O elemento não está previsto para receber badge (ver <a href="#suporte">dúvidas do suporte</a>): seria um novo padrão de uso.</li>
+</ul>
+<p class="nota">ℹ️ Componentes que já aceitam badge no código: <a href="componente-avatar.html">Avatar</a>, <a href="componente-chip.html">Chip</a>, <a href="componente-tag.html">Tag</a> e a Row de <a href="componente-list.html">List</a>. O Badge também pode ser colocado sobre qualquer outro elemento, como um ícone.</p>
 </section>
+
+<section id="tipos">
+<h2>Tipos de Badge: ponto e número</h2>
+<table>
+<thead><tr><th>Tipo</th><th>Quando aparece</th><th>Tamanho</th></tr></thead>
+<tbody>
+<tr><td>Ponto</td><td>Sem número</td><td>8 × 8px</td></tr>
+<tr><td>Número de 1 a 9</td><td>Número entre 1 e 9</td><td>18 × 18px, circular</td></tr>
+<tr><td>"+9"</td><td>Qualquer número maior que 9</td><td>24 × 18px, cantos com token <code>borderRadii.indicator</code></td></tr>
+<tr><td>Nenhum</td><td>Número 0</td><td>O badge não aparece</td></tr>
+</tbody>
+</table>
+<ul>
+<li>🎨 O número usa Text1 em tamanho mobile (12px), peso do token <code>indicator</code> (medium), na cor <code>textPrimaryNegative</code> (branco).</li>
+</ul>
+</section>
+
+<section id="posicao">
+<h2>Posição e borda do Badge</h2>
+<ul>
+<li>🎨 <strong>Sobre um elemento</strong> (ícone, avatar, chip): o badge fica no canto superior direito, avançando um pouco para fora do elemento. No Avatar, a posição se ajusta à curva do círculo.</li>
+<li>🎨 <strong>Borda:</strong> o badge ganha um contorno de 1,5px na cor <code>borderLow</code> quando está sobre outro elemento ou em fundo Brand, Negative ou Media. Isso separa o badge do que está atrás.</li>
+<li>🎨 <strong>Sozinho</strong> em fundo Default ou Alternative: sem contorno.</li>
+</ul>
+</section>
+
+<section id="cores">
+<h2>Cores do Badge</h2>
+<table>
+<thead><tr><th>Elemento</th><th>Token</th><th>Skin padrão (claro / escuro)</th><th>Skin Evolution (claro / escuro)</th></tr></thead>
+<tbody>
+<tr><td>Fundo</td><td><code>badge</code></td><td>#B71D63 / #B71D63</td><td>#B71D63 / #B71D63</td></tr>
+<tr><td>Número</td><td><code>textPrimaryNegative</code></td><td>#FFFFFF / #EEEEEE</td><td>#FFFFFF / #EAE6F0</td></tr>
+<tr><td>Contorno</td><td><code>borderLow</code></td><td>#F6F6F6 / #191919</td><td>#F1EFF6 / #16131E</td></tr>
+</tbody>
+</table>
+<p>A cor do badge é a mesma em todos os contextos de tema; o que muda é a presença do contorno (ver <a href="#posicao">Posição e borda</a>).</p>
+</section>
+
+<section id="acessibilidade">
+<h2>Acessibilidade do Badge</h2>
+<ul>
+<li>⚠️ <strong>O badge não é lido pelo leitor de tela</strong>, nem o ponto nem o número. Ele é só visual.</li>
+<li>♿ A informação precisa estar no texto lido do elemento onde o badge está. Exemplo: um botão de carrinho com badge 2 deve ser anunciado como "Carrinho com 2 itens".</li>
+<li>♿ Não use só a cor ou o ponto para passar uma informação essencial.</li>
+</ul>
+</section>
+
+<section id="figma">
+<h2>Badge no Figma (Desktop e Mobile)</h2>
+<h3>Propriedades no Figma e equivalente no código</h3>
+<table>
+<thead><tr><th>Propriedade no Figma</th><th>Valores</th><th>No código</th><th>Status</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td><code>Non-numeric</code></td><td>True · False</td><td>badge sem número</td><td>✅</td><td>True mostra o ponto.</td></tr>
+<tr><td>Número (com <code>Non-numeric=False</code>)</td><td>número de exemplo</td><td><code>value</code></td><td>✅</td><td>No código, o número real.</td></tr>
+<tr><td><code>+9</code></td><td>True · False</td><td><code>value</code> maior que 9</td><td>⚠️</td><td>No código não é escolha: qualquer número acima de 9 vira "+9".</td></tr>
+<tr><td><code>Theme context</code></td><td>Default · Brand · Negative</td><td>sem propriedade</td><td>⚠️</td><td>No código o contorno aparece conforme o fundo e o elemento embaixo.</td></tr>
+</tbody>
+</table>
+<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver <a href="#divergencias">Diferenças entre Figma e código</a>).</p>
+<h3>Diferenças entre Desktop e Mobile no Figma</h3>
+<p>Desktop (<code>Badge [D]</code>) e Mobile (<code>Badge</code>) têm as mesmas propriedades, valores e tamanhos.</p>
+</section>
+
+<section id="divergencias">
+<h2>Diferenças entre Figma e código (pontos de atenção no handoff)</h2>
+<table>
+<thead><tr><th>#</th><th>Tema</th><th>No Figma</th><th>No código</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr id="dif-mais9"><td>1</td><td>"+9"</td><td>Variante escolhida pelo designer.</td><td>Automático: qualquer número acima de 9 mostra "+9".</td><td>Informe de onde vem o número, não o visual.</td></tr>
+<tr id="dif-zero"><td>2</td><td>Número 0</td><td>Não há variante.</td><td>Com 0, o badge some.</td><td>Não desenhe badge com 0.</td></tr>
+<tr id="dif-largura-mais9"><td>3</td><td>Largura do "+9"</td><td>26 × 18px.</td><td>24 × 18px.</td><td>Considere 24px de largura no layout.</td></tr>
+<tr id="dif-theme"><td>4</td><td><code>Theme context</code></td><td>Propriedade com Default, Brand e Negative.</td><td>Não é propriedade. A cor do badge é sempre a mesma; o contorno aparece sobre outro elemento ou nos fundos Brand, Negative e Media. O código também tem Alternative e Media, que não existem no Figma.</td><td>Indique em que fundo e sobre que elemento o badge fica.</td></tr>
+<tr id="dif-posicao"><td>5</td><td>Posição sobre outro elemento</td><td>O badge é uma instância solta, posicionada à mão.</td><td>Posição automática no canto superior direito do elemento (ajustada ao círculo no Avatar).</td><td>Não é preciso medir a posição; informe sobre qual elemento ele fica.</td></tr>
+<tr id="dif-dev-mode"><td>6</td><td>Trecho de código no Dev Mode</td><td>—</td><td>Traz um número de exemplo (2, ou 15 na variante +9) e um comentário no lugar do elemento embaixo.</td><td>Informe o número real e o elemento onde o badge fica.</td></tr>
+<tr id="dif-a11y"><td>7</td><td>Leitura</td><td>O badge aparece como parte do elemento.</td><td>O badge não é lido pelo leitor de tela.</td><td>Inclua a quantidade no texto lido do elemento.</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ Sem diferença: ponto e número de 1 a 9 têm os mesmos tamanhos no Figma e no código.</p>
+</section>
+
+<section id="handoff">
+<h2>Handoff: o que informar para quem desenvolve</h2>
+<ul>
+<li>Se é <strong>ponto</strong> ou <strong>número</strong> e, se for número, <strong>de onde ele vem</strong>.</li>
+<li>Sobre <strong>qual elemento</strong> o badge fica (ícone, avatar, chip, row) ou se fica sozinho.</li>
+<li>O <strong>texto lido pelo leitor de tela</strong> incluindo a quantidade.</li>
+</ul>
+</section>
+
+<section id="suporte">
+<h2>Dúvidas reais respondidas pelo suporte</h2>
+<dl>
+<dt>O Badge com número fica esticado no Snap Card. É bug?</dt>
+<dd>Usar Badge no Snap Card não está previsto na documentação nem no Master: seria um novo padrão de uso. Valide com o lead e com Pesquisa e Evolução.<br><sub>Ref. #166 · 02/2025</sub></dd>
+</dl>
+<p class="nota">Outras dúvidas: <a href="suporte-guias-e-duvidas.html">Suporte: guias e dúvidas</a>.</p>
+</section>
+
+<section id="faq">
+<h2>Perguntas frequentes sobre o Badge</h2>
+<dl>
+<dt>Qual o número máximo que o Badge mostra?</dt>
+<dd>9. Qualquer número acima de 9 aparece como "+9".</dd>
+<dt>O que acontece com o Badge quando o número é 0?</dt>
+<dd>O badge some.</dd>
+<dt>O Badge pode ter texto?</dt>
+<dd>Não. Só ponto ou número. Para texto, use Tag.</dd>
+<dt>Posso mudar a cor do Badge?</dt>
+<dd>Não. A cor é fixa (token <code>badge</code>) em todos os fundos.</dd>
+<dt>O leitor de tela lê o número do Badge?</dt>
+<dd>Não. A quantidade precisa estar no texto lido do elemento onde o badge está.</dd>
+<dt>Onde posso usar o Badge?</dt>
+<dd>Sobre ícones, Avatar, Chip, Tag e na Row de listas. Em outros componentes (por exemplo, Snap Card) seria um novo padrão de uso, a validar com o lead e com Pesquisa e Evolução.</dd>
+</dl>
+</section>
+
+<section id="historico">
+<h2>Histórico de mudanças do Badge</h2>
+<h3>Componente no código</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>14.15.0</td><td>Badge no Chip.</td></tr>
+<tr><td>14.45.0</td><td>Badge na Tag; correção do contorno e do tamanho do número.</td></tr>
+<tr><td>15.11.0</td><td>Badge em chips selecionáveis.</td></tr>
+</tbody>
+</table>
+<h3>Bibliotecas do Figma</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>8.1.0</td><td>Badge no Chip.</td></tr>
+<tr><td>8.4.0</td><td>Correção do tamanho do badge.</td></tr>
+<tr><td>11.0.0</td><td>Badge no painel de propriedades do Figma.</td></tr>
+<tr><td>11.3.0</td><td>Alinhamento do badge no Avatar.</td></tr>
+<tr><td>12.3.0</td><td>Badge na Tag; badge sem borda.</td></tr>
+</tbody>
+</table>
+</section>
+</article>
+</main>
 <nav class="vizinhos" aria-label="Outros componentes"><p><a href="componente-avatar.html" rel="prev">← Avatar</a> · <a href="index.html#componentes">Todos os componentes</a> · <a href="componente-blocks.html" rel="next">Blocks →</a></p></nav>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
-</body></html>
+</body>
+</html>

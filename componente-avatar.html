@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Avatar, Avatares, Foto de perfil, Iniciais · Design System</title>
-<meta name="description" content="Avatar (avatares, foto de perfil, iniciais) no Design System: círculo que representa uma pessoa ou conta. Regras, props no código e diferenças no Figma.">
+<meta name="description" content="Avatar no Design System: foto, iniciais ou ícone de perfil, tamanhos, cores, badge, acessibilidade, Figma Desktop × Mobile e diferenças com o código.">
 <link rel="canonical" href="https://agente-ops.vercel.app/componente-avatar.html">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;color:#1a1a1a;max-width:1100px;margin:0 auto;padding:24px}
@@ -14,17 +14,24 @@ table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.92em}th,td{bo
 th{background:#f3eef7}code{background:#f2f2f2;padding:0 3px;border-radius:3px;font-size:.92em}
 blockquote{border-left:4px solid #c9b3dc;margin:.6em 0;padding:.2em 1em;background:#faf7fc}
 .cat{color:#666;margin-top:-.6em;font-size:.9em}.nota{color:#555;font-size:.9em}.meta{background:#f6f6f6;padding:10px 14px;border-radius:6px}
-nav ul{columns:3;font-size:.92em}nav li{break-inside:avoid}section.familia{border-top:4px solid #eee;margin-top:2em}
+nav.sumario ol{columns:2;font-size:.92em}nav.sumario li{break-inside:avoid}
+dt{font-weight:600;margin-top:.9em}dd{margin-left:0}
 sub{color:#777}
-.voltar{font-size:.9em}.resumo{font-size:1.08em}.desc{color:#555}</style>
+.voltar{font-size:.9em}.resumo{font-size:1.08em}</style>
 <script type="application/ld+json">
 [
  {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Avatar",
-  "description": "Avatar (avatares, foto de perfil, iniciais) no Design System: círculo que representa uma pessoa ou conta. Regras, props no código e diferenças no Figma.",
+  "description": "Avatar no Design System: foto, iniciais ou ícone de perfil, tamanhos, cores, badge, acessibilidade, Figma Desktop × Mobile e diferenças com o código.",
+  "keywords": "avatar, avatares, foto de perfil, iniciais, ícone de usuário, badge no avatar, borda, Type, Letters, Initials",
+  "audience": {
+   "@type": "Audience",
+   "audienceType": "Designers de produto"
+  },
   "inLanguage": "pt-BR",
+  "dateModified": "2026-12-02",
   "url": "https://agente-ops.vercel.app/componente-avatar.html",
   "isPartOf": {
    "@type": "WebSite",
@@ -49,72 +56,315 @@ sub{color:#777}
     "item": "https://agente-ops.vercel.app/componente-avatar.html"
    }
   ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "O Avatar pode ter três letras?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. O código mostra no máximo 2 caracteres, sempre em maiúsculas."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O que aparece se a foto do Avatar não carregar?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "As iniciais. Se não houver iniciais, o ícone (por padrão, o ícone de usuário)."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Quais tamanhos o Avatar aceita?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Qualquer tamanho em px. O texto e o ícone se ajustam sozinhos: até 40px, texto 14px e ícone 16px; de 41 a 64px, texto 16px e ícone 24px; acima de 64px, texto 18px e ícone 24px."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Avatar de 40px usa a variante pequena?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim, no código 40px usa a versão pequena. No Figma Mobile a variante pequena se chama < 40px, mas use-a também para 40px."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Como o badge mostra números maiores que 9?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Mostra \"+9\". Com 0, o badge some."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso mudar a cor do Avatar?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "A cor muda sozinha conforme o fundo (Default, Brand, Negative). Cores personalizadas são possíveis no código, mas não existem no Figma; confira o contraste."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O leitor de tela lê o Avatar?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim, como imagem. Por padrão lê as iniciais; o número do badge não é lido. Indique no handoff o texto a ser anunciado."
+    }
+   }
+  ]
  }
 ]
 </script>
 </head>
 <body>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
+<main>
+<article>
 <h1>Avatar</h1>
-<p class="resumo">O Avatar é um círculo que representa uma pessoa ou entidade, com uma imagem, as iniciais ou um ícone, e pode ter um badge de notificação. Use em listas, cabeçalhos e cards para identificar usuários e contas.</p>
-<p class="cat">Parte 5 · Referência por componente</p><p>Cada página de componente tem: <strong>Resumo</strong>; <strong>Regras que não aparecem no Figma</strong>; <strong>Comportamento no código</strong> (o que acontece de fato na tela); <strong>No Figma</strong> (propriedades e diferenças Desktop × Mobile); e <strong>Dúvidas reais respondidas pelo suporte</strong>. Legenda: 🎨 muda o visual; ♿ acessibilidade; ⚠️ ponto de atenção; ℹ️ informação.</p><section class="familia" id="c-avatar">
-<p class="cat">Componentes</p>
-<h3>Resumo</h3>
-<p>Círculo que representa uma pessoa ou entidade. Pode moostrar uma imagem, as iniciais ou um ícone, nessa ordem de prioridade, e pode ter um badge no canto superior direito para indicar notificações. Usado em listas, cabeçalhos e cards para identificar usuários/contas.</p>
-<h3>Regras que não aparecem no Figma (pontos de atenção no handoff)</h3>
-<h4>Avatar</h4><ul>
-<li>⚠️ <strong>Imagem que não carrega:</strong> no código, se a imagem falhar, o avatar mostra as iniciais e, sem elas, o ícone. Ao desenhar um avatar com imagem, informe também as iniciais (ou o ícone) para esse caso.
-</li>
-<li>⚠️ <strong>Iniciais:</strong> use no máximo 2 letras. O código corta o restante e mostra em maiúsculas.
-</li>
-<li>⚠️ <strong>Tamanho:</strong> informe o tamanho exato em px. O código aceita qualquer valor, e o tamanho do texto e do ícone muda nos limites de 40px e 64px.
-</li>
-<li>⚠️ <strong>Badge:</strong> o badge não é lido pelo leitor de tela. Se a contagem for importante, inclua o texto para acessibilidade no handoff (ex.: "Ana Silva, 3 notificações").
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><table><thead><tr><th>Combinação</th><th>Figma</th><th>Código</th></tr></thead><tbody>
-<tr><td><code>Type=Image</code> + <code>Brand</code> ou <code>Negative</code></td><td>Não existe (a imagem não tem variação de fundo)</td><td>A imagem cobre o círculo, então o fundo não muda nada. ✅ Igual.</td></tr>
-</tbody></table>
-<h3>Comportamento no código (versão 18.0.0)</h3>
-<p class="nota">Tabelas de propriedades sem as props só técnicas. "Padrão" é o valor usado quando nada é informado.</p>
-<h4>Avatar</h4><h5>Propriedades</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>size</code> (obrigatória)</td><td>número</td><td></td><td>🎨 Largura e altura do avatar, em px. O valor definido também define o tamanho do texto e do ícone.¹</td></tr>
-<tr><td><code>src</code></td><td></td><td></td><td>🎨 URL da imagem. Se a imagem não carregar, o avatar mostra as iniciais ou o ícone. Quando a URL muda, uma nova tentativa é feita.</td></tr>
-<tr><td><code>initials</code></td><td></td><td><code>''</code></td><td>🎨 Iniciais exibidas quando não há imagem. Só os 2 primeiros caracteres são usados (sem espaços) e aparecem em maiúsculas.</td></tr>
-<tr><td><code>textColor</code></td><td></td><td><code>vars.colors.textBrand</code></td><td>🎨 Cor das iniciais e do ícone. Sobre fundo <code>brand</code>, <code>media</code> ou <code>negative</code>, o padrão passa a ser <code>vars.colors.textPrimaryNegative</code>.</td></tr>
-<tr><td><code>backgroundColor</code></td><td></td><td><code>vars.colors.brandLow</code></td><td>🎨 Cor de fundo do círculo. Sobre fundo <code>brand</code>, <code>media</code> ou <code>negative</code>, o padrão passa a ser <code>vars.colors.brandHigh</code>.</td></tr>
-<tr><td><code>Icon</code></td><td></td><td><code>IconUserAccountRegular</code></td><td>🎨 Ícone exibido quando não há imagem nem iniciais. Recebe a cor do texto (<code>currentColor</code>).</td></tr>
-<tr><td><code>badge</code></td><td></td><td></td><td>🎨 <code>true</code> mostra um ponto. Um número mostra a contagem; acima de 9, aparece <code>+9</code>. <code>0</code>, <code>false</code> ou ausente não mostram badge.</td></tr>
-<tr><td><code>border</code></td><td>sim/não</td><td></td><td>🎨 Se for <code>true</code>, adiciona uma borda de 1px na cor <code>vars.colors.borderLow</code>.</td></tr>
-</tbody></table>
-<p>ℹ️ O componente não aceita <code>children</code> nem <code>ref</code>.</p>
-<p>¹ ℹ️ Tamanho do conteúdo de acordo com <code>size</code>:</p>
-<table><thead><tr><th><code>size</code></th><th>Texto das iniciais</th><th>Ícone</th></tr></thead><tbody>
-<tr><td>até 40</td><td>14px</td><td>16px</td></tr>
-<tr><td>de 41 a 64</td><td>16px</td><td>24px</td></tr>
-<tr><td>acima de 64</td><td>18px</td><td>24px</td></tr>
-</tbody></table>
-<p>ℹ️ O tamanho do texto não acompanha a configuração de fonte do dispositivo.</p>
-<p>⚠️ O badge é decorativo e não é lido pelo leitor de tela. Se a contagem for importante, essa informação deve ser adicionada no <code>aria-label</code> (ex.: <code>"Ana Silva, 3 notificações"</code>).</p>
-<h3>No Figma: propriedades e diferenças Desktop × Mobile</h3>
-<h4>Avatar</h4><p><strong>Figma:</strong> biblioteca Desktop › Avatar [D] · biblioteca Mobile › Avatar</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><table><thead><tr><th>Propriedade</th><th>Desktop</th><th>Mobile</th><th>Diferença</th></tr></thead><tbody>
-<tr><td>Valor de <code>Type</code> para iniciais</td><td><code>Letters</code></td><td><code>Initials</code></td><td>Só o nome</td></tr>
-<tr><td>Variante de tamanho pequeno</td><td><code>≤ 40px</code></td><td><code>&lt; 40px</code></td><td>Nome diferente e, pelo nome, limite diferente: o Desktop inclui 40px e o Mobile não. No código, 40px usa a versão pequena</td></tr>
-<tr><td><code>Theme context</code> da imagem</td><td><code>—</code> (sem fundo) no tamanho normal</td><td><code>Default</code></td><td>Só o nome do valor: a imagem cobre o fundo nos dois</td></tr>
-</tbody></table>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td><code>Type</code></td><td><code>Image</code> · <code>Letters</code> · <code>Icon</code></td><td><code>src</code>, <code>initials</code>, <code>Icon</code></td><td>⚠️</td><td>No código não existe uma prop de tipo: o avatar mostra a <strong>imagem</strong> se houver <code>src</code>; se não houver (ou se ela não carregar), mostra as <strong>iniciais</strong>; se também não houver iniciais, mostra o <strong>ícone</strong>.</td></tr>
-<tr><td><code>Initials</code> (texto)</td><td>texto livre</td><td><code>initials</code></td><td>⚠️</td><td>No código, só os <strong>2 primeiros caracteres</strong> aparecem, sempre em maiúsculas.</td></tr>
-<tr><td><code>Choose icon</code></td><td>instância de ícone</td><td><code>Icon</code></td><td>✅</td><td>Sem ícone definido, o código usa o ícone de usuário (<code>IconUserAccountRegular</code>).</td></tr>
-<tr><td>Tamanho (redimensionar a instância) + <code>≤ 40px</code></td><td><code>True</code> · <code>False</code></td><td><code>size</code></td><td>⚠️</td><td>No código, o tamanho é um número em px e o tamanho do texto e do ícone muda sozinho: até 40px, texto de 14px e ícone de 16px; de 41 a 64px, texto de 16px e ícone de 24px; acima de 64px, texto de 18px e ícone de 24px. Avatares de <strong>exatamente 40px</strong> usam a versão pequena no código.</td></tr>
-<tr><td><code>Border</code></td><td>ligado/desligado</td><td><code>border</code></td><td>✅</td><td>Borda de 1px.</td></tr>
-<tr><td><code>Badge</code></td><td>ligado/desligado</td><td><code>badge</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Badge</code> › <code>Non-numeric</code></td><td><code>True</code> · <code>False</code></td><td><code>badge={true}</code></td><td>✅</td><td>Badge em forma de ponto, sem número.</td></tr>
-<tr><td><code>Badge</code> › <code>+9</code></td><td><code>True</code> · <code>False</code></td><td><code>badge</code> com número maior que 9</td><td>✅</td><td>O código mostra <code>+9</code> para qualquer número acima de 9.</td></tr>
-<tr><td><code>Theme context</code></td><td><code>Default</code> · <code>Brand</code> · <code>Negative</code></td><td>sem prop</td><td>⚠️</td><td>No código o avatar muda de cor sozinho conforme o <strong>fundo onde está</strong>. O código também tem os fundos <code>Alternative</code> e <code>Media</code>, que não existem no Figma (o <code>Media</code> usa as cores do <code>Brand</code>).</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
+<p class="resumo">O <strong>Avatar</strong> representa uma pessoa ou conta com uma <strong>foto</strong>, <strong>iniciais</strong> ou um <strong>ícone</strong>, dentro de um círculo. Pode ter borda e um <strong>badge</strong> (ponto ou número) para indicar notificações.</p>
+<div class="meta">
+<p><strong>No Figma:</strong> <code>Avatar [D]</code> na biblioteca Desktop; <code>Avatar</code> na biblioteca Mobile.<br>
+<strong>No código (nomes para o handoff):</strong> <code>Avatar</code>.<br>
+<strong>Também chamado de:</strong> avatares, foto de perfil, iniciais, imagem de perfil.<br>
+<strong>Atualizado em:</strong> 02/12/2026.</p>
+<p>Legenda: 🎨 muda o visual · ♿ acessibilidade · ⚠️ ponto de atenção · ℹ️ informação.</p>
+</div>
+
+<nav class="sumario" aria-label="Nesta página">
+<h2 id="sumario">Nesta página</h2>
+<ol>
+<li><a href="#quando-usar">Quando usar e quando não usar o Avatar</a></li>
+<li><a href="#conteudo">Conteúdo do Avatar: foto, iniciais ou ícone</a></li>
+<li><a href="#tamanhos">Tamanhos do Avatar</a></li>
+<li><a href="#cores">Cores do Avatar e contexto de tema</a></li>
+<li><a href="#badge">Badge no Avatar</a></li>
+<li><a href="#acessibilidade">Acessibilidade do Avatar</a></li>
+<li><a href="#figma">Avatar no Figma (Desktop e Mobile)</a></li>
+<li><a href="#divergencias">Diferenças entre Figma e código (pontos de atenção no handoff)</a></li>
+<li><a href="#handoff">Handoff: o que informar para quem desenvolve</a></li>
+<li><a href="#suporte">Dúvidas reais respondidas pelo suporte</a></li>
+<li><a href="#faq">Perguntas frequentes sobre o Avatar</a></li>
+<li><a href="#historico">Histórico de mudanças do Avatar</a></li>
+</ol>
+</nav>
+
+<section id="quando-usar">
+<h2>Quando usar e quando não usar o Avatar</h2>
+<h3>Use o Avatar quando</h3>
+<ul>
+<li>Precisa identificar uma pessoa, um perfil ou uma conta (por exemplo, o usuário logado na barra de navegação ou um contato numa lista).</li>
+<li>Quer mostrar que há novidades para aquele perfil, com o badge.</li>
+</ul>
+<h3>Não use o Avatar quando</h3>
+<ul>
+<li>A imagem representa um produto, serviço ou marca: use <a href="componente-image.html">Image</a>, <a href="componente-circle.html">Circle</a> ou <a href="componente-logo.html">Logo</a>.</li>
+<li>O ícone não representa uma pessoa ou conta: use um ícone com fundo (<a href="componente-circle.html">Circle</a> ou <a href="componente-square.html">Square</a>).</li>
+<li>Precisa mostrar vários perfis sobrepostos: use <a href="componente-stacking-group.html">Stacking Group</a>.</li>
+</ul>
 </section>
+
+<section id="conteudo">
+<h2>Conteúdo do Avatar: foto, iniciais ou ícone</h2>
+<p>O Avatar mostra uma coisa de cada vez. No código, a escolha é automática, nesta ordem:</p>
+<ol>
+<li><strong>Foto</strong>, se houver uma imagem.</li>
+<li><strong>Iniciais</strong>, se não houver foto ou se a foto não carregar.</li>
+<li><strong>Ícone</strong>, se também não houver iniciais. Sem ícone escolhido, aparece o ícone de usuário.</li>
+</ol>
+<ul>
+<li>🎨 <strong>Iniciais:</strong> aparecem no máximo <strong>2 caracteres</strong>, sempre em <strong>maiúsculas</strong>. Espaços no começo e no fim são ignorados.</li>
+<li>🎨 <strong>Foto:</strong> preenche o círculo inteiro e é cortada para caber (não distorce).</li>
+<li>ℹ️ Se a foto falhar ao carregar, o avatar mostra as iniciais (ou o ícone) no lugar. Vale definir as iniciais mesmo quando há foto.</li>
+</ul>
+</section>
+
+<section id="tamanhos">
+<h2>Tamanhos do Avatar</h2>
+<p>No código, o tamanho é livre (qualquer valor em px). O tamanho do texto e do ícone muda sozinho conforme o tamanho do avatar:</p>
+<table>
+<thead><tr><th>Tamanho do avatar</th><th>Texto das iniciais</th><th>Ícone</th></tr></thead>
+<tbody>
+<tr><td>Até 40px (inclusive)</td><td>14px</td><td>16px</td></tr>
+<tr><td>De 41px a 64px</td><td>16px</td><td>24px</td></tr>
+<tr><td>Acima de 64px</td><td>18px</td><td>24px</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ O texto das iniciais não aumenta quando o usuário aumenta o tamanho da fonte no celular, para não sair do círculo.</p>
+</section>
+
+<section id="cores">
+<h2>Cores do Avatar e contexto de tema</h2>
+<p>As cores de fundo e do texto/ícone dependem do fundo onde o avatar está:</p>
+<table>
+<thead><tr><th>Contexto de tema</th><th>Existe no Figma?</th><th>Fundo</th><th>Iniciais e ícone</th></tr></thead>
+<tbody>
+<tr><td>Default</td><td>Sim</td><td><code>brandLow</code></td><td><code>textBrand</code></td></tr>
+<tr><td>Alternative</td><td>Não</td><td><code>brandLow</code></td><td><code>textBrand</code></td></tr>
+<tr><td>Brand</td><td>Sim</td><td><code>brandHigh</code></td><td><code>textPrimaryNegative</code></td></tr>
+<tr><td>Negative</td><td>Sim</td><td><code>brandHigh</code></td><td><code>textPrimaryNegative</code></td></tr>
+<tr><td>Media</td><td>Não</td><td><code>brandHigh</code></td><td><code>textPrimaryNegative</code></td></tr>
+</tbody>
+</table>
+<ul>
+<li>🎨 No código é possível trocar a cor de fundo e a cor do texto de um avatar específico. No Figma não há essa opção.</li>
+<li>🎨 <strong>Borda:</strong> opcional, 1px na cor <code>borderLow</code>. Útil quando a foto se confunde com o fundo da tela.</li>
+<li>🎨 <strong>Forma:</strong> token <code>borderRadii.avatar</code> (círculo, 50%).</li>
+</ul>
+<h3>Valores das cores</h3>
+<table>
+<thead><tr><th>Token</th><th>Skin padrão (claro / escuro)</th><th>Skin Evolution (claro / escuro)</th></tr></thead>
+<tbody>
+<tr><td><code>brandLow</code></td><td>#EFE5F4 / #313235</td><td>#EEE7F3 / #2D2A3D</td></tr>
+<tr><td><code>textBrand</code></td><td>#660099 / #8433AD</td><td>#660099 / #7A2FB3</td></tr>
+<tr><td><code>brandHigh</code></td><td>#461E5F / branco 5%</td><td>#380057 / branco 5%</td></tr>
+<tr><td><code>textPrimaryNegative</code></td><td>#FFFFFF / #EEEEEE</td><td>#FFFFFF / #EAE6F0</td></tr>
+<tr><td><code>borderLow</code></td><td>#F6F6F6 / #191919</td><td>#F1EFF6 / #16131E</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="badge">
+<h2>Badge no Avatar</h2>
+<ul>
+<li>🎨 <strong>Ponto:</strong> badge sem número, só para indicar novidade.</li>
+<li>🎨 <strong>Número:</strong> de 1 a 9 aparece o número; <strong>acima de 9 aparece "+9"</strong>.</li>
+<li>ℹ️ Com o número 0, o badge não aparece.</li>
+<li>🎨 O badge fica sobre a borda do círculo, no canto superior direito; a posição se ajusta sozinha ao tamanho do avatar.</li>
+<li>Detalhes do badge (cores, tamanhos): ver <a href="componente-badge.html">Badge</a>.</li>
+</ul>
+</section>
+
+<section id="acessibilidade">
+<h2>Acessibilidade do Avatar</h2>
+<ul>
+<li>♿ O avatar é anunciado como <strong>imagem</strong>. O nome anunciado é, por padrão, as <strong>iniciais</strong>. É possível definir outro texto (por exemplo, o nome completo da pessoa).</li>
+<li>⚠️ Um avatar com foto e <strong>sem iniciais</strong> fica sem nome para o leitor de tela, a menos que um texto seja definido. Indique no handoff o texto a ser lido.</li>
+<li>⚠️ O <strong>número do badge não é lido</strong> pelo leitor de tela. Se a quantidade for importante, ela precisa estar no texto lido do elemento (por exemplo, "Perfil, 3 notificações").</li>
+<li>♿ Verifique o contraste das iniciais em cores personalizadas.</li>
+</ul>
+</section>
+
+<section id="figma">
+<h2>Avatar no Figma (Desktop e Mobile)</h2>
+<h3>Propriedades no Figma e equivalente no código</h3>
+<table>
+<thead><tr><th>Propriedade no Figma</th><th>Valores</th><th>No código</th><th>Status</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td><code>Type</code></td><td>Image · Letters (Desktop) / Initials (Mobile) · Icon</td><td>foto, iniciais ou ícone</td><td>⚠️</td><td>No código não há tipo: a escolha é automática (foto → iniciais → ícone).</td></tr>
+<tr><td><code>Initials</code></td><td>texto</td><td><code>initials</code></td><td>⚠️</td><td>No código, só os 2 primeiros caracteres, em maiúsculas.</td></tr>
+<tr><td><code>Choose icon</code></td><td>instância de ícone</td><td><code>Icon</code></td><td>✅</td><td>Sem ícone escolhido, o código usa o ícone de usuário.</td></tr>
+<tr><td><code>≤ 40px</code> (Desktop) / <code>&lt; 40px</code> (Mobile)</td><td>True · False</td><td><code>size</code></td><td>⚠️</td><td>No código o tamanho é um número livre; texto e ícone se ajustam sozinhos.</td></tr>
+<tr><td><code>Border</code></td><td>liga/desliga</td><td><code>border</code></td><td>✅</td><td>Borda de 1px.</td></tr>
+<tr><td><code>Badge</code></td><td>liga/desliga</td><td><code>badge</code></td><td>✅</td><td></td></tr>
+<tr><td><code>Non-numeric</code></td><td>True · False</td><td>badge em ponto</td><td>✅</td><td>Badge sem número.</td></tr>
+<tr><td><code>+9</code></td><td>True · False</td><td>badge com número maior que 9</td><td>✅</td><td>O código mostra "+9" para qualquer número acima de 9.</td></tr>
+<tr><td><code>Theme context</code></td><td>Default · Brand · Negative</td><td>sem propriedade</td><td>⚠️</td><td>No código a cor vem do fundo onde o avatar está.</td></tr>
+</tbody>
+</table>
+<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver <a href="#divergencias">Diferenças entre Figma e código</a>).</p>
+<h3>Diferenças entre Desktop e Mobile no Figma</h3>
+<table>
+<thead><tr><th>Ponto</th><th>Desktop</th><th>Mobile</th></tr></thead>
+<tbody>
+<tr><td>Nome do componente</td><td><code>Avatar [D]</code></td><td><code>Avatar</code></td></tr>
+<tr><td>Valor de <code>Type</code> para iniciais</td><td>Letters</td><td>Initials</td></tr>
+<tr><td>Variante pequena</td><td><code>≤ 40px</code> (inclui 40px)</td><td><code>&lt; 40px</code> (não inclui 40px)</td></tr>
+<tr><td><code>Theme context</code> da foto no tamanho normal</td><td>— (sem valor)</td><td>Default</td></tr>
+<tr><td>Tamanhos de exemplo</td><td colspan="2">64px (normal) e 24px (pequeno) nas duas bibliotecas</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="divergencias">
+<h2>Diferenças entre Figma e código (pontos de atenção no handoff)</h2>
+<table>
+<thead><tr><th>#</th><th>Tema</th><th>No Figma</th><th>No código</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr id="dif-tipo"><td>1</td><td>Tipo de conteúdo</td><td>Propriedade <code>Type</code> escolhe foto, iniciais ou ícone.</td><td>Não há tipo. Mostra a foto se houver; senão as iniciais; senão o ícone. Se a foto não carregar, mostra as iniciais ou o ícone.</td><td>Informe as iniciais mesmo quando o avatar for de foto, como plano B.</td></tr>
+<tr id="dif-iniciais"><td>2</td><td>Iniciais</td><td>Texto livre.</td><td>No máximo 2 caracteres, sempre em maiúsculas.</td><td>Não desenhe avatar com 3 letras ou em minúsculas.</td></tr>
+<tr id="dif-tamanho"><td>3</td><td>Tamanho</td><td>Duas variantes (normal 64px e pequeno 24px) e redimensionamento da instância.</td><td>Tamanho livre em px. Texto e ícone mudam sozinhos: até 40px, 14px/16px; de 41 a 64px, 16px/24px; acima de 64px, 18px/24px.</td><td>Informe o tamanho do avatar em px.</td></tr>
+<tr id="dif-40px"><td>4</td><td>Limite do tamanho pequeno</td><td>Desktop: <code>≤ 40px</code> (inclui 40px). Mobile: <code>&lt; 40px</code> (não inclui).</td><td>40px usa a versão pequena (texto 14px, ícone 16px).</td><td>No Mobile, use a variante pequena também para 40px.</td></tr>
+<tr id="dif-type-nome"><td>5</td><td>Nome do valor de iniciais</td><td>Desktop: Letters. Mobile: Initials.</td><td>Mesma coisa (iniciais).</td><td>Nenhuma ação; só o nome muda.</td></tr>
+<tr id="dif-theme"><td>6</td><td><code>Theme context</code></td><td>Propriedade com Default, Brand e Negative. A foto não tem variantes Brand e Negative (ela cobre o fundo).</td><td>Não é propriedade: a cor vem do fundo em volta. O código também tem Alternative (cores do Default) e Media (cores do Brand).</td><td>Indique em que fundo o avatar fica.</td></tr>
+<tr id="dif-cor-personalizada"><td>7</td><td>Cores personalizadas</td><td>Não existe.</td><td>É possível trocar a cor de fundo e a do texto/ícone.</td><td>Evite; se precisar, informe as cores e confira o contraste.</td></tr>
+<tr id="dif-badge"><td>8</td><td>Badge numérico</td><td>Variante <code>+9</code> (True/False).</td><td>Recebe o número real: de 1 a 9 mostra o número, acima de 9 mostra "+9", 0 esconde o badge.</td><td>Informe de onde vem o número, não só o visual.</td></tr>
+<tr id="dif-dev-mode"><td>9</td><td>Trecho de código no Dev Mode</td><td>Mostra tipo, iniciais, ícone, badge e borda.</td><td>O trecho sempre traz tamanho 64px, mesmo na variante pequena, e uma foto de exemplo no lugar da imagem real. Não traz o contexto de tema.</td><td>Avise quem desenvolve o tamanho real e a imagem a usar.</td></tr>
+<tr id="dif-a11y"><td>10</td><td>Nome lido pelo leitor de tela</td><td>Não aparece no Figma.</td><td>Por padrão, as iniciais. Foto sem iniciais fica sem nome. O número do badge não é lido.</td><td>Indique no handoff o texto que o leitor de tela deve anunciar.</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ Sem diferença: borda, ícone escolhido e badge em ponto funcionam igual nos dois.</p>
+</section>
+
+<section id="handoff">
+<h2>Handoff: o que informar para quem desenvolve</h2>
+<ul>
+<li>O <strong>tamanho</strong> do avatar em px.</li>
+<li>De onde vem a <strong>foto</strong> e quais são as <strong>iniciais</strong> (plano B quando a foto falha).</li>
+<li>O <strong>ícone</strong>, se não for o ícone de usuário padrão.</li>
+<li>Em que <strong>fundo</strong> o avatar fica e se tem <strong>borda</strong>.</li>
+<li>Se tem <strong>badge</strong> e, se for numérico, de onde vem o número.</li>
+<li>O <strong>texto para o leitor de tela</strong> (por exemplo, o nome da pessoa e a quantidade de notificações).</li>
+</ul>
+</section>
+
+<section id="suporte">
+<h2>Dúvidas reais respondidas pelo suporte</h2>
+<p>Ainda não há dúvidas do suporte registradas sobre o Avatar. Outras dúvidas: <a href="suporte-guias-e-duvidas.html">Suporte: guias e dúvidas</a>.</p>
+</section>
+
+<section id="faq">
+<h2>Perguntas frequentes sobre o Avatar</h2>
+<dl>
+<dt>O Avatar pode ter três letras?</dt>
+<dd>Não. O código mostra no máximo 2 caracteres, sempre em maiúsculas.</dd>
+<dt>O que aparece se a foto do Avatar não carregar?</dt>
+<dd>As iniciais. Se não houver iniciais, o ícone (por padrão, o ícone de usuário).</dd>
+<dt>Quais tamanhos o Avatar aceita?</dt>
+<dd>Qualquer tamanho em px. O texto e o ícone se ajustam sozinhos: até 40px, texto 14px e ícone 16px; de 41 a 64px, texto 16px e ícone 24px; acima de 64px, texto 18px e ícone 24px.</dd>
+<dt>Avatar de 40px usa a variante pequena?</dt>
+<dd>Sim, no código 40px usa a versão pequena. No Figma Mobile a variante pequena se chama <code>&lt; 40px</code>, mas use-a também para 40px.</dd>
+<dt>Como o badge mostra números maiores que 9?</dt>
+<dd>Mostra "+9". Com 0, o badge some.</dd>
+<dt>Posso mudar a cor do Avatar?</dt>
+<dd>A cor muda sozinha conforme o fundo (Default, Brand, Negative). Cores personalizadas são possíveis no código, mas não existem no Figma; confira o contraste.</dd>
+<dt>O leitor de tela lê o Avatar?</dt>
+<dd>Sim, como imagem. Por padrão lê as iniciais; o número do badge não é lido. Indique no handoff o texto a ser anunciado.</dd>
+</dl>
+</section>
+
+<section id="historico">
+<h2>Histórico de mudanças do Avatar</h2>
+<h3>Componente no código</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>11.9.0</td><td>Criação do Avatar.</td></tr>
+<tr><td>14.6.0</td><td>Borda opcional.</td></tr>
+</tbody>
+</table>
+<h3>Bibliotecas do Figma</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>5.0.0</td><td>Criação do Avatar.</td></tr>
+<tr><td>5.3.0</td><td>Avatar como asset em listas.</td></tr>
+<tr><td>8.3.0</td><td>Documentação das cores do Avatar.</td></tr>
+<tr><td>11.3.0</td><td>Alinhamento do badge no avatar; textos iguais aos do código.</td></tr>
+<tr><td>13.0.0</td><td>Tamanho do avatar ajustável em rows.</td></tr>
+<tr><td>15.1.0</td><td>Arredondamento do fundo pelo token <code>borderRadii.avatar</code>.</td></tr>
+<tr><td>19.0.0</td><td>Tamanho de 28px.</td></tr>
+</tbody>
+</table>
+</section>
+</article>
+</main>
 <nav class="vizinhos" aria-label="Outros componentes"><p><a href="componente-autocomplete.html" rel="prev">← Autocomplete</a> · <a href="index.html#componentes">Todos os componentes</a> · <a href="componente-badge.html" rel="next">Badge →</a></p></nav>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
-</body></html>
+</body>
+</html>

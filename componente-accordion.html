@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Accordion, Accordions, Acordeão, Boxed Accordion · Design System</title>
-<meta name="description" content="Accordion (acordeão, Boxed Accordion, collapse) no Design System: lista de seções que abrem e fecham. Regras, props no código e diferenças no Figma.">
+<title>Accordion, Accordions, Boxed Accordion · Design System</title>
+<meta name="description" content="Accordion e Boxed Accordion no Design System: quando usar, Small, Auto collapse, cores, acessibilidade, Figma Desktop × Mobile e diferenças com o código.">
 <link rel="canonical" href="https://agente-ops.vercel.app/componente-accordion.html">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;color:#1a1a1a;max-width:1100px;margin:0 auto;padding:24px}
@@ -14,17 +14,21 @@ table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.92em}th,td{bo
 th{background:#f3eef7}code{background:#f2f2f2;padding:0 3px;border-radius:3px;font-size:.92em}
 blockquote{border-left:4px solid #c9b3dc;margin:.6em 0;padding:.2em 1em;background:#faf7fc}
 .cat{color:#666;margin-top:-.6em;font-size:.9em}.nota{color:#555;font-size:.9em}.meta{background:#f6f6f6;padding:10px 14px;border-radius:6px}
-nav ul{columns:3;font-size:.92em}nav li{break-inside:avoid}section.familia{border-top:4px solid #eee;margin-top:2em}
+nav.sumario ol{columns:2;font-size:.92em}nav.sumario li{break-inside:avoid}
+dt{font-weight:600;margin-top:.9em}dd{margin-left:0}
 sub{color:#777}
-.voltar{font-size:.9em}.resumo{font-size:1.08em}.desc{color:#555}</style>
+.voltar{font-size:.9em}.resumo{font-size:1.08em}</style>
 <script type="application/ld+json">
 [
  {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Accordion (Accordion, Boxed Accordion)",
-  "description": "Accordion (acordeão, Boxed Accordion, collapse) no Design System: lista de seções que abrem e fecham. Regras, props no código e diferenças no Figma.",
+  "description": "Accordion e Boxed Accordion no Design System: quando usar, Small, Auto collapse, cores, acessibilidade, Figma Desktop × Mobile e diferenças com o código.",
+  "keywords": "accordion, accordions, boxed accordion, AccordionItem, BoxedAccordionItem, itens expansíveis, expandir, recolher, collapse, FAQ, Auto collapse, Small, Negative box",
+  "audience": {"@type": "Audience", "audienceType": "Designers de produto"},
   "inLanguage": "pt-BR",
+  "dateModified": "2026-12-02",
   "url": "https://agente-ops.vercel.app/componente-accordion.html",
   "isPartOf": {
    "@type": "WebSite",
@@ -36,18 +40,32 @@ sub{color:#777}
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-   {
-    "@type": "ListItem",
-    "position": 1,
-    "name": "Índice",
-    "item": "https://agente-ops.vercel.app/"
-   },
-   {
-    "@type": "ListItem",
-    "position": 2,
-    "name": "Accordion (Accordion, Boxed Accordion)",
-    "item": "https://agente-ops.vercel.app/componente-accordion.html"
-   }
+   {"@type": "ListItem", "position": 1, "name": "Índice", "item": "https://agente-ops.vercel.app/"},
+   {"@type": "ListItem", "position": 2, "name": "Accordion (Accordion, Boxed Accordion)", "item": "https://agente-ops.vercel.app/componente-accordion.html"}
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {"@type": "Question", "name": "Qual a diferença entre Accordion e Boxed Accordion?",
+    "acceptedAnswer": {"@type": "Answer", "text": "Os dois têm o mesmo item e as mesmas propriedades. No Accordion os itens formam uma lista contínua separada por divisores. No Boxed Accordion cada item fica dentro de uma caixa, com 16px de espaço entre as caixas e sem divisores; o item do Boxed Accordion tem a variante Default ou Brand."}},
+   {"@type": "Question", "name": "Como fazer o Accordion abrir só um item por vez?",
+    "acceptedAnswer": {"@type": "Answer", "text": "Ligue Auto collapse no Figma (no código é singleOpen). Abrir um item fecha o que estava aberto. A configuração vale para o accordion inteiro, então use o mesmo valor em todas as instâncias."}},
+   {"@type": "Question", "name": "Dá para deixar um item do Accordion aberto ao carregar a tela?",
+    "acceptedAnswer": {"@type": "Answer", "text": "Sim. Indique no handoff quais itens começam abertos, pela posição (o primeiro é 0). No código isso é o defaultIndex. A variante Open do Figma só mostra o visual aberto."}},
+   {"@type": "Question", "name": "O Accordion tem estado desabilitado?",
+    "acceptedAnswer": {"@type": "Answer", "text": "Não. Nem o Figma nem o código têm item de Accordion desabilitado. Todo item é sempre clicável."}},
+   {"@type": "Question", "name": "O leitor de tela lê o asset (ícone ou imagem) do item do Accordion?",
+    "acceptedAnswer": {"@type": "Answer", "text": "Não. O asset é oculto para leitores de tela. O cabeçalho é anunciado com título, subtítulo, detalhe e slot da direita, nessa ordem. Informação importante precisa estar em texto."}},
+   {"@type": "Question", "name": "O que muda no Accordion Small?",
+    "acceptedAnswer": {"@type": "Answer", "text": "O título passa de Text3 para Text2, subtítulo e detalhe passam de Text2 para Text1 e a altura mínima do cabeçalho cai de 72px para 48px no código. Small vale para o accordion inteiro: não dá para misturar itens Small e normais."}},
+   {"@type": "Question", "name": "Rows dentro do slot do Accordion levam padding lateral ou se alinham com Negative Box?",
+    "acceptedAnswer": {"@type": "Answer", "text": "Alinhe com Negative Box. Dentro de um Drawer pode haver dois Negative Box: o externo remove o espaçamento lateral do Drawer e o interno remove o padding do conteúdo do Accordion. Cada um compensa só o padding do seu contêiner imediato."}},
+   {"@type": "Question", "name": "Há componente para um banner de imagem colapsado que expande na página?",
+    "acceptedAnswer": {"@type": "Answer", "text": "Não há. O Accordion só mostra o conteúdo com o item aberto. Se for só levar às informações, use um Cover Card com botão. Um componente novo de expandir e colapsar imagens exige priorização com o time Core e Pesquisa e Evolução."}},
+   {"@type": "Question", "name": "Quais as diferenças entre o Accordion no Figma e no código?",
+    "acceptedAnswer": {"@type": "Answer", "text": "No Figma cada instância é um item; no código há o accordion e os itens. Small e Auto collapse valem para o accordion inteiro no código. Open é estado, não visual fixo. Theme context e Negative box não são propriedades do componente no código. O divisor é automático entre itens. O Accordion Desktop do Figma não tem espaço lateral, mas o código tem. O Small tem 72px no Figma e altura mínima de 48px no código. O trecho do Dev Mode não traz Small, itens abertos nem Negative box."}}
   ]
  }
 ]
@@ -55,98 +73,395 @@ sub{color:#777}
 </head>
 <body>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
+<main>
+<article>
 <h1>Accordion (Accordion, Boxed Accordion)</h1>
-<p class="resumo">O Accordion é uma lista de seções expansíveis: cada item tem um cabeçalho clicável que mostra ou esconde o conteúdo. Use quando houver vários blocos de informação que o usuário só precisa abrir sob demanda, como perguntas frequentes, economizando espaço na tela. O Boxed Accordion é a mesma coisa com cada item numa caixa.</p>
-<p class="cat">Parte 5 · Referência por componente</p><p>Cada página de componente tem: <strong>Resumo</strong>; <strong>Regras que não aparecem no Figma</strong>; <strong>Comportamento no código</strong> (o que acontece de fato na tela); <strong>No Figma</strong> (propriedades e diferenças Desktop × Mobile); e <strong>Dúvidas reais respondidas pelo suporte</strong>. Legenda: 🎨 muda o visual; ♿ acessibilidade; ⚠️ ponto de atenção; ℹ️ informação.</p><section class="familia" id="c-accordion">
-<p class="cat">Componentes</p>
-<h3>Resumo</h3>
-<h4>Accordion / BoxedAccordion</h4>
-<p>Contêiner que agrupa itens expansíveis (<code>AccordionItem</code> / <code>BoxedAccordionItem</code>). Usado quando houver uma lista de seções que o usuário pode abrir e fechar para ver mais conteúdo, economizando espaço na tela.</p>
+<p class="resumo">O <strong>Accordion</strong> é uma lista de itens expansíveis: cada item tem um cabeçalho clicável que mostra ou esconde um conteúdo. O <strong>Boxed Accordion</strong> é a mesma lista com cada item dentro de uma caixa. Use para organizar informações que o usuário só precisa ver sob demanda, como perguntas frequentes, detalhes de um plano ou regras de uma oferta.</p>
+<div class="meta">
+<p><strong>No Figma:</strong> <code>Accordion</code> e <code>Boxed Accordion</code> na biblioteca Mobile; <code>Accordion [D]</code> e <code>Boxed Accordion [D]</code> na biblioteca Desktop.<br>
+<strong>No código (nomes para o handoff):</strong> <code>Accordion</code> com <code>AccordionItem</code>; <code>BoxedAccordion</code> com <code>BoxedAccordionItem</code>.<br>
+<strong>Também chamado de:</strong> accordions, lista expansível, itens recolhíveis, collapse, FAQ.<br>
+<strong>Atualizado em:</strong> 02/12/2026.</p>
+<p>Legenda: 🎨 muda o visual · ♿ acessibilidade · ⚠️ ponto de atenção · ℹ️ informação.</p>
+</div>
+
+<nav class="sumario" aria-label="Nesta página">
+<h2 id="sumario">Nesta página</h2>
+<ol>
+<li><a href="#quando-usar">Quando usar e quando não usar o Accordion</a></li>
+<li><a href="#anatomia">Anatomia do item do Accordion</a></li>
+<li><a href="#accordion-x-boxed">Accordion × Boxed Accordion</a></li>
+<li><a href="#comportamento">Comportamento: abrir, fechar e animação</a></li>
+<li><a href="#small">Accordion Small (compacto)</a></li>
+<li><a href="#cores">Cores e contexto de tema</a></li>
+<li><a href="#medidas">Medidas, espaçamentos e tokens</a></li>
+<li><a href="#acessibilidade">Acessibilidade do Accordion</a></li>
+<li><a href="#figma">Accordion no Figma (Desktop e Mobile)</a></li>
+<li><a href="#divergencias">Diferenças entre Figma e código</a></li>
+<li><a href="#handoff">Handoff: o que informar para quem desenvolve</a></li>
+<li><a href="#suporte">Dúvidas reais respondidas pelo suporte</a></li>
+<li><a href="#faq">Perguntas frequentes</a></li>
+<li><a href="#historico">Histórico de mudanças</a></li>
+</ol>
+</nav>
+
+<section id="quando-usar">
+<h2>Quando usar e quando não usar o Accordion</h2>
+<h3>Use o Accordion quando</h3>
 <ul>
-<li><strong><code>Accordion</code></strong>: os itens ficam separados por um <code>Divider</code>.
-</li>
-<li><strong><code>BoxedAccordion</code></strong>: os itens ficam empilhados em caixas, com espaçamento de 16 (<code>Stack</code>).
-</li></ul>
-<h4>AccordionItem / BoxedAccordionItem</h4>
-<p>Item expansível de um accordion. Tem um cabeçalho clicável (título, subtítulo, asset, detalhe e um chevron) que mostra ou esconde o conteúdo. É usado dentro de um componente <code>Accordion</code> (<code>AccordionItem</code>) ou de um <code>BoxedAccordion</code> (<code>BoxedAccordionItem</code>).</p>
-<h3>Regras que não aparecem no Figma (pontos de atenção no handoff)</h3>
-<h4>Accordion</h4><ul>
-<li>⚠️ <strong><code>Small</code> e <code>Auto collapse</code> valem para o grupo:</strong> no código, todos os itens de um mesmo accordion são compactos ou não, e o <code>Auto collapse</code> vale para o grupo inteiro. No Figma, mantenha esses valores iguais em todos os itens do mesmo accordion.
-</li>
-<li>⚠️ <strong>Itens abertos:</strong> indique no handoff quais itens começam abertos. No código isso é definido no contêiner, pela posição do item.
-</li>
-<li>⚠️ <strong>Accordion e Boxed Accordion não se misturam:</strong> use só itens de um tipo em cada grupo.
-</li>
-<li>⚠️ <strong>Dev Mode:</strong> o trecho de código que o Figma mostra no Dev Mode não inclui <code>small</code> nem os itens abertos, mesmo quando a variante usa <code>Small</code> ou <code>Open</code>.
-</li>
-<li>⚠️ <strong>Boxed Accordion no Mobile:</strong> o Design System só tem ligação de código (Code Connect) para o Boxed Accordion do Desktop. Se ele existir no biblioteca Mobile, o Dev Mode não mostra o trecho de código para ele.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><p>Nenhuma combinação de variantes do Figma conflita com o código. O <code>Custom content</code> só existe com <code>Open</code> ligado, o que é coerente: o conteúdo só aparece com o item aberto.</p>
-<h3>Comportamento no código (versão 18.0.0)</h3>
-<p class="nota">Tabelas de propriedades sem as props só técnicas. "Padrão" é o valor usado quando nada é informado.</p>
-<h4>Accordion / BoxedAccordion</h4><h5>Propriedades</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>small</code></td><td>sim/não</td><td><code>false</code></td><td>🎨 Ativa (ou não) a versão compacta.</td></tr>
-<tr><td><code>children</code> (obrigatória)</td><td></td><td></td><td>Os itens que vão aparecer dentro do accordion.(AccordionItem)</td></tr>
-</tbody></table>
-<p>O <code>index</code> de cada item é calculado pela posição dele no DOM dentro do accordion. Você não passa um índice para o item: o primeiro é <code>0</code>, o segundo é <code>1</code>, e assim por diante.</p>
-<h5>Diferença entre Accordion e BoxedAccordion</h5><table><thead><tr><th></th><th><code>Accordion</code> / <code>AccordionItem</code></th><th><code>BoxedAccordion</code> / <code>BoxedAccordionItem</code></th></tr></thead><tbody>
-<tr><td><strong>Aparência</strong></td><td>Itens separados por uma linha (<code>Divider</code>)</td><td>Cada item em uma caixa, com espaço de 16 entre elas</td></tr>
-<tr><td><strong>Props</strong></td><td>Iguais</td><td>Iguais, mais <code>variant</code> no item (<code>'default'</code> ou <code>'brand'</code>)</td></tr>
-<tr><td><strong><code>ref</code> do item</strong></td><td>Vai para a área clicável</td><td>Vai para a caixa</td></tr>
-</tbody></table>
-<p>ℹ️ São duas versões do mesmo componente: muda só a aparência.</p>
-<p>ℹ️ Use sempre o par certo: <code>AccordionItem</code> dentro de <code>Accordion</code>, e <code>BoxedAccordionItem</code> dentro de <code>BoxedAccordion</code>.</p>
-<h4>AccordionItem / BoxedAccordionItem</h4><h5>Propriedades</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>title</code> (obrigatória)</td><td></td><td></td><td>🎨 Título do cabeçalho.</td></tr>
-<tr><td><code>content</code> (obrigatória)</td><td></td><td></td><td>🎨 Conteúdo que aparece quando o item está expandido.(pode ser desde um texto simples até um bloco de conteúdo).</td></tr>
-<tr><td><code>subtitle</code></td><td></td><td></td><td>🎨 Subtítulo no cabeçalho.</td></tr>
-<tr><td><code>detail</code></td><td></td><td></td><td>🎨 Texto de detalhe no lado direito do cabeçalho.</td></tr>
-<tr><td><code>asset</code></td><td></td><td></td><td>🎨 Ícone ou imagem à esquerda.</td></tr>
-<tr><td><code>right</code></td><td></td><td></td><td>🎨 Conteúdo extra à direita, antes do chevron.</td></tr>
-<tr><td><code>variant</code></td><td><code>'default' | 'brand'</code></td><td><code>'default'</code></td><td>🎨 Altera o estilo do item. Essa propriedade só funciona no <code>BoxedAccordionItem</code>.</td></tr>
-<tr><td><code>titleAs</code></td><td></td><td></td><td>Tag HTML do título, por exemplo <code>'h3'</code>.</td></tr>
-</tbody></table>
-<p>O componente <strong>não aceita <code>children</code></strong>. O conteúdo vai sempre na prop <code>content</code>.</p>
-<h5>Diferença entre Accordion e BoxedAccordion</h5><table><thead><tr><th></th><th><code>Accordion</code> / <code>AccordionItem</code></th><th><code>BoxedAccordion</code> / <code>BoxedAccordionItem</code></th></tr></thead><tbody>
-<tr><td><strong>Aparência</strong></td><td>Itens separados por uma linha (<code>Divider</code>)</td><td>Cada item em uma caixa, com espaço de 16 entre elas</td></tr>
-<tr><td><strong>Props</strong></td><td>Iguais</td><td>Iguais, mais <code>variant</code> no item (<code>'default'</code> ou <code>'brand'</code>)</td></tr>
-<tr><td><strong><code>ref</code> do item</strong></td><td>Vai para a área clicável</td><td>Vai para a caixa</td></tr>
-</tbody></table>
-<p>ℹ️ São duas versões do mesmo componente: muda só a aparência.</p>
-<p>ℹ️ Use sempre o par certo: <code>AccordionItem</code> dentro de <code>Accordion</code>, e <code>BoxedAccordionItem</code> dentro de <code>BoxedAccordion</code>.</p>
-<h3>No Figma: propriedades e diferenças Desktop × Mobile</h3>
-<h4>Accordion</h4><p><strong>Figma:</strong></p>
+<li>A tela tem vários blocos de informação e o usuário só precisa de alguns deles (por exemplo: perguntas frequentes, detalhes de cobrança, termos de uma oferta).</li>
+<li>Você quer reduzir o comprimento da página sem levar o usuário para outra tela.</li>
+<li>Cada bloco pode ser resumido por um título curto que deixa claro o que há dentro.</li>
+</ul>
+<h3>Não use o Accordion quando</h3>
 <ul>
-<li>Accordion: biblioteca Desktop › Accordion [D] · biblioteca Mobile › Accordion
-</li>
-<li>Boxed Accordion: biblioteca Desktop › Boxed Accordion [D]
-</li></ul>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><table><thead><tr><th>Propriedade</th><th>Desktop</th><th>Mobile</th><th>Diferença</th></tr></thead><tbody>
-<tr><td><code>Open</code></td><td><code>On</code> · <code>Off</code></td><td><code>True</code> · <code>False</code></td><td>Só o nome dos valores</td></tr>
-<tr><td><code>Negative box</code></td><td>Não existe</td><td><code>True</code> · <code>False</code></td><td>Só o Mobile tem (ver tabela abaixo)</td></tr>
-<tr><td>Boxed Accordion</td><td>Existe</td><td>Sem ligação de código</td><td>O Design System só liga ao código o Boxed Accordion do Desktop</td></tr>
-</tbody></table>
-<p>ℹ️ <strong>Estrutura diferente:</strong> no Figma, cada instância de Accordion é <strong>um item</strong>. No código há duas partes: o contêiner (<code>Accordion</code> / <code>BoxedAccordion</code>), que agrupa os itens, e o item (<code>AccordionItem</code> / <code>BoxedAccordionItem</code>). Algumas propriedades que no Figma ficam no item, no código ficam no contêiner e valem para todos os itens juntos (ver tabela).</p>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td>Título (camada <code>Title</code>)</td><td>texto livre</td><td><code>title</code> (item)</td><td>✅</td><td></td></tr>
-<tr><td><code>Subtitle</code> + camada <code>Subtitle</code></td><td><code>True</code> · <code>False</code> + texto</td><td><code>subtitle</code> (item)</td><td>✅</td><td></td></tr>
-<tr><td>Conteúdo (camada <code>Body content</code>)</td><td>texto livre</td><td><code>content</code> (item)</td><td>✅</td><td>No código, <code>content</code> aceita texto ou qualquer bloco de conteúdo.</td></tr>
-<tr><td><code>Custom content</code></td><td><code>True</code> · <code>False</code></td><td><code>content</code> (item)</td><td>✅</td><td>Com <code>True</code>, o conteúdo é um bloco livre em vez de texto. No código é a mesma prop <code>content</code>.</td></tr>
-<tr><td><code>Detail</code> + camada <code>Detail</code></td><td>ligado/desligado + texto</td><td><code>detail</code> (item)</td><td>✅</td><td>Texto à direita do cabeçalho.</td></tr>
-<tr><td><code>Asset</code></td><td>ligado/desligado + instância</td><td><code>asset</code> (item)</td><td>✅</td><td>Ícone ou imagem à esquerda.</td></tr>
-<tr><td><code>Right slot</code> + <code>🔄 Replace right slot</code></td><td>ligado/desligado + instância</td><td><code>right</code> (item)</td><td>✅</td><td>Conteúdo à direita, antes da seta.</td></tr>
-<tr><td><code>Variant</code></td><td><code>Default</code> · <code>Brand</code></td><td><code>variant</code> (item)</td><td>✅</td><td>Só no <strong>Boxed Accordion</strong>, nos dois. Pode ser diferente em cada item.</td></tr>
-<tr><td><code>Auto collapse</code></td><td>ligado/desligado</td><td><code>singleOpen</code> (contêiner)</td><td>⚠️</td><td>Só um item aberto por vez. No código vale para <strong>todos os itens</strong> do accordion, não para um item só.</td></tr>
-<tr><td><code>Small</code></td><td><code>True</code> · <code>False</code></td><td><code>small</code> (contêiner)</td><td>⚠️</td><td>No código vale para <strong>todos os itens</strong> do accordion. Não dá para misturar itens normais e compactos no mesmo accordion.</td></tr>
-<tr><td><code>Open</code></td><td><code>On</code> · <code>Off</code></td><td><code>defaultIndex</code> / <code>index</code> (contêiner)</td><td>⚠️</td><td>Não é prop do item: o contêiner recebe <strong>quais itens</strong> começam abertos, pela posição (o primeiro é <code>0</code>).</td></tr>
-<tr><td><code>Theme context</code></td><td><code>Default</code> · <code>Brand</code> · <code>Negative</code></td><td>sem prop</td><td>⚠️</td><td>No código o accordion muda de cor sozinho conforme o <strong>fundo onde está</strong>. O código também tem os fundos <code>Alternative</code> e <code>Media</code>, que não existem no Figma (o <code>Media</code> usa as cores do <code>Brand</code>).</td></tr>
-<tr><td><code>Negative box</code></td><td><code>True</code> · <code>False</code></td><td>sem prop</td><td>⚠️</td><td>Só no <strong>Mobile</strong>. Pelo nome, corresponde ao componente <code>NegativeBox</code> em volta do accordion, que remove a margem lateral de 16px para o item encostar nas bordas da tela. Confirme com quem desenvolve.</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
-<h3>Dúvidas reais respondidas pelo suporte</h3>
-<p><strong>Dúvida:</strong> Rows dentro do slot do Accordion levam padding lateral ou se alinham com Negative Box? <strong>Resposta:</strong> Alinhe com <strong>Negative Box</strong>. Dentro de um Drawer, pode haver dois Negative Box: o externo remove o espaçamento lateral do Drawer e o interno remove o padding do conteúdo do Accordion. Cada um deve compensar só o padding do <strong>seu container imediato</strong>.</p>
-<p><sub>Ref. #1205 · 08/2026</sub></p>
+<li>O conteúdo é essencial para a tarefa e todo mundo precisa ler: deixe-o visível.</li>
+<li>O item deve levar para outra tela: use uma lista (<a href="componente-list.html">List / Row</a>) com chevron de navegação.</li>
+<li>O usuário precisa alternar entre visões do mesmo nível e comparar: considere <a href="componente-tabs.html">Tabs</a>.</li>
+<li>O conteúdo depende de uma ação ou decisão do usuário: considere <a href="componente-sheet.html">Sheet</a> ou <a href="componente-modals.html">modal</a>.</li>
+<li>O item precisa ficar desabilitado: o Accordion não tem estado desabilitado.</li>
+<li>O cabeçalho precisa ser uma imagem ou banner que expande: não existe (ver <a href="#suporte">dúvidas do suporte</a>).</li>
+</ul>
+<p class="nota">ℹ️ O conteúdo de um item fechado não fica na página. Por isso a busca do navegador (Ctrl+F) não encontra texto de itens fechados.</p>
 </section>
+
+<section id="anatomia">
+<h2>Anatomia do item do Accordion</h2>
+<p>Cada item tem um <strong>cabeçalho</strong> clicável e um <strong>painel</strong> de conteúdo. Da esquerda para a direita, o cabeçalho tem:</p>
+<table>
+<thead><tr><th>Parte</th><th>No Figma</th><th>No código</th><th>Obrigatória?</th><th>Descrição</th></tr></thead>
+<tbody>
+<tr><td>Asset</td><td><code>Asset</code></td><td><code>asset</code></td><td>Não</td><td>Ícone, ícone com fundo (círculo ou quadrado), imagem ou avatar à esquerda. Não é lido por leitores de tela.</td></tr>
+<tr><td>Título</td><td>camada <code>Title</code></td><td><code>title</code></td><td>Sim</td><td>Texto principal. Só texto. Quebra em quantas linhas precisar; não é cortado com reticências.</td></tr>
+<tr><td>Subtítulo</td><td><code>Subtitle</code></td><td><code>subtitle</code></td><td>Não</td><td>Texto abaixo do título. Só texto.</td></tr>
+<tr><td>Detalhe</td><td><code>Detail</code></td><td><code>detail</code></td><td>Não</td><td>Texto curto alinhado à direita, em cor secundária (por exemplo, um valor ou uma data).</td></tr>
+<tr><td>Slot da direita</td><td><code>Right slot</code></td><td><code>right</code></td><td>Não</td><td>Conteúdo livre à direita, depois do detalhe (por exemplo, uma tag).</td></tr>
+<tr><td>Chevron</td><td>fixo</td><td>fixo</td><td>—</td><td>Seta de 20px: para baixo com o item fechado, para cima com o item aberto. Não pode ser removida nem trocada.</td></tr>
+</tbody>
+</table>
+<p>O <strong>painel</strong> (<code>Body content</code> no Figma, <code>content</code> no código) aparece abaixo do cabeçalho quando o item está aberto. Aceita qualquer conteúdo: texto, listas, botões, imagens, tabelas. No Accordion (não Boxed), um <strong>divisor</strong> separa um item do próximo.</p>
+<h3>O que o item do Accordion não tem</h3>
+<p>Comparado a uma Row de lista, o item do Accordion <strong>não tem</strong>: estado desabilitado, estado de perigo (danger), badge, headline (texto acima do título), descrição (terceira linha de texto), limite de linhas no título e no subtítulo, nem troca do ícone do chevron.</p>
+</section>
+
+<section id="accordion-x-boxed">
+<h2>Accordion × Boxed Accordion</h2>
+<table>
+<thead><tr><th>Característica</th><th>Accordion</th><th>Boxed Accordion</th></tr></thead>
+<tbody>
+<tr><td>Aparência</td><td>Lista contínua, sem fundo próprio</td><td>Cada item numa caixa com fundo e cantos arredondados</td></tr>
+<tr><td>Separação entre itens</td><td>Divisor entre itens (nunca depois do último)</td><td>16px de espaço entre caixas, sem divisor</td></tr>
+<tr><td>Variante do item</td><td>Não tem</td><td><code>Variant</code>: Default ou Brand (caixa com fundo da marca). Pode ser diferente em cada item.</td></tr>
+<tr><td>Demais propriedades</td><td colspan="2">Iguais: Small, Auto collapse, Subtitle, Detail, Asset, Right slot e conteúdo</td></tr>
+</tbody>
+</table>
+<p>⚠️ Não misture: num mesmo grupo, use só itens de Accordion ou só itens de Boxed Accordion.</p>
+</section>
+
+<section id="comportamento">
+<h2>Comportamento: abrir, fechar e animação</h2>
+<dl>
+<dt>Clique no cabeçalho</dt>
+<dd>Todo o cabeçalho é a área clicável (não só o chevron). Um clique abre o item fechado ou fecha o item aberto.</dd>
+<dt>Vários itens abertos (padrão)</dt>
+<dd>Com <code>Auto collapse</code> desligado, cada item abre e fecha de forma independente; vários podem ficar abertos ao mesmo tempo.</dd>
+<dt>Um item por vez (<code>Auto collapse</code>)</dt>
+<dd>Abrir um item fecha o que estava aberto. O usuário também pode fechar o item aberto e deixar todos fechados. Vale para o accordion inteiro.</dd>
+<dt>Itens que começam abertos</dt>
+<dd>É possível definir quais itens já aparecem abertos quando a tela carrega. Depois disso, o usuário abre e fecha livremente.</dd>
+<dt>Abrir um item a partir de outra ação</dt>
+<dd>É possível, por exemplo, um link "ver detalhes" que abre um item específico. Isso precisa ser pedido no handoff.</dd>
+<dt>Animação</dt>
+<dd>O painel abre e fecha deslizando na vertical em 400ms, e o chevron gira na mesma duração. Se o usuário pediu movimento reduzido no sistema, o painel abre e fecha sem animação.</dd>
+<dt>Conteúdo de itens fechados</dt>
+<dd>O conteúdo só existe na página enquanto o item está aberto. Consequências: a busca do navegador não encontra esse texto, e campos de formulário dentro do painel podem perder o que foi digitado ao fechar o item. Se houver formulário no painel, avise no handoff.</dd>
+<dt>Hover e pressionado</dt>
+<dd>O cabeçalho escurece levemente no hover (só em dispositivos com mouse) e ao ser pressionado. O fundo de hover cobre a largura toda do item. No Boxed Accordion aberto, os cantos inferiores do cabeçalho ficam retos para encaixar no painel.</dd>
+<dt>Divisores</dt>
+<dd>No Accordion, o divisor aparece automaticamente entre cada par de itens e nunca depois do último.</dd>
+</dl>
+</section>
+
+<section id="small">
+<h2>Accordion Small (compacto)</h2>
+<p>⚠️ <code>Small</code> vale para <strong>todos</strong> os itens do accordion. Não existe item Small misturado com item normal no mesmo accordion.</p>
+<table>
+<thead><tr><th>Elemento</th><th>Normal</th><th>Small</th></tr></thead>
+<tbody>
+<tr><td>Título</td><td>Text3</td><td>Text2</td></tr>
+<tr><td>Subtítulo</td><td>Text2</td><td>Text1</td></tr>
+<tr><td>Detalhe</td><td>Text2</td><td>Text1</td></tr>
+<tr><td>Espaço acima e abaixo do cabeçalho</td><td>16px</td><td>token <code>boxedSmallPadding</code> (ver <a href="#medidas">Medidas</a>)</td></tr>
+<tr><td>Altura mínima do cabeçalho (código)</td><td>72px</td><td>48px</td></tr>
+<tr><td>Conteúdo do painel</td><td colspan="2">Não muda: o tamanho do texto do painel depende do conteúdo colocado</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="cores">
+<h2>Cores e contexto de tema</h2>
+<p>O Accordion <strong>não tem propriedade de cor</strong>. As cores dependem do fundo onde ele está. No Figma esse fundo é a propriedade <code>Theme context</code>; no código, quem define é o contêiner em volta do accordion.</p>
+<table>
+<thead><tr><th>Contexto de tema</th><th>Existe no Figma?</th><th>Cor do chevron</th><th>Fundo no hover / pressionado</th></tr></thead>
+<tbody>
+<tr><td>Default</td><td>Sim</td><td><code>chevronIndicator</code></td><td><code>backgroundContainerHover</code> / <code>backgroundContainerPressed</code></td></tr>
+<tr><td>Alternative</td><td>Não</td><td><code>chevronIndicator</code></td><td><code>backgroundContainerHover</code> / <code>backgroundContainerPressed</code></td></tr>
+<tr><td>Brand</td><td>Sim</td><td><code>textSecondaryBrand</code></td><td><code>backgroundContainerBrandHover</code> / <code>backgroundContainerBrandPressed</code></td></tr>
+<tr><td>Media</td><td>Não</td><td><code>textSecondaryBrand</code></td><td><code>backgroundContainerBrandHover</code> / <code>backgroundContainerBrandPressed</code></td></tr>
+<tr><td>Negative</td><td>Sim</td><td><code>textSecondaryNegative</code></td><td><code>backgroundContainerBrandHover</code> / <code>backgroundContainerBrandPressed</code></td></tr>
+</tbody>
+</table>
+<p>Textos do cabeçalho: título e subtítulo usam <code>textPrimary</code>; o detalhe usa <code>textSecondary</code>. O asset usa a cor de texto principal do fundo. O peso do título vem do token <code>rowTitle</code>: <strong>regular</strong> na skin padrão e <strong>medium</strong> na skin Evolution.</p>
+<p><strong>Boxed Accordion com <code>Variant=Brand</code>:</strong> a caixa do item ganha o fundo da marca e o conteúdo dentro dela passa a usar as cores do contexto Brand (inclusive o chevron).</p>
+<h3>Valores das cores (modo claro)</h3>
+<table>
+<thead><tr><th>Token</th><th>Skin padrão</th><th>Skin Evolution</th></tr></thead>
+<tbody>
+<tr><td><code>chevronIndicator</code></td><td>#666666</td><td>#665D7A</td></tr>
+<tr><td><code>backgroundContainerHover</code></td><td>preto com 5% de opacidade</td><td>#16131E com 5% de opacidade</td></tr>
+<tr><td><code>backgroundContainerPressed</code></td><td>preto com 8% de opacidade</td><td>#16131E com 8% de opacidade</td></tr>
+<tr><td><code>textSecondaryBrand</code></td><td>roxo claro da marca</td><td>#DCC3EA</td></tr>
+</tbody>
+</table>
+<p class="nota">Valores completos e modo escuro: <a href="variaveis-da-marca.html">Variáveis da marca</a>.</p>
+</section>
+
+<section id="medidas">
+<h2>Medidas, espaçamentos e tokens</h2>
+<p>Valores do componente na tela (código).</p>
+<table>
+<thead><tr><th>Medida</th><th>Valor</th></tr></thead>
+<tbody>
+<tr><td>Espaço lateral do cabeçalho e do painel</td><td>token <code>boxedDefaultPadding</code></td></tr>
+<tr><td>Espaço acima / abaixo do cabeçalho (normal)</td><td>16px / 16px</td></tr>
+<tr><td>Espaço acima e abaixo do cabeçalho (Small)</td><td>token <code>boxedSmallPadding</code></td></tr>
+<tr><td>Espaço abaixo do conteúdo do painel</td><td>16px</td></tr>
+<tr><td>Espaço entre o asset e o texto</td><td>16px</td></tr>
+<tr><td>Espaço entre o texto e a área da direita</td><td>16px</td></tr>
+<tr><td>Espaço entre o detalhe e o slot da direita</td><td>8px</td></tr>
+<tr><td>Espaço entre o slot da direita e o chevron</td><td>4px</td></tr>
+<tr><td>Tamanho do chevron</td><td>20px</td></tr>
+<tr><td>Espaço entre título e subtítulo</td><td>2px</td></tr>
+<tr><td>Margem lateral do divisor (Accordion)</td><td>16px fixos</td></tr>
+<tr><td>Espaço entre caixas (Boxed Accordion)</td><td>16px</td></tr>
+<tr><td>Cantos da caixa (Boxed Accordion)</td><td>token <code>borderRadii.container</code></td></tr>
+<tr><td>Duração da animação</td><td>400ms</td></tr>
+</tbody>
+</table>
+<h3>Valores dos tokens de espaçamento</h3>
+<table>
+<thead><tr><th>Token</th><th>Skin padrão</th><th>Skin Evolution</th></tr></thead>
+<tbody>
+<tr><td><code>boxedDefaultPadding</code> (esquerda e direita)</td><td>16px no mobile e no desktop</td><td>16px no mobile, 24px no desktop</td></tr>
+<tr><td><code>boxedSmallPadding</code> (acima e abaixo)</td><td>8px no mobile e no desktop</td><td>16px no mobile e no desktop</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ Na skin Evolution, o Small mantém 16px acima e abaixo; a diferença para o normal fica no tamanho dos textos e na altura mínima.</p>
+<h3>Tamanhos de texto (skin padrão; na Evolution o desktop varia com a densidade)</h3>
+<table>
+<thead><tr><th>Estilo</th><th>Mobile</th><th>Desktop</th></tr></thead>
+<tbody>
+<tr><td>Text3 (título normal)</td><td>16px / altura de linha 24px</td><td>18px / 24px</td></tr>
+<tr><td>Text2 (subtítulo e detalhe normais; título Small)</td><td>14px / 20px</td><td>16px / 24px</td></tr>
+<tr><td>Text1 (subtítulo e detalhe Small)</td><td>12px / 16px</td><td>14px / 20px</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="acessibilidade">
+<h2>Acessibilidade do Accordion</h2>
+<ul>
+<li>♿ <strong>O cabeçalho é um botão.</strong> Recebe foco com Tab e abre/fecha com Enter ou Espaço. Não há navegação entre cabeçalhos com as setas do teclado.</li>
+<li>♿ <strong>Estado anunciado.</strong> O leitor de tela informa se o item está expandido ou recolhido.</li>
+<li>♿ <strong>Ordem de leitura do cabeçalho:</strong> título, subtítulo, detalhe, conteúdo do slot da direita.</li>
+<li>⚠️ <strong>O asset não é lido.</strong> Ícones, imagens e avatares do cabeçalho ficam ocultos para o leitor de tela. Não use o asset como única forma de passar uma informação.</li>
+<li>♿ <strong>Hierarquia de títulos.</strong> O título do item pode entrar na estrutura de títulos da página (por exemplo, como H3). Indique o nível no handoff quando o accordion fizer parte de uma página com títulos.</li>
+<li>♿ <strong>Texto alternativo para o leitor de tela.</strong> Quando o texto visível não basta, é possível definir outro texto para ser anunciado no cabeçalho. Indique no handoff.</li>
+<li>♿ <strong>Movimento reduzido.</strong> A animação é desligada quando o usuário pede movimento reduzido no sistema.</li>
+</ul>
+</section>
+
+<section id="figma">
+<h2>Accordion no Figma (Desktop e Mobile)</h2>
+<h3>Onde encontrar</h3>
+<table>
+<thead><tr><th>Biblioteca</th><th>Componentes</th></tr></thead>
+<tbody>
+<tr><td>Desktop (página <em>Accordion</em>)</td><td>Accordion [D], Boxed Accordion [D]</td></tr>
+<tr><td>Mobile</td><td>Accordion, Boxed Accordion</td></tr>
+</tbody>
+</table>
+<p>⚠️ No Figma, cada instância representa <strong>um item</strong>. Para montar um accordion, empilhe várias instâncias.</p>
+
+<h3>Propriedades no Figma e equivalente no código</h3>
+<table>
+<thead><tr><th>Propriedade no Figma</th><th>Valores</th><th>No código</th><th>Status</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td>Camada <code>Title</code></td><td>texto</td><td><code>title</code></td><td>✅</td><td></td></tr>
+<tr><td><code>Subtitle</code> + camada <code>Subtitle</code></td><td>True · False + texto</td><td><code>subtitle</code></td><td>✅</td><td>No Figma é variante; no código basta ter ou não o texto.</td></tr>
+<tr><td>Camada <code>Body content</code></td><td>texto</td><td><code>content</code></td><td>✅</td><td>O texto de exemplo corresponde a Text3 regular na cor <code>textSecondary</code>.</td></tr>
+<tr><td><code>Custom content</code></td><td>True · False</td><td><code>content</code></td><td>✅</td><td>True troca o texto por um slot livre. No código é o mesmo campo de conteúdo. Só existe com <code>Open</code> ligado.</td></tr>
+<tr><td><code>Detail</code> + camada <code>Detail</code></td><td>ligado/desligado + texto</td><td><code>detail</code></td><td>✅</td><td></td></tr>
+<tr><td><code>Asset</code></td><td>ligado/desligado + instância</td><td><code>asset</code></td><td>✅</td><td>Ver opções de asset abaixo.</td></tr>
+<tr><td><code>Right slot</code> + <code>🔄 Replace right slot</code></td><td>ligado/desligado + troca de instância</td><td><code>right</code></td><td>✅</td><td>Troque a instância de exemplo pelo conteúdo desejado.</td></tr>
+<tr><td><code>Variant</code> (só Boxed)</td><td>Default · Brand</td><td><code>variant</code></td><td>✅</td><td>Pode ser diferente em cada item.</td></tr>
+<tr><td><code>Auto collapse</code></td><td>ligado/desligado</td><td><code>singleOpen</code></td><td>⚠️</td><td>No código vale para o accordion inteiro.</td></tr>
+<tr><td><code>Small</code></td><td>True · False</td><td><code>small</code></td><td>⚠️</td><td>No código vale para o accordion inteiro.</td></tr>
+<tr><td><code>Open</code></td><td>On · Off (Desktop) / True · False (Mobile)</td><td><code>defaultIndex</code></td><td>⚠️</td><td>No Figma é visual; no código é estado.</td></tr>
+<tr><td><code>Theme context</code></td><td>Default · Brand · Negative</td><td>sem propriedade</td><td>⚠️</td><td>No código a cor vem do fundo onde o accordion está.</td></tr>
+<tr><td><code>Negative box</code> (só Mobile)</td><td>True · False</td><td>componente <code>NegativeBox</code> em volta</td><td>⚠️</td><td>True estende o item até as bordas da tela, mantendo o texto alinhado à margem da página.</td></tr>
+</tbody>
+</table>
+<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver <a href="#divergencias">Diferenças entre Figma e código</a>).</p>
+
+<h3>Opções de asset no Figma</h3>
+<table>
+<thead><tr><th>Tipo</th><th>Tamanho</th></tr></thead>
+<tbody>
+<tr><td>Ícone sem fundo</td><td>24px</td></tr>
+<tr><td>Ícone com fundo em círculo ou quadrado</td><td>40px</td></tr>
+<tr><td>Imagem circular</td><td>40px</td></tr>
+<tr><td>Imagem 1:1</td><td>64px</td></tr>
+<tr><td>Imagem 16:9</td><td>136 × 76px</td></tr>
+<tr><td>Imagem 7:10</td><td>80 × 114px</td></tr>
+<tr><td>Avatar</td><td>40px</td></tr>
+</tbody>
+</table>
+
+<h3>Diferenças entre Desktop e Mobile no Figma</h3>
+<table>
+<thead><tr><th>Ponto</th><th>Desktop</th><th>Mobile</th></tr></thead>
+<tbody>
+<tr><td>Nome dos componentes</td><td>Com sufixo <code>[D]</code></td><td>Sem sufixo</td></tr>
+<tr><td>Valores de <code>Open</code></td><td>On · Off</td><td>True · False</td></tr>
+<tr><td>Propriedade <code>Negative box</code></td><td>Não existe</td><td>Existe no Accordion</td></tr>
+<tr><td>Espaço lateral do Accordion</td><td>0px: conteúdo e divisor encostam nas laterais do componente</td><td>16px (<code>Negative box=False</code>) ou 0px (<code>Negative box=True</code>)</td></tr>
+<tr><td>Espaço lateral do Boxed Accordion</td><td>16px no cabeçalho e 24px no texto do painel</td><td>—</td></tr>
+<tr><td>Trecho de código no Dev Mode</td><td>Accordion [D] e Boxed Accordion [D]</td><td>Só o Accordion; o Boxed Accordion Mobile não mostra trecho</td></tr>
+<tr><td>Tamanhos de texto</td><td colspan="2">Seguem Text1/Text2/Text3 de cada plataforma (ver <a href="#medidas">Medidas</a>)</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="divergencias">
+<h2>Diferenças entre Figma e código (pontos de atenção no handoff)</h2>
+<p>Todas as diferenças entre as bibliotecas do Figma (Desktop e Mobile) e o componente no código.</p>
+<table>
+<thead><tr><th>#</th><th>Tema</th><th>No Figma</th><th>No código</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr id="dif-estrutura"><td>1</td><td>Estrutura</td><td>Cada instância é <strong>um item</strong>; o accordion é montado empilhando instâncias.</td><td>Duas partes: o accordion, que agrupa, e os itens.</td><td>Trate as instâncias empilhadas como um único accordion no handoff.</td></tr>
+<tr id="dif-small"><td>2</td><td><code>Small</code></td><td>Propriedade de cada instância.</td><td>Vale para todos os itens do accordion.</td><td>Use o mesmo valor em todas as instâncias de um accordion.</td></tr>
+<tr id="dif-auto-collapse"><td>3</td><td><code>Auto collapse</code></td><td>Propriedade de cada instância.</td><td>Vale para todos os itens do accordion.</td><td>Use o mesmo valor em todas as instâncias de um accordion.</td></tr>
+<tr id="dif-open"><td>4</td><td><code>Open</code></td><td>Variante visual do item (aberto ou fechado).</td><td>Estado. Os itens que começam abertos são informados pela posição (o primeiro é 0); o usuário abre e fecha livremente.</td><td>Indique no handoff quais itens começam abertos.</td></tr>
+<tr id="dif-theme"><td>5</td><td><code>Theme context</code></td><td>Propriedade com Default, Brand e Negative.</td><td>Não é propriedade: a cor vem do fundo em volta. O código também tem Alternative (cores do Default) e Media (cores do Brand), que não existem no Figma.</td><td>Indique em que fundo o accordion fica.</td></tr>
+<tr id="dif-negative-box"><td>6</td><td><code>Negative box</code></td><td>Só no Accordion Mobile.</td><td>Não é propriedade: o accordion é colocado dentro do componente <code>NegativeBox</code>, que estende o item 16px para cada lado.</td><td>Se usar <code>Negative box=True</code>, cite o <code>NegativeBox</code> no handoff.</td></tr>
+<tr id="dif-divisor"><td>7</td><td>Divisor</td><td>Faz parte de cada item, inclusive o último. No Accordion Desktop, ocupa a largura toda do componente.</td><td>Aparece automaticamente <strong>entre</strong> itens, nunca depois do último, sempre com 16px de margem lateral. Não há divisor no Boxed Accordion.</td><td>Não é preciso pedir para esconder o último divisor.</td></tr>
+<tr id="dif-espaco-lateral-desktop"><td>8</td><td>Espaço lateral do Accordion Desktop</td><td>0px: asset, texto e chevron encostam nas laterais do componente.</td><td>Token <code>boxedDefaultPadding</code>: 16px na skin padrão e 24px no desktop da skin Evolution.</td><td>Considere esse espaço interno ao alinhar o accordion com o resto da tela.</td></tr>
+<tr id="dif-espaco-lateral-boxed"><td>9</td><td>Espaço lateral do Boxed Accordion Desktop</td><td>16px no cabeçalho e 24px no texto do painel (desalinhados).</td><td>Mesmo espaço no cabeçalho e no painel: 16px na skin padrão, 24px no desktop da skin Evolution.</td><td>No código, cabeçalho e conteúdo sempre ficam alinhados.</td></tr>
+<tr id="dif-altura-small"><td>10</td><td>Altura do Small</td><td>Item Small fechado sem subtítulo: 72px, igual ao normal (só os textos diminuem).</td><td>Altura mínima de 48px no Small (72px no normal). Com título de uma linha, cerca de 52px no mobile e 56px no desktop.</td><td>Valide com quem desenvolve se a altura for importante para o layout.</td></tr>
+<tr id="dif-subtitle"><td>11</td><td><code>Subtitle</code></td><td>Variante (True/False).</td><td>Opcional: basta ter ou não o texto.</td><td>Nenhuma ação; só a forma de configurar muda.</td></tr>
+<tr id="dif-custom-content"><td>12</td><td><code>Custom content</code></td><td>Variante que troca o texto de exemplo por um slot. Só existe com <code>Open</code> ligado.</td><td>Não existe essa opção: o conteúdo sempre aceita qualquer coisa.</td><td>Descreva no handoff o que vai no slot.</td></tr>
+<tr id="dif-asset"><td>13</td><td>Tamanhos de asset</td><td>Opções fixas: ícone 24px, ícone com fundo 40px, imagem circular 40px, 1:1 64px, 16:9 136 × 76px, 7:10 80 × 114px, avatar 40px.</td><td>Não limita o tamanho do asset.</td><td>Informe o tamanho do asset no handoff.</td></tr>
+<tr id="dif-dev-mode"><td>14</td><td>Trecho de código no Dev Mode</td><td>Cada instância gera um accordion separado com um único item. O trecho traz título, subtítulo, detalhe, asset, slot da direita, conteúdo, Auto collapse e Variant (Boxed).</td><td>Os itens devem ficar todos num único accordion. O trecho <strong>não traz</strong> Small, itens abertos, contexto de tema nem Negative box, e mostra o conteúdo sempre como texto, mesmo com <code>Custom content=True</code>.</td><td>Avise quem desenvolve que o trecho do Dev Mode é incompleto e informe o que falta.</td></tr>
+<tr id="dif-boxed-mobile"><td>15</td><td>Boxed Accordion Mobile</td><td>Existe na biblioteca Mobile.</td><td>Sem ligação com o código: o Dev Mode não mostra trecho de código para ele.</td><td>Indique que as propriedades são as mesmas do Boxed Accordion [D].</td></tr>
+<tr id="dif-a11y-asset"><td>16</td><td>Leitura do asset</td><td>O asset aparece como parte do cabeçalho.</td><td>O asset é oculto para leitores de tela, mesmo com texto alternativo.</td><td>Não use o asset como única forma de passar uma informação.</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ Sem diferença: nem o Figma nem o código têm estado desabilitado no item; a <code>Variant</code> do Boxed Accordion funciona igual nos dois e pode variar por item; nenhuma combinação de variantes do Figma é impossível no código.</p>
+</section>
+
+<section id="handoff">
+<h2>Handoff: o que informar para quem desenvolve</h2>
+<ul>
+<li>Quais instâncias formam <strong>um mesmo accordion</strong> e se é Accordion ou Boxed Accordion.</li>
+<li>Se é <strong>Small</strong> e se tem <strong>Auto collapse</strong> (um valor para o accordion inteiro).</li>
+<li>Quais itens <strong>começam abertos</strong>, se algum.</li>
+<li>Em que <strong>fundo</strong> o accordion fica (Default, Brand, Negative) e se usa <strong>Negative box</strong>.</li>
+<li>O que vai no <strong>painel</strong> de cada item quando não é só texto, e o <strong>tamanho do asset</strong>.</li>
+<li>Se algum item deve abrir a partir de <strong>outra ação</strong> da tela.</li>
+<li>Se há <strong>formulário</strong> dentro do painel (o conteúdo sai da página quando o item fecha).</li>
+<li>O <strong>nível de título</strong> dos itens, quando o accordion faz parte de uma página com títulos.</li>
+</ul>
+</section>
+
+<section id="suporte">
+<h2>Dúvidas reais respondidas pelo suporte</h2>
+<dl>
+<dt>Rows dentro do slot do Accordion levam padding lateral ou se alinham com Negative Box?</dt>
+<dd>Alinhe com <strong>Negative Box</strong>. Dentro de um Drawer, pode haver dois Negative Box: o externo remove o espaçamento lateral do Drawer e o interno remove o padding do conteúdo do Accordion. Cada um deve compensar só o padding do <strong>seu contêiner imediato</strong>.<br><sub>Ref. #1205 · 08/2026</sub></dd>
+<dt>Há componente para um banner de imagem colapsado que expande ("mais informações") na página?</dt>
+<dd>Não há. O Accordion só mostra o conteúdo (slot) com o item aberto; o cabeçalho não vira uma imagem. Se for só levar às informações, um <strong>Cover Card com botão</strong> resolve. Um componente novo de expandir/colapsar imagens exige priorização com o time Core e Pesquisa e Evolução.<br><sub>Ref. #946 · 04/2026 · ⚠️ limitação atual</sub></dd>
+</dl>
+<p class="nota">Outras dúvidas de suporte: <a href="suporte-guias-e-duvidas.html">Suporte: guias e dúvidas</a>. Para "conteúdo que expande" e "tabela que colapsa", a orientação é colocar o conteúdo ou a Table dentro do slot de um Accordion (ver <a href="da-para-fazer.html">Dá para fazer?</a>).</p>
+</section>
+
+<section id="faq">
+<h2>Perguntas frequentes sobre o Accordion</h2>
+<dl>
+<dt>Qual a diferença entre Accordion e Boxed Accordion?</dt>
+<dd>Os dois têm o mesmo item e as mesmas propriedades. No Accordion os itens formam uma lista contínua separada por divisores; no Boxed Accordion cada item fica numa caixa, com 16px de espaço entre as caixas, e o item tem a variante Default ou Brand.</dd>
+<dt>Como fazer abrir só um item por vez?</dt>
+<dd>Ligue <code>Auto collapse</code>, com o mesmo valor em todas as instâncias do accordion.</dd>
+<dt>Dá para deixar um item aberto ao carregar a tela?</dt>
+<dd>Sim. Indique no handoff quais itens começam abertos. A variante <code>Open</code> do Figma só mostra o visual.</dd>
+<dt>Dá para abrir um item a partir de outro botão ou link da tela?</dt>
+<dd>Sim. Peça no handoff.</dd>
+<dt>Existe Accordion desabilitado?</dt>
+<dd>Não, nem no Figma nem no código.</dd>
+<dt>Posso trocar o chevron por outro ícone ou tirá-lo?</dt>
+<dd>Não. O chevron é fixo. Para algo à direita, use <code>Detail</code> (texto) ou <code>Right slot</code> (conteúdo livre), que aparecem antes do chevron.</dd>
+<dt>Posso ter itens Small e normais no mesmo accordion?</dt>
+<dd>Não. <code>Small</code> vale para o accordion inteiro.</dd>
+<dt>O título pode ter mais de uma linha? Ele é cortado com reticências?</dt>
+<dd>Pode ter várias linhas e não é cortado: o texto quebra e o cabeçalho cresce.</dd>
+<dt>Posso colocar botões, listas, tabelas ou formulários dentro do painel?</dt>
+<dd>Sim, o painel aceita qualquer conteúdo. Atenção com formulários: o conteúdo sai da página quando o item fecha, então avise no handoff.</dd>
+<dt>O leitor de tela lê o ícone ou a imagem do item?</dt>
+<dd>Não. O asset é oculto para leitores de tela.</dd>
+<dt>Como alinhar o Accordion às bordas da tela no mobile?</dt>
+<dd>Use <code>Negative box=True</code> no Figma Mobile e cite o <code>NegativeBox</code> no handoff.</dd>
+<dt>Como ter um Accordion em fundo roxo (Brand)?</dt>
+<dd>Coloque o accordion num fundo Brand (<code>Theme context=Brand</code> no Figma). No Boxed Accordion, também dá para usar <code>Variant=Brand</code> em cada item.</dd>
+<dt>Posso copiar o trecho de código do Dev Mode?</dt>
+<dd>Ele ajuda, mas está incompleto: gera um accordion por instância e não traz Small, itens abertos, fundo nem Negative box. Ver <a href="#dif-dev-mode">diferença 14</a>.</dd>
+</dl>
+</section>
+
+<section id="historico">
+<h2>Histórico de mudanças do Accordion</h2>
+<h3>Componente no código</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>14.26.0</td><td>Criação de Accordion e Boxed Accordion.</td></tr>
+<tr><td>14.29.0</td><td>Remoção do divisor depois do último item.</td></tr>
+<tr><td>15.1.0</td><td>Título do item pode entrar na hierarquia de títulos da página.</td></tr>
+<tr><td>15.8.0</td><td>Melhorias de acessibilidade.</td></tr>
+<tr><td>16.5.0</td><td>Detalhe e slot da direita no cabeçalho.</td></tr>
+<tr><td>16.24.0</td><td>Padronização do chevron com List e Select.</td></tr>
+<tr><td>16.41.0</td><td>Peso do título passa a usar o token <code>rowTitle</code>.</td></tr>
+<tr><td>17.2.0</td><td>Versão Small e token <code>boxedDefaultPadding</code>.</td></tr>
+<tr><td>17.9.0</td><td>Token <code>boxedSmallPadding</code> no Small; leitura do cabeçalho na ordem esperada.</td></tr>
+</tbody>
+</table>
+<h3>Bibliotecas do Figma</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>11.1.0</td><td>Accordion nas bibliotecas Desktop e Mobile.</td></tr>
+<tr><td>11.2.0</td><td>Accordion nos UI Kits; correção de altura causada pelo divisor.</td></tr>
+<tr><td>12.0.1</td><td>Documentação do último divisor em listas e accordions.</td></tr>
+<tr><td>15.3.0</td><td>Texto de detalhe (<code>Detail</code>).</td></tr>
+<tr><td>16.4.0</td><td>Configuração de largura do título e visibilidade do asset.</td></tr>
+<tr><td>20.5.0</td><td>Opção <code>Negative box</code> para o espaço lateral.</td></tr>
+<tr><td>22.0.0</td><td>Variante <code>Small</code> no Accordion e no Boxed Accordion; ajuste do espaço lateral; ícone com fundo redimensionável.</td></tr>
+<tr><td>22.0.1</td><td>Correção do espaço lateral no Boxed Accordion Desktop.</td></tr>
+</tbody>
+</table>
+</section>
+</article>
+</main>
 <nav class="vizinhos" aria-label="Outros componentes"><p><a href="componente-video.html" rel="prev">← Video</a> · <a href="index.html#componentes">Todos os componentes</a> · <a href="componente-advanced-data-card.html" rel="next">Advanced Data Card →</a></p></nav>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
-</body></html>
+</body>
+</html>

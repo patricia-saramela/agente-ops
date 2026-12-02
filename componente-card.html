@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Card, Cards, Cartão, Cover, Data, Media, Naked Card · Design System</title>
-<meta name="description" content="Card (cards, cartão: Cover Card, Data Card, Media Card, Naked Card) no Design System. Quando usar cada variação, props em comum e regras de handoff.">
+<title>Card, Cards, Cover Card, Data Card, Media Card, Naked Card · Design System</title>
+<meta name="description" content="Cards no Design System: Cover, Data, Media e Naked Card, tamanhos Default, Snap e Display, rodapé, aspect ratio e diferenças entre Figma e código.">
 <link rel="canonical" href="https://agente-ops.vercel.app/componente-card.html">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;color:#1a1a1a;max-width:1100px;margin:0 auto;padding:24px}
@@ -14,17 +14,24 @@ table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.92em}th,td{bo
 th{background:#f3eef7}code{background:#f2f2f2;padding:0 3px;border-radius:3px;font-size:.92em}
 blockquote{border-left:4px solid #c9b3dc;margin:.6em 0;padding:.2em 1em;background:#faf7fc}
 .cat{color:#666;margin-top:-.6em;font-size:.9em}.nota{color:#555;font-size:.9em}.meta{background:#f6f6f6;padding:10px 14px;border-radius:6px}
-nav ul{columns:3;font-size:.92em}nav li{break-inside:avoid}section.familia{border-top:4px solid #eee;margin-top:2em}
+nav.sumario ol{columns:2;font-size:.92em}nav.sumario li{break-inside:avoid}
+dt{font-weight:600;margin-top:.9em}dd{margin-left:0}
 sub{color:#777}
-.voltar{font-size:.9em}.resumo{font-size:1.08em}.desc{color:#555}</style>
+.voltar{font-size:.9em}.resumo{font-size:1.08em}</style>
 <script type="application/ld+json">
 [
  {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Card (Cover, Data, Media, Naked)",
-  "description": "Card (cards, cartão: Cover Card, Data Card, Media Card, Naked Card) no Design System. Quando usar cada variação, props em comum e regras de handoff.",
+  "description": "Cards no Design System: Cover, Data, Media e Naked Card, tamanhos Default, Snap e Display, rodapé, aspect ratio e diferenças entre Figma e código.",
+  "keywords": "card, cards, cover card, data card, media card, naked card, snap card, display card, poster card, aspect ratio, footer, top actions, slot, card selecionável",
+  "audience": {
+   "@type": "Audience",
+   "audienceType": "Designers de produto"
+  },
   "inLanguage": "pt-BR",
+  "dateModified": "2026-12-02",
   "url": "https://agente-ops.vercel.app/componente-card.html",
   "isPartOf": {
    "@type": "WebSite",
@@ -45,8 +52,462 @@ sub{color:#777}
    {
     "@type": "ListItem",
     "position": 2,
-    "name": "Card (Cover, Data, Media, Naked)",
+    "name": "Card",
     "item": "https://agente-ops.vercel.app/componente-card.html"
+   }
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "O Poster Card \"7:10 [update]\" da Extended sumiu. Ainda posso usar?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O Poster Card da Extended foi descontinuado. No lugar do Poster Card e do Media Card, use o Cover Card do Design System com aspect ratio ativado."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O Poster Card do conceito não está em nenhuma biblioteca. Posso usar?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O Poster Card foi descontinuado. Use o Cover Card com a configuração equivalente (aspect ratio)."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Existe nova versão de Snap Card para o app?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não há versões novas. Use os cards existentes dentro do Carousel (isso resolve as diferenças de largura) e a propriedade aspect ratio para ter outros tamanhos. Para mais flexibilidade, use o Advanced Data Card com os blocos prontos nos slots."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Para banner de oferta, Cover Card ou Boxed Row? No desktop o card fica com muito espaço.",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Ambos são responsivos e ocupam a largura do container. No tablet, o card causa menos estranheza. Veja como outras jornadas tratam esse tipo de conteúdo."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso usar o Display Media Card no carousel no lugar do Media Card?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim: Display é um tamanho nas propriedades do Media Card, é o mesmo componente."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Para um card com cor de fundo customizada, imagem ou vídeo: Cover Card ou Data Card?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Use o Cover Card, que já permite imagem e custom color na estrutura."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Ao tirar a imagem do Naked Card, o padding desconfigura.",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Para card só com ícone e texto, use o Data Card."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual card usar nos snap cards? Onde alinhar a label?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "A definição estava com Pesquisa e Evolução. Alinhamento fixo de texto: Data Card no topo, Cover Card embaixo. Confira também a quantidade de cards visíveis, o offset e o aspect ratio entre Figma e produção."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O Data Card snap deu problema no app. Também na web? Como seguir?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Use o Cover Card em vez do Data Card nesse tipo de construção, por causa do alinhamento de texto."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Existe um \"Error state card\"?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Há um template na biblioteca Modules (Empty State Card com cenário de erro). O Master segue o padrão da Modules (ícone de alerta na cor da marca). Mudar para \"X\" vermelho é proposta de conceito, a levar a Pesquisa e Evolução."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso fazer um carousel com Boxed Rows + Snap Cards?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "É uma composição nova: alinhe com o time de Pesquisa e Evolução (que estudava essas aplicações de Snap Card) para manter consistência com as outras jornadas."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Há componente para um banner de imagem colapsado que expande (\"mais informações\") na página?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não há. O Accordion só mostra o slot aberto. Se for só levar às informações, um Cover Card com botão resolve. Um componente novo de expandir/colapsar imagens exige priorização com o time Core e Pesquisa e Evolução."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "No Cover Card com altura fixa (sem aspect ratio), o Body não acompanha a imagem; com Fill, o texto sobe.",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não é bug, é o comportamento do componente. Para mudar a altura mantendo o conteúdo embaixo, ative o aspect ratio 7:10 ou 9:10."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Cover Card com Brand Asset no footer slot fica desproporcional no mobile, principalmente dentro do Mosaic.",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Existe um template de Cover Card com Brand Asset (mobile) na biblioteca Modules, pensado para Carousel, não para Mosaic. A marca não pode ser muito reduzida. Recomendação: usar o Carousel, como no app."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Como deixar a imagem circular do Cover Card com o mesmo tamanho do Data Card (space between 32px)?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Troque o Square pelo Image e use a propriedade do Square, como no Data Card (exemplo no arquivo). Foi pedido ao time global incluir o space between para qualquer asset."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "No Cover Card com a faixa da marca, que informação posso pôr nessa faixa? Ela vai no topo ou no footer?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O padrão da faixa com a marca é no footer (no app, o topo foi solução temporária de código). Use o template do Cover Card com a faixa na biblioteca Modules (System Ops ia incluir versão desktop). O componente da faixa está na biblioteca Assets. A faixa pode ter só texto, texto + imagem ou só imagem, sempre com uma informação principal."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "De onde o dev pega o Brand Asset usado no footer slot do Cover Card?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O Brand Asset é da biblioteca Assets, não do Design System: não tem Storybook. O dev exporta direto do Figma, de preferência em SVG."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "No Cover Card snap mobile, posso deixar o ícone menor, como no guia da nova versão do app?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim: o guia orienta configurar manualmente o asset como Square de 32px com ícone de 20px."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "No Data Card desktop com Circle icon, o texto em duas linhas quebra o padding.",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Texto em duas linhas é permitido (não se usa hífen, então palavras longas quebram). Aumente a altura do card para não faltar espaço abaixo do texto. A largura depende do container; a altura pode ser definida no handoff."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O dev diz que não há configuração para alinhar os dois botões no footer do Data Card como no Figma.",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O Storybook mostra o alinhamento dos botões no footer; a propriedade existe."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "No Data Card, os botões quebram no Figma, mas em dev ficam lado a lado com texto truncado. Qual seguir?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Siga o comportamento de dev: é como o componente deve funcionar em produção, conforme a definição atual."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso pôr um menu meatball no canto do Data Card para abrir ações (web)?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim. No app seria um drawer; na web, faz mais sentido um menu dropdown (há exemplo no Playroom)."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual a altura certa do Data Card? O espaçamento do meatball está certo? Posso usar Tag para indicar upload/download?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não há altura definida para cards: fica a critério do time. O espaçamento do meatball está correto. Do lado de System não há impedimento para usar Tag nesse contexto (a definição de uso é de Pesquisa e Evolução). ⚠️ Não use componentes de bibliotecas marcadas \"Não usar\": puxe da biblioteca Desktop do Design System."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso pôr um Checkbox no Top actions do Media Card?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. Top actions aceita só Icon Button. Se o checkbox for o principal, use a Row, com o preço \"De/Por\" no slot. A Row suporta até duas ações (checkbox + uma interação)."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Depois da atualização, o Media Card com imagem à direita sempre mostra botões.",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Deixe a propriedade de botão desligada nas propriedades. A diferença entre lado direito e esquerdo ficou em investigação."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "A variante de vídeo do Naked Card foi descontinuada. Como fazer um carousel de vídeos?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Monte uma imagem com o ícone de play por cima e use-a no campo Image do componente."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "No Highlighted Value Block, posso esconder o Value dos headings e mudar tokens de cor dos textos? Ou uso outro card?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O Highlighted Value Block existe para mostrar pelo menos um Value: não use sem ele. Para vitrine de produtos, o app usa o Card de Produto, um template da biblioteca Modules baseado no Media Card do Design System com slot Price, agora com versão desktop. O pretitle tem cor padrão do sistema e não pode virar textSecondary; a cor que pode mudar é a do valor no slot Price."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O mesmo card tem tamanhos diferentes em duas jornadas. Qual documentar no handoff?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "A documentação de cards da nova versão do app não define tamanho exato, só o uso da variação Snap. O tamanho muda conforme o número de itens visíveis no carousel (3 ou 4), o conteúdo e o aspect ratio: o card mais alto (por exemplo, título em 2 linhas) vira referência. ⚠️ Arquivos de conceito não devem ser usados como referência de documentação: ainda não foram aprovados."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso aumentar os snap cards de 112×112 para 124×124?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. O tamanho dos snaps foi definido para caber mais cards por tela. Revise o conteúdo, mas mantenha o tamanho."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso mudar a cor da borda de um card para destacar uma oferta?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "A princípio não. Procure casos aprovados em outras jornadas; se não houver, a mudança precisa passar por Pesquisa e Evolução e pelo time Core de System."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "A fonte do card no código parece diferente do Figma, e o peso \"Regular 500\" do Figma sai como 400 no código.",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "No Playroom a tipografia sai correta. Provavelmente o código não estava carregando a fonte da marca. Dúvidas de implementação: o dev deve usar o canal de suporte de desenvolvimento do Design System."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "A página de Cards da biblioteca de Portal está vazia. Podem incluir os cards?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "A biblioteca de Portal foi feita para elementos básicos e não recebe mais manutenção por causa da migração para o Design System. Os cards existentes do Portal podem ser consultados nos arquivos do Portal, mas não estão centralizados na biblioteca."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O Advanced Data Card será migrado para a nova versão do app?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "A orientação é usar o Data Card do Design System no lugar do Advanced Data Card."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Como adicionar uma linha de preço total ao Advanced Data Card (community)?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O Advanced Data Card não está mais sendo usado. Faça uma construção atômica: um Box de base com as Rows dentro, usando o divider da própria Row."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Sem footer, o Advanced Data Card centraliza o conteúdo no Figma. É assim?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Isso acontece pela construção com slot. Para esse caso (só tag e title), use o Data Card, que faz quase tudo que o Advanced fazia."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O ícone do template \"About\" da biblioteca Modules muda de tamanho ao copiar para outro arquivo.",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O tamanho correto é o original; a variação é bug do Figma. Prefira o Data Card no lugar do Advanced Data Card: ele replica o template e não quebra (os templates da Modules seriam ajustados para usar o Data Card)."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Advanced Data Card + Feature List (Extended): há limite de tamanho ou de linhas?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "A altura mínima do Advanced Data Card é 216px e não há máxima (use bom senso; não deixe o card ocupar a tela inteira). A Feature List foi feita para um template específico da Extended; para listas variáveis, prefira Row List."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso usar só um botão no footer do Advanced Data Card?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim, não há impedimento."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O Advanced Data Card só prevê duas ações. Posso usar só o Button Primary?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim, pode usar só o Button Primary. Ao esconder o Button Link no Figma, o botão fica centralizado; ajuste o alinhamento à esquerda nas configurações de layout do footer. Havia melhoria planejada no footer para deixar isso visível no Figma."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Onde está o \"Add Item Card\"? Posso pôr um Counter no footer do Advanced Data Card e tirar o divider?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O footer do Advanced Data Card tem só 3 opções predefinidas: imagem + texto + link, botão + link e texto + link (ou desligado). Não é possível remover o divider do footer manualmente, só os dividers entre os slots. O Advanced Data Card também tem versão desktop. O Add Item Card é um componente do CMS do app: não está disponível no Design System nem na Extended, então não pode ser usado em e-commerce. Alternativas: montar o elemento de forma \"atômica\" com componentes do Design System (recomendado, mais rápido) ou desenvolvê-lo na Extended (mais demorado). A biblioteca Modules tem só templates para o Figma: os devs não consomem componentes dela."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "No Advanced Data Card, a imagem fica redonda. Posso mudar o corner radius para 8?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Primeiro atualize os componentes (havia atualizações pendentes). Montando com Simple Block, o resultado sai certo com 8px sem mexer manualmente. Regra: imagens têm raio de 16px, mas quando estão dentro de um container (Row, card ou outro elemento que as englobe) o raio passa a ser 8px."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O Advanced Data Card tem 345px no mobile, mas algumas telas usam 284px. Há regra de largura?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Os cards são responsivos e seguem a largura do container, por isso há variação (em carousel o container é menor, então 284px). No Figma o card tem uma largura inicial, que você ajusta ao container. Teste seu conteúdo em breakpoints diferentes; não há largura fixa."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "No Advanced Data Card: posso colocar um componente com 3 Row Blocks num slot? Usar só um botão? Igualar a altura de cards lado a lado?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "(1) Colocar um componente composto por Row Blocks no slot: ok. (2) Usar só um botão é possível no código (o app usa). Há também o Data Card, que substitui o Advanced em alguns casos e tem a opção de um só botão. (3) No app, os elementos do card são alinhados para baixo (footer e valor sempre alinhados); no desktop vale a mesma lógica. A diferença no Figma vem da construção do componente. Valide o layout com Pesquisa e Evolução."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Como compor um card de score de crédito?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Construção atômica: componente Meter + auto layout, transformado em componente e colocado no slot do Advanced Data Card."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Por que o Ticket Card (Wallet, aba Benefícios) continua na biblioteca Extended?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O Ticket Card é um componente da Extended (Design System local), criado para mostrar promoções e descontos de serviços na aba de Benefícios."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso usar o Ticket Card (Extended) no portal? Ao esticar no desktop, ele perde a proporção.",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Pode usar, na versão desktop. O comportamento de largura no desktop ficou em análise para possível evolução do componente."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual a diferença entre Data, Media, Cover e Naked Card?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Data: só conteúdo, com fundo de container. Media: imagem ou vídeo + conteúdo. Cover: imagem, vídeo ou cor cobrindo o card, com texto por cima. Naked: imagem + textos, sem fundo."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual a diferença entre os tamanhos Default, Snap e Display?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Default é o uso geral. Snap é compacto, com textos menores, comum em carrossel. Display é de destaque, com títulos maiores e 24px de espaço interno."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O card tem largura ou altura fixa?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. Ocupa a largura do container e cresce com o conteúdo. A altura pode ser definida no handoff ou com aspect ratio."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Quais proporções (aspect ratio) existem?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "No código: 1:1, 16:9, 7:10, 9:10, auto ou qualquer número. No Figma é só ligado ou desligado, com proporção fixa: Cover 7:10; Data e Media 9:10 no Desktop e 1:1 no Mobile; Naked 7:10 no Desktop e 1:1 no Mobile. Informe a proporção exata no handoff."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Por que o rodapé apareceu mesmo desligado?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Porque o card é clicável e tem botões: nesse caso os botões vão para o rodapé automaticamente."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O que posso colocar em Top actions?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Só Icon Buttons (incluindo de alternar) e o botão fechar."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O Poster Card ainda existe?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. Use o Cover Card com aspect ratio."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Devo usar o Advanced Data Card?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não para novos projetos. A orientação é usar o Data Card."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual o espaço interno do card?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Default e Snap: 16px no mobile, 24px no desktop. Display: 24px. Naked: sem espaço interno."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual o nível de título do card?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Nível 3 por padrão; pode ser trocado."
+    }
    }
   ]
  }
@@ -55,494 +516,456 @@ sub{color:#777}
 </head>
 <body>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
+<main>
+<article>
 <h1>Card (Cover, Data, Media, Naked)</h1>
-<p class="resumo">O Card é um bloco clicável ou estático que agrupa título, textos, imagem e ações sobre um assunto. Tem quatro variações: Cover Card (imagem ou vídeo de fundo, para impacto visual), Data Card (dados e textos, sem imagem grande), Media Card (imagem em cima e texto embaixo) e Naked Card (sem borda nem fundo). Use cards para mostrar ofertas, produtos ou resumos que levam a mais detalhes.</p>
-<p class="cat">Parte 5 · Referência por componente</p><p>Cada página de componente tem: <strong>Resumo</strong>; <strong>Regras que não aparecem no Figma</strong>; <strong>Comportamento no código</strong> (o que acontece de fato na tela); <strong>No Figma</strong> (propriedades e diferenças Desktop × Mobile); e <strong>Dúvidas reais respondidas pelo suporte</strong>. Legenda: 🎨 muda o visual; ♿ acessibilidade; ⚠️ ponto de atenção; ℹ️ informação.</p><section class="familia" id="c-card">
-<p class="cat">Componentes</p>
-<h3>Resumo</h3>
-<h4>Card (CoverCard / DataCard / MediaCard / NakedCard)</h4>
-<p>O Card é um único componente com quatro variações: <code>CoverCard</code>, <code>DataCard</code>, <code>MediaCard</code> e <code>NakedCard</code>. Elas são muito parecidas: no código, as quatro usam a mesma base interna e compartilham a maior parte das propriedades (textos, botões, rodapé, ações no topo, clique e seleção).</p>
-<p>Por isso, as propriedades <strong>iguais em todas as variações</strong> estão documentadas uma única vez, aqui. As <strong>particularidades</strong> de cada variação (props exclusivas e props comuns que se comportam de outro jeito) ficam na documentação específica:</p>
-<table><thead><tr><th>Variação</th><th>Quando usar</th><th>Aparência</th><th>Documentação</th></tr></thead><tbody>
-<tr><td><code>CoverCard</code></td><td>Para causar impacto visual e chamar a atenção para uma imagem ou um vídeo (ex.: campanhas, ofertas em destaque).</td><td>Imagem ou vídeo ocupando todo o fundo, com o texto por cima.</td><td>cover-card</td></tr>
-<tr><td><code>MediaCard</code></td><td>Para mostrar um conteúdo em destaque, sempre acompanhado de uma imagem.</td><td>Imagem ou vídeo num bloco separado (em cima, à esquerda ou à direita) e o texto ao lado ou abaixo.</td><td>media-card</td></tr>
-<tr><td><code>DataCard</code></td><td>Para mostrar informações relevantes sobre um produto ou serviço (ex.: um serviço contratado, uma fatura, o consumo).</td><td>Só texto e um ícone ou imagem pequena.</td><td>data-card</td></tr>
-<tr><td><code>NakedCard</code></td><td>Para um conteúdo que se integra ao resto da tela, com uma aparência mais leve e minimalista que a do <code>MediaCard</code>.</td><td>Igual ao <code>MediaCard</code>, mas sem fundo, borda e cantos arredondados.</td><td>naked-card</td></tr>
-</tbody></table>
-<p>O Card também tem um subcomponente, <strong>Card actions</strong> (objetos de <code>topActions</code> e <code>CardActionSpinner</code>), usado nas ações do canto superior direito (<code>topActions</code>). Ele está documentado em card-actions.</p>
-<h4>Card actions</h4>
-<p>Subcomponente do Card, usado nas ações do canto superior direito dos cards (<code>topActions</code>).</p>
+<p class="resumo">O <strong>Card</strong> agrupa informações e ações sobre um mesmo assunto num bloco. É um ecossistema de quatro tipos com a mesma estrutura: <strong>Data Card</strong> (só conteúdo), <strong>Media Card</strong> (imagem ou vídeo + conteúdo), <strong>Cover Card</strong> (imagem, vídeo ou cor cobrindo o card) e <strong>Naked Card</strong> (sem fundo). Cada um tem três tamanhos: Default, Snap e Display.</p>
+<div class="meta">
+<p><strong>No Figma:</strong> <code>Cover Card [D]</code>, <code>Data Card [D]</code>, <code>Media Card [D]</code> e <code>Naked Card [D]</code> na biblioteca Desktop; <code>Cover Card</code>, <code>Data Card</code>, <code>Media Card</code> e <code>Naked Card</code> na biblioteca Mobile.<br>
+<strong>No código (nomes para o handoff):</strong> <code>CoverCard</code>, <code>DataCard</code>, <code>MediaCard</code> e <code>NakedCard</code>.<br>
+<strong>Também chamado de:</strong> cards, snap card, display card, display data card, display media card, poster card (descontinuado), cartão.<br>
+<strong>Atualizado em:</strong> 02/12/2026.</p>
+<p>Legenda: 🎨 muda o visual · ♿ acessibilidade · ⚠️ ponto de atenção · ℹ️ informação.</p>
+</div>
+
+<nav class="sumario" aria-label="Nesta página">
+<h2 id="sumario">Nesta página</h2>
+<ol>
+<li><a href="#quando-usar">Quando usar cada tipo de Card</a></li>
+<li><a href="#anatomia">Anatomia do Card</a></li>
+<li><a href="#tamanhos">Tamanhos do Card: Default, Snap e Display</a></li>
+<li><a href="#aspect-ratio">Aspect ratio do Card</a></li>
+<li><a href="#comportamento">Comportamento: clique, rodapé, ações e slot</a></li>
+<li><a href="#cores">Cores do Card: variant e fundo</a></li>
+<li><a href="#acessibilidade">Acessibilidade do Card</a></li>
+<li><a href="#figma">Cards no Figma (Desktop e Mobile)</a></li>
+<li><a href="#divergencias">Diferenças entre Figma e código (pontos de atenção no handoff)</a></li>
+<li><a href="#handoff">Handoff: o que informar para quem desenvolve</a></li>
+<li><a href="#suporte">Dúvidas reais respondidas pelo suporte</a></li>
+<li><a href="#faq">Perguntas frequentes sobre Cards</a></li>
+<li><a href="#historico">Histórico de mudanças dos Cards</a></li>
+</ol>
+</nav>
+
+<section id="quando-usar">
+<h2>Quando usar cada tipo de Card</h2>
+<table>
+<thead><tr><th>Tipo</th><th>O que é</th><th>Use quando</th></tr></thead>
+<tbody>
+<tr><td><strong>Data Card</strong></td><td>Card com fundo de container, ícone opcional e textos.</td><td>A informação é principalmente texto: dados de uma conta, um serviço, um status. Também substitui o Advanced Data Card na maioria dos casos.</td></tr>
+<tr><td><strong>Media Card</strong></td><td>Imagem ou vídeo + conteúdo abaixo (ou ao lado).</td><td>A imagem ajuda a entender o conteúdo: produtos, artigos, ofertas com foto.</td></tr>
+<tr><td><strong>Cover Card</strong></td><td>Imagem, vídeo ou cor de fundo cobrindo o card, com texto por cima.</td><td>O visual é protagonista: banners, ofertas, destaques. Substitui o Poster Card e o Display Media Card antigos.</td></tr>
+<tr><td><strong>Naked Card</strong></td><td>Imagem + textos, sem fundo e sem espaço interno.</td><td>O card fica sobre o fundo da página, em listas visuais ou carrosséis leves. A imagem pode ser circular.</td></tr>
+</tbody>
+</table>
+<h3>Não use Card quando</h3>
 <ul>
-<li><strong>Objetos de <code>topActions</code></strong> (tipo <code>CardAction</code>): cada objeto vira um botão de ícone no canto do card. Pode ser um botão simples (<code>Icon</code> + <code>label</code>) ou um botão de alternância, com dois estados (<code>checkedProps</code> + <code>uncheckedProps</code>), como um "favoritar".
-</li>
-<li><strong><code>CardActionSpinner</code></strong>: ícone de carregamento do tamanho certo para ser usado como <code>Icon</code> de uma ação enquanto ela processa.
-</li></ul>
-<h4>CoverCard</h4>
-<p>Card com imagem ou vídeo <strong>ocupando todo o fundo</strong> e o texto por cima. O conteúdo fica alinhado na parte de baixo do card. Usado para destaques visuais, como campanhas e ofertas. Também pode ser usado só com uma cor de fundo (<code>backgroundColor</code>), sem imagem.</p>
-<p>As propriedades comuns a todos os cards (textos, botões, rodapé, <code>topActions</code>, clique e seleção) estão em card. Aqui ficam só as particularidades do <code>CoverCard</code>: as props que só ele tem e as props comuns que funcionam de outro jeito nele.</p>
-<h4>DataCard</h4>
-<p>Card só de texto, com um ícone ou imagem pequena opcional (<code>asset</code>) no topo. Usado para mostrar informações e dados resumidos (ex.: consumo do plano, uma fatura, um serviço) e levar o usuário a mais detalhes.</p>
-<p>As propriedades comuns a todos os cards (textos, botões, rodapé, <code>topActions</code>, clique e seleção) estão em card. Aqui ficam só as particularidades do <code>DataCard</code>: as props que só ele tem e as props comuns que funcionam de outro jeito nele.</p>
-<h4>MediaCard</h4>
-<p>Card com uma imagem ou um vídeo num bloco próprio (em cima, à esquerda ou à direita) e o texto abaixo ou ao lado. Usado para conteúdos em que a imagem ajuda a entender o assunto, como produtos, notícias e serviços.</p>
-<p>As propriedades comuns a todos os cards (textos, botões, rodapé, <code>topActions</code>, clique e seleção) estão em card. Aqui ficam só as particularidades do <code>MediaCard</code>: as props que só ele tem e as props comuns que funcionam de outro jeito nele.</p>
-<h4>NakedCard</h4>
-<p>Versão "sem moldura" do <code>MediaCard</code>: mostra imagem ou vídeo e texto, mas <strong>sem fundo, borda e cantos arredondados</strong> do card, e sem espaçamento lateral no texto. Usado quando o card precisa se misturar ao fundo da página, como em listas de conteúdos e carrosséis. A cor do texto acompanha a variante do fundo onde o card está.</p>
-<p>As propriedades comuns a todos os cards (textos, botões, rodapé, <code>topActions</code>, clique e seleção) estão em card. Aqui ficam só as particularidades do <code>NakedCard</code>: as props que só ele tem e as props comuns que funcionam de outro jeito nele.</p>
-<h3>Regras que não aparecem no Figma (pontos de atenção no handoff)</h3>
-<h4>CoverCard</h4><ul>
-<li>⚠️ <strong>Card selecionável:</strong> o código permite um card que funciona como checkbox, switch ou radio, com o controle no canto e o contorno de selecionado. O Figma não tem essa opção; desenhe à parte e indique o tipo de seleção.
-</li>
-<li>⚠️ <strong>Card clicável com botões:</strong> no código, se o card inteiro for clicável e tiver botões, os botões vão para o rodapé automaticamente.
-</li>
-<li>⚠️ <strong>Proporção:</strong> o Figma só tem a proporção 7:10. Se o design usar outra (ex.: 1:1 ou 16:9), informe no handoff.
-</li>
-<li>⚠️ <strong>Dev Mode:</strong> quando <code>Actions</code> está desligado, o trecho de código que o Figma mostra no Dev Mode transforma o card em clicável (<code>onPress</code>). Indique no handoff se o card deve mesmo ser clicável.
-</li>
-<li>⚠️ <strong>Dev Mode:</strong> com <code>Variant=Negative</code>, o trecho de código que o Figma mostra no Dev Mode não traz o <code>variant</code>, e o card sai com a cor padrão. Confira o <code>variant</code> pela propriedade do Figma.
-</li>
-<li>⚠️ <strong>Dev Mode no Mobile:</strong> o trecho de código do Figma Mobile não traz os botões, mesmo com <code>Actions</code> ligado.
-</li>
-<li>⚠️ <strong>Cor de fundo:</strong> com <code>Custom color</code>, informe a cor no handoff; o trecho do Dev Mode usa uma cor de exemplo.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><table><thead><tr><th>Combinação</th><th>Figma</th><th>Código</th></tr></thead><tbody>
-<tr><td><code>Footer=true</code> sem <code>Actions</code> e sem <code>Footer slot</code></td><td>Rodapé vazio</td><td>O rodapé não aparece. ⚠️</td></tr>
-<tr><td><code>Actions</code> desligado</td><td>Card sem botões</td><td>Card sem botões. Ser clicável ou não é outra decisão (<code>onPress</code>, <code>to</code> ou <code>href</code>). ✅</td></tr>
-</tbody></table>
-<h4>DataCard</h4><ul>
-<li>⚠️ <strong>Card selecionável:</strong> o código permite um card que funciona como checkbox, switch ou radio, com o controle no canto e o contorno de selecionado. O Figma não tem essa opção; desenhe à parte e indique o tipo de seleção.
-</li>
-<li>⚠️ <strong>Card clicável com botões:</strong> no código, se o card inteiro for clicável e tiver botões, os botões vão para o rodapé automaticamente.
-</li>
-<li>⚠️ <strong>Proporção:</strong> o Figma só tem a proporção 7:10. Se o design usar outra (ex.: 1:1 ou 16:9), informe no handoff.
-</li>
-<li>⚠️ <strong>Dev Mode:</strong> quando <code>Actions</code> está desligado, o trecho de código que o Figma mostra no Dev Mode transforma o card em clicável (<code>onPress</code>). Indique no handoff se o card deve mesmo ser clicável.
-</li>
-<li>⚠️ <strong>Tamanho <code>Display</code>:</strong> no código, com <code>Size=Display</code>, o conteúdo fica alinhado na parte de baixo do card.
-</li>
-<li>⚠️ <strong>Dev Mode:</strong> com <code>Variant=Negative</code>, o trecho de código que o Figma mostra no Dev Mode não traz o <code>variant</code>, e o card sai com a cor padrão. Confira o <code>variant</code> pela propriedade do Figma.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><table><thead><tr><th>Combinação</th><th>Figma</th><th>Código</th></tr></thead><tbody>
-<tr><td><code>Footer=true</code> sem <code>Actions</code> e sem <code>Footer slot</code></td><td>Rodapé vazio</td><td>O rodapé não aparece. ⚠️</td></tr>
-<tr><td><code>Actions</code> desligado</td><td>Card sem botões</td><td>Card sem botões. Ser clicável ou não é outra decisão (<code>onPress</code>, <code>to</code> ou <code>href</code>). ✅</td></tr>
-</tbody></table>
-<h4>MediaCard</h4><ul>
-<li>⚠️ <strong>Card selecionável:</strong> o código permite um card que funciona como checkbox, switch ou radio, com o controle no canto e o contorno de selecionado. O Figma não tem essa opção; desenhe à parte e indique o tipo de seleção.
-</li>
-<li>⚠️ <strong>Card clicável com botões:</strong> no código, se o card inteiro for clicável e tiver botões, os botões vão para o rodapé automaticamente.
-</li>
-<li>⚠️ <strong>Proporção:</strong> o Figma só tem a proporção 7:10. Se o design usar outra (ex.: 1:1 ou 16:9), informe no handoff.
-</li>
-<li>⚠️ <strong>Dev Mode:</strong> quando <code>Actions</code> está desligado, o trecho de código que o Figma mostra no Dev Mode transforma o card em clicável (<code>onPress</code>). Indique no handoff se o card deve mesmo ser clicável.
-</li>
-<li>⚠️ <strong>Tamanho da mídia:</strong> com a mídia em cima, o tamanho vem da proporção (<code>mediaAspectRatio</code>); com a mídia ao lado, vem da largura (<code>mediaWidth</code>).
-</li>
-<li>⚠️ <strong>Dev Mode:</strong> o trecho de código que o Figma mostra no Dev Mode sempre traz uma cor de fundo de exemplo (<code>backgroundColor="#FABADA"</code>) e não traz a imagem nem a posição da mídia. Com <code>Variant=Negative</code>, também não traz o <code>variant</code>. Confira essas propriedades no Figma.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><table><thead><tr><th>Combinação</th><th>Figma</th><th>Código</th></tr></thead><tbody>
-<tr><td><code>Footer=true</code> sem <code>Actions</code> e sem <code>Footer slot</code></td><td>Rodapé vazio</td><td>O rodapé não aparece. ⚠️</td></tr>
-<tr><td><code>Actions</code> desligado</td><td>Card sem botões</td><td>Card sem botões. Ser clicável ou não é outra decisão (<code>onPress</code>, <code>to</code> ou <code>href</code>). ✅</td></tr>
-</tbody></table>
-<h4>NakedCard</h4><ul>
-<li>⚠️ <strong>Card selecionável:</strong> o código permite um card que funciona como checkbox, switch ou radio, com o controle no canto e o contorno de selecionado. O Figma não tem essa opção; desenhe à parte e indique o tipo de seleção.
-</li>
-<li>⚠️ <strong>Card clicável com botões:</strong> no código, se o card inteiro for clicável e tiver botões, os botões vão para o rodapé automaticamente.
-</li>
-<li>⚠️ <strong>Proporção:</strong> o Figma só tem a proporção 7:10. Se o design usar outra (ex.: 1:1 ou 16:9), informe no handoff.
-</li>
-<li>⚠️ <strong>Dev Mode:</strong> quando <code>Actions</code> está desligado, o trecho de código que o Figma mostra no Dev Mode transforma o card em clicável (<code>onPress</code>). Indique no handoff se o card deve mesmo ser clicável.
-</li>
-<li>⚠️ <strong>Sem fundo:</strong> o Naked Card não tem fundo, borda nem cantos arredondados, no Figma e no código. As cores vêm do fundo onde ele está (<code>Theme context</code>).
-</li>
-<li>⚠️ <strong>Dev Mode:</strong> o trecho de código que o Figma mostra no Dev Mode não traz a imagem, a posição da mídia nem o <code>circledImage</code>. Confira essas propriedades no Figma.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><table><thead><tr><th>Combinação</th><th>Figma</th><th>Código</th></tr></thead><tbody>
-<tr><td><code>Footer=true</code> sem <code>Actions</code> e sem <code>Footer slot</code></td><td>Rodapé vazio</td><td>O rodapé não aparece. ⚠️</td></tr>
-<tr><td><code>Actions</code> desligado</td><td>Card sem botões</td><td>Card sem botões. Ser clicável ou não é outra decisão (<code>onPress</code>, <code>to</code> ou <code>href</code>). ✅</td></tr>
-</tbody></table>
-<h3>Comportamento no código (versão 18.0.0)</h3>
-<p class="nota">Tabelas de propriedades sem as props só técnicas. "Padrão" é o valor usado quando nada é informado.</p>
-<h4>Card (CoverCard / DataCard / MediaCard / NakedCard)</h4><h5>Propriedades comuns</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>size</code></td><td><code>'snap' | 'default' | 'display'</code></td><td><code>'default'</code></td><td>🎨 Tamanho dos textos e espaçamentos internos. <code>'snap'</code> é o mais compacto e <code>'display'</code> o maior.</td></tr>
-<tr><td><code>width</code></td><td></td><td><code>'100%'</code></td><td>🎨 Largura do card.</td></tr>
-<tr><td><code>height</code></td><td></td><td><code>'100%'</code></td><td>🎨 Altura do card.</td></tr>
-<tr><td><code>aspectRatio</code></td><td><code>'1:1' | '16:9' | '7:10' | '9:10' | 'auto' | number</code></td><td></td><td>🎨 Proporção do card. É ignorada quando <code>width</code> e <code>height</code> são passados juntos.</td></tr>
-<tr><td><code>backgroundColor</code></td><td></td><td></td><td>🎨 Cor de fundo do card. Remove a borda padrão. O efeito muda conforme o tipo de card (ver a documentação específica).</td></tr>
-<tr><td><code>asset</code></td><td></td><td></td><td>🎨 Ícone ou imagem pequena. A posição muda conforme o tipo de card (ver a documentação específica). É decorativo (não é lido pelo leitor de tela).</td></tr>
-<tr><td><code>pretitleLinesMax</code></td><td>número</td><td></td><td>🎨 Número máximo de linhas do pré-título; o excedente é cortado com reticências.</td></tr>
-<tr><td><code>titleLinesMax</code></td><td>número</td><td></td><td>🎨 Número máximo de linhas do título.</td></tr>
-<tr><td><code>subtitleLinesMax</code></td><td>número</td><td></td><td>🎨 Número máximo de linhas do subtítulo.</td></tr>
-<tr><td><code>descriptionLinesMax</code></td><td>número</td><td></td><td>🎨 Número máximo de linhas da descrição.</td></tr>
-<tr><td><code>slotAlignment</code></td><td><code>'content' | 'bottom' | 'space-between'</code></td><td><code>'content'</code></td><td>🎨 Posição do <code>slot</code> quando o card é mais alto que o conteúdo (com <code>height</code>, <code>aspectRatio</code> ou esticado num grid): <code>'content'</code> deixa o slot logo abaixo dos textos (e empurra os botões para baixo); <code>'bottom'</code> leva o slot e os botões para a parte de baixo; <code>'space-between'</code> estica o slot e distribui os elementos filhos diretos dele: o primeiro logo abaixo dos textos e o último na base (com um único elemento, fica igual a <code>'content'</code>). Sem altura sobrando, as três opções ficam iguais. Não tem efeito em alguns tipos de card (ver a documentação específica).</td></tr>
-<tr><td><code>showFooter</code></td><td>sim/não</td><td></td><td>🎨 Mostra os botões e o <code>footerSlot</code> num rodapé separado. O rodapé só aparece se tiver botões ou <code>footerSlot</code>; sem eles, <code>showFooter</code> e as outras props <code>footer*</code> não têm efeito.¹</td></tr>
-<tr><td><code>footerDivider</code></td><td>sim/não</td><td></td><td>🎨 Linha divisória acima do rodapé. Só tem efeito quando o rodapé aparece. Sem a prop, a linha aparece se o rodapé não tiver cor de fundo própria; <code>false</code> remove a linha e <code>true</code> força a linha mesmo com cor de fundo.</td></tr>
-<tr><td><code>selected</code></td><td>sim/não</td><td></td><td>🎨 Mostra o contorno de selecionado. Funciona em cards estáticos e clicáveis.</td></tr>
-<tr><td><code>headline</code></td><td></td><td></td><td>Etiqueta acima do título. Um texto vira uma <code>Tag</code> do tipo <code>promo</code>; para outro tipo, passe a <code>Tag</code> pronta.</td></tr>
-<tr><td><code>pretitle</code></td><td></td><td></td><td>Texto pequeno acima do título.</td></tr>
-<tr><td><code>title</code></td><td></td><td></td><td>Título do card.</td></tr>
-<tr><td><code>subtitle</code></td><td></td><td></td><td>Texto abaixo do título.</td></tr>
-<tr><td><code>description</code></td><td></td><td></td><td>Texto de descrição, abaixo do subtítulo.</td></tr>
-<tr><td><code>slot</code></td><td></td><td></td><td>Conteúdo livre exibido abaixo dos textos (ex.: um <code>ProgressBar</code>).</td></tr>
-<tr><td><code>buttonPrimary</code></td><td></td><td></td><td>Botão de ação principal.¹</td></tr>
-<tr><td><code>buttonSecondary</code></td><td></td><td></td><td>Botão de ação secundária.¹</td></tr>
-<tr><td><code>buttonLink</code></td><td></td><td></td><td>Link de ação.¹</td></tr>
-<tr><td><code>footerSlot</code></td><td></td><td></td><td>Conteúdo livre do rodapé, acima dos botões. Só aparece com <code>showFooter</code>.</td></tr>
-<tr><td><code>topActions</code></td><td></td><td></td><td>Botões de ícone no canto superior direito. Ver card-actions.</td></tr>
-<tr><td><code>closeButtonLabel</code></td><td></td><td></td><td>♿ Rótulo do botão de fechar. Sem ele, usa o texto do tema ou a tradução padrão (<code>'Fechar'</code> em português).</td></tr>
-</tbody></table>
-<p>¹ ℹ️ <strong>Botões:</strong> sem rodapé, os botões aparecem no corpo do card, abaixo do conteúdo. Eles vão para o rodapé quando <code>showFooter</code> é <code>true</code> <strong>ou</strong> quando o card é clicável ou selecionável.</p>
-<p>² ℹ️ <strong>Ordem de leitura:</strong> o título e o pré-título são lidos na ordem do nível de heading (ex.: <code>titleAs="h2"</code> e <code>pretitleAs="h3"</code> lê o título primeiro). Visualmente, o pré-título sempre fica acima do título.</p>
-<p>ℹ️ Os cards não aceitam <code>children</code>: o conteúdo vem das props.</p>
-<h6>Modos de interação</h6>
-<p>O card pode estar em um destes três modos, e só um por vez:</p>
-<ul>
-<li><strong>Estático</strong>: sem ação própria (o conteúdo ainda pode ter botões).
-</li>
-<li><strong>Clicável</strong>: o card inteiro é um link ou um botão (<code>onPress</code>, <code>to</code> ou <code>href</code>).
-</li>
-<li><strong>Selecionável</strong>: o card inteiro funciona como checkbox, switch ou radio (<code>checkbox</code>, <code>switch</code> ou <code>radioValue</code>).
-</li></ul>
-<h6>Card clicável</h6>
-<table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>touchableAriaLabel</code></td><td></td><td></td><td>♿ Texto lido pelo leitor de tela para o card clicável. Sem ele, usa <code>aria-label</code> ou, se também não houver, junta os textos do card (título, pré-título, headline, subtítulo, descrição, <code>imageAlt</code> e o texto do <code>slot</code>).</td></tr>
-<tr><td><code>segregateTouchableContent</code></td><td>sim/não</td><td><code>false</code></td><td>♿ Em vez de o card inteiro ser anunciado como um único link/botão, só um texto vira o link para o leitor de tela: o título ou o pré-título (o de nível de heading mais alto); sem eles, headline, subtítulo ou descrição. O clique continua valendo para o card inteiro. Útil quando o card tem outros elementos interativos dentro.</td></tr>
-</tbody></table>
-<p>³ ℹ️ <strong>Ação:</strong> use uma, e só uma, entre <code>onPress</code>, <code>to</code> e <code>href</code>.</p>
-<p>ℹ️ Quando o card é clicável, as props <code>aria-label</code>, <code>aria-labelledby</code>, <code>aria-description</code> e <code>aria-describedby</code> passam para o elemento clicável em vez da <code>&lt;section&gt;</code>.</p>
-<h6>Card selecionável</h6>
-<table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>checkbox</code> (obrigatória)</td><td></td><td></td><td>O card funciona como um checkbox. <code>value</code> + <code>onChange</code> para modo controlado, <code>defaultValue</code> para não controlado.</td></tr>
-<tr><td><code>switch</code> (obrigatória)</td><td></td><td></td><td>O card funciona como um switch. Mesmos campos do <code>checkbox</code>.</td></tr>
-<tr><td><code>radioValue</code> (obrigatória)</td><td></td><td></td><td>O card funciona como uma opção de radio, com este valor. Precisa estar dentro de um <code>RadioGroup</code>.</td></tr>
-</tbody></table>
-<p>⁴ ℹ️ <strong>Controle:</strong> use uma, e só uma, entre <code>checkbox</code>, <code>switch</code> e <code>radioValue</code>. O controle aparece no canto superior direito e o card mostra o contorno de selecionado quando está marcado.</p>
-<p>⚠️ No modo selecionável o card <strong>não aceita</strong> <code>topActions</code>, <code>onClose</code> nem <code>selected</code>, e um vídeo (<code>videoSrc</code>) não é exibido.</p>
-<h5>Diferença entre CoverCard, DataCard, MediaCard e NakedCard</h5><table><thead><tr><th>Aspecto</th><th><code>CoverCard</code></th><th><code>DataCard</code></th><th><code>MediaCard</code></th><th><code>NakedCard</code></th></tr></thead><tbody>
-<tr><td><strong>Quando usar</strong></td><td>Impacto visual, chamar a atenção para uma imagem ou um vídeo.</td><td>Informações relevantes de um produto ou serviço.</td><td>Conteúdo em destaque, sempre com uma imagem.</td><td>Conteúdo integrado à tela, com aparência leve e minimalista.</td></tr>
-<tr><td><strong>Aparência</strong></td><td>Imagem/vídeo no fundo do card inteiro, texto por cima.</td><td>Só texto e asset, sobre o fundo do card.</td><td>Imagem/vídeo num bloco separado (em cima, à esquerda ou à direita) e texto abaixo/ao lado.</td><td>Igual ao <code>MediaCard</code>, mas sem fundo, borda e arredondamento do card.</td></tr>
-<tr><td><strong>Imagem/vídeo</strong></td><td>Fundo (<code>imageSrc</code>, <code>videoSrc</code>)</td><td>Não tem</td><td>Bloco de mídia (<code>imageSrc</code>, <code>videoSrc</code>)</td><td>Bloco de mídia, que pode ser redondo (<code>circledImage</code>)</td></tr>
-<tr><td><strong>Props exclusivas</strong></td><td><code>gradientOverlayColor</code>, <code>videoRef</code></td><td></td><td><code>mediaPosition</code>, <code>mediaWidth</code>, <code>mediaAspectRatio</code>, <code>imageFit</code></td><td>Mesmas do <code>MediaCard</code>, mais <code>circledImage</code>, e sem <code>variant</code>, <code>footerVariant</code> e <code>footerBackgroundColor</code></td></tr>
-<tr><td><strong><code>variant</code> padrão</strong></td><td><code>'media'</code> com imagem/vídeo/cor de fundo; senão <code>'default'</code></td><td><code>'default'</code></td><td><code>'default'</code></td><td>Herda a variante de onde está (não aceita a prop)</td></tr>
-<tr><td><strong>Conteúdo</strong></td><td>Alinhado embaixo</td><td>No topo; com <code>size="display"</code>, alinhado embaixo</td><td>No topo, abaixo ou ao lado da mídia</td><td>No topo, abaixo ou ao lado da mídia</td></tr>
-</tbody></table>
-<p>ℹ️ São <strong>componentes irmãos</strong>: os quatro usam a mesma base interna e compartilham a maior parte das props (textos, botões, rodapé, <code>topActions</code>, interação), mas cada um tem props e aparência próprias.</p>
-<h4>Card actions</h4><h5>Propriedades</h5><h6>Objetos de <code>topActions</code></h6>
-<table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>disabled</code></td><td>sim/não</td><td></td><td>🎨 Desabilita o botão.</td></tr>
-<tr><td><code>Icon</code> (obrigatória)</td><td></td><td></td><td>Ícone do botão simples.</td></tr>
-<tr><td><code>checkedProps</code> (obrigatória)</td><td><code>{Icon; label; 'aria-description'?; 'aria-describedby'?; 'aria-current'?}</code></td><td></td><td>Ícone e rótulo do botão de alternância quando <strong>marcado</strong>. Nesse estado o botão tem fundo sólido.</td></tr>
-<tr><td><code>uncheckedProps</code> (obrigatória)</td><td><code>{Icon; label; 'aria-description'?; 'aria-describedby'?; 'aria-current'?}</code></td><td></td><td>Ícone e rótulo do botão de alternância quando <strong>desmarcado</strong>. Nesse estado o botão não tem fundo.</td></tr>
-<tr><td><code>label</code> (obrigatória)</td><td></td><td></td><td>♿ Texto lido pelo leitor de tela (o botão não tem texto visível).</td></tr>
-</tbody></table>
-<p>¹ ℹ️ <strong>Tipo de botão:</strong> use <code>Icon</code> + <code>label</code> para um botão simples <strong>ou</strong> <code>checkedProps</code> + <code>uncheckedProps</code> para um botão de alternância. Não misture os dois.</p>
-<p>² ℹ️ <strong>Ação:</strong> no botão simples, use uma, e só uma, entre <code>onPress</code>, <code>to</code> e <code>href</code>.</p>
-<h6>CardActionSpinner</h6>
-<table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>color</code></td><td></td><td></td><td>🎨 Cor do spinner. Quando usado como <code>Icon</code> de uma ação, a cor é passada pelo botão.</td></tr>
-</tbody></table>
-<p>ℹ️ O tamanho do <code>CardActionSpinner</code> é fixo (16px) e ele aparece sem atraso.</p>
-<p>ℹ️ Com <code>onClose</code>, o card adiciona sozinho um botão de fechar no fim das <code>topActions</code>. Com vídeo, adiciona o botão de play/pausa antes delas.</p>
-<h4>CoverCard</h4><h5>Quando usar</h5><p>Use o <code>CoverCard</code> para <strong>causar impacto visual</strong> e chamar a atenção para uma imagem ou um vídeo, como campanhas e ofertas em destaque. Para mostrar informações de um produto ou serviço, use o DataCard; para um conteúdo com imagem num bloco separado do texto, o MediaCard.</p>
-<h5>Propriedades específicas</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>variant</code></td><td><code>'default' | 'brand' | 'negative' | 'alternative' | 'media' | 'inverse'</code></td><td></td><td>🎨 Cores do card e do texto. Sem ela, usa <code>'media'</code> (texto claro) quando há imagem, vídeo ou <code>backgroundColor</code>, e <code>'default'</code> quando não há. <code>'inverse'</code> está depreciado e é tratado igual a <code>'brand'</code>.</td></tr>
-<tr><td><code>gradientOverlayColor</code></td><td><code>'transparent' | string</code></td><td></td><td>🎨 Cor do degradê aplicado sobre a imagem/vídeo para dar contraste ao texto. Sem ela, usa a cor do tema. <code>'transparent'</code> remove o degradê.</td></tr>
-<tr><td><code>footerBackgroundColor</code></td><td></td><td></td><td>🎨 Cor de fundo do rodapé. Só tem efeito quando o rodapé aparece. Com ela, a linha divisória do rodapé deixa de aparecer sozinha.</td></tr>
-<tr><td><code>footerVariant</code></td><td><code>'default' | 'brand' | 'inverse'</code></td><td></td><td>🎨 Variante de cor do rodapé. Só tem efeito quando o rodapé aparece e quando é diferente da <code>variant</code> do card; nesse caso, a linha divisória do rodapé deixa de aparecer sozinha.</td></tr>
-<tr><td><code>imageSrc</code></td><td></td><td></td><td>Imagem de fundo do card. Com <code>videoSrc</code>, vira a imagem exibida enquanto o vídeo carrega.</td></tr>
-<tr><td><code>imageSrcSet</code></td><td></td><td></td><td>Imagens de fundo em várias resoluções (atributo <code>srcset</code>).</td></tr>
-<tr><td><code>videoSrc</code></td><td></td><td></td><td>Vídeo de fundo. O card mostra automaticamente um botão de play/pausa. Não é exibido no modo selecionável.</td></tr>
-<tr><td><code>imageAlt</code></td><td></td><td><code>''</code></td><td>♿ Texto alternativo da imagem de fundo. Vazio, a imagem é tratada como decorativa.</td></tr>
-</tbody></table>
-<h5>Props comuns com comportamento próprio</h5><ul>
-<li><strong>Conteúdo:</strong> fica sempre alinhado na parte de baixo do card, com o <code>asset</code> no topo.
-</li>
-<li><strong><code>slotAlignment</code>:</strong> não tem efeito, porque o conteúdo já fica alinhado embaixo.
-</li>
-<li><strong><code>backgroundColor</code>:</strong> é ignorada quando há imagem ou vídeo.
-</li>
-<li><strong>Textos e rodapé sobre imagem/vídeo:</strong> o texto ganha uma sombra leve e o rodapé ganha fundo desfocado, para manter a leitura.
-</li>
-<li><strong><code>dataAttributes</code>:</strong> o <code>testid</code> padrão é <code>CoverCard</code>.
-</li></ul>
-<h5>Diferença entre CoverCard, DataCard, MediaCard e NakedCard</h5><table><thead><tr><th>Aspecto</th><th><code>CoverCard</code></th><th><code>DataCard</code></th><th><code>MediaCard</code></th><th><code>NakedCard</code></th></tr></thead><tbody>
-<tr><td><strong>Quando usar</strong></td><td>Impacto visual, chamar a atenção para uma imagem ou um vídeo.</td><td>Informações relevantes de um produto ou serviço.</td><td>Conteúdo em destaque, sempre com uma imagem.</td><td>Conteúdo integrado à tela, com aparência leve e minimalista.</td></tr>
-<tr><td><strong>Aparência</strong></td><td>Imagem/vídeo no fundo do card inteiro, texto por cima.</td><td>Só texto e asset, sobre o fundo do card.</td><td>Imagem/vídeo num bloco separado (em cima, à esquerda ou à direita) e texto abaixo/ao lado.</td><td>Igual ao <code>MediaCard</code>, mas sem fundo, borda e arredondamento do card.</td></tr>
-<tr><td><strong>Imagem/vídeo</strong></td><td>Fundo (<code>imageSrc</code>, <code>videoSrc</code>)</td><td>Não tem</td><td>Bloco de mídia (<code>imageSrc</code>, <code>videoSrc</code>)</td><td>Bloco de mídia, que pode ser redondo (<code>circledImage</code>)</td></tr>
-<tr><td><strong>Props exclusivas</strong></td><td><code>gradientOverlayColor</code>, <code>videoRef</code></td><td></td><td><code>mediaPosition</code>, <code>mediaWidth</code>, <code>mediaAspectRatio</code>, <code>imageFit</code></td><td>Mesmas do <code>MediaCard</code>, mais <code>circledImage</code>, e sem <code>variant</code>, <code>footerVariant</code> e <code>footerBackgroundColor</code></td></tr>
-<tr><td><strong><code>variant</code> padrão</strong></td><td><code>'media'</code> com imagem/vídeo/cor de fundo; senão <code>'default'</code></td><td><code>'default'</code></td><td><code>'default'</code></td><td>Herda a variante de onde está (não aceita a prop)</td></tr>
-<tr><td><strong>Conteúdo</strong></td><td>Alinhado embaixo</td><td>No topo; com <code>size="display"</code>, alinhado embaixo</td><td>No topo, abaixo ou ao lado da mídia</td><td>No topo, abaixo ou ao lado da mídia</td></tr>
-</tbody></table>
-<p>ℹ️ São <strong>componentes irmãos</strong>: os quatro usam a mesma base interna e compartilham a maior parte das props (textos, botões, rodapé, <code>topActions</code>, interação), mas cada um tem props e aparência próprias.</p>
-<h4>DataCard</h4><h5>Quando usar</h5><p>Use o <code>DataCard</code> para mostrar <strong>informações relevantes sobre um produto ou serviço</strong>, como um serviço contratado, uma fatura ou o consumo do plano. Se o conteúdo depende de uma imagem, use o MediaCard ou o CoverCard.</p>
-<h5>Propriedades específicas</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>variant</code></td><td><code>'default' | 'brand' | 'negative' | 'alternative' | 'media' | 'inverse'</code></td><td><code>'default'</code></td><td>🎨 Cores do card e do texto. <code>'inverse'</code> está depreciado e é tratado igual a <code>'brand'</code>.</td></tr>
-<tr><td><code>footerBackgroundColor</code></td><td></td><td></td><td>🎨 Cor de fundo do rodapé. Só tem efeito quando o rodapé aparece. Com ela, a linha divisória do rodapé deixa de aparecer sozinha.</td></tr>
-<tr><td><code>footerVariant</code></td><td><code>'default' | 'brand' | 'inverse'</code></td><td></td><td>🎨 Variante de cor do rodapé. Só tem efeito quando o rodapé aparece e quando é diferente da <code>variant</code> do card; nesse caso, a linha divisória do rodapé deixa de aparecer sozinha.</td></tr>
-</tbody></table>
-<p>ℹ️ O <code>DataCard</code> não tem imagem nem vídeo: não aceita <code>imageSrc</code>, <code>videoSrc</code> e as props ligadas a eles.</p>
-<h5>Props comuns com comportamento próprio</h5><ul>
-<li><strong><code>size="display"</code>:</strong> o conteúdo fica alinhado na parte de baixo do card, com o <code>asset</code> no topo, e o <code>slotAlignment</code> deixa de ter efeito.
-</li>
-<li><strong><code>asset</code>:</strong> aparece no topo do card, acima dos textos.
-</li>
-<li><strong><code>dataAttributes</code>:</strong> o <code>testid</code> padrão é <code>DataCard</code>.
-</li></ul>
-<h5>Diferença entre CoverCard, DataCard, MediaCard e NakedCard</h5><table><thead><tr><th>Aspecto</th><th><code>CoverCard</code></th><th><code>DataCard</code></th><th><code>MediaCard</code></th><th><code>NakedCard</code></th></tr></thead><tbody>
-<tr><td><strong>Quando usar</strong></td><td>Impacto visual, chamar a atenção para uma imagem ou um vídeo.</td><td>Informações relevantes de um produto ou serviço.</td><td>Conteúdo em destaque, sempre com uma imagem.</td><td>Conteúdo integrado à tela, com aparência leve e minimalista.</td></tr>
-<tr><td><strong>Aparência</strong></td><td>Imagem/vídeo no fundo do card inteiro, texto por cima.</td><td>Só texto e asset, sobre o fundo do card.</td><td>Imagem/vídeo num bloco separado (em cima, à esquerda ou à direita) e texto abaixo/ao lado.</td><td>Igual ao <code>MediaCard</code>, mas sem fundo, borda e arredondamento do card.</td></tr>
-<tr><td><strong>Imagem/vídeo</strong></td><td>Fundo (<code>imageSrc</code>, <code>videoSrc</code>)</td><td>Não tem</td><td>Bloco de mídia (<code>imageSrc</code>, <code>videoSrc</code>)</td><td>Bloco de mídia, que pode ser redondo (<code>circledImage</code>)</td></tr>
-<tr><td><strong>Props exclusivas</strong></td><td><code>gradientOverlayColor</code>, <code>videoRef</code></td><td></td><td><code>mediaPosition</code>, <code>mediaWidth</code>, <code>mediaAspectRatio</code>, <code>imageFit</code></td><td>Mesmas do <code>MediaCard</code>, mais <code>circledImage</code>, e sem <code>variant</code>, <code>footerVariant</code> e <code>footerBackgroundColor</code></td></tr>
-<tr><td><strong><code>variant</code> padrão</strong></td><td><code>'media'</code> com imagem/vídeo/cor de fundo; senão <code>'default'</code></td><td><code>'default'</code></td><td><code>'default'</code></td><td>Herda a variante de onde está (não aceita a prop)</td></tr>
-<tr><td><strong>Conteúdo</strong></td><td>Alinhado embaixo</td><td>No topo; com <code>size="display"</code>, alinhado embaixo</td><td>No topo, abaixo ou ao lado da mídia</td><td>No topo, abaixo ou ao lado da mídia</td></tr>
-</tbody></table>
-<p>ℹ️ São <strong>componentes irmãos</strong>: os quatro usam a mesma base interna e compartilham a maior parte das props (textos, botões, rodapé, <code>topActions</code>, interação), mas cada um tem props e aparência próprias.</p>
-<h4>MediaCard</h4><h5>Quando usar</h5><p>Use o <code>MediaCard</code> para mostrar um <strong>conteúdo em destaque, sempre acompanhado de uma imagem</strong> (ou vídeo) num bloco separado do texto. Para uma aparência mais leve, sem fundo nem borda, use o NakedCard; para a imagem ocupando o card inteiro, o CoverCard.</p>
-<h5>Propriedades específicas</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>mediaPosition</code></td><td><code>'top' | 'left' | 'right'</code></td><td><code>'top'</code></td><td>🎨 Posição da imagem/vídeo em relação ao texto. Define qual prop controla o tamanho da mídia: <code>mediaAspectRatio</code> em <code>'top'</code> e <code>mediaWidth</code> em <code>'left'</code> ou <code>'right'</code>.</td></tr>
-<tr><td><code>mediaWidth</code></td><td></td><td><code>150</code></td><td>🎨 Largura da imagem/vídeo. Só funciona com <code>mediaPosition</code> <code>'left'</code> ou <code>'right'</code>; em <code>'top'</code> é ignorada (a mídia ocupa toda a largura do card).</td></tr>
-<tr><td><code>mediaAspectRatio</code></td><td><code>'1:1' | '16:9' | '7:10' | '4:3' | 'auto' | number</code></td><td><code>'auto'</code></td><td>🎨 Proporção da imagem/vídeo (largura ÷ altura). Só funciona com <code>mediaPosition="top"</code>; em <code>'left'</code> ou <code>'right'</code> é ignorada e o tamanho é definido por <code>mediaWidth</code>. <code>'auto'</code> usa a proporção original da imagem.</td></tr>
-<tr><td><code>imageFit</code></td><td><code>'fit' | 'fill' | 'fill-center'</code></td><td><code>'fill-center'</code></td><td>🎨 Como a imagem ocupa o espaço: <code>'fit'</code> mostra a imagem inteira, <code>'fill'</code> preenche alinhando pelo lado do card e <code>'fill-center'</code> preenche centralizando. Só com <code>mediaPosition</code> <code>'left'</code> ou <code>'right'</code>.</td></tr>
-<tr><td><code>variant</code></td><td><code>'default' | 'brand' | 'negative' | 'alternative' | 'media' | 'inverse'</code></td><td><code>'default'</code></td><td>🎨 Cores do card e do texto. <code>'inverse'</code> está depreciado e é tratado igual a <code>'brand'</code>.</td></tr>
-<tr><td><code>footerBackgroundColor</code></td><td></td><td></td><td>🎨 Cor de fundo do rodapé. Só tem efeito quando o rodapé aparece. Com ela, a linha divisória do rodapé deixa de aparecer sozinha.</td></tr>
-<tr><td><code>footerVariant</code></td><td><code>'default' | 'brand' | 'inverse'</code></td><td></td><td>🎨 Variante de cor do rodapé. Só tem efeito quando o rodapé aparece e quando é diferente da <code>variant</code> do card; nesse caso, a linha divisória do rodapé deixa de aparecer sozinha.</td></tr>
-<tr><td><code>imageSrc</code></td><td></td><td></td><td>Imagem do card. Com <code>videoSrc</code>, vira a imagem exibida enquanto o vídeo carrega.</td></tr>
-<tr><td><code>imageSrcSet</code></td><td></td><td></td><td>Imagens em várias resoluções (atributo <code>srcset</code>).</td></tr>
-<tr><td><code>videoSrc</code></td><td></td><td></td><td>Vídeo no lugar da imagem. O card mostra automaticamente um botão de play/pausa. Não é exibido no modo selecionável.</td></tr>
-<tr><td><code>imageAlt</code></td><td></td><td><code>''</code></td><td>♿ Texto alternativo da imagem. Vazio, a imagem é tratada como decorativa.</td></tr>
-</tbody></table>
-<p>ℹ️ <strong>Tamanho da mídia:</strong> depende da <code>mediaPosition</code>.</p>
-<table><thead><tr><th><code>mediaPosition</code></th><th>Prop que define o tamanho</th><th>Prop ignorada</th></tr></thead><tbody>
-<tr><td><code>'top'</code> (padrão)</td><td><code>mediaAspectRatio</code> (a largura é sempre a do card)</td><td><code>mediaWidth</code></td></tr>
-<tr><td><code>'left'</code> ou <code>'right'</code></td><td><code>mediaWidth</code> (a altura acompanha o card)</td><td><code>mediaAspectRatio</code></td></tr>
-</tbody></table>
-<h5>Props comuns com comportamento próprio</h5><ul>
-<li><strong><code>asset</code>:</strong> com a mídia em cima ou à esquerda, aparece sobre a imagem; com a mídia à direita ou sem mídia, aparece acima do texto.
-</li>
-<li><strong><code>topActions</code>:</strong> sobre a mídia, os botões usam as cores para fundo de imagem.
-</li>
-<li><strong><code>dataAttributes</code>:</strong> o <code>testid</code> padrão é <code>MediaCard</code>.
-</li></ul>
-<h5>Diferença entre CoverCard, DataCard, MediaCard e NakedCard</h5><table><thead><tr><th>Aspecto</th><th><code>CoverCard</code></th><th><code>DataCard</code></th><th><code>MediaCard</code></th><th><code>NakedCard</code></th></tr></thead><tbody>
-<tr><td><strong>Quando usar</strong></td><td>Impacto visual, chamar a atenção para uma imagem ou um vídeo.</td><td>Informações relevantes de um produto ou serviço.</td><td>Conteúdo em destaque, sempre com uma imagem.</td><td>Conteúdo integrado à tela, com aparência leve e minimalista.</td></tr>
-<tr><td><strong>Aparência</strong></td><td>Imagem/vídeo no fundo do card inteiro, texto por cima.</td><td>Só texto e asset, sobre o fundo do card.</td><td>Imagem/vídeo num bloco separado (em cima, à esquerda ou à direita) e texto abaixo/ao lado.</td><td>Igual ao <code>MediaCard</code>, mas sem fundo, borda e arredondamento do card.</td></tr>
-<tr><td><strong>Imagem/vídeo</strong></td><td>Fundo (<code>imageSrc</code>, <code>videoSrc</code>)</td><td>Não tem</td><td>Bloco de mídia (<code>imageSrc</code>, <code>videoSrc</code>)</td><td>Bloco de mídia, que pode ser redondo (<code>circledImage</code>)</td></tr>
-<tr><td><strong>Props exclusivas</strong></td><td><code>gradientOverlayColor</code>, <code>videoRef</code></td><td></td><td><code>mediaPosition</code>, <code>mediaWidth</code>, <code>mediaAspectRatio</code>, <code>imageFit</code>, <code>circledImage</code></td><td>Mesmas do <code>MediaCard</code>, sem <code>variant</code>, <code>footerVariant</code> e <code>footerBackgroundColor</code></td></tr>
-<tr><td><strong><code>variant</code> padrão</strong></td><td><code>'media'</code> com imagem/vídeo/cor de fundo; senão <code>'default'</code></td><td><code>'default'</code></td><td><code>'default'</code></td><td>Herda a variante de onde está (não aceita a prop)</td></tr>
-<tr><td><strong>Conteúdo</strong></td><td>Alinhado embaixo</td><td>No topo; com <code>size="display"</code>, alinhado embaixo</td><td>No topo, abaixo ou ao lado da mídia</td><td>No topo, abaixo ou ao lado da mídia</td></tr>
-</tbody></table>
-<p>ℹ️ São <strong>componentes irmãos</strong>: os quatro usam a mesma base interna e compartilham a maior parte das props (textos, botões, rodapé, <code>topActions</code>, interação), mas cada um tem props e aparência próprias.</p>
-<h4>NakedCard</h4><h5>Quando usar</h5><p>Use o <code>NakedCard</code> quando o conteúdo deve <strong>se integrar ao resto da tela</strong>, sem fundo nem borda visíveis. Em comparação com o MediaCard, tem uma aparência mais leve e minimalista.</p>
-<h5>Propriedades específicas</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>mediaPosition</code></td><td><code>'top' | 'left' | 'right'</code></td><td><code>'top'</code></td><td>🎨 Posição da imagem/vídeo em relação ao texto. Define qual prop controla o tamanho da mídia: <code>mediaAspectRatio</code> em <code>'top'</code> e <code>mediaWidth</code> em <code>'left'</code> ou <code>'right'</code>.</td></tr>
-<tr><td><code>mediaWidth</code></td><td></td><td><code>150</code></td><td>🎨 Largura da imagem/vídeo. Só funciona com <code>mediaPosition</code> <code>'left'</code> ou <code>'right'</code>; em <code>'top'</code> é ignorada (a mídia ocupa toda a largura do card).</td></tr>
-<tr><td><code>mediaAspectRatio</code></td><td><code>'1:1' | '16:9' | '7:10' | '4:3' | 'auto' | number</code></td><td><code>'auto'</code></td><td>🎨 Proporção da imagem/vídeo (largura ÷ altura). Só funciona com <code>mediaPosition="top"</code>; em <code>'left'</code> ou <code>'right'</code> é ignorada e o tamanho é definido por <code>mediaWidth</code>. <code>'auto'</code> usa a proporção original da imagem. Com <code>circledImage</code>, é sempre <code>1:1</code>.</td></tr>
-<tr><td><code>imageFit</code></td><td><code>'fit' | 'fill' | 'fill-center'</code></td><td><code>'fill-center'</code></td><td>🎨 Como a imagem ocupa o espaço: <code>'fit'</code> mostra a imagem inteira, <code>'fill'</code> preenche alinhando pelo lado do card e <code>'fill-center'</code> preenche centralizando. Só com <code>mediaPosition</code> <code>'left'</code> ou <code>'right'</code>.</td></tr>
-<tr><td><code>circledImage</code></td><td>sim/não</td><td></td><td>🎨 Mostra a imagem em formato de círculo (proporção <code>1:1</code>).</td></tr>
-<tr><td><code>imageSrc</code></td><td></td><td></td><td>Imagem do card. Com <code>videoSrc</code>, vira a imagem exibida enquanto o vídeo carrega.</td></tr>
-<tr><td><code>imageSrcSet</code></td><td></td><td></td><td>Imagens em várias resoluções (atributo <code>srcset</code>).</td></tr>
-<tr><td><code>videoSrc</code></td><td></td><td></td><td>Vídeo no lugar da imagem. O card mostra automaticamente um botão de play/pausa. Não é exibido no modo selecionável.</td></tr>
-<tr><td><code>imageAlt</code></td><td></td><td><code>''</code></td><td>♿ Texto alternativo da imagem. Vazio, a imagem é tratada como decorativa.</td></tr>
-</tbody></table>
-<p>ℹ️ <strong>Tamanho da mídia:</strong> depende da <code>mediaPosition</code>.</p>
-<table><thead><tr><th><code>mediaPosition</code></th><th>Prop que define o tamanho</th><th>Prop ignorada</th></tr></thead><tbody>
-<tr><td><code>'top'</code> (padrão)</td><td><code>mediaAspectRatio</code> (a largura é sempre a do card)</td><td><code>mediaWidth</code></td></tr>
-<tr><td><code>'left'</code> ou <code>'right'</code></td><td><code>mediaWidth</code> (a altura acompanha o card)</td><td><code>mediaAspectRatio</code></td></tr>
-</tbody></table>
-<p>ℹ️ Não tem as props <code>variant</code>, <code>footerVariant</code> e <code>footerBackgroundColor</code>: as cores vêm do fundo onde o card está (ex.: dentro de um <code>ResponsiveLayout variant="brand"</code>, o texto fica claro).</p>
-<h5>Props comuns com comportamento próprio</h5><ul>
-<li><strong>Fundo e borda:</strong> o card não tem fundo, borda nem cantos arredondados, e o texto não tem espaçamento lateral.
-</li>
-<li><strong><code>backgroundColor</code>:</strong> não tem efeito visível, porque o card não tem fundo.
-</li>
-<li><strong><code>footerDivider</code>:</strong> sem a prop, a linha aparece sempre (o rodapé não tem cor de fundo própria); <code>false</code> remove a linha.
-</li>
-<li><strong><code>asset</code>:</strong> com a mídia em cima ou à esquerda, aparece sobre a imagem; com a mídia à direita ou sem mídia, aparece acima do texto.
-</li>
-<li><strong><code>dataAttributes</code>:</strong> o <code>testid</code> padrão é <code>NakedCard</code>.
-</li></ul>
-<h5>Diferença entre CoverCard, DataCard, MediaCard e NakedCard</h5><table><thead><tr><th>Aspecto</th><th><code>CoverCard</code></th><th><code>DataCard</code></th><th><code>MediaCard</code></th><th><code>NakedCard</code></th></tr></thead><tbody>
-<tr><td><strong>Quando usar</strong></td><td>Impacto visual, chamar a atenção para uma imagem ou um vídeo.</td><td>Informações relevantes de um produto ou serviço.</td><td>Conteúdo em destaque, sempre com uma imagem.</td><td>Conteúdo integrado à tela, com aparência leve e minimalista.</td></tr>
-<tr><td><strong>Aparência</strong></td><td>Imagem/vídeo no fundo do card inteiro, texto por cima.</td><td>Só texto e asset, sobre o fundo do card.</td><td>Imagem/vídeo num bloco separado (em cima, à esquerda ou à direita) e texto abaixo/ao lado.</td><td>Igual ao <code>MediaCard</code>, mas sem fundo, borda e arredondamento do card.</td></tr>
-<tr><td><strong>Imagem/vídeo</strong></td><td>Fundo (<code>imageSrc</code>, <code>videoSrc</code>)</td><td>Não tem</td><td>Bloco de mídia (<code>imageSrc</code>, <code>videoSrc</code>)</td><td>Bloco de mídia, que pode ser redondo (<code>circledImage</code>)</td></tr>
-<tr><td><strong>Props exclusivas</strong></td><td><code>gradientOverlayColor</code>, <code>videoRef</code></td><td></td><td><code>mediaPosition</code>, <code>mediaWidth</code>, <code>mediaAspectRatio</code>, <code>imageFit</code></td><td>Mesmas do <code>MediaCard</code>, mais <code>circledImage</code>, e sem <code>variant</code>, <code>footerVariant</code> e <code>footerBackgroundColor</code></td></tr>
-<tr><td><strong><code>variant</code> padrão</strong></td><td><code>'media'</code> com imagem/vídeo/cor de fundo; senão <code>'default'</code></td><td><code>'default'</code></td><td><code>'default'</code></td><td>Herda a variante de onde está (não aceita a prop)</td></tr>
-<tr><td><strong>Conteúdo</strong></td><td>Alinhado embaixo</td><td>No topo; com <code>size="display"</code>, alinhado embaixo</td><td>No topo, abaixo ou ao lado da mídia</td><td>No topo, abaixo ou ao lado da mídia</td></tr>
-</tbody></table>
-<p>ℹ️ São <strong>componentes irmãos</strong>: os quatro usam a mesma base interna e compartilham a maior parte das props (textos, botões, rodapé, <code>topActions</code>, interação), mas cada um tem props e aparência próprias.</p>
-<h3>No Figma: propriedades e diferenças Desktop × Mobile</h3>
-<h4>CoverCard</h4><p><strong>Figma:</strong> biblioteca Desktop › Cover Card [D] · biblioteca Mobile › Cover Card</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><table><thead><tr><th>Propriedade</th><th>Desktop</th><th>Mobile</th><th>Diferença</th></tr></thead><tbody>
-<tr><td>Valores de <code>Aspect ratio</code></td><td><code>true</code> · <code>false</code></td><td><code>True</code> · <code>False</code></td><td>Só o nome dos valores (maiúscula)</td></tr>
-</tbody></table>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td><code>Size</code></td><td><code>Default</code> · <code>Snap</code> · <code>Display</code></td><td><code>size</code></td><td>✅</td><td>Padrão <code>Default</code> nos dois.</td></tr>
-<tr><td>Pré-título (<code>Pretitle</code> + camada)</td><td>ligado/desligado + texto</td><td><code>pretitle</code></td><td>✅</td><td></td></tr>
-<tr><td>Título (<code>Title</code> + camada)</td><td>ligado/desligado + texto</td><td><code>title</code></td><td>✅</td><td></td></tr>
-<tr><td>Subtítulo (<code>Subtitle</code> + camada)</td><td>ligado/desligado + texto</td><td><code>subtitle</code></td><td>✅</td><td></td></tr>
-<tr><td>Descrição (<code>Description</code> + camada)</td><td>ligado/desligado + texto</td><td><code>description</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Tag</code></td><td>ligado/desligado + instância</td><td><code>headline</code></td><td>✅</td><td>Etiqueta acima do título.</td></tr>
-<tr><td><code>Asset</code></td><td>ligado/desligado + instância</td><td><code>asset</code></td><td>✅</td><td>Ícone ou imagem pequena. A posição muda conforme a variação.</td></tr>
-<tr><td><code>Slot</code></td><td>ligado/desligado + instância</td><td><code>slot</code></td><td>✅</td><td>Conteúdo livre abaixo dos textos.</td></tr>
-<tr><td><code>Footer slot</code></td><td>ligado/desligado + instância</td><td><code>footerSlot</code></td><td>✅</td><td>Conteúdo livre do rodapé.</td></tr>
-<tr><td><code>Top actions</code></td><td>ligado/desligado</td><td><code>topActions</code></td><td>✅</td><td>Botões de ícone no canto superior direito.</td></tr>
-<tr><td><code>Footer</code></td><td><code>true</code> · <code>false</code></td><td><code>showFooter</code></td><td>⚠️</td><td>No código, o rodapé só aparece se tiver botões ou <code>footerSlot</code>. E, se o card for clicável e tiver botões, o rodapé aparece <strong>sozinho</strong>, mesmo sem <code>showFooter</code>.</td></tr>
-<tr><td><code>Footer divider</code></td><td>ligado/desligado</td><td><code>footerDivider</code></td><td>✅</td><td>Linha acima do rodapé. Sem a prop, o código mostra a linha sozinho quando o rodapé não tem cor de fundo própria.</td></tr>
-<tr><td><code>Aspect ratio</code></td><td><code>true</code> · <code>false</code> (Desktop) / <code>True</code> · <code>False</code> (Mobile)</td><td><code>aspectRatio</code></td><td>⚠️</td><td>No Figma, <code>true</code> é sempre a proporção 7:10. No código, <code>aspectRatio</code> aceita <code>1:1</code>, <code>16:9</code>, <code>7:10</code>, <code>9:10</code>, <code>auto</code> ou qualquer número.</td></tr>
-<tr><td><code>Actions</code></td><td>ligado/desligado</td><td><code>buttonPrimary</code>, <code>buttonSecondary</code>, <code>buttonLink</code></td><td>⚠️</td><td>No Figma, <code>Actions</code> liga os três botões juntos. No código são três props separadas e combináveis.</td></tr>
-<tr><td><code>Theme context</code></td><td><code>Default</code> · <code>Brand</code> · <code>Negative</code></td><td>sem prop</td><td>⚠️</td><td>No código o card se ajusta sozinho ao <strong>fundo onde está</strong>. O código também tem os fundos <code>Alternative</code> e <code>Media</code>, que não existem no Figma.</td></tr>
-<tr><td><code>Variant</code></td><td><code>Media</code> · <code>Default</code> · <code>Brand</code> · <code>Alternative</code> · <code>Negative</code></td><td><code>variant</code></td><td>✅</td><td>No código, sem <code>variant</code>, o card usa <code>Media</code> (texto claro) quando há imagem, vídeo ou cor de fundo, e <code>Default</code> quando não há.</td></tr>
-<tr><td><code>Background</code></td><td><code>Image</code> · <code>Custom color</code></td><td><code>imageSrc</code> / <code>backgroundColor</code></td><td>✅</td><td><code>Image</code> = imagem de fundo; <code>Custom color</code> = cor de fundo. No Figma, a imagem só aparece com <code>Variant=Media</code>, o que bate com o padrão do código.</td></tr>
-<tr><td><code>Video controls</code></td><td>ligado/desligado</td><td><code>videoSrc</code></td><td>✅</td><td>Com vídeo de fundo, o código mostra o botão de play/pausa sozinho.</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
-<h4>DataCard</h4><p><strong>Figma:</strong> biblioteca Desktop › Data Card [D] · biblioteca Mobile › Data Card</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><p>Desktop e Mobile têm as mesmas propriedades e valores.</p>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td><code>Size</code></td><td><code>Default</code> · <code>Snap</code> · <code>Display</code></td><td><code>size</code></td><td>✅</td><td>Padrão <code>Default</code> nos dois.</td></tr>
-<tr><td>Pré-título (<code>Pretitle</code> + camada)</td><td>ligado/desligado + texto</td><td><code>pretitle</code></td><td>✅</td><td></td></tr>
-<tr><td>Título (<code>Title</code> + camada)</td><td>ligado/desligado + texto</td><td><code>title</code></td><td>✅</td><td></td></tr>
-<tr><td>Subtítulo (<code>Subtitle</code> + camada)</td><td>ligado/desligado + texto</td><td><code>subtitle</code></td><td>✅</td><td></td></tr>
-<tr><td>Descrição (<code>Description</code> + camada)</td><td>ligado/desligado + texto</td><td><code>description</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Tag</code></td><td>ligado/desligado + instância</td><td><code>headline</code></td><td>✅</td><td>Etiqueta acima do título.</td></tr>
-<tr><td><code>Asset</code></td><td>ligado/desligado + instância</td><td><code>asset</code></td><td>✅</td><td>Ícone ou imagem pequena. A posição muda conforme a variação.</td></tr>
-<tr><td><code>Slot</code></td><td>ligado/desligado + instância</td><td><code>slot</code></td><td>✅</td><td>Conteúdo livre abaixo dos textos.</td></tr>
-<tr><td><code>Footer slot</code></td><td>ligado/desligado + instância</td><td><code>footerSlot</code></td><td>✅</td><td>Conteúdo livre do rodapé.</td></tr>
-<tr><td><code>Top actions</code></td><td>ligado/desligado</td><td><code>topActions</code></td><td>✅</td><td>Botões de ícone no canto superior direito.</td></tr>
-<tr><td><code>Footer</code></td><td><code>true</code> · <code>false</code></td><td><code>showFooter</code></td><td>⚠️</td><td>No código, o rodapé só aparece se tiver botões ou <code>footerSlot</code>. E, se o card for clicável e tiver botões, o rodapé aparece <strong>sozinho</strong>, mesmo sem <code>showFooter</code>.</td></tr>
-<tr><td><code>Footer divider</code></td><td>ligado/desligado</td><td><code>footerDivider</code></td><td>✅</td><td>Linha acima do rodapé. Sem a prop, o código mostra a linha sozinho quando o rodapé não tem cor de fundo própria.</td></tr>
-<tr><td><code>Aspect ratio</code></td><td><code>true</code> · <code>false</code></td><td><code>aspectRatio</code></td><td>⚠️</td><td>No Figma, <code>true</code> é sempre a proporção 7:10. No código, <code>aspectRatio</code> aceita <code>1:1</code>, <code>16:9</code>, <code>7:10</code>, <code>9:10</code>, <code>auto</code> ou qualquer número.</td></tr>
-<tr><td><code>Actions</code></td><td>ligado/desligado</td><td><code>buttonPrimary</code>, <code>buttonSecondary</code>, <code>buttonLink</code></td><td>⚠️</td><td>No Figma, <code>Actions</code> liga os três botões juntos. No código são três props separadas e combináveis.</td></tr>
-<tr><td><code>Theme context</code></td><td><code>Default</code> · <code>Brand</code> · <code>Negative</code></td><td>sem prop</td><td>⚠️</td><td>No código o card se ajusta sozinho ao <strong>fundo onde está</strong>. O código também tem os fundos <code>Alternative</code> e <code>Media</code>, que não existem no Figma.</td></tr>
-<tr><td><code>Variant</code></td><td><code>Default</code> · <code>Brand</code> · <code>Negative</code></td><td><code>variant</code></td><td>⚠️</td><td>O código também tem as variantes <code>alternative</code> e <code>media</code>, que não existem no Data Card do Figma.</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
-<h4>MediaCard</h4><p><strong>Figma:</strong> biblioteca Desktop › Media Card [D] · biblioteca Mobile › Media Card</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><p>Desktop e Mobile têm as mesmas propriedades e valores.</p>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td><code>Size</code></td><td><code>Default</code> · <code>Snap</code> · <code>Display</code></td><td><code>size</code></td><td>✅</td><td>Padrão <code>Default</code> nos dois.</td></tr>
-<tr><td>Pré-título (<code>Pretitle</code> + camada)</td><td>ligado/desligado + texto</td><td><code>pretitle</code></td><td>✅</td><td></td></tr>
-<tr><td>Título (<code>Title</code> + camada)</td><td>ligado/desligado + texto</td><td><code>title</code></td><td>✅</td><td></td></tr>
-<tr><td>Subtítulo (<code>Subtitle</code> + camada)</td><td>ligado/desligado + texto</td><td><code>subtitle</code></td><td>✅</td><td></td></tr>
-<tr><td>Descrição (<code>Description</code> + camada)</td><td>ligado/desligado + texto</td><td><code>description</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Tag</code></td><td>ligado/desligado + instância</td><td><code>headline</code></td><td>✅</td><td>Etiqueta acima do título.</td></tr>
-<tr><td><code>Slot</code></td><td>ligado/desligado + instância</td><td><code>slot</code></td><td>✅</td><td>Conteúdo livre abaixo dos textos.</td></tr>
-<tr><td><code>Footer slot</code></td><td>ligado/desligado + instância</td><td><code>footerSlot</code></td><td>✅</td><td>Conteúdo livre do rodapé.</td></tr>
-<tr><td><code>Top actions</code></td><td>ligado/desligado</td><td><code>topActions</code></td><td>✅</td><td>Botões de ícone no canto superior direito.</td></tr>
-<tr><td><code>Footer</code></td><td><code>true</code> · <code>false</code></td><td><code>showFooter</code></td><td>⚠️</td><td>No código, o rodapé só aparece se tiver botões ou <code>footerSlot</code>. E, se o card for clicável e tiver botões, o rodapé aparece <strong>sozinho</strong>, mesmo sem <code>showFooter</code>.</td></tr>
-<tr><td><code>Aspect ratio</code></td><td><code>true</code> · <code>false</code></td><td><code>aspectRatio</code></td><td>⚠️</td><td>No Figma, <code>true</code> é sempre a proporção 7:10. No código, <code>aspectRatio</code> aceita <code>1:1</code>, <code>16:9</code>, <code>7:10</code>, <code>9:10</code>, <code>auto</code> ou qualquer número.</td></tr>
-<tr><td><code>Actions</code></td><td>ligado/desligado</td><td><code>buttonPrimary</code>, <code>buttonSecondary</code>, <code>buttonLink</code></td><td>⚠️</td><td>No Figma, <code>Actions</code> liga os três botões juntos. No código são três props separadas e combináveis.</td></tr>
-<tr><td><code>Theme context</code></td><td><code>Default</code> · <code>Brand</code> · <code>Negative</code></td><td>sem prop</td><td>⚠️</td><td>No código o card se ajusta sozinho ao <strong>fundo onde está</strong>. O código também tem os fundos <code>Alternative</code> e <code>Media</code>, que não existem no Figma.</td></tr>
-<tr><td><code>Variant</code></td><td><code>Default</code> · <code>Brand</code> · <code>Negative</code></td><td><code>variant</code></td><td>⚠️</td><td>O código também tem as variantes <code>alternative</code> e <code>media</code>, que não existem no Media Card do Figma.</td></tr>
-<tr><td><code>Media</code></td><td><code>true</code> · <code>false</code></td><td><code>imageSrc</code> / <code>videoSrc</code></td><td>✅</td><td>Com mídia, o card mostra a imagem ou o vídeo num bloco próprio.</td></tr>
-<tr><td><code>Media position</code></td><td><code>Top</code> · <code>Left</code> · <code>Right</code> · <code>None</code></td><td><code>mediaPosition</code></td><td>✅</td><td><code>None</code> = sem mídia. Padrão <code>Top</code> no código.</td></tr>
-<tr><td><code>Video controls</code></td><td>ligado/desligado</td><td><code>videoSrc</code></td><td>✅</td><td>Com vídeo, o código mostra o botão de play/pausa sozinho.</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
-<h4>NakedCard</h4><p><strong>Figma:</strong> biblioteca Desktop › Naked Card [D] · biblioteca Mobile › Naked Card</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><table><thead><tr><th>Propriedade</th><th>Desktop</th><th>Mobile</th><th>Diferença</th></tr></thead><tbody>
-<tr><td>Valores de <code>Media type</code></td><td><code>Image</code> · <code>Circular image</code> · <code>None</code></td><td><code>Image</code> · <code>Circular image</code> · <code>❗ Video [Deprecated]</code> · <code>None</code></td><td>O Mobile tem um tipo de vídeo, marcado como depreciado</td></tr>
-</tbody></table>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td><code>Size</code></td><td><code>Default</code> · <code>Snap</code> · <code>Display</code></td><td><code>size</code></td><td>✅</td><td>Padrão <code>Default</code> nos dois.</td></tr>
-<tr><td>Pré-título (<code>Pretitle</code> + camada)</td><td>ligado/desligado + texto</td><td><code>pretitle</code></td><td>✅</td><td></td></tr>
-<tr><td>Título (<code>Title</code> + camada)</td><td>ligado/desligado + texto</td><td><code>title</code></td><td>✅</td><td></td></tr>
-<tr><td>Subtítulo (<code>Subtitle</code> + camada)</td><td>ligado/desligado + texto</td><td><code>subtitle</code></td><td>✅</td><td></td></tr>
-<tr><td>Descrição (<code>Description</code> + camada)</td><td>ligado/desligado + texto</td><td><code>description</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Tag</code></td><td>ligado/desligado + instância</td><td><code>headline</code></td><td>✅</td><td>Etiqueta acima do título.</td></tr>
-<tr><td><code>Slot</code></td><td>ligado/desligado + instância</td><td><code>slot</code></td><td>✅</td><td>Conteúdo livre abaixo dos textos.</td></tr>
-<tr><td><code>Footer slot</code></td><td>ligado/desligado + instância</td><td><code>footerSlot</code></td><td>✅</td><td>Conteúdo livre do rodapé.</td></tr>
-<tr><td><code>Top actions</code></td><td>ligado/desligado</td><td><code>topActions</code></td><td>✅</td><td>Botões de ícone no canto superior direito.</td></tr>
-<tr><td><code>Footer</code></td><td><code>true</code> · <code>false</code></td><td><code>showFooter</code></td><td>⚠️</td><td>No código, o rodapé só aparece se tiver botões ou <code>footerSlot</code>. E, se o card for clicável e tiver botões, o rodapé aparece <strong>sozinho</strong>, mesmo sem <code>showFooter</code>.</td></tr>
-<tr><td><code>Aspect ratio</code></td><td><code>true</code> · <code>false</code></td><td><code>aspectRatio</code></td><td>⚠️</td><td>No Figma, <code>true</code> é sempre a proporção 7:10. No código, <code>aspectRatio</code> aceita <code>1:1</code>, <code>16:9</code>, <code>7:10</code>, <code>9:10</code>, <code>auto</code> ou qualquer número.</td></tr>
-<tr><td><code>Actions</code></td><td>ligado/desligado</td><td><code>buttonPrimary</code>, <code>buttonSecondary</code>, <code>buttonLink</code></td><td>⚠️</td><td>No Figma, <code>Actions</code> liga os três botões juntos. No código são três props separadas e combináveis.</td></tr>
-<tr><td><code>Theme context</code></td><td><code>Default</code> · <code>Brand</code> · <code>Negative</code></td><td>sem prop</td><td>⚠️</td><td>No código o card se ajusta sozinho ao <strong>fundo onde está</strong>. O código também tem os fundos <code>Alternative</code> e <code>Media</code>, que não existem no Figma.</td></tr>
-<tr><td><code>Media type</code></td><td><code>Image</code> · <code>Circular image</code> · <code>None</code></td><td><code>imageSrc</code> + <code>circledImage</code></td><td>✅</td><td><code>Circular image</code> = <code>circledImage</code>, que deixa a imagem redonda (proporção 1:1). <code>None</code> = sem mídia.</td></tr>
-<tr><td><code>Media position</code></td><td><code>Top</code> · <code>Left</code> · <code>Right</code> · <code>None</code></td><td><code>mediaPosition</code></td><td>✅</td><td><code>None</code> = sem mídia. Padrão <code>Top</code> no código.</td></tr>
-<tr><td><code>Video controls</code></td><td>ligado/desligado</td><td><code>videoSrc</code></td><td>⚠️</td><td>O código aceita vídeo no Naked Card normalmente, mas no Figma Mobile o tipo de mídia de vídeo está marcado como depreciado. Confirme com o design system se o vídeo ainda deve ser usado.</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
-<h3>Dúvidas reais respondidas pelo suporte</h3>
-<p><strong>Dúvida:</strong> Advanced Data Card + Feature List (Extended): há limite de tamanho ou de linhas? <strong>Resposta:</strong> A altura mínima do Advanced Data Card é <strong>216px</strong> e não há máxima (use bom senso; não deixe o card ocupar a tela inteira). A Feature List foi feita para um template específico da Extended; para listas variáveis, prefira <strong>Row List</strong>.</p>
-<p><sub>Ref. #50 · 10/2024</sub></p>
-<p><strong>Dúvida:</strong> Existe nova versão de Snap Card para o app? <strong>Resposta:</strong> Não há versões novas. Use os cards existentes <strong>dentro do Carousel</strong> (isso resolve as diferenças de largura) e a propriedade <strong>aspect ratio</strong> para ter outros tamanhos. Para mais flexibilidade, use o <strong>Advanced Data Card</strong> com os blocos prontos nos slots.</p>
-<p><sub>Ref. #60 · 11/2024</sub></p>
-<p><strong>Dúvida:</strong> Posso usar só um botão no footer do Advanced Data Card? <strong>Resposta:</strong> Sim, não há impedimento.</p>
-<p><sub>Ref. #86 · 12/2024</sub></p>
-<p><strong>Dúvida:</strong> Onde está o "Add Item Card"? Posso pôr um Counter no footer do Advanced Data Card e tirar o divider? <strong>Resposta:</strong> O footer do <strong>Advanced Data Card</strong> tem só 3 opções predefinidas: <strong>imagem + texto + link</strong>, <strong>botão + link</strong> e <strong>texto + link</strong> (ou desligado). <strong>Não é possível</strong> remover o divider do footer manualmente, só os dividers entre os slots. O Advanced Data Card também tem versão desktop. O <strong>Add Item Card</strong> é um componente do CMS do app: não está disponível no Design System nem na Extended, então não pode ser usado em e-commerce. Alternativas: montar o elemento de forma <strong>"atômica"</strong> com componentes do Design System (recomendado, mais rápido) ou desenvolvê-lo na Extended (mais demorado). A biblioteca <strong>Modules</strong> tem só <strong>templates para o Figma</strong>: os devs não consomem componentes dela.</p>
-<p><sub>Ref. #123 · 01/2025</sub></p>
-<p><strong>Dúvida:</strong> O Advanced Data Card só prevê duas ações. Posso usar só o Button Primary? <strong>Resposta:</strong> <strong>Sim</strong>, pode usar só o Button Primary. Ao esconder o Button Link no Figma, o botão fica centralizado; ajuste o alinhamento à esquerda nas configurações de layout do footer. Havia melhoria planejada no footer para deixar isso visível no Figma.</p>
-<p><sub>Ref. #163 · 02/2025</sub></p>
-<p><strong>Dúvida:</strong> No Advanced Data Card, a imagem fica redonda. Posso mudar o corner radius para 8? <strong>Resposta:</strong> Primeiro atualize os componentes (havia atualizações pendentes). Montando com <strong>Simple Block</strong>, o resultado sai certo com 8px sem mexer manualmente. Regra: imagens têm <strong>raio de 16px</strong>, mas quando estão <strong>dentro de um container</strong> (Row, card ou outro elemento que as englobe) o raio passa a ser <strong>8px</strong>.</p>
-<p><sub>Ref. #197 · 03/2025</sub></p>
-<p><strong>Dúvida:</strong> O Advanced Data Card tem 345px no mobile, mas algumas telas usam 284px. Há regra de largura? <strong>Resposta:</strong> Os cards são <strong>responsivos</strong> e seguem a largura do container, por isso há variação (em carousel o container é menor, então 284px). No Figma o card tem uma largura inicial, que você ajusta ao container. Teste seu conteúdo em breakpoints diferentes; não há largura fixa.</p>
-<p><sub>Ref. #405 · 07/2025</sub></p>
-<p><strong>Dúvida:</strong> No Advanced Data Card: posso colocar um componente com 3 Row Blocks num slot? Usar só um botão? Igualar a altura de cards lado a lado? <strong>Resposta:</strong> (1) Colocar um componente composto por Row Blocks no slot: <strong>ok</strong>. (2) Usar só um botão é possível no código (o app usa). Há também o <strong>Data Card</strong>, que substitui o Advanced em alguns casos e tem a opção de um só botão. (3) No app, os elementos do card são <strong>alinhados para baixo</strong> (footer e valor sempre alinhados); no desktop vale a mesma lógica. A diferença no Figma vem da construção do componente. Valide o layout com Pesquisa e Evolução.</p>
-<p><sub>Ref. #466 · 08/2025</sub></p>
-<p><strong>Dúvida:</strong> O Poster Card "7:10 [update]" da Extended sumiu. Ainda posso usar? <strong>Resposta:</strong> O Poster Card da Extended foi <strong>descontinuado</strong>. No lugar do Poster Card e do Media Card, use o <strong>Cover Card</strong> do Design System com <strong>aspect ratio</strong> ativado.</p>
-<p><sub>Ref. #468 · 08/2025</sub></p>
-<p><strong>Dúvida:</strong> A variante de vídeo do Naked Card foi descontinuada. Como fazer um carousel de vídeos? <strong>Resposta:</strong> Monte uma <strong>imagem com o ícone de play por cima</strong> e use-a no campo <strong>Image</strong> do componente.</p>
-<p><sub>Ref. #484 · 09/2025</sub></p>
-<p><strong>Dúvida:</strong> Existe um "Error state card"? <strong>Resposta:</strong> Há um template na biblioteca <strong>Modules</strong> (Empty State Card com cenário de erro). O Master segue o padrão da Modules (ícone de alerta na cor da marca). Mudar para "X" vermelho é proposta de conceito, a levar a Pesquisa e Evolução.</p>
-<p><sub>Ref. #511 · 09/2025</sub></p>
-<p><strong>Dúvida:</strong> Por que o Ticket Card (Wallet, aba Benefícios) continua na biblioteca Extended? <strong>Resposta:</strong> O <strong>Ticket Card</strong> é um componente da <strong>Extended</strong> (Design System local), criado para mostrar promoções e descontos de serviços na aba de Benefícios.</p>
-<p><sub>Ref. #514 · 09/2025</sub></p>
-<p><strong>Dúvida:</strong> No Highlighted Value Block, posso esconder o Value dos headings e mudar tokens de cor dos textos? Ou uso outro card? <strong>Resposta:</strong> O Highlighted <strong>Value</strong> Block existe para mostrar <strong>pelo menos um Value</strong>: não use sem ele. Para vitrine de produtos, o app usa o <strong>Card de Produto</strong>, um template da biblioteca <strong>Modules</strong> baseado no <strong>Media Card</strong> do Design System com slot <strong>Price</strong>, agora com versão desktop. O <strong>pretitle</strong> tem cor padrão do sistema e <strong>não pode</strong> virar textSecondary; a cor que pode mudar é a do valor no slot Price.</p>
-<p><sub>Ref. #516 · 09/2025</sub></p>
-<p><strong>Dúvida:</strong> Posso usar o Ticket Card (Extended) no portal? Ao esticar no desktop, ele perde a proporção. <strong>Resposta:</strong> Pode usar, na versão desktop. O comportamento de largura no desktop ficou em análise para possível evolução do componente.</p>
-<p><sub>Ref. #517 · 09/2025</sub></p>
-<p><strong>Dúvida:</strong> O Poster Card do conceito não está em nenhuma biblioteca. Posso usar? <strong>Resposta:</strong> O Poster Card foi <strong>descontinuado</strong>. Use o <strong>Cover Card</strong> com a configuração equivalente (aspect ratio).</p>
-<p><sub>Ref. #579 · 10/2025</sub></p>
-<p><strong>Dúvida:</strong> No Cover Card com altura fixa (sem aspect ratio), o Body não acompanha a imagem; com Fill, o texto sobe. <strong>Resposta:</strong> Não é bug, é o comportamento do componente. Para mudar a altura mantendo o conteúdo embaixo, ative o <strong>aspect ratio 7:10 ou 9:10</strong>.</p>
-<p><sub>Ref. #660 · 11/2025</sub></p>
-<p><strong>Dúvida:</strong> Cover Card com Brand Asset no footer slot fica desproporcional no mobile, principalmente dentro do Mosaic. <strong>Resposta:</strong> Existe um <strong>template de Cover Card com Brand Asset</strong> (mobile) na biblioteca <strong>Modules</strong>, pensado para <strong>Carousel</strong>, não para Mosaic. A marca não pode ser muito reduzida. Recomendação: usar o <strong>Carousel</strong>, como no app.</p>
-<p><sub>Ref. #810 · 01/2026</sub></p>
-<p><strong>Dúvida:</strong> Como compor um card de score de crédito? <strong>Resposta:</strong> Construção <strong>atômica</strong>: componente <strong>Meter</strong> + auto layout, transformado em componente e colocado no <strong>slot do Advanced Data Card</strong>.</p>
-<p><sub>Ref. #848 · 02/2026</sub></p>
-<p><strong>Dúvida:</strong> Posso pôr um Checkbox no Top actions do Media Card? <strong>Resposta:</strong> <strong>Não.</strong> Top actions aceita <strong>só Icon Button</strong>. Se o checkbox for o principal, use a <strong>Row</strong>, com o preço "De/Por" no slot. A Row suporta até duas ações (checkbox + uma interação).</p>
-<p><sub>Ref. #916 · 03/2026</sub></p>
-<p><strong>Dúvida:</strong> Depois da atualização, o Media Card com imagem à direita sempre mostra botões. <strong>Resposta:</strong> Deixe a propriedade de botão <strong>desligada</strong> nas propriedades. A diferença entre lado direito e esquerdo ficou em investigação.</p>
-<p><sub>Ref. #943 · 04/2026</sub></p>
-<p><strong>Dúvida:</strong> Para banner de oferta, Cover Card ou Boxed Row? No desktop o card fica com muito espaço. <strong>Resposta:</strong> Ambos são responsivos e ocupam a largura do container. No tablet, o card causa menos estranheza. Veja como outras jornadas tratam esse tipo de conteúdo.</p>
-<p><sub>Ref. #952 · 04/2026</sub></p>
-<p><strong>Dúvida:</strong> Posso usar o Display Media Card no carousel no lugar do Media Card? <strong>Resposta:</strong> Sim: <strong>Display</strong> é um <strong>tamanho</strong> nas propriedades do Media Card, é o mesmo componente.</p>
-<p><sub>Ref. #953 · 04/2026</sub></p>
-<p><strong>Dúvida:</strong> Sem footer, o Advanced Data Card centraliza o conteúdo no Figma. É assim? <strong>Resposta:</strong> Isso acontece pela construção com slot. Para esse caso (só tag e title), use o <strong>Data Card</strong>, que faz quase tudo que o Advanced fazia.</p>
-<p><sub>Ref. #1031 · 05/2026</sub></p>
-<p><strong>Dúvida:</strong> O ícone do template "About" da biblioteca Modules muda de tamanho ao copiar para outro arquivo. <strong>Resposta:</strong> O tamanho correto é o original; a variação é bug do Figma. <strong>Prefira o Data Card</strong> no lugar do Advanced Data Card: ele replica o template e não quebra (os templates da Modules seriam ajustados para usar o Data Card).</p>
-<p><sub>Ref. #1098 · 06/2026</sub></p>
-<p><strong>Dúvida:</strong> O Advanced Data Card será migrado para a nova versão do app? <strong>Resposta:</strong> A orientação é <strong>usar o Data Card</strong> do Design System no lugar do Advanced Data Card.</p>
-<p><sub>Ref. #1166 · 07/2026</sub></p>
-<p><strong>Dúvida:</strong> Para um card com cor de fundo customizada, imagem ou vídeo: Cover Card ou Data Card? <strong>Resposta:</strong> Use o <strong>Cover Card</strong>, que já permite <strong>imagem e custom color</strong> na estrutura.</p>
-<p><sub>Ref. #1189 · 07/2026</sub></p>
-<p><strong>Dúvida:</strong> Como deixar a imagem circular do Cover Card com o mesmo tamanho do Data Card (space between 32px)? <strong>Resposta:</strong> Troque o <strong>Square pelo Image</strong> e use a propriedade do Square, como no Data Card (exemplo no arquivo). Foi pedido ao time global incluir o space between para qualquer asset.</p>
-<p><sub>Ref. #1193 · 07/2026</sub></p>
-<p><strong>Dúvida:</strong> Ao tirar a imagem do Naked Card, o padding desconfigura. <strong>Resposta:</strong> Para card só com ícone e texto, use o <strong>Data Card</strong>.</p>
-<p><sub>Ref. #1229 · 08/2026</sub></p>
-<p><strong>Dúvida:</strong> No Cover Card com a faixa da marca, que informação posso pôr nessa faixa? Ela vai no topo ou no footer? <strong>Resposta:</strong> O padrão da faixa com a marca é <strong>no footer</strong> (no app, o topo foi solução temporária de código). Use o template do Cover Card com a faixa na biblioteca <strong>Modules</strong> (System Ops ia incluir versão desktop). O componente da faixa está na biblioteca <strong>Assets</strong>. A faixa pode ter <strong>só texto, texto + imagem ou só imagem</strong>, sempre com <strong>uma informação principal</strong>.</p>
-<p><sub>Ref. #1249 · 08/2026</sub></p>
-<p><strong>Dúvida:</strong> No Data Card desktop com Circle icon, o texto em duas linhas quebra o padding. <strong>Resposta:</strong> Texto em duas linhas é <strong>permitido</strong> (não se usa hífen, então palavras longas quebram). Aumente a <strong>altura do card</strong> para não faltar espaço abaixo do texto. A largura depende do container; a altura pode ser definida no handoff.</p>
-<p><sub>Ref. #1254 · 08/2026</sub></p>
-<p><strong>Dúvida:</strong> O mesmo card tem tamanhos diferentes em duas jornadas. Qual documentar no handoff? <strong>Resposta:</strong> A documentação de cards da nova versão do app <strong>não define tamanho exato</strong>, só o uso da variação <strong>Snap</strong>. O tamanho muda conforme o <strong>número de itens visíveis no carousel</strong> (3 ou 4), o conteúdo e o aspect ratio: o card mais alto (ex.: título em 2 linhas) vira referência. ⚠️ <strong>Arquivos de conceito não devem ser usados como referência de documentação</strong>: ainda não foram aprovados.</p>
-<p><sub>Ref. #1265 · 08/2026</sub></p>
-<p><strong>Dúvida:</strong> Qual card usar nos snap cards? Onde alinhar a label? <strong>Resposta:</strong> A definição estava com Pesquisa e Evolução. Alinhamento fixo de texto: <strong>Data Card no topo</strong>, <strong>Cover Card embaixo</strong>. Confira também a quantidade de cards visíveis, o offset e o aspect ratio entre Figma e produção.</p>
-<p><sub>Ref. #1321 · 10/2026</sub></p>
-<p><strong>Dúvida:</strong> O dev diz que não há configuração para alinhar os dois botões no footer do Data Card como no Figma. <strong>Resposta:</strong> O Storybook mostra o alinhamento dos botões no footer; a propriedade existe.</p>
-<p><sub>Ref. #1324 · 10/2026</sub></p>
-<p><strong>Dúvida:</strong> No Data Card, os botões quebram no Figma, mas em dev ficam lado a lado com texto truncado. Qual seguir? <strong>Resposta:</strong> Siga o <strong>comportamento de dev</strong>: é como o componente deve funcionar em produção, conforme a definição atual.</p>
-<p><sub>Ref. #1325 · 10/2026</sub></p>
-<p><strong>Dúvida:</strong> Posso pôr um menu meatball no canto do Data Card para abrir ações (web)? <strong>Resposta:</strong> Sim. No app seria um drawer; na web, faz mais sentido um <strong>menu dropdown</strong> (há exemplo no Playroom).</p>
-<p><sub>Ref. #1365 · 10/2026</sub></p>
-<p><strong>Dúvida:</strong> O Data Card snap deu problema no app. Também na web? Como seguir? <strong>Resposta:</strong> Use o <strong>Cover Card</strong> em vez do Data Card nesse tipo de construção, por causa do alinhamento de texto.</p>
-<p><sub>Ref. #1367 · 10/2026</sub></p>
-<p><strong>Dúvida:</strong> No Cover Card snap mobile, posso deixar o ícone menor, como no guia da nova versão do app? <strong>Resposta:</strong> Sim: o guia orienta configurar manualmente o asset como <strong>Square de 32px com ícone de 20px</strong>.</p>
-<p><sub>Ref. #1376 · 11/2026</sub></p>
-<p><strong>Dúvida:</strong> Qual a altura certa do Data Card? O espaçamento do meatball está certo? Posso usar Tag para indicar upload/download? <strong>Resposta:</strong> <strong>Não há altura definida</strong> para cards: fica a critério do time. O espaçamento do meatball está correto. Do lado de System não há impedimento para usar Tag nesse contexto (a definição de uso é de Pesquisa e Evolução). ⚠️ Não use componentes de bibliotecas marcadas "Não usar": puxe da biblioteca <strong>Desktop</strong> do Design System.</p>
-<p><sub>Ref. #1396 · 11/2026</sub></p>
-<p><strong>Dúvida:</strong> Posso aumentar os snap cards de 112×112 para 124×124? <strong>Resposta:</strong> <strong>Não.</strong> O tamanho dos snaps foi definido para <strong>caber mais cards por tela</strong>. Revise o conteúdo, mas mantenha o tamanho.</p>
-<p><sub>Ref. #1397 · 11/2026</sub></p>
-<p><strong>Dúvida:</strong> Como adicionar uma linha de preço total ao Advanced Data Card (community)? <strong>Resposta:</strong> O <strong>Advanced Data Card não está mais sendo usado</strong>. Faça uma construção <strong>atômica</strong>: um <strong>Box</strong> de base com as <strong>Rows</strong> dentro, usando o divider da própria Row.</p>
-<p><sub>Ref. #1400 · 11/2026</sub></p>
+<li>É uma lista de itens iguais com uma ação cada: use <a href="componente-list.html">List</a> (Row ou Boxed Row).</li>
+<li>É um aviso que chama atenção dentro da página: use <a href="componente-callout.html">Callout</a>.</li>
+<li>É um estado vazio: use <a href="componente-empty-state-card.html">Empty State Card</a>.</li>
+<li>Precisa de um componente que não existe no Design System (por exemplo, Add Item Card, Ticket Card, Poster Card da Extended): veja as <a href="#suporte">dúvidas do suporte</a>.</li>
+</ul>
 </section>
+
+<section id="anatomia">
+<h2>Anatomia do Card</h2>
+<p>Todos os tipos compartilham as mesmas partes. Nenhuma é obrigatória.</p>
+<table>
+<thead><tr><th>Parte</th><th>Descrição</th></tr></thead>
+<tbody>
+<tr><td>Mídia</td><td>Media e Naked: imagem ou vídeo no topo (ou à esquerda ou à direita). Cover: imagem, vídeo ou cor de fundo do card inteiro.</td></tr>
+<tr><td>Asset</td><td>Ícone ou imagem pequena. A posição muda conforme o tipo e o tamanho.</td></tr>
+<tr><td>Top actions</td><td>Até alguns Icon Buttons no canto superior direito (por exemplo, favoritar, fechar). Só aceita Icon Button.</td></tr>
+<tr><td>Headline (Tag)</td><td>Etiqueta acima do título.</td></tr>
+<tr><td>Pretitle</td><td>Texto curto acima do título.</td></tr>
+<tr><td>Title</td><td>Título do card.</td></tr>
+<tr><td>Subtitle</td><td>Texto abaixo do título.</td></tr>
+<tr><td>Description</td><td>Texto de apoio.</td></tr>
+<tr><td>Slot</td><td>Conteúdo livre abaixo dos textos (preço, Meter, Rows...). Pode ficar junto do conteúdo, embaixo ou distribuído.</td></tr>
+<tr><td>Ações</td><td>Botão primário, secundário e link, no corpo ou no rodapé.</td></tr>
+<tr><td>Footer</td><td>Rodapé com as ações e/ou um slot próprio, com linha divisória opcional.</td></tr>
+</tbody>
+</table>
+<ul>
+<li>ℹ️ Cada texto pode ter um limite de linhas; o texto que passa do limite termina em reticências.</li>
+</ul>
+</section>
+
+<section id="tamanhos">
+<h2>Tamanhos do Card: Default, Snap e Display</h2>
+<table>
+<thead><tr><th>Tamanho</th><th>Uso</th><th>Espaço interno</th></tr></thead>
+<tbody>
+<tr><td><strong>Default</strong> (padrão)</td><td>Uso geral.</td><td>16px no mobile, 24px no desktop</td></tr>
+<tr><td><strong>Snap</strong></td><td>Cards pequenos e compactos, muitas vezes em carrossel; textos menores.</td><td>16px no mobile, 24px no desktop</td></tr>
+<tr><td><strong>Display</strong></td><td>Cards de destaque, com títulos maiores.</td><td>24px</td></tr>
+</tbody>
+</table>
+<h3>Tipografia dos textos (Default e Snap)</h3>
+<table>
+<thead><tr><th>Texto</th><th>Mobile</th><th>Desktop</th></tr></thead>
+<tbody>
+<tr><td>Título (Default)</td><td>18px / altura de linha 24px</td><td>24px / 28px</td></tr>
+<tr><td>Título (Snap)</td><td>14px / 20px</td><td>16px / 24px</td></tr>
+<tr><td>Pretitle, subtitle e description</td><td>14px / 20px</td><td>16px / 24px</td></tr>
+</tbody>
+</table>
+<ul>
+<li>📏 Cantos: token <code>borderRadii.container</code> (24px).</li>
+<li>📏 Espaço entre o texto e as ações: 16px (24px no desktop no Default e no Display).</li>
+<li>📏 Largura e altura: <strong>não há tamanho fixo</strong>. O card ocupa a largura do container e cresce com o conteúdo. Cards lado a lado ficam com a mesma altura.</li>
+</ul>
+</section>
+
+<section id="aspect-ratio">
+<h2>Aspect ratio do Card</h2>
+<p>Com aspect ratio, o card mantém uma proporção fixa entre largura e altura, e o conteúdo fica alinhado embaixo.</p>
+<ul>
+<li>No código: <strong>1:1</strong>, <strong>16:9</strong>, <strong>7:10</strong>, <strong>9:10</strong>, <strong>auto</strong> ou qualquer número.</li>
+<li>No Figma: a propriedade <code>Aspect ratio</code> é só ligada ou desligada, e a proporção muda por tipo e biblioteca. Cover: 7:10 no Desktop e no Mobile. Data e Media: 9:10 no Desktop, 1:1 no Mobile. Naked: 7:10 no Desktop, 1:1 no Mobile (ver <a href="#dif-aspect-ratio">diferenças</a>).</li>
+<li>Para mudar a altura do Cover Card mantendo o conteúdo embaixo, use o aspect ratio 7:10 ou 9:10.</li>
+<li>Na imagem do Media e do Naked Card existe uma proporção própria da mídia, separada da do card.</li>
+</ul>
+</section>
+
+<section id="comportamento">
+<h2>Comportamento: clique, rodapé, ações e slot</h2>
+<h3>Card clicável</h3>
+<ul>
+<li>O card inteiro pode ser clicável (abrir uma página ou executar uma ação), com estados de hover e pressionado.</li>
+<li>Se o card é clicável e tem botões, os botões vão <strong>automaticamente para o rodapé</strong>, separados da área clicável.</li>
+</ul>
+<h3>Rodapé (Footer)</h3>
+<ul>
+<li>O rodapé só aparece se estiver ligado <strong>e</strong> tiver botões ou conteúdo no slot do rodapé. Ligado e vazio, não aparece.</li>
+<li>Sem rodapé, os botões ficam no corpo do card, abaixo dos textos.</li>
+<li>A <strong>linha divisória</strong> do rodapé aparece sozinha quando o rodapé não tem cor de fundo própria; pode ser removida.</li>
+<li>O rodapé pode ter cor de fundo e variant próprios (Default, Brand).</li>
+</ul>
+<h3>Top actions e fechar</h3>
+<ul>
+<li>Top actions aceitam só Icon Button (incluindo o de alternar, como favoritar).</li>
+<li>O botão fechar (✕) entra junto das top actions.</li>
+<li>Com vídeo, o botão de play/pausa aparece sozinho nas top actions.</li>
+</ul>
+<h3>Slot</h3>
+<ul>
+<li>Alinhamento do slot: junto do conteúdo (padrão), no fim do card, ou distribuído (space between).</li>
+</ul>
+<h3>Card selecionável</h3>
+<ul>
+<li>No código, o card pode ser selecionável com checkbox, switch ou radio: o controle aparece no canto e o card ganha um contorno de 2px na cor de controle ativo quando selecionado.</li>
+</ul>
+</section>
+
+<section id="cores">
+<h2>Cores do Card: variant e fundo</h2>
+<table>
+<thead><tr><th>Tipo</th><th>Variants no código</th><th>Comportamento</th></tr></thead>
+<tbody>
+<tr><td>Data Card</td><td>Default (padrão), Brand, Negative, Alternative, Media</td><td>Fundo de container conforme o variant.</td></tr>
+<tr><td>Media Card</td><td>Default (padrão), Brand, Negative, Alternative, Media</td><td>Variant aplicado à área de conteúdo.</td></tr>
+<tr><td>Cover Card</td><td>Automático</td><td>Com imagem, vídeo ou cor de fundo, vira <strong>Media</strong> sozinho (texto claro sobre um degradê escuro). Sem fundo próprio, fica Default.</td></tr>
+<tr><td>Naked Card</td><td>Nenhum</td><td>Sem fundo: segue o fundo da página.</td></tr>
+</tbody>
+</table>
+<ul>
+<li>🎨 No Cover Card, o degradê sobre a imagem usa o token <code>cardContentOverlay</code>; ele pode ser trocado por outra cor ou ficar transparente.</li>
+<li>🎨 Imagens dentro de um container (card, row) usam cantos de 8px; soltas, 16px.</li>
+<li>⚠️ Não mude a cor da borda nem do fundo de um card para destacar uma oferta sem aprovação (ver <a href="#suporte">suporte</a>).</li>
+</ul>
+</section>
+
+<section id="acessibilidade">
+<h2>Acessibilidade do Card</h2>
+<ul>
+<li>♿ O título é um <strong>título de nível 3</strong> por padrão; o nível pode ser trocado. O pretitle também pode ser título.</li>
+<li>♿ Card clicável: por padrão o card inteiro é anunciado como um link ou botão. Também é possível anunciar só o título como link, mantendo o resto como texto.</li>
+<li>♿ O texto alternativo da imagem é lido como parte do card.</li>
+<li>♿ Os botões do card são anunciados separados da área clicável.</li>
+<li>♿ Top actions e botão fechar precisam de nome para o leitor de tela.</li>
+<li>♿ A ordem de leitura do card clicável pode ser configurada.</li>
+</ul>
+</section>
+
+<section id="figma">
+<h2>Cards no Figma (Desktop e Mobile)</h2>
+<h3>Propriedades comuns e equivalente no código</h3>
+<table>
+<thead><tr><th>Propriedade no Figma</th><th>Valores</th><th>No código</th><th>Status</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td><code>Size</code></td><td>Default · Snap · Display</td><td>tamanho</td><td>✅</td><td>Default é o padrão.</td></tr>
+<tr><td><code>Pretitle</code>, <code>Title</code>, <code>Subtitle</code>, <code>Description</code></td><td>liga/desliga + texto</td><td>textos</td><td>✅</td><td>No código cada texto pode ter limite de linhas.</td></tr>
+<tr><td><code>Tag</code></td><td>liga/desliga</td><td>headline</td><td>✅</td><td>Etiqueta acima do título.</td></tr>
+<tr><td><code>Asset</code></td><td>liga/desliga</td><td>asset</td><td>✅</td><td></td></tr>
+<tr><td><code>Slot</code> + <code>🔄 Replace slot</code></td><td>liga/desliga + instância</td><td>slot</td><td>✅</td><td>Alinhamento do slot só no código.</td></tr>
+<tr><td><code>Footer slot</code> + <code>🔄 Replace footer slot</code></td><td>liga/desliga + instância</td><td>slot do rodapé</td><td>✅</td><td></td></tr>
+<tr><td><code>Top actions</code></td><td>liga/desliga</td><td>top actions</td><td>✅</td><td>Só Icon Button.</td></tr>
+<tr><td><code>Footer</code></td><td>true · false</td><td>mostrar rodapé</td><td>⚠️</td><td>No código o rodapé depende do conteúdo e do clique (ver <a href="#dif-footer">diferenças</a>).</td></tr>
+<tr><td><code>Footer divider</code> (Cover e Data)</td><td>liga/desliga</td><td>linha do rodapé</td><td>✅</td><td>No código aparece sozinha quando o rodapé não tem cor própria.</td></tr>
+<tr><td><code>Aspect ratio</code></td><td>liga/desliga (escrito True · False no Data Card e no Cover Mobile; true · false no Cover Desktop, Media e Naked)</td><td>aspect ratio</td><td>⚠️</td><td>No Figma a proporção é fixa por tipo e biblioteca; no código há várias proporções (ver <a href="#dif-aspect-ratio">diferenças</a>).</td></tr>
+<tr><td><code>Actions</code></td><td>liga/desliga</td><td>botão primário, secundário e link</td><td>⚠️</td><td>No Figma liga as ações juntas; no código são independentes.</td></tr>
+<tr><td><code>Theme context</code></td><td>Default · Brand · Negative</td><td>sem propriedade</td><td>⚠️</td><td>No código a cor vem do fundo em volta; também há Alternative e Media.</td></tr>
+</tbody>
+</table>
+<h3>Propriedades específicas por tipo</h3>
+<table>
+<thead><tr><th>Tipo</th><th>Propriedade no Figma</th><th>Valores</th><th>No código</th></tr></thead>
+<tbody>
+<tr><td>Data Card</td><td><code>Variant</code></td><td>Default · Brand · Negative</td><td>Também Alternative e Media.</td></tr>
+<tr><td>Media Card</td><td><code>Variant</code></td><td>Default · Brand · Negative</td><td>Também Alternative e Media.</td></tr>
+<tr><td>Media Card</td><td><code>Media</code></td><td>true · false</td><td>Com ou sem imagem.</td></tr>
+<tr><td>Media Card, Naked Card</td><td><code>Media position</code></td><td>Top · Right · Left · None</td><td>Posição da imagem: topo, esquerda ou direita.</td></tr>
+<tr><td>Naked Card</td><td><code>Media type</code></td><td>Image · Circular image · None</td><td>Imagem retangular ou circular. No Mobile ainda existe o valor <code>❗ Video [Deprecated]</code>, descontinuado.</td></tr>
+<tr><td>Media Card, Naked Card</td><td><code>Video controls</code></td><td>liga/desliga</td><td>Com vídeo, o play/pausa aparece sozinho.</td></tr>
+<tr><td>Cover Card</td><td><code>Variant</code></td><td>Media · Default · Brand · Alternative · Negative</td><td>Sem variant, vira Media sozinho quando tem fundo próprio. No Figma, Variant=Media só existe com Theme context Default e Background=Image; os outros variants usam Custom color.</td></tr>
+<tr><td>Cover Card</td><td><code>Background</code></td><td>Image · Custom color</td><td>Imagem (ou vídeo) de fundo, ou cor de fundo.</td></tr>
+<tr><td>Cover Card</td><td><code>Video controls</code></td><td>liga/desliga</td><td>Vídeo de fundo com play/pausa automático.</td></tr>
+<tr><td>Naked Card</td><td>—</td><td>sem Variant</td><td>Segue o fundo da página.</td></tr>
+</tbody>
+</table>
+<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver <a href="#divergencias">Diferenças entre Figma e código</a>).</p>
+<h3>Diferenças entre Desktop e Mobile no Figma</h3>
+<table>
+<thead><tr><th>Ponto</th><th>Desktop</th><th>Mobile</th></tr></thead>
+<tbody>
+<tr><td>Valores de <code>Aspect ratio</code> no Cover Card</td><td>true · false (minúsculas)</td><td>True · False</td></tr>
+<tr><td>Proporção com <code>Aspect ratio</code> ligado: Cover Card</td><td>7:10 (392 × 560px)</td><td>7:10 (343 × 490px)</td></tr>
+<tr><td>Proporção com <code>Aspect ratio</code> ligado: Data Card</td><td>9:10 (392 × 435px)</td><td>1:1 (343 × 343px)</td></tr>
+<tr><td>Proporção com <code>Aspect ratio</code> ligado: Media Card</td><td>9:10 (392 × 435px)</td><td>1:1 (343 × 343px); com imagem no topo, 343 × 367px</td></tr>
+<tr><td>Proporção com <code>Aspect ratio</code> ligado: Naked Card</td><td>7:10 (392 × 560px)</td><td>1:1 (343 × 343px)</td></tr>
+<tr><td>Naked Card sem imagem</td><td><code>Media type=None</code> com <code>Media position=None</code></td><td><code>Media type=None</code> com <code>Media position=Top</code></td></tr>
+<tr><td>Vídeo no Naked Card</td><td>Não existe</td><td><code>Media type=❗ Video [Deprecated]</code> (descontinuado, não use)</td></tr>
+<tr><td>Nome da camada de troca do slot no Data Card</td><td><code>🔄 Replace Slot</code> / <code>🔄 Replace Footer Slot</code></td><td><code>🔄 Replace Slot</code> / <code>🔄 Replace footer slot</code></td></tr>
+<tr><td>Demais propriedades</td><td colspan="2">Iguais nas duas bibliotecas.</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="divergencias">
+<h2>Diferenças entre Figma e código (pontos de atenção no handoff)</h2>
+<table>
+<thead><tr><th>#</th><th>Tema</th><th>No Figma</th><th>No código</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr id="dif-aspect-ratio"><td>1</td><td><code>Aspect ratio</code></td><td>Liga/desliga, com proporção fixa que muda por tipo e biblioteca: Cover 7:10 nas duas; Data e Media 9:10 no Desktop e 1:1 no Mobile; Naked 7:10 no Desktop e 1:1 no Mobile.</td><td>1:1, 16:9, 7:10, 9:10, auto ou qualquer número. O trecho do Dev Mode sempre indica 7:10.</td><td>Informe a proporção exata no handoff; não confie no trecho do Dev Mode.</td></tr>
+<tr id="dif-footer"><td>2</td><td><code>Footer</code></td><td>Liga o rodapé.</td><td>Só aparece se houver botões ou slot do rodapé. Se o card é clicável e tem botões, o rodapé aparece mesmo desligado.</td><td>Considere o rodapé automático em cards clicáveis com botões.</td></tr>
+<tr id="dif-actions"><td>3</td><td><code>Actions</code></td><td>Liga as ações juntas.</td><td>Botão primário, secundário e link independentes. O trecho do Dev Mode mostra sempre um botão primário.</td><td>Informe quais ações, com texto e destino.</td></tr>
+<tr id="dif-theme"><td>4</td><td><code>Theme context</code></td><td>Default, Brand, Negative.</td><td>Não é propriedade: o card se ajusta ao fundo. Também há Alternative e Media.</td><td>Indique em que fundo o card fica.</td></tr>
+<tr id="dif-variant"><td>5</td><td><code>Variant</code> de Data e Media Card</td><td>Default, Brand, Negative.</td><td>Também Alternative e Media. O trecho do Dev Mode não mostra o variant Negative.</td><td>Informe o variant no handoff.</td></tr>
+<tr id="dif-cover-auto"><td>6</td><td>Variant do Cover Card</td><td>Escolhido pelo designer; a imagem só aparece com Variant=Media.</td><td>Com imagem, vídeo ou cor de fundo, vira Media sozinho.</td><td>Sem diferença visual; só confirme se quer outro variant.</td></tr>
+<tr id="dif-alturas"><td>7</td><td>Alinhamento do conteúdo e altura</td><td>Cards lado a lado podem ficar com alinhamentos diferentes por causa da construção com slot; sem footer, o conteúdo pode ficar centralizado.</td><td>Footer e valores ficam alinhados embaixo; cards lado a lado têm a mesma altura.</td><td>Siga o comportamento do código.</td></tr>
+<tr id="dif-botoes-quebra"><td>8</td><td>Botões no Data Card</td><td>Os botões quebram de linha.</td><td>Ficam lado a lado e o texto pode ser cortado com reticências.</td><td>Siga o comportamento do código; use textos curtos.</td></tr>
+<tr id="dif-slot-align"><td>9</td><td>Alinhamento do slot</td><td>Não é propriedade.</td><td>Junto do conteúdo, no fim do card ou distribuído.</td><td>Informe o alinhamento.</td></tr>
+<tr id="dif-media-posicao"><td>10</td><td>Imagem do Media e Naked Card</td><td>Propriedade <code>Media position</code> (Top, Right, Left, None) e, no Naked, <code>Media type</code> (Image, Circular image, None). Proporção e largura da imagem fixas.</td><td>Posição topo, esquerda ou direita; largura da imagem lateral de 150px por padrão; proporção e enquadramento configuráveis; imagem circular no Naked.</td><td>Informe posição, proporção e largura da imagem.</td></tr>
+<tr id="dif-selecionavel"><td>11</td><td>Card selecionável</td><td>Não há propriedade no card.</td><td>Checkbox, switch ou radio no card, com contorno de seleção.</td><td>Para card selecionável, informe o tipo de controle; não monte com Top actions (só aceitam Icon Button).</td></tr>
+<tr id="dif-linhas"><td>12</td><td>Limite de linhas</td><td>Não é propriedade.</td><td>Cada texto pode ter limite de linhas com reticências.</td><td>Informe o limite de linhas de cada texto.</td></tr>
+<tr id="dif-cover-overlay"><td>13</td><td>Degradê do Cover Card</td><td>Fixo.</td><td>Pode ser trocado por outra cor ou ficar transparente.</td><td>Informe se o degradê muda.</td></tr>
+<tr id="dif-video"><td>14</td><td><code>Video controls</code></td><td>Liga o botão de play/pausa.</td><td>Aparece sozinho quando há vídeo; o vídeo pode repetir e começar sozinho.</td><td>Informe o vídeo, a imagem de capa e se repete ou começa sozinho.</td></tr>
+<tr id="dif-dev-mode"><td>15</td><td>Trecho de código no Dev Mode</td><td>—</td><td>Imagens, vídeo e cor são exemplos (o Media Card sempre traz uma cor de fundo de exemplo); a top action sempre usa um ícone de exemplo.</td><td>Informe imagens, cores, ícones e ações reais.</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ Sem diferença: tamanhos Default, Snap e Display; textos; Tag; slots; Footer divider.</p>
+</section>
+
+<section id="handoff">
+<h2>Handoff: o que informar para quem desenvolve</h2>
+<ul>
+<li><strong>Tipo</strong> (Data, Media, Cover, Naked) e <strong>tamanho</strong> (Default, Snap, Display).</li>
+<li><strong>Variant</strong> e o <strong>fundo</strong> onde o card fica.</li>
+<li><strong>Aspect ratio</strong> exato, se houver.</li>
+<li><strong>Mídia:</strong> imagem ou vídeo, posição, proporção, texto alternativo.</li>
+<li><strong>Textos</strong> e limite de linhas; nível do título, se não for 3.</li>
+<li>Se o card é <strong>clicável</strong> e para onde leva.</li>
+<li><strong>Ações:</strong> quais botões, top actions e se pode ser fechado.</li>
+<li><strong>Rodapé:</strong> conteúdo, cor de fundo, linha divisória.</li>
+<li><strong>Slot:</strong> conteúdo e alinhamento.</li>
+<li>Altura, quando ela importa (por exemplo, para não faltar espaço com texto em duas linhas).</li>
+</ul>
+</section>
+
+<section id="suporte">
+<h2>Dúvidas reais respondidas pelo suporte</h2>
+<h3>Qual card usar</h3>
+<dl>
+<dt>O Poster Card "7:10 [update]" da Extended sumiu. Ainda posso usar?</dt>
+<dd>O Poster Card da Extended foi descontinuado. No lugar do Poster Card e do Media Card, use o Cover Card do Design System com aspect ratio ativado.<br><sub>Ref. #468 · 08/2025</sub></dd>
+<dt>O Poster Card do conceito não está em nenhuma biblioteca. Posso usar?</dt>
+<dd>O Poster Card foi descontinuado. Use o Cover Card com a configuração equivalente (aspect ratio).<br><sub>Ref. #579 · 10/2025</sub></dd>
+<dt>Existe nova versão de Snap Card para o app?</dt>
+<dd>Não há versões novas. Use os cards existentes dentro do Carousel (isso resolve as diferenças de largura) e a propriedade aspect ratio para ter outros tamanhos. Para mais flexibilidade, use o Advanced Data Card com os blocos prontos nos slots.<br><sub>Ref. #60 · 11/2024</sub></dd>
+<dt>Para banner de oferta, Cover Card ou Boxed Row? No desktop o card fica com muito espaço.</dt>
+<dd>Ambos são responsivos e ocupam a largura do container. No tablet, o card causa menos estranheza. Veja como outras jornadas tratam esse tipo de conteúdo.<br><sub>Ref. #952 · 04/2026</sub></dd>
+<dt>Posso usar o Display Media Card no carousel no lugar do Media Card?</dt>
+<dd>Sim: Display é um tamanho nas propriedades do Media Card, é o mesmo componente.<br><sub>Ref. #953 · 04/2026</sub></dd>
+<dt>Para um card com cor de fundo customizada, imagem ou vídeo: Cover Card ou Data Card?</dt>
+<dd>Use o Cover Card, que já permite imagem e custom color na estrutura.<br><sub>Ref. #1189 · 07/2026</sub></dd>
+<dt>Ao tirar a imagem do Naked Card, o padding desconfigura.</dt>
+<dd>Para card só com ícone e texto, use o Data Card.<br><sub>Ref. #1229 · 08/2026</sub></dd>
+<dt>Qual card usar nos snap cards? Onde alinhar a label?</dt>
+<dd>A definição estava com Pesquisa e Evolução. Alinhamento fixo de texto: Data Card no topo, Cover Card embaixo. Confira também a quantidade de cards visíveis, o offset e o aspect ratio entre Figma e produção.<br><sub>Ref. #1321 · 10/2026</sub></dd>
+<dt>O Data Card snap deu problema no app. Também na web? Como seguir?</dt>
+<dd>Use o Cover Card em vez do Data Card nesse tipo de construção, por causa do alinhamento de texto.<br><sub>Ref. #1367 · 10/2026</sub></dd>
+<dt>Existe um "Error state card"?</dt>
+<dd>Há um template na biblioteca Modules (Empty State Card com cenário de erro). O Master segue o padrão da Modules (ícone de alerta na cor da marca). Mudar para "X" vermelho é proposta de conceito, a levar a Pesquisa e Evolução.<br><sub>Ref. #511 · 09/2025</sub></dd>
+<dt>Posso fazer um carousel com Boxed Rows + Snap Cards?</dt>
+<dd>É uma composição nova: alinhe com o time de Pesquisa e Evolução (que estudava essas aplicações de Snap Card) para manter consistência com as outras jornadas.<br><sub>Ref. #193 · 03/2025</sub></dd>
+<dt>Há componente para um banner de imagem colapsado que expande ("mais informações") na página?</dt>
+<dd>Não há. O Accordion só mostra o slot aberto. Se for só levar às informações, um Cover Card com botão resolve. Um componente novo de expandir/colapsar imagens exige priorização com o time Core e Pesquisa e Evolução.<br><sub>Ref. #946 · 04/2026 · ⚠️ limitação atual</sub></dd>
+</dl>
+<h3>Cover Card</h3>
+<dl>
+<dt>No Cover Card com altura fixa (sem aspect ratio), o Body não acompanha a imagem; com Fill, o texto sobe.</dt>
+<dd>Não é bug, é o comportamento do componente. Para mudar a altura mantendo o conteúdo embaixo, ative o aspect ratio 7:10 ou 9:10.<br><sub>Ref. #660 · 11/2025</sub></dd>
+<dt>Cover Card com Brand Asset no footer slot fica desproporcional no mobile, principalmente dentro do Mosaic.</dt>
+<dd>Existe um template de Cover Card com Brand Asset (mobile) na biblioteca Modules, pensado para Carousel, não para Mosaic. A marca não pode ser muito reduzida. Recomendação: usar o Carousel, como no app.<br><sub>Ref. #810 · 01/2026</sub></dd>
+<dt>Como deixar a imagem circular do Cover Card com o mesmo tamanho do Data Card (space between 32px)?</dt>
+<dd>Troque o Square pelo Image e use a propriedade do Square, como no Data Card (exemplo no arquivo). Foi pedido ao time global incluir o space between para qualquer asset.<br><sub>Ref. #1193 · 07/2026</sub></dd>
+<dt>No Cover Card com a faixa da marca, que informação posso pôr nessa faixa? Ela vai no topo ou no footer?</dt>
+<dd>O padrão da faixa com a marca é no footer (no app, o topo foi solução temporária de código). Use o template do Cover Card com a faixa na biblioteca Modules (System Ops ia incluir versão desktop). O componente da faixa está na biblioteca Assets. A faixa pode ter só texto, texto + imagem ou só imagem, sempre com uma informação principal.<br><sub>Ref. #1249 · 08/2026</sub></dd>
+<dt>De onde o dev pega o Brand Asset usado no footer slot do Cover Card?</dt>
+<dd>O Brand Asset é da biblioteca Assets, não do Design System: não tem Storybook. O dev exporta direto do Figma, de preferência em SVG.<br><sub>Ref. #1202 · 08/2026</sub></dd>
+<dt>No Cover Card snap mobile, posso deixar o ícone menor, como no guia da nova versão do app?</dt>
+<dd>Sim: o guia orienta configurar manualmente o asset como Square de 32px com ícone de 20px.<br><sub>Ref. #1376 · 11/2026</sub></dd>
+</dl>
+<h3>Data Card</h3>
+<dl>
+<dt>No Data Card desktop com Circle icon, o texto em duas linhas quebra o padding.</dt>
+<dd>Texto em duas linhas é permitido (não se usa hífen, então palavras longas quebram). Aumente a altura do card para não faltar espaço abaixo do texto. A largura depende do container; a altura pode ser definida no handoff.<br><sub>Ref. #1254 · 08/2026</sub></dd>
+<dt>O dev diz que não há configuração para alinhar os dois botões no footer do Data Card como no Figma.</dt>
+<dd>O Storybook mostra o alinhamento dos botões no footer; a propriedade existe.<br><sub>Ref. #1324 · 10/2026</sub></dd>
+<dt>No Data Card, os botões quebram no Figma, mas em dev ficam lado a lado com texto truncado. Qual seguir?</dt>
+<dd>Siga o comportamento de dev: é como o componente deve funcionar em produção, conforme a definição atual.<br><sub>Ref. #1325 · 10/2026</sub></dd>
+<dt>Posso pôr um menu meatball no canto do Data Card para abrir ações (web)?</dt>
+<dd>Sim. No app seria um drawer; na web, faz mais sentido um menu dropdown (há exemplo no Playroom).<br><sub>Ref. #1365 · 10/2026</sub></dd>
+<dt>Qual a altura certa do Data Card? O espaçamento do meatball está certo? Posso usar Tag para indicar upload/download?</dt>
+<dd>Não há altura definida para cards: fica a critério do time. O espaçamento do meatball está correto. Do lado de System não há impedimento para usar Tag nesse contexto (a definição de uso é de Pesquisa e Evolução). ⚠️ Não use componentes de bibliotecas marcadas "Não usar": puxe da biblioteca Desktop do Design System.<br><sub>Ref. #1396 · 11/2026</sub></dd>
+</dl>
+<h3>Media Card e Naked Card</h3>
+<dl>
+<dt>Posso pôr um Checkbox no Top actions do Media Card?</dt>
+<dd>Não. Top actions aceita só Icon Button. Se o checkbox for o principal, use a Row, com o preço "De/Por" no slot. A Row suporta até duas ações (checkbox + uma interação).<br><sub>Ref. #916 · 03/2026</sub></dd>
+<dt>Depois da atualização, o Media Card com imagem à direita sempre mostra botões.</dt>
+<dd>Deixe a propriedade de botão desligada nas propriedades. A diferença entre lado direito e esquerdo ficou em investigação.<br><sub>Ref. #943 · 04/2026</sub></dd>
+<dt>A variante de vídeo do Naked Card foi descontinuada. Como fazer um carousel de vídeos?</dt>
+<dd>Monte uma imagem com o ícone de play por cima e use-a no campo Image do componente.<br><sub>Ref. #484 · 09/2025</sub></dd>
+<dt>No Highlighted Value Block, posso esconder o Value dos headings e mudar tokens de cor dos textos? Ou uso outro card?</dt>
+<dd>O Highlighted Value Block existe para mostrar pelo menos um Value: não use sem ele. Para vitrine de produtos, o app usa o Card de Produto, um template da biblioteca Modules baseado no Media Card do Design System com slot Price, agora com versão desktop. O pretitle tem cor padrão do sistema e não pode virar textSecondary; a cor que pode mudar é a do valor no slot Price.<br><sub>Ref. #516 · 09/2025</sub></dd>
+</dl>
+<h3>Tamanho, largura e visual</h3>
+<dl>
+<dt>O mesmo card tem tamanhos diferentes em duas jornadas. Qual documentar no handoff?</dt>
+<dd>A documentação de cards da nova versão do app não define tamanho exato, só o uso da variação Snap. O tamanho muda conforme o número de itens visíveis no carousel (3 ou 4), o conteúdo e o aspect ratio: o card mais alto (por exemplo, título em 2 linhas) vira referência. ⚠️ Arquivos de conceito não devem ser usados como referência de documentação: ainda não foram aprovados.<br><sub>Ref. #1265 · 08/2026</sub></dd>
+<dt>Posso aumentar os snap cards de 112×112 para 124×124?</dt>
+<dd>Não. O tamanho dos snaps foi definido para caber mais cards por tela. Revise o conteúdo, mas mantenha o tamanho.<br><sub>Ref. #1397 · 11/2026</sub></dd>
+<dt>Posso mudar a cor da borda de um card para destacar uma oferta?</dt>
+<dd>A princípio não. Procure casos aprovados em outras jornadas; se não houver, a mudança precisa passar por Pesquisa e Evolução e pelo time Core de System.<br><sub>Ref. #929 · 03/2026</sub></dd>
+<dt>A fonte do card no código parece diferente do Figma, e o peso "Regular 500" do Figma sai como 400 no código.</dt>
+<dd>No Playroom a tipografia sai correta. Provavelmente o código não estava carregando a fonte da marca. Dúvidas de implementação: o dev deve usar o canal de suporte de desenvolvimento do Design System.<br><sub>Ref. #175 · 02/2025</sub></dd>
+<dt>A página de Cards da biblioteca de Portal está vazia. Podem incluir os cards?</dt>
+<dd>A biblioteca de Portal foi feita para elementos básicos e não recebe mais manutenção por causa da migração para o Design System. Os cards existentes do Portal podem ser consultados nos arquivos do Portal, mas não estão centralizados na biblioteca.<br><sub>Ref. #77 · 12/2024</sub></dd>
+</dl>
+<h3>Advanced Data Card</h3>
+<dl>
+<dt>O Advanced Data Card será migrado para a nova versão do app?</dt>
+<dd>A orientação é usar o Data Card do Design System no lugar do Advanced Data Card.<br><sub>Ref. #1166 · 07/2026</sub></dd>
+<dt>Como adicionar uma linha de preço total ao Advanced Data Card (community)?</dt>
+<dd>O Advanced Data Card não está mais sendo usado. Faça uma construção atômica: um Box de base com as Rows dentro, usando o divider da própria Row.<br><sub>Ref. #1400 · 11/2026</sub></dd>
+<dt>Sem footer, o Advanced Data Card centraliza o conteúdo no Figma. É assim?</dt>
+<dd>Isso acontece pela construção com slot. Para esse caso (só tag e title), use o Data Card, que faz quase tudo que o Advanced fazia.<br><sub>Ref. #1031 · 05/2026</sub></dd>
+<dt>O ícone do template "About" da biblioteca Modules muda de tamanho ao copiar para outro arquivo.</dt>
+<dd>O tamanho correto é o original; a variação é bug do Figma. Prefira o Data Card no lugar do Advanced Data Card: ele replica o template e não quebra (os templates da Modules seriam ajustados para usar o Data Card).<br><sub>Ref. #1098 · 06/2026</sub></dd>
+<dt>Advanced Data Card + Feature List (Extended): há limite de tamanho ou de linhas?</dt>
+<dd>A altura mínima do Advanced Data Card é 216px e não há máxima (use bom senso; não deixe o card ocupar a tela inteira). A Feature List foi feita para um template específico da Extended; para listas variáveis, prefira Row List.<br><sub>Ref. #50 · 10/2024</sub></dd>
+<dt>Posso usar só um botão no footer do Advanced Data Card?</dt>
+<dd>Sim, não há impedimento.<br><sub>Ref. #86 · 12/2024</sub></dd>
+<dt>O Advanced Data Card só prevê duas ações. Posso usar só o Button Primary?</dt>
+<dd>Sim, pode usar só o Button Primary. Ao esconder o Button Link no Figma, o botão fica centralizado; ajuste o alinhamento à esquerda nas configurações de layout do footer. Havia melhoria planejada no footer para deixar isso visível no Figma.<br><sub>Ref. #163 · 02/2025</sub></dd>
+<dt>Onde está o "Add Item Card"? Posso pôr um Counter no footer do Advanced Data Card e tirar o divider?</dt>
+<dd>O footer do Advanced Data Card tem só 3 opções predefinidas: imagem + texto + link, botão + link e texto + link (ou desligado). Não é possível remover o divider do footer manualmente, só os dividers entre os slots. O Advanced Data Card também tem versão desktop. O Add Item Card é um componente do CMS do app: não está disponível no Design System nem na Extended, então não pode ser usado em e-commerce. Alternativas: montar o elemento de forma "atômica" com componentes do Design System (recomendado, mais rápido) ou desenvolvê-lo na Extended (mais demorado). A biblioteca Modules tem só templates para o Figma: os devs não consomem componentes dela.<br><sub>Ref. #123 · 01/2025</sub></dd>
+<dt>No Advanced Data Card, a imagem fica redonda. Posso mudar o corner radius para 8?</dt>
+<dd>Primeiro atualize os componentes (havia atualizações pendentes). Montando com Simple Block, o resultado sai certo com 8px sem mexer manualmente. Regra: imagens têm raio de 16px, mas quando estão dentro de um container (Row, card ou outro elemento que as englobe) o raio passa a ser 8px.<br><sub>Ref. #197 · 03/2025</sub></dd>
+<dt>O Advanced Data Card tem 345px no mobile, mas algumas telas usam 284px. Há regra de largura?</dt>
+<dd>Os cards são responsivos e seguem a largura do container, por isso há variação (em carousel o container é menor, então 284px). No Figma o card tem uma largura inicial, que você ajusta ao container. Teste seu conteúdo em breakpoints diferentes; não há largura fixa.<br><sub>Ref. #405 · 07/2025</sub></dd>
+<dt>No Advanced Data Card: posso colocar um componente com 3 Row Blocks num slot? Usar só um botão? Igualar a altura de cards lado a lado?</dt>
+<dd>(1) Colocar um componente composto por Row Blocks no slot: ok. (2) Usar só um botão é possível no código (o app usa). Há também o Data Card, que substitui o Advanced em alguns casos e tem a opção de um só botão. (3) No app, os elementos do card são alinhados para baixo (footer e valor sempre alinhados); no desktop vale a mesma lógica. A diferença no Figma vem da construção do componente. Valide o layout com Pesquisa e Evolução.<br><sub>Ref. #466 · 08/2025</sub></dd>
+<dt>Como compor um card de score de crédito?</dt>
+<dd>Construção atômica: componente Meter + auto layout, transformado em componente e colocado no slot do Advanced Data Card.<br><sub>Ref. #848 · 02/2026</sub></dd>
+</dl>
+<h3>Cards da Extended</h3>
+<dl>
+<dt>Por que o Ticket Card (Wallet, aba Benefícios) continua na biblioteca Extended?</dt>
+<dd>O Ticket Card é um componente da Extended (Design System local), criado para mostrar promoções e descontos de serviços na aba de Benefícios.<br><sub>Ref. #514 · 09/2025</sub></dd>
+<dt>Posso usar o Ticket Card (Extended) no portal? Ao esticar no desktop, ele perde a proporção.</dt>
+<dd>Pode usar, na versão desktop. O comportamento de largura no desktop ficou em análise para possível evolução do componente.<br><sub>Ref. #517 · 09/2025</sub></dd>
+</dl>
+<p class="nota">Outras dúvidas: <a href="suporte-guias-e-duvidas.html">Suporte: guias e dúvidas</a>. Advanced Data Card: <a href="componente-advanced-data-card.html">página própria</a>.</p>
+</section>
+
+<section id="faq">
+<h2>Perguntas frequentes sobre Cards</h2>
+<dl>
+<dt>Qual a diferença entre Data, Media, Cover e Naked Card?</dt>
+<dd>Data: só conteúdo, com fundo de container. Media: imagem ou vídeo + conteúdo. Cover: imagem, vídeo ou cor cobrindo o card, com texto por cima. Naked: imagem + textos, sem fundo.</dd>
+<dt>Qual a diferença entre os tamanhos Default, Snap e Display?</dt>
+<dd>Default é o uso geral. Snap é compacto, com textos menores, comum em carrossel. Display é de destaque, com títulos maiores e 24px de espaço interno.</dd>
+<dt>O card tem largura ou altura fixa?</dt>
+<dd>Não. Ocupa a largura do container e cresce com o conteúdo. A altura pode ser definida no handoff ou com aspect ratio.</dd>
+<dt>Quais proporções (aspect ratio) existem?</dt>
+<dd>No código: 1:1, 16:9, 7:10, 9:10, auto ou qualquer número. No Figma é só ligado ou desligado, com proporção fixa: Cover 7:10; Data e Media 9:10 no Desktop e 1:1 no Mobile; Naked 7:10 no Desktop e 1:1 no Mobile. Informe a proporção exata no handoff.</dd>
+<dt>Por que o rodapé apareceu mesmo desligado?</dt>
+<dd>Porque o card é clicável e tem botões: nesse caso os botões vão para o rodapé automaticamente.</dd>
+<dt>O que posso colocar em Top actions?</dt>
+<dd>Só Icon Buttons (incluindo de alternar) e o botão fechar.</dd>
+<dt>O Poster Card ainda existe?</dt>
+<dd>Não. Use o Cover Card com aspect ratio.</dd>
+<dt>Devo usar o Advanced Data Card?</dt>
+<dd>Não para novos projetos. A orientação é usar o Data Card.</dd>
+<dt>Qual o espaço interno do card?</dt>
+<dd>Default e Snap: 16px no mobile, 24px no desktop. Display: 24px. Naked: sem espaço interno.</dd>
+<dt>Qual o nível de título do card?</dt>
+<dd>Nível 3 por padrão; pode ser trocado.</dd>
+</dl>
+</section>
+
+<section id="historico">
+<h2>Histórico de mudanças dos Cards</h2>
+<h3>Componentes no código</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>13.6.0</td><td>Display Data Card e Display Media Card.</td></tr>
+<tr><td>14.14.0</td><td>Cards clicáveis.</td></tr>
+<tr><td>14.18.0</td><td>Naked Card.</td></tr>
+<tr><td>14.20.0</td><td>Aspect ratio no Data Card e no Snap Card.</td></tr>
+<tr><td>14.21.0</td><td>Remoção da largura mínima dos cards.</td></tr>
+<tr><td>16.37.0</td><td>Evolução do ecossistema de cards (Cover, Data, Media, Naked com tamanhos).</td></tr>
+<tr><td>16.49.0</td><td>Linha do rodapé configurável.</td></tr>
+<tr><td>16.51.0</td><td>Vídeo em loop e com início automático.</td></tr>
+<tr><td>16.54.0</td><td>Alinhamento "space between" do slot.</td></tr>
+<tr><td>16.58.0</td><td>Ordem de leitura do card clicável.</td></tr>
+<tr><td>17.1.0</td><td>Texto alternativo da imagem do Cover Card.</td></tr>
+<tr><td>17.6.0</td><td>Card selecionável.</td></tr>
+</tbody>
+</table>
+<h3>Bibliotecas do Figma</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>5.0.0</td><td>Snap Card; fechar nos cards.</td></tr>
+<tr><td>7.0.0</td><td>Poster Card, Display Data Card e Display Media Card.</td></tr>
+<tr><td>7.1.0</td><td>Top actions.</td></tr>
+<tr><td>8.2.0</td><td>Estados de hover e pressionado.</td></tr>
+<tr><td>9.1.0</td><td>Naked Card.</td></tr>
+<tr><td>9.2.0</td><td>Aspect ratio em todos os cards.</td></tr>
+<tr><td>20.6.0</td><td>Novo token de espaço interno.</td></tr>
+<tr><td>20.8.0</td><td>Linha do rodapé removível.</td></tr>
+<tr><td>22.0.0</td><td>Texto alternativo no Cover Card; slots com várias partes e divisória; ordem de leitura configurável.</td></tr>
+</tbody>
+</table>
+</section>
+</article>
+</main>
 <nav class="vizinhos" aria-label="Outros componentes"><p><a href="componente-callout.html" rel="prev">← Callout</a> · <a href="index.html#componentes">Todos os componentes</a> · <a href="componente-carousel.html" rel="next">Carousel →</a></p></nav>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
-</body></html>
+</body>
+</html>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Checkbox, Checkboxes, Caixa de seleção, Check · Design System</title>
-<meta name="description" content="Checkbox (checkboxes, caixa de seleção) no Design System: marcar ou desmarcar opções independentes. Regras, props no código e diferenças no Figma.">
+<title>Checkbox, Checkbox + Text, Caixa de seleção · Design System</title>
+<meta name="description" content="Checkbox no Design System: Checkbox e Checkbox + Text, estados, tamanho do texto, cores por fundo, estilo iOS, acessibilidade e diferenças entre Figma e código.">
 <link rel="canonical" href="https://agente-ops.vercel.app/componente-checkbox.html">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;color:#1a1a1a;max-width:1100px;margin:0 auto;padding:24px}
@@ -14,17 +14,24 @@ table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.92em}th,td{bo
 th{background:#f3eef7}code{background:#f2f2f2;padding:0 3px;border-radius:3px;font-size:.92em}
 blockquote{border-left:4px solid #c9b3dc;margin:.6em 0;padding:.2em 1em;background:#faf7fc}
 .cat{color:#666;margin-top:-.6em;font-size:.9em}.nota{color:#555;font-size:.9em}.meta{background:#f6f6f6;padding:10px 14px;border-radius:6px}
-nav ul{columns:3;font-size:.92em}nav li{break-inside:avoid}section.familia{border-top:4px solid #eee;margin-top:2em}
+nav.sumario ol{columns:2;font-size:.92em}nav.sumario li{break-inside:avoid}
+dt{font-weight:600;margin-top:.9em}dd{margin-left:0}
 sub{color:#777}
-.voltar{font-size:.9em}.resumo{font-size:1.08em}.desc{color:#555}</style>
+.voltar{font-size:.9em}.resumo{font-size:1.08em}</style>
 <script type="application/ld+json">
 [
  {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Checkbox",
-  "description": "Checkbox (checkboxes, caixa de seleção) no Design System: marcar ou desmarcar opções independentes. Regras, props no código e diferenças no Figma.",
+  "description": "Checkbox no Design System: Checkbox e Checkbox + Text, estados, tamanho do texto, cores por fundo, estilo iOS, acessibilidade e diferenças entre Figma e código.",
+  "keywords": "checkbox, checkbox + text, caixa de seleção, caixa de marcar, aceite de termos, seleção múltipla, Text size, Text-preset-3, checkbox iOS",
+  "audience": {
+   "@type": "Audience",
+   "audienceType": "Designers de produto"
+  },
   "inLanguage": "pt-BR",
+  "dateModified": "2026-12-02",
   "url": "https://agente-ops.vercel.app/componente-checkbox.html",
   "isPartOf": {
    "@type": "WebSite",
@@ -49,70 +56,321 @@ sub{color:#777}
     "item": "https://agente-ops.vercel.app/componente-checkbox.html"
    }
   ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Para termos e condições, pode esconder o checkbox do \"Checkbox + Text\" e mudar o preset do texto?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Se não há checkbox, o componente certo é o Text Link (que permite escolher o preset; o app usa preset 2). O Checkbox + Text usa preset 3, e esse preset deve ser mantido. Não altere presets de texto dos componentes."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Na nova versão do app, em que margem alinho o Checkbox + text num formulário?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Use 24px (documentado no guia)."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual a diferença entre Checkbox, Radio Button e Switch?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Checkbox: várias opções independentes ou confirmação. Radio Button: só uma opção de um grupo. Switch: liga ou desliga algo na hora."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual o tamanho do Checkbox?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "18 × 18px, com cantos de 4px."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual o tamanho do texto do Checkbox + Text?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Text3 (preset 3). No código não muda."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O Checkbox tem estado indeterminado?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso usar Checkbox em fundo roxo?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim. Em fundo Brand, marcado fica branco com check roxo, automaticamente."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Clicar no texto marca o Checkbox?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim, o texto faz parte da área clicável."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual a distância entre a caixa e o texto?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "8px."
+    }
+   }
+  ]
  }
 ]
 </script>
 </head>
 <body>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
+<main>
+<article>
 <h1>Checkbox</h1>
-<p class="resumo">O Checkbox é uma caixa de seleção que o usuário marca ou desmarca, com um texto ao lado. Use para escolhas independentes de sim ou não, como aceitar termos, ou para escolher várias opções de uma lista; para uma única opção entre várias, use o Radio Button.</p>
-<p class="cat">Parte 5 · Referência por componente</p><p>Cada página de componente tem: <strong>Resumo</strong>; <strong>Regras que não aparecem no Figma</strong>; <strong>Comportamento no código</strong> (o que acontece de fato na tela); <strong>No Figma</strong> (propriedades e diferenças Desktop × Mobile); e <strong>Dúvidas reais respondidas pelo suporte</strong>. Legenda: 🎨 muda o visual; ♿ acessibilidade; ⚠️ ponto de atenção; ℹ️ informação.</p><section class="familia" id="c-checkbox">
-<p class="cat">Componentes</p>
-<h3>Resumo</h3>
-<p>Caixa de seleção que o usuário marca ou desmarca, com um texto ao lado. Usado para escolhas independentes de sim/não, como aceitar termos ou escolher várias opções de uma lista. Funciona sozinho ou dentro de um <code>Form</code>, que guarda o valor pelo <code>name</code>.</p>
-<h3>Regras que não aparecem no Figma (pontos de atenção no handoff)</h3>
-<h4>Checkbox</h4><ul>
-<li>⚠️ <strong>Tamanho do texto:</strong> o código usa sempre o <code>Text-preset-3</code>. Evite os outros tamanhos do Checkbox + Text ou combine com quem desenvolve antes.
-</li>
-<li>⚠️ <strong>Estado indeterminado:</strong> não existe no Figma nem no código (o traço "–" de "selecionar todos").
-</li>
-<li>⚠️ <strong>Estilo iOS:</strong> o biblioteca Mobile usa a caixa no estilo iOS. No código, esse estilo aparece <strong>só em aparelhos iOS</strong>; nos outros aparelhos e no navegador do computador, o checkbox usa o estilo padrão.
-</li>
-<li>⚠️ <strong>Links no texto:</strong> evite links dentro do texto do checkbox. No código, clicar no link também marca ou desmarca o checkbox.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><p>Nenhuma combinação de variantes do Figma conflita com o código.</p>
-<h3>Comportamento no código (versão 18.0.0)</h3>
-<p class="nota">Tabelas de propriedades sem as props só técnicas. "Padrão" é o valor usado quando nada é informado.</p>
-<h4>Checkbox</h4><h5>Propriedades</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>disabled</code></td><td>sim/não</td><td></td><td>🎨 Desabilita o checkbox: fica esmaecido, não recebe foco e não muda ao clicar. Dentro de um <code>Form</code>, também fica desabilitado enquanto o formulário está sendo enviado.</td></tr>
-<tr><td><code>children</code> (obrigatória)</td><td></td><td></td><td>🎨 Texto exibido ao lado da caixa. Clicar no texto também marca/desmarca.</td></tr>
-<tr><td><code>checked</code></td><td>sim/não</td><td></td><td>🎨 Estado marcado no modo controlado. Use junto com <code>onChange</code> e atualize o valor a cada mudança.</td></tr>
-<tr><td><code>render</code> (obrigatória)</td><td></td><td></td><td>Monta um layout personalizado. Recebe a caixa pronta (<code>controlElement</code>), o <code>id</code> para usar no texto (<code>labelId</code>) e o estado atual (<code>checked</code>, <code>disabled</code>).</td></tr>
-<tr><td><code>defaultChecked</code></td><td>sim/não</td><td><code>false</code></td><td>Estado inicial no modo não controlado (o próprio checkbox guarda o estado).</td></tr>
-</tbody></table>
-<p>¹ ℹ️ <strong>Conteúdo:</strong> use <code>children</code> (texto ao lado da caixa) <strong>ou</strong> <code>render</code> (layout personalizado), não os dois. Com <code>render</code>, coloque o <code>labelId</code> recebido no <code>id</code> do texto, para o leitor de tela associar o texto ao checkbox.</p>
-<p>ℹ️ <strong>Controlado × não controlado:</strong> com <code>checked</code>, quem controla o estado é você (atualize <code>checked</code> no <code>onChange</code>). Sem <code>checked</code>, o checkbox guarda o estado sozinho, começando em <code>defaultChecked</code>.</p>
-<p>⚠️ <strong>Sem estado indeterminado:</strong> o checkbox só tem dois estados, marcado e desmarcado. Não existe o estado indeterminado (o traço "–", usado em "selecionar todos" com parte dos itens marcada): o valor é sempre <code>boolean</code> e o leitor de tela recebe só <code>aria-checked</code> <code>true</code> ou <code>false</code>, nunca <code>"mixed"</code>. Dá para simular o traço com <code>render</code>, mas ele fica só visual: o leitor de tela continua anunciando "marcado" ou "não marcado".</p>
-<p>ℹ️ O checkbox não é um <code>&lt;input&gt;</code> nativo: é um <code>&lt;div role="checkbox"&gt;</code>. Ele recebe foco pelo teclado e alterna com a tecla <strong>Espaço</strong>. O clique no checkbox não se propaga para os elementos pais.</p>
-<p>⚠️ Evite links ou botões dentro do <code>children</code>: um clique neles também marca/desmarca o checkbox. Coloque o link fora do texto do checkbox.</p>
-<p>ℹ️ A aparência se adapta ao fundo (<code>ThemeVariant</code>: <code>default</code>, <code>brand</code>, <code>negative</code>…) e ao sistema: no iOS a caixa e o ícone de marcado têm outro estilo.</p>
-<h3>No Figma: propriedades e diferenças Desktop × Mobile</h3>
-<h4>Checkbox</h4><p><strong>Figma:</strong></p>
+<p class="resumo">O <strong>Checkbox</strong> é uma caixa de seleção que o usuário marca ou desmarca. Serve para escolher uma ou várias opções independentes, ou para confirmar algo (por exemplo, aceitar os termos). Pode vir sozinho ou com um texto ao lado (Checkbox + Text).</p>
+<div class="meta">
+<p><strong>No Figma:</strong> <code>Checkbox [D]</code> e <code>Checkbox + Text [D]</code> na biblioteca Desktop; <code>Checkbox + Text</code> na biblioteca Mobile.<br>
+<strong>No código (nomes para o handoff):</strong> <code>Checkbox</code> (com texto ao lado, é o Checkbox + Text).<br>
+<strong>Também chamado de:</strong> caixa de seleção, caixa de marcar, check, checkbox com texto, aceite.<br>
+<strong>Atualizado em:</strong> 02/12/2026.</p>
+<p>Legenda: 🎨 muda o visual · ♿ acessibilidade · ⚠️ ponto de atenção · ℹ️ informação.</p>
+</div>
+
+<nav class="sumario" aria-label="Nesta página">
+<h2 id="sumario">Nesta página</h2>
+<ol>
+<li><a href="#quando-usar">Quando usar e quando não usar o Checkbox</a></li>
+<li><a href="#anatomia">Anatomia do Checkbox</a></li>
+<li><a href="#estados">Estados do Checkbox</a></li>
+<li><a href="#cores">Cores do Checkbox por fundo</a></li>
+<li><a href="#acessibilidade">Acessibilidade do Checkbox</a></li>
+<li><a href="#figma">Checkbox no Figma (Desktop e Mobile)</a></li>
+<li><a href="#divergencias">Diferenças entre Figma e código (pontos de atenção no handoff)</a></li>
+<li><a href="#handoff">Handoff: o que informar para quem desenvolve</a></li>
+<li><a href="#suporte">Dúvidas reais respondidas pelo suporte</a></li>
+<li><a href="#faq">Perguntas frequentes sobre o Checkbox</a></li>
+<li><a href="#historico">Histórico de mudanças do Checkbox</a></li>
+</ol>
+</nav>
+
+<section id="quando-usar">
+<h2>Quando usar e quando não usar o Checkbox</h2>
+<h3>Use o Checkbox quando</h3>
 <ul>
-<li>Checkbox (só a caixa): biblioteca Desktop › Checkbox [D]
-</li>
-<li>Checkbox + Text: biblioteca Desktop › Checkbox + Text [D] · biblioteca Mobile › Checkbox + Text
-</li></ul>
-<p>ℹ️ No Figma são dois componentes (a caixa sozinha e a caixa com texto). No código é um só: o <code>Checkbox</code> com <code>children</code> (texto) é o "Checkbox + Text". No Checkbox + Text, o estado marcado fica na caixa interna.</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><table><thead><tr><th>Propriedade</th><th>Desktop</th><th>Mobile</th><th>Diferença</th></tr></thead><tbody>
-<tr><td><code>State</code></td><td><code>True</code> · <code>False</code></td><td><code>On</code> · <code>Off</code></td><td>Só o nome dos valores</td></tr>
-<tr><td><code>Disabled</code></td><td><code>True</code> · <code>False</code></td><td><code>On</code> · <code>Off</code></td><td>Só o nome dos valores</td></tr>
-<tr><td>Caixa interna do Checkbox + Text</td><td><code>Checkbox [D]</code></td><td><code>iOS/Checkbox</code></td><td>O Mobile usa a caixa no estilo iOS</td></tr>
-<tr><td>Checkbox sozinho (sem texto)</td><td>Existe</td><td>Sem ligação de código</td><td>O Design System só liga ao código o Checkbox sozinho do Desktop</td></tr>
-</tbody></table>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td><code>State</code></td><td><code>True</code> · <code>False</code></td><td><code>checked</code> / <code>defaultChecked</code></td><td>✅</td><td>Marcado ou desmarcado.</td></tr>
-<tr><td><code>Disabled</code></td><td><code>True</code> · <code>False</code></td><td><code>disabled</code></td><td>✅</td><td></td></tr>
-<tr><td>Texto (camada <code>Children</code>)</td><td>texto livre</td><td><code>children</code></td><td>✅</td><td>Só no Checkbox + Text.</td></tr>
-<tr><td><code>Text size</code></td><td><code>Text-preset-1</code> · <code>2</code> · <code>3</code> · <code>4</code></td><td>sem prop</td><td>⚠️</td><td>Só no Checkbox + Text. No código o texto é <strong>sempre <code>Text-preset-3</code></strong>. Os outros tamanhos só dão para fazer montando o layout com a prop <code>render</code>, sem o alinhamento automático da caixa com o texto.</td></tr>
-<tr><td><code>Theme context</code></td><td><code>Default</code> · <code>Brand</code> · <code>Negative</code></td><td>sem prop</td><td>⚠️</td><td>No código o checkbox muda de cor sozinho conforme o <strong>fundo onde está</strong>. O código também tem os fundos <code>Alternative</code> e <code>Media</code>, que não existem no Figma.</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
-<h3>Dúvidas reais respondidas pelo suporte</h3>
-<p><strong>Dúvida:</strong> Para termos e condições, pode esconder o checkbox do "Checkbox + Text" e mudar o preset do texto? <strong>Resposta:</strong> Se não há checkbox, o componente certo é o <strong>TextLink</strong> (que permite escolher o preset; o app usa preset 2). O <strong>Checkbox + Text</strong> usa preset 3, e esse preset deve ser mantido. Não altere presets de texto dos componentes.</p>
-<p><sub>Ref. #24 · 06/2024</sub></p>
+<li>O usuário pode escolher <strong>várias opções</strong> de uma lista, independentes entre si.</li>
+<li>O usuário precisa <strong>confirmar</strong> algo antes de seguir (aceitar termos, autorizar contato).</li>
+<li>A escolha só vale depois de enviar o formulário.</li>
+</ul>
+<h3>Não use o Checkbox quando</h3>
+<ul>
+<li>Só uma opção pode ser escolhida: use <a href="componente-radio-button.html">Radio Button</a>.</li>
+<li>A ação liga ou desliga algo na hora (por exemplo, notificações): use <a href="componente-switch.html">Switch</a>.</li>
+<li>É um filtro visual em linha: considere <a href="componente-chip.html">Chip</a>.</li>
+<li>Não há caixa para marcar, só um texto com link (por exemplo, "Ao continuar, você aceita os termos"): use <a href="componente-text-link.html">Text Link</a>.</li>
+</ul>
+<p class="nota">ℹ️ O checkbox também aparece dentro de outros componentes: Row de <a href="componente-list.html">List</a>, itens de <a href="componente-menu.html">Menu</a> e <a href="componente-card.html">Card</a> selecionável.</p>
 </section>
+
+<section id="anatomia">
+<h2>Anatomia do Checkbox</h2>
+<table>
+<thead><tr><th>Parte</th><th>Descrição</th></tr></thead>
+<tbody>
+<tr><td>Caixa</td><td>18 × 18px, cantos de 4px (token <code>borderRadii.checkbox</code>). Desmarcada: contorno de 2px. Marcada: preenchida com o check.</td></tr>
+<tr><td>Check</td><td>Ícone de marcado, na cor do knob (branco em fundo Default).</td></tr>
+<tr><td>Texto (opcional)</td><td>Text3 regular, a 8px da caixa. A caixa fica alinhada com a primeira linha do texto.</td></tr>
+</tbody>
+</table>
+<ul>
+<li>ℹ️ O texto pode ter links (por exemplo, "Li e aceito os <u>termos</u>").</li>
+<li>ℹ️ Clicar no texto também marca e desmarca a caixa.</li>
+</ul>
+</section>
+
+<section id="estados">
+<h2>Estados do Checkbox</h2>
+<table>
+<thead><tr><th>Estado</th><th>Visual</th></tr></thead>
+<tbody>
+<tr><td>Desmarcado</td><td>Caixa com contorno <code>control</code> (2px; 1px no estilo iOS).</td></tr>
+<tr><td>Marcado</td><td>Caixa preenchida com <code>controlActivated</code> e check branco, com animação.</td></tr>
+<tr><td>Desabilitado</td><td>Caixa e texto com 50% de opacidade; não recebe clique nem foco.</td></tr>
+</tbody>
+</table>
+<ul>
+<li>ℹ️ Não há estado "indeterminado" (traço) no código.</li>
+<li>ℹ️ Não há estado de erro próprio: a mensagem de erro fica no formulário.</li>
+<li>📱 No iOS, a caixa desmarcada usa contorno mais fino (1px) e um check no estilo do sistema.</li>
+</ul>
+</section>
+
+<section id="cores">
+<h2>Cores do Checkbox por fundo</h2>
+<table>
+<thead><tr><th>Fundo</th><th>Desmarcado (contorno)</th><th>Marcado (preenchimento)</th><th>Check</th></tr></thead>
+<tbody>
+<tr><td>Default / Alternative</td><td><code>control</code></td><td><code>controlActivated</code></td><td><code>inverse</code></td></tr>
+<tr><td>Brand / Media</td><td><code>controlBrand</code></td><td><code>controlActivatedBrand</code></td><td><code>controlKnobBrand</code></td></tr>
+<tr><td>Negative</td><td><code>controlNegative</code></td><td><code>controlActivatedNegative</code></td><td><code>controlKnobNegative</code></td></tr>
+</tbody>
+</table>
+<h3>Valores das cores (modo claro)</h3>
+<table>
+<thead><tr><th>Token</th><th>Skin padrão</th><th>Skin Evolution</th></tr></thead>
+<tbody>
+<tr><td><code>control</code></td><td>#8A8C90</td><td>#9187A8</td></tr>
+<tr><td><code>controlActivated</code></td><td>#660099</td><td>#660099</td></tr>
+<tr><td><code>inverse</code></td><td>#FFFFFF</td><td>#FFFFFF</td></tr>
+<tr><td><code>controlBrand</code></td><td>#B280CC</td><td>#B77DDB</td></tr>
+<tr><td><code>controlActivatedBrand</code></td><td>#FFFFFF</td><td>#FFFFFF</td></tr>
+<tr><td><code>controlKnobBrand</code></td><td>#660099</td><td>#660099</td></tr>
+</tbody>
+</table>
+<p>Em fundo Brand o checkbox marcado fica branco com check roxo. As cores trocam sozinhas conforme o fundo.</p>
+</section>
+
+<section id="acessibilidade">
+<h2>Acessibilidade do Checkbox</h2>
+<ul>
+<li>♿ É anunciado como <strong>caixa de seleção</strong>, marcada ou não, com o texto ao lado como nome.</li>
+<li>♿ Marca e desmarca com a <strong>barra de espaço</strong>; recebe foco pelo teclado (menos quando desabilitado).</li>
+<li>♿ Checkbox sem texto visível precisa de um nome para o leitor de tela.</li>
+<li>♿ Dentro de menus, é anunciado como item de menu marcável.</li>
+<li>♿ Área de toque: inclua o texto na área clicável; evite checkbox sozinho em telas de toque.</li>
+</ul>
+</section>
+
+<section id="figma">
+<h2>Checkbox no Figma (Desktop e Mobile)</h2>
+<p>No Figma são dois componentes: a caixa sozinha (<code>Checkbox [D]</code>) e a caixa com texto (<code>Checkbox + Text</code>). No código é um só: com texto, é o Checkbox + Text.</p>
+<h3>Propriedades no Figma e equivalente no código</h3>
+<table>
+<thead><tr><th>Propriedade no Figma</th><th>Valores</th><th>No código</th><th>Status</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td><code>State</code></td><td>True · False (Desktop) / On · Off (Mobile)</td><td>marcado</td><td>✅</td><td>No Checkbox + Text, fica na caixa interna.</td></tr>
+<tr><td><code>Disabled</code></td><td>True · False (Desktop) / On · Off (Mobile)</td><td>desabilitado</td><td>✅</td><td></td></tr>
+<tr><td>Texto (camada de texto)</td><td>texto</td><td>texto</td><td>✅</td><td>Só no Checkbox + Text.</td></tr>
+<tr><td><code>Text size</code></td><td>Text-preset-1 · 2 · 3 · 4</td><td>sem propriedade</td><td>⚠️</td><td>No código o texto é sempre Text3 (preset 3).</td></tr>
+<tr><td><code>Theme context</code></td><td>Default · Brand · Negative</td><td>sem propriedade</td><td>⚠️</td><td>No código a cor vem do fundo em volta; também há Alternative e Media.</td></tr>
+</tbody>
+</table>
+<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver <a href="#divergencias">Diferenças entre Figma e código</a>).</p>
+<h3>Diferenças entre Desktop e Mobile no Figma</h3>
+<table>
+<thead><tr><th>Ponto</th><th>Desktop</th><th>Mobile</th></tr></thead>
+<tbody>
+<tr><td>Valores de <code>State</code> e <code>Disabled</code></td><td>True · False</td><td>On · Off</td></tr>
+<tr><td>Caixa interna do Checkbox + Text</td><td><code>Checkbox [D]</code></td><td>Caixa no estilo iOS</td></tr>
+<tr><td>Checkbox sozinho ligado ao código</td><td>Sim</td><td>Não</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="divergencias">
+<h2>Diferenças entre Figma e código (pontos de atenção no handoff)</h2>
+<table>
+<thead><tr><th>#</th><th>Tema</th><th>No Figma</th><th>No código</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr id="dif-text-size"><td>1</td><td><code>Text size</code></td><td>Text-preset-1, 2, 3 ou 4.</td><td>Sempre Text3. Outros tamanhos só com montagem manual, sem o alinhamento automático da caixa com o texto.</td><td>Use Text-preset-3. Não altere presets de texto do componente.</td></tr>
+<tr id="dif-theme"><td>2</td><td><code>Theme context</code></td><td>Default, Brand, Negative.</td><td>Não é propriedade: a cor vem do fundo. Também há Alternative e Media (Media usa as cores de Brand).</td><td>Indique em que fundo o checkbox fica.</td></tr>
+<tr id="dif-componentes"><td>3</td><td>Componentes</td><td>Dois: Checkbox e Checkbox + Text.</td><td>Um só; com texto, vira Checkbox + Text.</td><td>Trate como o mesmo componente no handoff.</td></tr>
+<tr id="dif-ios"><td>4</td><td>Estilo iOS</td><td>Só o Mobile usa a caixa no estilo iOS.</td><td>O estilo iOS é aplicado sozinho em aparelhos iOS (contorno de 1px e check próprio).</td><td>Use o Mobile para telas de app iOS; para Android e web, o estilo padrão.</td></tr>
+<tr id="dif-valores"><td>5</td><td>Nome dos valores</td><td>Desktop: True/False. Mobile: On/Off.</td><td>Marcado ou não; desabilitado ou não.</td><td>Trate como equivalentes.</td></tr>
+<tr id="dif-indeterminado"><td>6</td><td>Estado indeterminado</td><td>Não existe.</td><td>Não existe.</td><td>Para "selecionar todos" parcial, informe o comportamento no handoff: não há visual pronto.</td></tr>
+<tr id="dif-dev-mode"><td>7</td><td>Trecho de código no Dev Mode</td><td>—</td><td>O estado vira "marcado inicialmente"; o texto vem da camada de texto do Figma.</td><td>Confira se o texto da camada é o texto real.</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ Sem diferença: caixa de 18 × 18px, estados marcado, desmarcado e desabilitado.</p>
+</section>
+
+<section id="handoff">
+<h2>Handoff: o que informar para quem desenvolve</h2>
+<ul>
+<li>O <strong>texto</strong> de cada checkbox, com os links, se houver.</li>
+<li>O <strong>estado inicial</strong> (marcado ou não).</li>
+<li>Se algum começa <strong>desabilitado</strong> e por quê.</li>
+<li>Se a marcação é <strong>obrigatória</strong> (por exemplo, aceitar termos) e a mensagem de erro.</li>
+<li>Em que <strong>fundo</strong> ele fica.</li>
+<li>O nome para o leitor de tela, se não houver texto visível.</li>
+</ul>
+</section>
+
+<section id="suporte">
+<h2>Dúvidas reais respondidas pelo suporte</h2>
+<dl>
+<dt>Para termos e condições, pode esconder o checkbox do "Checkbox + Text" e mudar o preset do texto?</dt>
+<dd>Se não há checkbox, o componente certo é o Text Link (que permite escolher o preset; o app usa preset 2). O Checkbox + Text usa preset 3, e esse preset deve ser mantido. Não altere presets de texto dos componentes.<br><sub>Ref. #24 · 06/2024</sub></dd>
+<dt>Na nova versão do app, em que margem alinho o Checkbox + text num formulário?</dt>
+<dd>Use 24px (documentado no guia).<br><sub>Ref. #1179 · 07/2026</sub></dd>
+</dl>
+<p class="nota">Outras dúvidas: <a href="suporte-guias-e-duvidas.html">Suporte: guias e dúvidas</a>.</p>
+</section>
+
+<section id="faq">
+<h2>Perguntas frequentes sobre o Checkbox</h2>
+<dl>
+<dt>Qual a diferença entre Checkbox, Radio Button e Switch?</dt>
+<dd>Checkbox: várias opções independentes ou confirmação. Radio Button: só uma opção de um grupo. Switch: liga ou desliga algo na hora.</dd>
+<dt>Qual o tamanho do Checkbox?</dt>
+<dd>18 × 18px, com cantos de 4px.</dd>
+<dt>Qual o tamanho do texto do Checkbox + Text?</dt>
+<dd>Text3 (preset 3). No código não muda.</dd>
+<dt>O Checkbox tem estado indeterminado?</dt>
+<dd>Não.</dd>
+<dt>Posso usar Checkbox em fundo roxo?</dt>
+<dd>Sim. Em fundo Brand, marcado fica branco com check roxo, automaticamente.</dd>
+<dt>Clicar no texto marca o Checkbox?</dt>
+<dd>Sim, o texto faz parte da área clicável.</dd>
+<dt>Qual a distância entre a caixa e o texto?</dt>
+<dd>8px.</dd>
+</dl>
+</section>
+
+<section id="historico">
+<h2>Histórico de mudanças do Checkbox</h2>
+<h3>Componente no código</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>8.7.0</td><td>Caixa quadrada no iOS e animações.</td></tr>
+<tr><td>10.14.0</td><td>Alinhamento da caixa com a primeira linha do texto.</td></tr>
+<tr><td>14.36.0</td><td>Correção da área clicável.</td></tr>
+<tr><td>16.4.0</td><td>Cores para fundo Negative.</td></tr>
+<tr><td>16.68.0</td><td>Nova interação com checkbox em Menu.</td></tr>
+</tbody>
+</table>
+<h3>Bibliotecas do Figma</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>4.8.0</td><td>Checkbox na biblioteca Desktop.</td></tr>
+<tr><td>18.0.0</td><td>Sublinhado de link no Checkbox + Text.</td></tr>
+<tr><td>19.2.0</td><td>Estado da caixa exposto no Checkbox + Text.</td></tr>
+<tr><td>20.4.0</td><td>Seletor de tamanho de texto no Checkbox + Text.</td></tr>
+<tr><td>20.5.0</td><td>Espaço entre a caixa e o texto.</td></tr>
+<tr><td>21.0.0</td><td>Atualização para o iOS 26.</td></tr>
+</tbody>
+</table>
+</section>
+</article>
+</main>
 <nav class="vizinhos" aria-label="Outros componentes"><p><a href="componente-credit-card.html" rel="prev">← Cartão de crédito</a> · <a href="index.html#componentes">Todos os componentes</a> · <a href="componente-chip.html" rel="next">Chip →</a></p></nav>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
-</body></html>
+</body>
+</html>

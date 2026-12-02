@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Button Layout, Button Group, Fixed Footer · Design System</title>
-<meta name="description" content="Buttons layout (Button Layout, Button Group, Fixed Footer Layout, rodapé fixo de botões) no Design System: como organizar ações. Regras, props e Figma.">
+<meta name="description" content="Button Layout, Button Group e Fixed Footer: combinações de botões, alinhamento, ordem, rodapé fixo com sombra e diferenças entre Figma e código.">
 <link rel="canonical" href="https://agente-ops.vercel.app/componente-buttons-layout.html">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;color:#1a1a1a;max-width:1100px;margin:0 auto;padding:24px}
@@ -14,17 +14,24 @@ table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.92em}th,td{bo
 th{background:#f3eef7}code{background:#f2f2f2;padding:0 3px;border-radius:3px;font-size:.92em}
 blockquote{border-left:4px solid #c9b3dc;margin:.6em 0;padding:.2em 1em;background:#faf7fc}
 .cat{color:#666;margin-top:-.6em;font-size:.9em}.nota{color:#555;font-size:.9em}.meta{background:#f6f6f6;padding:10px 14px;border-radius:6px}
-nav ul{columns:3;font-size:.92em}nav li{break-inside:avoid}section.familia{border-top:4px solid #eee;margin-top:2em}
+nav.sumario ol{columns:2;font-size:.92em}nav.sumario li{break-inside:avoid}
+dt{font-weight:600;margin-top:.9em}dd{margin-left:0}
 sub{color:#777}
-.voltar{font-size:.9em}.resumo{font-size:1.08em}.desc{color:#555}</style>
+.voltar{font-size:.9em}.resumo{font-size:1.08em}</style>
 <script type="application/ld+json">
 [
  {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Buttons layout (Button Layout, Button Group, Fixed Footer)",
-  "description": "Buttons layout (Button Layout, Button Group, Fixed Footer Layout, rodapé fixo de botões) no Design System: como organizar ações. Regras, props e Figma.",
+  "description": "Button Layout, Button Group e Fixed Footer: combinações de botões, alinhamento, ordem, rodapé fixo com sombra e diferenças entre Figma e código.",
+  "keywords": "button layout, button group, fixed footer, button fixed footer layout, fixed footer layout, botões fixos, rodapé fixo, grupo de botões, alinhamento de botões, sombra no rodapé",
+  "audience": {
+   "@type": "Audience",
+   "audienceType": "Designers de produto"
+  },
   "inLanguage": "pt-BR",
+  "dateModified": "2026-12-02",
   "url": "https://agente-ops.vercel.app/componente-buttons-layout.html",
   "isPartOf": {
    "@type": "WebSite",
@@ -49,177 +56,400 @@ sub{color:#777}
     "item": "https://agente-ops.vercel.app/componente-buttons-layout.html"
    }
   ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Os botões fixos devem ter sombra?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "A sombra nos botões fixos não é definida como regra. A recomendação de UX é usar sombra quando o conteúdo rola por trás do rodapé. No código, isso já acontece automaticamente no mobile e no tablet."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O link no Button Fixed Footer Layout tem chevron quando leva para fora da jornada?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. No Button Fixed Footer Layout o link não tem chevron, mesmo quando sai da jornada."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso usar loading nos botões do rodapé fixo?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim, usando o estado Loading do próprio botão."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual a largura dos botões no desktop e no mobile?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Os botões são Hug: a largura se adapta ao texto, no desktop e no mobile. No código, o alinhamento Full width estica os botões só no mobile e no tablet."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Quais combinações de botões posso usar no Side Drawer?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O Side Drawer usa o Button Group. No desktop, os três (primário, secundário e link) podem ser usados juntos. No mobile, as combinações são: Primary; Primary + Secondary; Primary + Link; Secondary; Secondary + Link; Link. O uso do chevron segue o guia Master B2C."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O Fixed Footer acompanha a largura da tela? E o espaçamento no desktop?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim, ele acompanha a largura da tela automaticamente. No desktop não há espaçamento automático entre o conteúdo e os botões: indique no handoff, seguindo o guia de tokens de espaçamento."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual a diferença entre Button Layout e Button Group?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O Button Layout fica no conteúdo da página e tem alinhamentos Full width, Left, Center e Right. O Button Group é usado dentro de outros componentes (Card, Callout, Side Drawer) e alinha à esquerda ou ao centro."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual o espaço entre os botões?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "16px, na horizontal e na vertical."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Onde fica o link quando há dois botões?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Na linha de baixo. Com um botão, ele fica na mesma linha."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Por que no alinhamento Right o primário fica à direita?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Porque em Right a ordem é invertida: o secundário vem primeiro e o primário fica na ponta direita."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O rodapé fixo é fixo no desktop?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. Só no mobile e no tablet. No desktop os botões ficam no fim do conteúdo."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Quando a sombra do rodapé fixo aparece?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "No mobile e no tablet, quando o conteúdo passa por trás do rodapé. No desktop não há sombra."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso pôr preço ou outro conteúdo no rodapé fixo?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim, com o Fixed Footer Layout, que tem um slot para conteúdo livre."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso ter dois botões primários?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. Cada bloco tem no máximo um primário (ou danger), um secundário e um link."
+    }
+   }
+  ]
  }
 ]
 </script>
 </head>
 <body>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
+<main>
+<article>
 <h1>Buttons layout (Button Layout, Button Group, Fixed Footer)</h1>
-<p class="resumo">Os componentes de Buttons layout organizam até três ações (botão primário, secundário e link) com o espaçamento e o alinhamento padrão. Use o Button Layout no rodapé de telas, formulários e modais, o Button Group no fim de cards e seções, e o Fixed Footer quando os botões precisam ficar presos na parte de baixo da tela.</p>
-<p class="cat">Parte 5 · Referência por componente</p><p>Cada página de componente tem: <strong>Resumo</strong>; <strong>Regras que não aparecem no Figma</strong>; <strong>Comportamento no código</strong> (o que acontece de fato na tela); <strong>No Figma</strong> (propriedades e diferenças Desktop × Mobile); e <strong>Dúvidas reais respondidas pelo suporte</strong>. Legenda: 🎨 muda o visual; ♿ acessibilidade; ⚠️ ponto de atenção; ℹ️ informação.</p><section class="familia" id="c-buttons-layout">
-<p class="cat">Componentes</p>
-<h3>Resumo</h3>
-<h4>ButtonLayout</h4>
-<p>Organiza até três ações (um botão primário, um secundário e um link) com o espaçamento e o alinhamento padrão do Design System. Usado no rodapé de telas, formulários e modais. É a base usada pelo <code>Dialog</code>, <code>Drawer</code>, <code>Sheet</code> e <code>ButtonFixedFooterLayout</code>.</p>
-<h4>ButtonFixedFooterLayout</h4>
-<p>Versão pronta do <code>FixedFooterLayout</code> para rodapés com botões. Recebe os botões e já monta o rodapé com o espaçamento certo, usando um <code>ButtonLayout</code> com alinhamento <code>full-width</code>.</p>
-<h4>ButtonGroup</h4>
-<p>Agrupa até três ações (um botão primário, um secundário e um link) com o espaçamento e o alinhamento padrão do Design System. Usado no fim de cards, seções ou formulários.</p>
-<h4>FixedFooterLayout</h4>
-<p>Layout de página com um rodapé fixo na parte de baixo da tela, enquanto o conteúdo rola por trás. Use quando uma ação precisa ficar sempre visível (ex.: "Continuar" em um fluxo). Para o caso mais comum, rodapé só com botões, prefira o <code>ButtonFixedFooterLayout</code>.</p>
-<h3>Regras que não aparecem no Figma (pontos de atenção no handoff)</h3>
-<h4>ButtonFixedFooterLayout</h4><ul>
-<li>⚠️ <strong>Largura dos botões:</strong> no código, os botões ocupam toda a largura no celular e no tablet; no desktop, ficam alinhados à esquerda.
-</li>
-<li>⚠️ <strong>Desktop:</strong> o rodapé só fica fixo no celular e no tablet. No desktop, aparece logo depois do conteúdo.
-</li>
-<li>⚠️ <strong>Botão de perigo:</strong> os dois botões podem ser <code>ButtonDanger</code> no código. Se o design usar o botão de perigo, indique no handoff.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><table><thead><tr><th>Combinação</th><th>Figma</th><th>Código</th></tr></thead><tbody>
-<tr><td>Só o link</td><td>Não existe</td><td>Só com <code>link</code>, o rodapé <strong>não aparece</strong>. ✅ Coerente.</td></tr>
-</tbody></table>
-<h4>ButtonGroup</h4><ul>
-<li>⚠️ <strong><code>Space between</code>:</strong> não existe no código. Se o design usar esse alinhamento, combine com quem desenvolve antes.
-</li>
-<li>⚠️ <strong>Uso interno:</strong> nas telas, prefira o <strong>Button Layout</strong>. O Button Group é usado dentro de outros componentes.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><p>Nenhuma combinação de variantes do Figma conflita com o código.</p>
-<h4>ButtonLayout</h4><ul>
-<li>⚠️ <strong>Botão de perigo:</strong> o botão principal pode ser um <code>ButtonDanger</code> no código. Se o design usar o botão de perigo nessa posição, indique no handoff.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><p>Nenhuma combinação de variantes do Figma conflita com o código.</p>
-<h4>FixedFooterLayout</h4><ul>
-<li>⚠️ <strong>Desktop:</strong> no código, o rodapé só fica fixo no celular e no tablet. No desktop, ele aparece logo depois do conteúdo, sem sombra.
-</li>
-<li>⚠️ <strong>Telas baixas:</strong> se sobrar menos de 200px acima do rodapé, ele deixa de ser fixo e rola junto com o conteúdo.
-</li>
-<li>⚠️ <strong>Só botões:</strong> para um rodapé só com botões, prefira o <strong>Button Fixed Footer Layout</strong>.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><p>Nenhuma combinação de variantes do Figma conflita com o código.</p>
-<h3>Comportamento no código (versão 18.0.0)</h3>
-<p class="nota">Tabelas de propriedades sem as props só técnicas. "Padrão" é o valor usado quando nada é informado.</p>
-<h4>ButtonLayout</h4><h5>Propriedades</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>align</code></td><td><code>'full-width' | 'left' | 'center' | 'right'</code></td><td><code>'full-width'</code></td><td>🎨 Alinhamento das ações.¹</td></tr>
-<tr><td><code>primaryButton</code></td><td></td><td></td><td>Botão principal. Aceita <code>ButtonPrimary</code> ou <code>ButtonDanger</code>.</td></tr>
-<tr><td><code>secondaryButton</code></td><td></td><td></td><td>Elemento <code>ButtonSecondary</code>.</td></tr>
-<tr><td><code>link</code></td><td></td><td></td><td>Elemento <code>ButtonLink</code>.</td></tr>
-</tbody></table>
-<p>ℹ️ Cada prop aceita só o componente indicado (o TypeScript reclama de outros) ou <code>null</code>/<code>undefined</code>, o que facilita mostrar ações de forma condicional.</p>
-<p>¹ ℹ️ <strong>Alinhamento:</strong></p>
-<table><thead><tr><th><code>align</code></th><th>Comportamento</th></tr></thead><tbody>
-<tr><td><code>full-width</code></td><td>No celular e no tablet, os botões ocupam toda a largura. No desktop, funciona como <code>left</code>.</td></tr>
-<tr><td><code>left</code></td><td>Ações alinhadas à esquerda.</td></tr>
-<tr><td><code>center</code></td><td>Ações centralizadas.</td></tr>
-<tr><td><code>right</code></td><td>Ações alinhadas à direita, com a ordem invertida: o secundário vem antes do primário (padrão de diálogos, "Cancelar | Confirmar").</td></tr>
-</tbody></table>
-<p>ℹ️ <strong>Link:</strong> com um botão só, o link fica na mesma linha. Com dois botões (ou nenhum), o link vai para uma linha própria.</p>
-<h4>ButtonFixedFooterLayout</h4><h5>Propriedades</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>footerBgColor</code></td><td></td><td><code>vars.colors.background</code></td><td>🎨 Cor de fundo do rodapé.</td></tr>
-<tr><td><code>containerBgColor</code></td><td></td><td><code>vars.colors.background</code></td><td>🎨 Cor de fundo da área do conteúdo. Aceita gradiente.</td></tr>
-<tr><td><code>footerScrollEffect</code></td><td>sim/não</td><td><code>true</code></td><td>🎨 Mostra uma sombra no rodapé quando há conteúdo rolável embaixo dele.</td></tr>
-<tr><td><code>children</code> (obrigatória)</td><td></td><td></td><td>Conteúdo da página.</td></tr>
-<tr><td><code>button</code></td><td></td><td></td><td>Botão principal do rodapé.</td></tr>
-<tr><td><code>secondaryButton</code></td><td></td><td></td><td>Segundo botão do rodapé.</td></tr>
-<tr><td><code>link</code></td><td></td><td></td><td>Link exibido junto aos botões.</td></tr>
-<tr><td><code>isFooterVisible</code></td><td>sim/não</td><td><code>true</code></td><td>Mostra ou esconde o rodapé.</td></tr>
-<tr><td><code>onChangeFooterHeight</code></td><td></td><td></td><td>É chamada quando a altura do rodapé muda, com o valor em px.</td></tr>
-</tbody></table>
-<p>⚠️ O rodapé só aparece se houver <code>button</code> ou <code>secondaryButton</code>. <strong>Só com <code>link</code>, o rodapé não é exibido.</strong></p>
-<p>ℹ️ Os botões ocupam toda a largura no celular e no tablet. No desktop, ficam alinhados à esquerda.</p>
-<p>ℹ️ Herda o comportamento do <code>FixedFooterLayout</code>: o rodapé só fica fixo no celular e no tablet, e deixa de ser fixo em telas muito baixas.</p>
-<p>ℹ️ Dentro de um <code>Form</code>, use <code>submit</code> no botão do rodapé para enviar o formulário. O botão fica ligado ao formulário pelo <code>id</code>, então funciona mesmo que o rodapé seja renderizado fora do <code>&lt;form&gt;</code>.</p>
-<h4>ButtonGroup</h4><h5>Propriedades</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>align</code></td><td><code>ByBreakpoint&lt;'center' | 'left'&gt;</code></td><td><code>'left'</code></td><td>🎨 Alinhamento das ações. Pode variar por tela (<code>{mobile, tablet?, desktop}</code>); sem <code>tablet</code>, usa o valor de <code>mobile</code>.</td></tr>
-<tr><td><code>primaryButton</code></td><td></td><td></td><td>Elemento <code>ButtonPrimary</code>.</td></tr>
-<tr><td><code>secondaryButton</code></td><td></td><td></td><td>Elemento <code>ButtonSecondary</code>.</td></tr>
-<tr><td><code>link</code></td><td></td><td></td><td>Elemento <code>ButtonLink</code>.</td></tr>
-</tbody></table>
-<p>ℹ️ Cada prop aceita só o componente indicado (o TypeScript reclama de outros) ou <code>null</code>/<code>undefined</code>, o que facilita mostrar ações de forma condicional.</p>
-<p>ℹ️ Sem nenhuma ação, o componente não renderiza nada.</p>
-<p>ℹ️ Os botões aparecem na ordem primário → secundário → link. Quando há os dois botões <strong>e</strong> o link, o link vai para uma linha própria.</p>
-<h4>FixedFooterLayout</h4><h5>Propriedades</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>footerHeight</code></td><td></td><td><code>'auto'</code></td><td>🎨 Altura do rodapé.</td></tr>
-<tr><td><code>footerBgColor</code></td><td></td><td><code>vars.colors.background</code></td><td>🎨 Cor de fundo do rodapé.</td></tr>
-<tr><td><code>containerBgColor</code></td><td></td><td><code>vars.colors.background</code></td><td>🎨 Cor de fundo da área do conteúdo. Aceita gradiente.</td></tr>
-<tr><td><code>footerScrollEffect</code></td><td>sim/não</td><td><code>true</code></td><td>🎨 Mostra uma sombra no rodapé quando há conteúdo rolável embaixo dele.</td></tr>
-<tr><td><code>children</code> (obrigatória)</td><td></td><td></td><td>Conteúdo da página.</td></tr>
-<tr><td><code>footer</code> (obrigatória)</td><td></td><td></td><td>Conteúdo do rodapé.</td></tr>
-<tr><td><code>isFooterVisible</code></td><td>sim/não</td><td><code>true</code></td><td>Mostra ou esconde o rodapé.</td></tr>
-<tr><td><code>onChangeFooterHeight</code></td><td></td><td></td><td>É chamada quando a altura do rodapé muda, com o valor em px.</td></tr>
-<tr><td><code>footerRole</code></td><td></td><td></td><td>♿ Role ARIA do rodapé.</td></tr>
-</tbody></table>
-<p>ℹ️ <strong>O rodapé só fica fixo no celular e no tablet.</strong> No desktop, ele aparece logo depois do conteúdo, sem sombra.</p>
-<p>ℹ️ Se a tela for baixa demais (menos de 200px livres acima do rodapé), o rodapé deixa de ser fixo e rola junto com o conteúdo.</p>
-<p>ℹ️ O rodapé respeita a área segura da parte de baixo da tela (ex.: a barra do iPhone).</p>
-<p>ℹ️ Enquanto o rodapé está fixo, a página reserva espaço embaixo para que ele não cubra o elemento com foco ao navegar pelo teclado.</p>
-<h3>No Figma: propriedades e diferenças Desktop × Mobile</h3>
-<h4>ButtonFixedFooterLayout</h4><p><strong>Figma:</strong> biblioteca Desktop › Button Fixed Footer Layout [D] · biblioteca Mobile › Button Fixed Footer Layout</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><table><thead><tr><th>Propriedade</th><th>Desktop</th><th>Mobile</th><th>Diferença</th></tr></thead><tbody>
-<tr><td>Combinação de botões</td><td><code>Variant</code>: <code>Primary</code> · <code>Secondary</code> · <code>Primary+Link</code> · <code>Secondary+Link</code> · <code>Primary+Secondary</code> · <code>Primary+Secondary+Link</code></td><td><code>Secondary</code> (<code>On</code> · <code>Off</code>) + <code>Add link</code> (<code>On</code> · <code>Off</code>)</td><td>Estrutura diferente: no Desktop é uma lista de combinações; no Mobile o botão primário está sempre presente e o secundário e o link são ligados à parte</td></tr>
-<tr><td>Só o botão secundário</td><td>Existe (<code>Variant=Secondary</code>)</td><td>Não existe</td><td>O Mobile sempre tem o botão primário</td></tr>
-<tr><td><code>Shadow</code></td><td>Não existe</td><td><code>Yes</code> · <code>No</code></td><td>Só o Mobile tem sombra no rodapé</td></tr>
-</tbody></table>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td><code>Variant</code> com <code>Primary</code></td><td>botão principal</td><td><code>button</code></td><td>✅</td><td>No código, aceita <code>ButtonPrimary</code>, <code>ButtonSecondary</code> ou <code>ButtonDanger</code>.</td></tr>
-<tr><td><code>Variant</code> com <code>Secondary</code></td><td>segundo botão</td><td><code>secondaryButton</code></td><td>✅</td><td>No código, também aceita <code>ButtonPrimary</code>, <code>ButtonSecondary</code> ou <code>ButtonDanger</code>.</td></tr>
-<tr><td><code>Variant</code> com <code>Link</code></td><td>link</td><td><code>link</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Theme context</code></td><td><code>Default</code> · <code>Brand</code> · <code>Negative</code></td><td>sem prop</td><td>⚠️</td><td>No código os botões mudam de cor sozinhos conforme o <strong>fundo onde estão</strong>. O código também tem os fundos <code>Alternative</code> e <code>Media</code>, que não existem no Figma.</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
-<h4>ButtonGroup</h4><p><strong>Figma:</strong> biblioteca Desktop › Button Group (internal use) [D] · biblioteca Mobile › Button Group</p>
-<p>ℹ️ No Figma, o Button Group é marcado como <strong>uso interno</strong>: "(internal use)" no nome do Desktop e 🚫 no nome de todas as variantes do Mobile. Ele é usado dentro de outros componentes (como cards e callout), não diretamente nas telas.</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><table><thead><tr><th>Propriedade</th><th>Desktop</th><th>Mobile</th><th>Diferença</th></tr></thead><tbody>
-<tr><td>Nome do link em <code>Variant</code></td><td><code>Link</code></td><td><code>ButtonLink</code></td><td>Só o nome</td></tr>
-<tr><td><code>Variant</code> <code>Primary+Secondary+Link</code></td><td>Existe</td><td>Não existe</td><td>O Mobile não tem os três juntos</td></tr>
-<tr><td>Valor de <code>Alignment</code></td><td><code>Space between</code></td><td><code>Space-between</code></td><td>Só o nome</td></tr>
-</tbody></table>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td><code>Variant</code></td><td><code>Primary</code> · <code>Secondary</code> · <code>Link</code> e combinações</td><td><code>primaryButton</code>, <code>secondaryButton</code>, <code>link</code></td><td>✅</td><td>No código, cada botão é uma prop separada. Com os dois botões <strong>e</strong> o link, o link vai para uma linha própria.</td></tr>
-<tr><td><code>Small</code></td><td><code>True</code> · <code>False</code></td><td><code>small</code> de cada botão</td><td>⚠️</td><td>Não é prop do grupo: no código, o tamanho é definido em cada botão (<code>ButtonPrimary small</code>, etc.).</td></tr>
-<tr><td><code>Alignment</code></td><td><code>Left</code> · <code>Space between</code></td><td><code>align</code></td><td>⚠️</td><td>No código, <code>align</code> aceita <code>left</code> (padrão) e <strong><code>center</code></strong>, e pode variar por tamanho de tela. <strong><code>Space between</code> não existe no código</strong>, e <code>center</code> não existe no Figma.</td></tr>
-<tr><td><code>Theme context</code></td><td><code>Default</code> · <code>Brand</code> · <code>Negative</code> · <code>Media</code></td><td>sem prop</td><td>⚠️</td><td>No código os botões mudam de cor sozinhos conforme o <strong>fundo onde estão</strong>. O código também tem o fundo <code>Alternative</code>, que não existe no Figma.</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
-<h4>ButtonLayout</h4><p><strong>Figma:</strong> biblioteca Desktop › Button Layout [D] · biblioteca Mobile › Button Layout</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><table><thead><tr><th>Propriedade</th><th>Desktop</th><th>Mobile</th><th>Diferença</th></tr></thead><tbody>
-<tr><td>Valores de <code>Primary</code>, <code>Secondary</code> e <code>Link</code></td><td><code>True</code> · <code>False</code></td><td><code>true</code> · <code>false</code></td><td>Só o nome dos valores (minúsculas)</td></tr>
-<tr><td><code>Long labels</code></td><td>Não existe</td><td><code>True</code> · <code>False</code></td><td>Só o Mobile tem a variante com textos longos</td></tr>
-<tr><td>Valores de <code>Theme context</code></td><td><code>Default</code> · <code>Brand</code> · <code>Negative</code></td><td><code>Default</code> · <code>Brand</code> · <code>Negative</code> · <code>Media</code></td><td>O Mobile tem o fundo <code>Media</code> a mais</td></tr>
-</tbody></table>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td><code>Align</code></td><td><code>Full width</code> · <code>Left</code> · <code>Center</code> · <code>Right</code></td><td><code>align</code></td><td>✅</td><td>Padrão <code>Full width</code> nos dois. No código, <code>Full width</code> só ocupa toda a largura no celular e no tablet; no desktop funciona como <code>Left</code>. Com <code>Right</code>, a ordem inverte: o secundário vem antes do primário.</td></tr>
-<tr><td><code>Primary</code></td><td><code>True</code> · <code>False</code></td><td><code>primaryButton</code></td><td>✅</td><td>No código, aceita <code>ButtonPrimary</code> ou <code>ButtonDanger</code>.</td></tr>
-<tr><td><code>Secondary</code></td><td><code>True</code> · <code>False</code></td><td><code>secondaryButton</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Link</code></td><td><code>True</code> · <code>False</code></td><td><code>link</code></td><td>✅</td><td>Com um botão só, o link fica na mesma linha; com dois botões, vai para uma linha própria.</td></tr>
-<tr><td><code>Long labels</code></td><td><code>True</code> · <code>False</code></td><td>sem prop</td><td>✅</td><td>Só no Mobile. No código não é prop: quando os textos não cabem lado a lado, os botões quebram de linha sozinhos.</td></tr>
-<tr><td><code>Theme context</code></td><td><code>Default</code> · <code>Brand</code> · <code>Negative</code></td><td>sem prop</td><td>⚠️</td><td>No código os botões mudam de cor sozinhos conforme o <strong>fundo onde estão</strong>. O código também tem os fundos <code>Alternative</code> e <code>Media</code> (no Figma, o <code>Media</code> só existe no Mobile).</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
-<h4>FixedFooterLayout</h4><p><strong>Figma:</strong> biblioteca Desktop › Fixed Footer Layout [D] · biblioteca Mobile › Fixed Footer Layout</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><table><thead><tr><th>Propriedade</th><th>Desktop</th><th>Mobile</th><th>Diferença</th></tr></thead><tbody>
-<tr><td>Conteúdo do rodapé</td><td>troca de instância <code>🔄 Replace Slot</code></td><td>camada <code>REPLACE ME!</code></td><td>Só o nome</td></tr>
-</tbody></table>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td>Conteúdo do rodapé (<code>🔄 Replace Slot</code>)</td><td>instância</td><td><code>footer</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Slot</code></td><td><code>Yes</code></td><td><code>footer</code></td><td>✅</td><td>Só existe com conteúdo. No código, o <code>footer</code> é obrigatório.</td></tr>
-<tr><td><code>Shadow</code></td><td><code>On</code> · <code>Off</code></td><td><code>footerScrollEffect</code></td><td>⚠️</td><td>No código, a sombra não é fixa: com <code>footerScrollEffect</code> (padrão: ligado), ela <strong>só aparece quando há conteúdo rolando por trás do rodapé</strong>, e só no celular e no tablet.</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
-<h3>Dúvidas reais respondidas pelo suporte</h3>
-<p><strong>Dúvida:</strong> Os botões fixos de ação (ex.: no Feedback) devem ter sombra? <strong>Resposta:</strong> O Design System não define. Fica a critério do time; a recomendação de UX é usar sombra quando o conteúdo passa da altura da tela e rola por trás dos botões fixos.</p>
-<p><sub>Ref. #17 · 06/2024</sub></p>
-<p><strong>Dúvida:</strong> Usa chevron no botão secundário? <strong>Resposta:</strong> <strong>Não.</strong> No Button Fixed Footer Layout há três variações (Primary, Secondary e Button Link) e <strong>nenhuma usa chevron</strong> quando estão dentro dele, mesmo que o link leve o usuário para fora da jornada. Isso mantém a consistência entre app e web.</p>
-<p><sub>Ref. #20 · 06/2024</sub></p>
-<p><strong>Dúvida:</strong> Dá para usar loading no botão do Button Fixed Footer Layout? <strong>Resposta:</strong> Sim. Nas propriedades do botão, ative o estado <strong>Loading</strong>.</p>
-<p><sub>Ref. #21 · 06/2024</sub></p>
-<p><strong>Dúvida:</strong> No (Button) Fixed Footer Layout, o botão tem largura fixa ou se adapta ao texto? <strong>Resposta:</strong> Os botões têm largura <strong>Hug</strong> (se adaptam ao texto), no desktop e no mobile.</p>
-<p><sub>Ref. #29 · 07/2024</sub></p>
-<p><strong>Dúvida:</strong> Pode usar três botões (Primary, Secondary e Link) no Side Drawer? O Button Link leva chevron? <strong>Resposta:</strong> O Side Drawer usa o <strong>Button Group</strong> do Design System. No <strong>desktop</strong>, é possível usar as três hierarquias. No <strong>mobile</strong>, as combinações permitidas são: Primary; Primary + Secondary; Primary + Link; Secondary; Secondary + Link; Link. Avalie como a solução fica no mobile. O uso do chevron no Button Link segue o guia do arquivo <strong>Master B2C</strong>.</p>
-<p><sub>Ref. #87 · 12/2024</sub></p>
-<p><strong>Dúvida:</strong> O Fixed Footer segue a largura da tela (ex.: tablet acima de 1024px mostra botões lado a lado)? E o espaçamento? <strong>Resposta:</strong> Sim, o componente segue o tamanho da tela automaticamente. Como a versão desktop <strong>não traz espaçamento embutido</strong> entre o conteúdo e os botões, <strong>indique no handoff</strong> o espaçamento necessário, seguindo o guia de fundamentos (aplicação de tokens de espaçamento).</p>
-<p><sub>Ref. #135 · 02/2025</sub></p>
+<p class="resumo">Os componentes de <strong>Buttons layout</strong> organizam até três ações (um botão primário, um secundário e um link) com espaçamento e alinhamento padrão. O <strong>Button Layout</strong> fica no conteúdo da página, o <strong>Button Group</strong> é usado dentro de outros componentes e o <strong>Button Fixed Footer Layout</strong> fixa os botões no rodapé da tela.</p>
+<div class="meta">
+<p><strong>No Figma:</strong> <code>Button Layout [D]</code>, <code>Button Group (internal use) [D]</code>, <code>Button Fixed Footer Layout [D]</code> e <code>Fixed Footer Layout [D]</code> na biblioteca Desktop; <code>Button Layout</code>, <code>Button Group</code> (variantes marcadas com 🚫), <code>Button Fixed Footer Layout</code> e <code>Fixed Footer Layout</code> na biblioteca Mobile.<br>
+<strong>No código (nomes para o handoff):</strong> <code>ButtonLayout</code>, <code>ButtonGroup</code>, <code>ButtonFixedFooterLayout</code> e <code>FixedFooterLayout</code>.<br>
+<strong>Também chamado de:</strong> grupo de botões, botões fixos, rodapé fixo, footer fixo, bloco de botões.<br>
+<strong>Atualizado em:</strong> 02/12/2026.</p>
+<p>Legenda: 🎨 muda o visual · ♿ acessibilidade · ⚠️ ponto de atenção · ℹ️ informação.</p>
+</div>
+
+<nav class="sumario" aria-label="Nesta página">
+<h2 id="sumario">Nesta página</h2>
+<ol>
+<li><a href="#quando-usar">Quando usar cada um dos Buttons layout</a></li>
+<li><a href="#anatomia">Anatomia: primário, secundário e link</a></li>
+<li><a href="#comportamento">Comportamento do Button Layout: alinhamento, ordem e quebra</a></li>
+<li><a href="#fixed-footer">Rodapé fixo: Button Fixed Footer Layout e Fixed Footer Layout</a></li>
+<li><a href="#acessibilidade">Acessibilidade dos Buttons layout</a></li>
+<li><a href="#figma">Buttons layout no Figma (Desktop e Mobile)</a></li>
+<li><a href="#divergencias">Diferenças entre Figma e código (pontos de atenção no handoff)</a></li>
+<li><a href="#handoff">Handoff: o que informar para quem desenvolve</a></li>
+<li><a href="#suporte">Dúvidas reais respondidas pelo suporte</a></li>
+<li><a href="#faq">Perguntas frequentes sobre Buttons layout</a></li>
+<li><a href="#historico">Histórico de mudanças dos Buttons layout</a></li>
+</ol>
+</nav>
+
+<section id="quando-usar">
+<h2>Quando usar cada um dos Buttons layout</h2>
+<table>
+<thead><tr><th>Componente</th><th>Use quando</th></tr></thead>
+<tbody>
+<tr><td><strong>Button Layout</strong></td><td>As ações ficam no conteúdo da página, logo depois do texto ou do formulário (por exemplo, no fim de uma tela de confirmação).</td></tr>
+<tr><td><strong>Button Group</strong></td><td>As ações ficam dentro de outro componente, como Card, Callout ou Side Drawer. No Figma ele é de uso interno: normalmente já vem dentro desses componentes.</td></tr>
+<tr><td><strong>Button Fixed Footer Layout</strong></td><td>As ações principais precisam ficar sempre visíveis no mobile, presas no rodapé da tela enquanto o conteúdo rola (por exemplo, "Continuar" num fluxo).</td></tr>
+<tr><td><strong>Fixed Footer Layout</strong></td><td>O rodapé fixo precisa de um conteúdo que não é só botão (por exemplo, preço + botão). O conteúdo entra num slot.</td></tr>
+</tbody>
+</table>
+<h3>Não use quando</h3>
+<ul>
+<li>Há mais de um botão primário: cada bloco tem no máximo um primário, um secundário e um link.</li>
+<li>As ações são de uma linha de lista ou de um card: use as ações próprias desses componentes.</li>
+<li>Os botões precisam ficar lado a lado com larguras fixas desenhadas à mão: o layout calcula larguras e quebras sozinho.</li>
+</ul>
+<p class="nota">ℹ️ Botões e link usados aqui são os do <a href="componente-button.html">Button</a>. Tamanhos, estados (incluindo Loading) e chevron seguem a página do Button.</p>
 </section>
+
+<section id="anatomia">
+<h2>Anatomia: primário, secundário e link</h2>
+<table>
+<thead><tr><th>Parte</th><th>Botão aceito</th><th>Obrigatório?</th></tr></thead>
+<tbody>
+<tr><td>Botão primário</td><td>Button Primary ou Button Danger</td><td>Não</td></tr>
+<tr><td>Botão secundário</td><td>Button Secondary</td><td>Não</td></tr>
+<tr><td>Link</td><td>Button Link</td><td>Não</td></tr>
+</tbody>
+</table>
+<ul>
+<li>🎨 Espaço de <strong>16px</strong> entre os botões, na horizontal e na vertical.</li>
+<li>🎨 O texto do link fica <strong>alinhado com a borda</strong> dos botões (o espaço interno do link é compensado).</li>
+<li>ℹ️ No Button Fixed Footer Layout, os dois botões podem ser de qualquer tipo; o layout não restringe.</li>
+</ul>
+</section>
+
+<section id="comportamento">
+<h2>Comportamento do Button Layout: alinhamento, ordem e quebra</h2>
+<table>
+<thead><tr><th>Alinhamento</th><th>Mobile e tablet</th><th>Desktop</th></tr></thead>
+<tbody>
+<tr><td><code>Full width</code> (padrão)</td><td>Cada botão ocupa a largura toda, um embaixo do outro.</td><td>Igual a <code>Left</code>: botões com a largura do texto, alinhados à esquerda.</td></tr>
+<tr><td><code>Left</code></td><td colspan="2">Botões alinhados à esquerda. Com dois botões no mobile e tablet, cada um tem no mínimo metade da largura.</td></tr>
+<tr><td><code>Center</code></td><td colspan="2">Botões centralizados.</td></tr>
+<tr><td><code>Right</code></td><td colspan="2">Botões alinhados à direita e com a <strong>ordem invertida</strong>: secundário à esquerda, primário à direita.</td></tr>
+</tbody>
+</table>
+<h3>Onde fica o link</h3>
+<ul>
+<li>Com <strong>dois botões</strong>: o link vai para a linha de baixo.</li>
+<li>Com <strong>um botão</strong>: o link fica na mesma linha. Em <code>Right</code>, ele fica antes do botão.</li>
+<li>Quando os botões não cabem numa linha, eles quebram para a linha de baixo.</li>
+</ul>
+<h3>Button Group</h3>
+<ul>
+<li>Botões com a largura do texto, lado a lado, alinhados à esquerda (ou centralizados, se pedido).</li>
+<li>Com os dois botões, o link vai para a linha de baixo.</li>
+</ul>
+</section>
+
+<section id="fixed-footer">
+<h2>Rodapé fixo: Button Fixed Footer Layout e Fixed Footer Layout</h2>
+<ul>
+<li>📱 O rodapé <strong>só fica fixo no mobile e no tablet</strong> e só quando a tela tem altura suficiente para o conteúdo (mais de 200px livres). Em telas muito baixas, ele rola junto.</li>
+<li>🖥️ <strong>No desktop o rodapé não é fixo</strong>: os botões ficam no fim do conteúdo, sem sombra e sem espaçamento interno.</li>
+<li>🎨 <strong>Sombra:</strong> aparece no mobile e no tablet quando o conteúdo passa por trás do rodapé (efeito de rolagem ativo por padrão; pode ser desligado).</li>
+<li>🎨 <strong>Espaçamento interno do rodapé:</strong> 16px em cima e embaixo no mobile, 32px no tablet, 0 no desktop.</li>
+<li>🎨 <strong>Fundo:</strong> a cor de fundo da página (<code>background</code>) por padrão; pode ser trocada.</li>
+<li>ℹ️ Os botões do Button Fixed Footer Layout usam o alinhamento <code>Full width</code>: largura toda no mobile, largura do texto no desktop.</li>
+<li>ℹ️ O rodapé só aparece se houver pelo menos um botão; ele também pode ser escondido.</li>
+<li>ℹ️ O rodapé fixo respeita a área segura da parte de baixo do celular.</li>
+</ul>
+</section>
+
+<section id="acessibilidade">
+<h2>Acessibilidade dos Buttons layout</h2>
+<ul>
+<li>♿ A ordem de leitura e de foco segue a ordem visual: primário, secundário, link (em <code>Right</code>, secundário antes do primário).</li>
+<li>♿ O conteúdo da página não fica escondido atrás do rodapé fixo: o código reserva o espaço e evita que o foco do teclado fique encoberto.</li>
+<li>♿ Use textos de botão que façam sentido sozinhos ("Continuar pagamento", não "Clique aqui").</li>
+</ul>
+</section>
+
+<section id="figma">
+<h2>Buttons layout no Figma (Desktop e Mobile)</h2>
+<h3>Button Layout: propriedades e equivalente no código</h3>
+<table>
+<thead><tr><th>Propriedade no Figma</th><th>Valores</th><th>No código</th><th>Status</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td><code>Align</code></td><td>Full width · Left · Center · Right</td><td>alinhamento</td><td>✅</td><td>Full width é o padrão no código.</td></tr>
+<tr><td><code>Primary</code> · <code>Secondary</code> · <code>Link</code></td><td>True · False (Desktop) / true · false (Mobile)</td><td>botão primário, secundário e link</td><td>✅</td><td>Todas as combinações existem, menos a sem nenhum botão.</td></tr>
+<tr><td><code>Long labels</code> (só Mobile)</td><td>True · False</td><td>sem propriedade</td><td>⚠️</td><td>No código a quebra acontece sozinha conforme o tamanho do texto.</td></tr>
+<tr><td><code>Theme context</code></td><td>Default · Brand · Negative (+ Media no Mobile)</td><td>sem propriedade</td><td>⚠️</td><td>No código as cores vêm do fundo em volta.</td></tr>
+</tbody>
+</table>
+<h3>Button Group: propriedades</h3>
+<table>
+<thead><tr><th>Propriedade no Figma</th><th>Valores</th><th>No código</th><th>Status</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td><code>Variant</code></td><td>Desktop: Primary, Secondary, Link, Primary+Link, Secondary+Link, Primary+Secondary, Primary+Secondary+Link. Mobile: as mesmas sem Primary+Secondary+Link, com <code>ButtonLink</code> no lugar de <code>Link</code>.</td><td>botão primário, secundário e link</td><td>⚠️</td><td>O código aceita os três juntos.</td></tr>
+<tr><td><code>Small</code></td><td>True · False</td><td>tamanho de cada botão</td><td>⚠️</td><td>No código o tamanho é de cada botão, não do grupo.</td></tr>
+<tr><td><code>Alignment</code></td><td>Left · Space between (Desktop) / Left · Space-between (Mobile)</td><td>esquerda ou centro</td><td>⚠️</td><td>O código não tem "space between" e tem centralizado.</td></tr>
+<tr><td><code>Theme context</code></td><td>Default · Brand · Negative · Media</td><td>sem propriedade</td><td>⚠️</td><td>Cores vêm do fundo.</td></tr>
+</tbody>
+</table>
+<h3>Button Fixed Footer Layout e Fixed Footer Layout: propriedades</h3>
+<table>
+<thead><tr><th>Componente</th><th>Desktop</th><th>Mobile</th></tr></thead>
+<tbody>
+<tr><td>Button Fixed Footer Layout</td><td><code>Variant</code>: Primary, Secondary, Primary+Link, Secondary+Link, Primary+Secondary, Primary+Secondary+Link. <code>Theme context</code>: Default, Brand, Negative.</td><td><code>Secondary</code> On/Off, <code>Add link</code> On/Off (primário sempre presente), <code>Shadow</code> Yes/No. <code>Theme context</code>: Default, Brand, Negative.</td></tr>
+<tr><td>Fixed Footer Layout</td><td><code>Shadow</code> On/Off; slot <code>🔄 Replace Slot</code>.</td><td><code>Shadow</code> On/Off; slot <code>REPLACE ME!</code>.</td></tr>
+</tbody>
+</table>
+<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver <a href="#divergencias">Diferenças entre Figma e código</a>).</p>
+<h3>Diferenças entre Desktop e Mobile no Figma</h3>
+<table>
+<thead><tr><th>Ponto</th><th>Desktop</th><th>Mobile</th></tr></thead>
+<tbody>
+<tr><td>Nome do Button Group</td><td><code>Button Group (internal use) [D]</code></td><td><code>Button Group</code>, com todas as variantes marcadas com 🚫</td></tr>
+<tr><td>Valores de Primary/Secondary/Link no Button Layout</td><td>True · False</td><td>true · false (minúsculas)</td></tr>
+<tr><td><code>Long labels</code> no Button Layout</td><td>Não existe</td><td>Existe</td></tr>
+<tr><td>Media no Button Layout</td><td>Não existe</td><td>Existe</td></tr>
+<tr><td>Button Group com os três</td><td>Existe</td><td>Não existe</td></tr>
+<tr><td>Sombra no Button Fixed Footer Layout</td><td>Sem propriedade</td><td><code>Shadow</code> Yes/No</td></tr>
+<tr><td>Combinações do Button Fixed Footer Layout</td><td>Inclui só Secondary e Secondary+Link</td><td>Primário sempre presente</td></tr>
+<tr><td>Altura do botão</td><td>48px</td><td>46px</td></tr>
+<tr><td>Slot do Fixed Footer Layout</td><td><code>🔄 Replace Slot</code></td><td><code>REPLACE ME!</code></td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="divergencias">
+<h2>Diferenças entre Figma e código (pontos de atenção no handoff)</h2>
+<table>
+<thead><tr><th>#</th><th>Tema</th><th>No Figma</th><th>No código</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr id="dif-full-width-desktop"><td>1</td><td><code>Full width</code> no desktop</td><td>No Desktop, a variante Full width mostra os botões com a largura do texto.</td><td>Full width só ocupa a largura toda no mobile e no tablet; no desktop funciona como Left.</td><td>Não espere botões esticados no desktop.</td></tr>
+<tr id="dif-right-ordem"><td>2</td><td>Ordem em <code>Right</code></td><td>Variante desenhada.</td><td>A ordem é invertida automaticamente: secundário antes do primário; com um botão, o link vem antes.</td><td>Confira se a variante Right do Figma mostra a mesma ordem; em caso de dúvida, informe a ordem esperada.</td></tr>
+<tr id="dif-long-labels"><td>3</td><td><code>Long labels</code></td><td>Propriedade no Mobile.</td><td>Não existe: a quebra depende do tamanho real dos textos.</td><td>Use para visualizar, mas não passe como configuração.</td></tr>
+<tr id="dif-theme"><td>4</td><td><code>Theme context</code></td><td>Propriedade. Button Layout: Media só no Mobile. Button Fixed Footer Layout: sem Media.</td><td>Não é propriedade: as cores vêm do fundo em volta. O código também tem Alternative.</td><td>Indique em que fundo os botões ficam.</td></tr>
+<tr id="dif-group-tres"><td>5</td><td>Button Group com os três</td><td>Só no Desktop.</td><td>Aceita primário, secundário e link juntos.</td><td>No Mobile, monte com o Desktop como referência ou informe no handoff.</td></tr>
+<tr id="dif-group-small"><td>6</td><td><code>Small</code> no Button Group</td><td>Propriedade do grupo.</td><td>O tamanho é escolhido em cada botão.</td><td>Informe o tamanho de cada botão.</td></tr>
+<tr id="dif-group-align"><td>7</td><td><code>Alignment</code> no Button Group</td><td>Left e Space between.</td><td>Esquerda ou centro (pode mudar por tamanho de tela). Não há "space between".</td><td>Não use Space between; se precisar de centro, informe no handoff.</td></tr>
+<tr id="dif-group-link"><td>8</td><td>Nome da variante de link no Button Group</td><td>Desktop: <code>Link</code>. Mobile: <code>ButtonLink</code>.</td><td>link.</td><td>Trate como a mesma coisa.</td></tr>
+<tr id="dif-sombra"><td>9</td><td>Sombra do rodapé fixo</td><td>Mobile: propriedade <code>Shadow</code> Yes/No. Fixed Footer Layout Desktop: <code>Shadow</code> On/Off.</td><td>A sombra aparece sozinha no mobile e no tablet quando o conteúdo passa por trás. No desktop nunca há sombra.</td><td>Desenhe a sombra só no estado com conteúdo rolando por trás; informe se o efeito deve ser desligado.</td></tr>
+<tr id="dif-fixo-desktop"><td>10</td><td>Rodapé no desktop</td><td>Componentes Desktop sugerem um rodapé.</td><td>No desktop o rodapé não é fixo e não tem espaçamento interno: os botões ficam no fim do conteúdo.</td><td>Indique o espaçamento entre o conteúdo e os botões no desktop, seguindo o guia de espaçamentos.</td></tr>
+<tr id="dif-fixo-altura"><td>11</td><td>Telas baixas</td><td>Rodapé sempre fixo.</td><td>Só fica fixo se sobrar mais de 200px de altura; senão, rola com o conteúdo.</td><td>Considere esse caso (celular deitado, teclado aberto).</td></tr>
+<tr id="dif-fff-combos"><td>12</td><td>Combinações do Button Fixed Footer Layout</td><td>Mobile: primário sempre presente. Desktop: inclui só secundário.</td><td>Dois botões de qualquer tipo + link; nenhum é obrigatório, mas sem botão o rodapé não aparece.</td><td>Informe quais botões e em que ordem.</td></tr>
+<tr id="dif-altura-botao"><td>13</td><td>Altura dos botões no Mobile</td><td>46px.</td><td>48px (40px em densidade compacta).</td><td>Considere 48px no cálculo da altura do rodapé.</td></tr>
+<tr id="dif-slot"><td>14</td><td>Slot do Fixed Footer Layout</td><td>Desktop: <code>🔄 Replace Slot</code>. Mobile: <code>REPLACE ME!</code>.</td><td>Conteúdo livre no rodapé.</td><td>Troque o slot pelo conteúdo real e descreva-o no handoff.</td></tr>
+<tr id="dif-chevron"><td>15</td><td>Chevron no link do rodapé fixo</td><td>Sem chevron.</td><td>Sem chevron no Button Fixed Footer Layout, mesmo se o link sai da jornada.</td><td>Não desenhe chevron nesse link.</td></tr>
+<tr id="dif-dev-mode"><td>16</td><td>Trecho de código no Dev Mode</td><td>—</td><td>Button Group, Button Fixed Footer Layout e Fixed Footer Layout trazem um trecho fixo, sem refletir variantes; o Fixed Footer Layout mostra o conteúdo do slot.</td><td>Informe botões, textos e ações reais.</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ Sem diferença: 16px entre botões, link na linha de baixo quando há dois botões, alinhamentos Left/Center/Right no Button Layout.</p>
+</section>
+
+<section id="handoff">
+<h2>Handoff: o que informar para quem desenvolve</h2>
+<ul>
+<li>Qual componente: <strong>Button Layout</strong>, <strong>Button Group</strong> ou <strong>rodapé fixo</strong>.</li>
+<li>Quais botões (primário/danger, secundário, link), com <strong>texto</strong>, <strong>tamanho</strong> e <strong>ação</strong> de cada um.</li>
+<li>O <strong>alinhamento</strong> e, se diferente por tamanho de tela, em qual.</li>
+<li>No rodapé fixo: se a <strong>sombra de rolagem</strong> fica ativa, a <strong>cor de fundo</strong> do rodapé e o <strong>espaçamento no desktop</strong> entre conteúdo e botões.</li>
+<li>Em que <strong>fundo</strong> os botões ficam.</li>
+<li>Estados de <strong>Loading</strong> ou desabilitado, se houver.</li>
+</ul>
+</section>
+
+<section id="suporte">
+<h2>Dúvidas reais respondidas pelo suporte</h2>
+<dl>
+<dt>Os botões fixos devem ter sombra?</dt>
+<dd>A sombra nos botões fixos não é definida como regra. A recomendação de UX é usar sombra quando o conteúdo rola por trás do rodapé. No código, isso já acontece automaticamente no mobile e no tablet.<br><sub>Ref. #17 · 06/2024</sub></dd>
+<dt>O link no Button Fixed Footer Layout tem chevron quando leva para fora da jornada?</dt>
+<dd>Não. No Button Fixed Footer Layout o link não tem chevron, mesmo quando sai da jornada.<br><sub>Ref. #20 · 06/2024</sub></dd>
+<dt>Posso usar loading nos botões do rodapé fixo?</dt>
+<dd>Sim, usando o estado Loading do próprio botão.<br><sub>Ref. #21 · 06/2024</sub></dd>
+<dt>Qual a largura dos botões no desktop e no mobile?</dt>
+<dd>Os botões são Hug: a largura se adapta ao texto, no desktop e no mobile. No código, o alinhamento Full width estica os botões só no mobile e no tablet.<br><sub>Ref. #29 · 07/2024</sub></dd>
+<dt>Quais combinações de botões posso usar no Side Drawer?</dt>
+<dd>O Side Drawer usa o Button Group. No desktop, os três (primário, secundário e link) podem ser usados juntos. No mobile, as combinações são: Primary; Primary + Secondary; Primary + Link; Secondary; Secondary + Link; Link. O uso do chevron segue o guia Master B2C.<br><sub>Ref. #87 · 12/2024</sub></dd>
+<dt>O Fixed Footer acompanha a largura da tela? E o espaçamento no desktop?</dt>
+<dd>Sim, ele acompanha a largura da tela automaticamente. No desktop não há espaçamento automático entre o conteúdo e os botões: indique no handoff, seguindo o guia de tokens de espaçamento.<br><sub>Ref. #135 · 02/2025</sub></dd>
+</dl>
+<p class="nota">Outras dúvidas: <a href="suporte-guias-e-duvidas.html">Suporte: guias e dúvidas</a>.</p>
+</section>
+
+<section id="faq">
+<h2>Perguntas frequentes sobre Buttons layout</h2>
+<dl>
+<dt>Qual a diferença entre Button Layout e Button Group?</dt>
+<dd>O Button Layout fica no conteúdo da página e tem alinhamentos Full width, Left, Center e Right. O Button Group é usado dentro de outros componentes (Card, Callout, Side Drawer) e alinha à esquerda ou ao centro.</dd>
+<dt>Qual o espaço entre os botões?</dt>
+<dd>16px, na horizontal e na vertical.</dd>
+<dt>Onde fica o link quando há dois botões?</dt>
+<dd>Na linha de baixo. Com um botão, ele fica na mesma linha.</dd>
+<dt>Por que no alinhamento Right o primário fica à direita?</dt>
+<dd>Porque em Right a ordem é invertida: o secundário vem primeiro e o primário fica na ponta direita.</dd>
+<dt>O rodapé fixo é fixo no desktop?</dt>
+<dd>Não. Só no mobile e no tablet. No desktop os botões ficam no fim do conteúdo.</dd>
+<dt>Quando a sombra do rodapé fixo aparece?</dt>
+<dd>No mobile e no tablet, quando o conteúdo passa por trás do rodapé. No desktop não há sombra.</dd>
+<dt>Posso pôr preço ou outro conteúdo no rodapé fixo?</dt>
+<dd>Sim, com o Fixed Footer Layout, que tem um slot para conteúdo livre.</dd>
+<dt>Posso ter dois botões primários?</dt>
+<dd>Não. Cada bloco tem no máximo um primário (ou danger), um secundário e um link.</dd>
+</dl>
+</section>
+
+<section id="historico">
+<h2>Histórico de mudanças dos Buttons layout</h2>
+<h3>Componentes no código</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>10.8.0</td><td>Criação do Button Group.</td></tr>
+<tr><td>12.7.0</td><td>Rodapé fixo só quando há altura suficiente.</td></tr>
+<tr><td>14.29.0</td><td>Cada botão do Button Layout com o próprio tamanho.</td></tr>
+<tr><td>14.48.0</td><td>Nova lógica de alinhamento do Button Layout.</td></tr>
+<tr><td>15.4.0</td><td>Rodapé fixo aceita fundo em degradê.</td></tr>
+<tr><td>16.0.0</td><td>Alinhamento dos botões do rodapé no desktop deixa de ser configurável.</td></tr>
+<tr><td>16.61.0</td><td>Opção de ligar e desligar o efeito de sombra na rolagem.</td></tr>
+</tbody>
+</table>
+<h3>Bibliotecas do Figma</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>10.0.0</td><td>Correção: link do Button Fixed Footer Layout mostrava chevron.</td></tr>
+<tr><td>12.3.0</td><td>Ajuste de cantos no Button Group.</td></tr>
+<tr><td>13.0.0</td><td>Posicionamento dos botões no Button Layout; preço no Fixed Footer Layout.</td></tr>
+<tr><td>17.0.0</td><td>Propriedade de tamanho no link do Button Group.</td></tr>
+<tr><td>17.2.0</td><td>Comportamento do link no Button Fixed Footer Layout no desktop.</td></tr>
+</tbody>
+</table>
+</section>
+</article>
+</main>
 <nav class="vizinhos" aria-label="Outros componentes"><p><a href="componente-button.html" rel="prev">← Button</a> · <a href="index.html#componentes">Todos os componentes</a> · <a href="componente-callout.html" rel="next">Callout →</a></p></nav>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
-</body></html>
+</body>
+</html>

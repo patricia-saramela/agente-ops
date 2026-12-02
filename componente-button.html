@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Button, Buttons, Botão, Icon Button, Button Link · Design System</title>
-<meta name="description" content="Button (botão, botões: Primary, Secondary, Danger, Button Link, Icon Button, Toggle Icon Button) no Design System. Quando usar cada um, props e regras.">
+<meta name="description" content="Button no Design System: Primary, Secondary, Danger, Button Link, Icon Button e Toggle, tamanhos, estados, chevron, acessibilidade e diferenças Figma × código.">
 <link rel="canonical" href="https://agente-ops.vercel.app/componente-button.html">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;color:#1a1a1a;max-width:1100px;margin:0 auto;padding:24px}
@@ -14,17 +14,24 @@ table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.92em}th,td{bo
 th{background:#f3eef7}code{background:#f2f2f2;padding:0 3px;border-radius:3px;font-size:.92em}
 blockquote{border-left:4px solid #c9b3dc;margin:.6em 0;padding:.2em 1em;background:#faf7fc}
 .cat{color:#666;margin-top:-.6em;font-size:.9em}.nota{color:#555;font-size:.9em}.meta{background:#f6f6f6;padding:10px 14px;border-radius:6px}
-nav ul{columns:3;font-size:.92em}nav li{break-inside:avoid}section.familia{border-top:4px solid #eee;margin-top:2em}
+nav.sumario ol{columns:2;font-size:.92em}nav.sumario li{break-inside:avoid}
+dt{font-weight:600;margin-top:.9em}dd{margin-left:0}
 sub{color:#777}
-.voltar{font-size:.9em}.resumo{font-size:1.08em}.desc{color:#555}</style>
+.voltar{font-size:.9em}.resumo{font-size:1.08em}</style>
 <script type="application/ld+json">
 [
  {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Button (Button, Button Link, Icon Button, Toggle Icon Button)",
-  "description": "Button (botão, botões: Primary, Secondary, Danger, Button Link, Icon Button, Toggle Icon Button) no Design System. Quando usar cada um, props e regras.",
+  "description": "Button no Design System: Primary, Secondary, Danger, Button Link, Icon Button e Toggle, tamanhos, estados, chevron, acessibilidade e diferenças Figma × código.",
+  "keywords": "button, buttons, botão, button primary, button secondary, button danger, button link, button link danger, icon button, toggle icon button, chevron, loading, bleed, small",
+  "audience": {
+   "@type": "Audience",
+   "audienceType": "Designers de produto"
+  },
   "inLanguage": "pt-BR",
+  "dateModified": "2026-12-02",
   "url": "https://agente-ops.vercel.app/componente-button.html",
   "isPartOf": {
    "@type": "WebSite",
@@ -45,8 +52,158 @@ sub{color:#777}
    {
     "@type": "ListItem",
     "position": 2,
-    "name": "Button (Button, Button Link, Icon Button, Toggle Icon Button)",
+    "name": "Button",
     "item": "https://agente-ops.vercel.app/componente-button.html"
+   }
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Quando usar a opção de navegação (chevron) no Button Link?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O chevron do Button Link é só para navegação. Em ações (ex.: \"Cancelar\", \"Limpar filtros\"), não use chevron. Vale em qualquer contexto: button fixed, sheet ou modal."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "No botão com loading, é preciso usar reticências (\"Enviando...\")?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não são obrigatórias. Pode usar só spinner + texto (o guia de conteúdo recomenda evitar reticências)."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Como fazer o Button Link com o chevron pequeno certo?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Nas propriedades do Button Link, ative a navegação: ela puxa o chevron correto do componente. Não use um chevron avulso da biblioteca de ícones."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "No hover, o Button Link parece desalinhar do grid. Está certo?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim. O hover aparece muito rápido (no mobile mais ainda); na maior parte do tempo o botão fica no estado inicial, que é o alinhado. Não precisa alinhar o hover ao texto."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O loading do Button Link desalinha o botão. Dá para alinhar à esquerda ou pôr o loading à direita?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Use a propriedade BleedLeft (existe no Figma e no código) para alinhar o Button Link ao conteúdo. A posição do loading é padrão (centralizada na área do botão) e não pode ser mudada. Dúvidas de implementação: quem desenvolve deve usar o canal de suporte de desenvolvimento."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso acrescentar um Button Link abaixo do e-mail do usuário, como no app?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "É um padrão de tela: valide com a liderança e com Pesquisa e Evolução."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Logos de YouTube e X distorcem dentro do Icon Button, e falta o logo do Discord.",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Os itens foram incluídos e atualizados na biblioteca Assets. Peça a System Ops sempre que faltar um logo."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Para editar informação, uso Icon Button de editar ou Button Link \"Editar xxx\"?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Para editar um único campo, use o botão com ícone de editar. Para editar um bloco de informações, use o Button Link \"Editar xxx\"."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Há botão flutuante com notificação (ex.: chat minimizado)?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não há componente exato. Havia uma iniciativa semelhante (botão flutuante de IA) na nova versão do app: envolva Pesquisa e Evolução para convergir as soluções. A solução adotada foi Icon Button + Badge, construída de forma atômica no Figma (o Icon Button não aceita Badge nativamente)."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Que hierarquia de botão usar em listagens extensas (ex.: \"Pagar fatura\" e \"Mostrar assinatura\")?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Escolha pela importância da ação, não pela aparência. Primário para a ação principal e transacional (ex.: pagar); secundário para ação de menor ênfase; Button Link para consulta ou navegação (ex.: ver detalhes), o que evita peso visual excessivo. Não equalize botões de ações semanticamente diferentes só para ficarem iguais. Para um padrão entre jornadas, valide com Pesquisa e Evolução."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O botão em dev tem padding diferente do Figma e o texto quebra em alguns aparelhos.",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "No componente padrão não há esse padding extra, e os botões não quebram: o texto fica com reticências. Verifique se houve alterações manuais na implementação."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O texto do botão pode quebrar em duas linhas?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. O texto tem uma linha só e é cortado com reticências se não couber."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual a altura do botão?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "48px no tamanho normal (40px na densidade compacta) e 32px no Small."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso ter ícone antes e depois do texto?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "No código, sim. No Figma, um de cada vez. Com chevron no Button Link, o ícone depois do texto não aparece."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O Button Link sempre tem chevron?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Só quando leva para outra página. Em ações, não use chevron."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Preciso desenhar o estado pressionado?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. Ele aparece sozinho no código."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O Icon Button pode ter badge?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não nativamente. Combine Icon Button com Badge e avise no handoff."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual o tamanho mínimo de toque do Icon Button pequeno?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "48px em telas de toque, mesmo com 32px visíveis."
+    }
    }
   ]
  }
@@ -55,230 +212,308 @@ sub{color:#777}
 </head>
 <body>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
+<main>
+<article>
 <h1>Button (Button, Button Link, Icon Button, Toggle Icon Button)</h1>
-<p class="resumo">Os botões executam uma ação ou levam a outra página. Há botões com texto (primário, secundário e de perigo), o Button Link, com cara de link, e os botões só de ícone (Icon Button e Toggle Icon Button, que alterna entre ligado e desligado). Use o primário para a ação principal da tela, o secundário para as alternativas e o de perigo para ações destrutivas.</p>
-<p class="cat">Parte 5 · Referência por componente</p><p>Cada página de componente tem: <strong>Resumo</strong>; <strong>Regras que não aparecem no Figma</strong>; <strong>Comportamento no código</strong> (o que acontece de fato na tela); <strong>No Figma</strong> (propriedades e diferenças Desktop × Mobile); e <strong>Dúvidas reais respondidas pelo suporte</strong>. Legenda: 🎨 muda o visual; ♿ acessibilidade; ⚠️ ponto de atenção; ℹ️ informação.</p><section class="familia" id="c-button">
-<p class="cat">Componentes</p>
-<h3>Resumo</h3>
-<h4>ButtonPrimary / ButtonSecondary / ButtonDanger</h4>
-<p>Botões de ação com texto. Podem executar uma função, navegar para outra página, enviar um formulário ou apenas ter a aparência de botão dentro de uma área que já é clicável.</p>
+<p class="resumo">Os <strong>botões</strong> disparam ações ou levam a outra tela. A família tem o <strong>Button</strong> (Primary, Secondary e Danger), o <strong>Button Link</strong> (botão só com texto), o <strong>Icon Button</strong> (botão só com ícone) e o <strong>Toggle Icon Button</strong> (ícone que alterna entre dois estados, como favoritar).</p>
+<div class="meta">
+<p><strong>No Figma:</strong> <code>Button Primary</code>, <code>Button Secondary</code>, <code>Button Danger</code>, <code>Button Link</code>, <code>Button Link Danger</code>, <code>Icon Button</code> e <code>Toggle Icon Button</code>, com sufixo <code>[D]</code> na biblioteca Desktop.<br>
+<strong>No código (nomes para o handoff):</strong> <code>ButtonPrimary</code>, <code>ButtonSecondary</code>, <code>ButtonDanger</code>, <code>ButtonLink</code>, <code>ButtonLinkDanger</code>, <code>IconButton</code>, <code>ToggleIconButton</code>.<br>
+<strong>Também chamado de:</strong> botão, buttons, CTA, link de ação, botão de ícone, botão de favoritar.<br>
+<strong>Atualizado em:</strong> 02/12/2026.</p>
+<p>Legenda: 🎨 muda o visual · ♿ acessibilidade · ⚠️ ponto de atenção · ℹ️ informação.</p>
+</div>
+
+<nav class="sumario" aria-label="Nesta página">
+<h2 id="sumario">Nesta página</h2>
+<ol>
+<li><a href="#quando-usar">Qual botão usar: hierarquia</a></li>
+<li><a href="#tamanhos">Tamanhos dos botões</a></li>
+<li><a href="#texto">Texto do botão</a></li>
+<li><a href="#estados">Estados: normal, pressionado, desabilitado e carregando</a></li>
+<li><a href="#icones">Ícones e chevron</a></li>
+<li><a href="#bleed">Bleed do Button Link e do Icon Button</a></li>
+<li><a href="#tipos-icon-button">Tipos e fundos do Icon Button</a></li>
+<li><a href="#cores">Cores dos botões e contexto de tema</a></li>
+<li><a href="#acessibilidade">Acessibilidade dos botões</a></li>
+<li><a href="#figma">Botões no Figma (Desktop e Mobile)</a></li>
+<li><a href="#divergencias">Diferenças entre Figma e código (pontos de atenção no handoff)</a></li>
+<li><a href="#handoff">Handoff: o que informar para quem desenvolve</a></li>
+<li><a href="#suporte">Dúvidas reais respondidas pelo suporte</a></li>
+<li><a href="#faq">Perguntas frequentes sobre botões</a></li>
+<li><a href="#historico">Histórico de mudanças dos botões</a></li>
+</ol>
+</nav>
+
+<section id="quando-usar">
+<h2>Qual botão usar: hierarquia</h2>
+<p>Escolha pelo <strong>peso da ação</strong>, não pela aparência.</p>
+<table>
+<thead><tr><th>Botão</th><th>Use para</th><th>Exemplo</th></tr></thead>
+<tbody>
+<tr><td>Button Primary</td><td>A ação principal da tela, geralmente transacional. Idealmente um por tela ou por bloco.</td><td>Pagar fatura, Contratar</td></tr>
+<tr><td>Button Secondary</td><td>Ação alternativa, de menor ênfase, ao lado ou abaixo do primário.</td><td>Ver planos, Agora não</td></tr>
+<tr><td>Button Danger</td><td>Ação destrutiva ou irreversível.</td><td>Cancelar linha, Excluir</td></tr>
+<tr><td>Button Link</td><td>Consulta, navegação ou ação de pouco peso, sem pesar o layout.</td><td>Ver detalhes, Editar dados</td></tr>
+<tr><td>Button Link Danger</td><td>Ação destrutiva de pouco destaque.</td><td>Remover</td></tr>
+<tr><td>Icon Button</td><td>Ação clara só pelo ícone, em espaço reduzido.</td><td>Fechar, Editar um campo, Compartilhar</td></tr>
+<tr><td>Toggle Icon Button</td><td>Ação que liga/desliga um estado.</td><td>Favoritar, Seguir</td></tr>
+</tbody>
+</table>
 <ul>
-<li><strong><code>ButtonPrimary</code></strong>
-</li>
-<li><strong><code>ButtonSecondary</code></strong>
-</li>
-<li><strong><code>ButtonDanger</code></strong>
-</li></ul>
-<p>Os três têm as mesmas props.</p>
-<h4>ButtonLink</h4>
-<p>Botão com aparência de link de texto, sem fundo nem borda. Usado para ações de menor destaque ou para navegar (ex.: "Ver todos", "Saiba mais").</p>
-<h4>IconButton</h4>
-<p>Botão que mostra só um ícone, sem texto. Usado para ações rápidas e reconhecíveis pelo ícone (fechar, compartilhar, excluir).</p>
-<h4>ToggleIconButton</h4>
-<p>Botão de ícone que alterna entre dois estados, ligado e desligado (ex.: favoritar / desfavoritar). Cada estado tem seu próprio ícone, cor e rótulo.</p>
-<h3>Regras que não aparecem no Figma (pontos de atenção no handoff)</h3>
-<h4>ButtonLink</h4><ul>
-<li>⚠️ <strong>Seta de navegação:</strong> no código, todo link que leva para outra página (<code>to</code> ou <code>href</code>) mostra a seta (›) depois do texto, a menos que ela seja desligada. Indique no handoff se o link deve ou não ter a seta.
-</li>
-<li>⚠️ <strong>Formulários:</strong> o <code>ButtonLink</code> não envia formulários (não aceita <code>submit</code>). Para enviar, use um botão.
-</li>
-<li>⚠️ <strong>Dev Mode:</strong> o trecho de código que o Figma mostra no Dev Mode sempre usa <code>ButtonLink</code>, mesmo com <code>Type=Danger</code> ou <code>Neutral</code>. A ligação de código do <code>ButtonLinkDanger</code> aponta para um componente que não existe mais no Figma.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><p>Nenhuma combinação de variantes do Figma conflita com o código.</p>
-<h4>Button</h4><ul>
-<li>⚠️ <strong>Carregando automático:</strong> no código, o botão mostra o spinner sozinho enquanto a ação do clique ou o envio do formulário está em andamento. Dentro de um formulário, <strong>todos</strong> os botões ficam desabilitados durante o envio.
-</li>
-<li>⚠️ <strong>Ícones dos dois lados:</strong> o Figma só permite um ícone por vez. Se o design precisar de ícone antes e depois do texto, desenhe à parte e indique no handoff.
-</li>
-<li>⚠️ <strong>Dev Mode no Mobile:</strong> a ligação de código do Figma Mobile que deveria ser do Button Primary aponta para o <strong>Button Danger</strong>. Por isso, o trecho de código que o Dev Mode mostra para o Button Danger no Mobile usa <code>ButtonPrimary</code>. Confira o componente certo no handoff.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><table><thead><tr><th>Combinação</th><th>Figma</th><th>Código</th></tr></thead><tbody>
-<tr><td>Button Danger + fundo <code>Brand</code>, <code>Negative</code> ou <code>Media</code></td><td>Não existe (o Button Danger não tem <code>Theme context</code>)</td><td>O <code>ButtonDanger</code> pode ser usado sobre qualquer fundo. Confirme a aparência com quem desenvolve. ⚠️</td></tr>
-</tbody></table>
-<h4>IconButton</h4><ul>
-<li>⚠️ <strong>Texto para o leitor de tela:</strong> o botão não tem texto visível, então o código exige um rótulo para acessibilidade. Informe no handoff o que cada botão faz (ex.: "Fechar", "Compartilhar").
-</li>
-<li>⚠️ <strong>Área de toque:</strong> em telas sensíveis ao toque, o código garante uma área de toque mínima de 48px, mesmo no botão pequeno. Deixe espaço suficiente em volta dos botões pequenos.
-</li>
-<li>⚠️ <strong>Dev Mode:</strong> o trecho de código que o Figma mostra no Dev Mode sempre traz <code>aria-label="icon button"</code>. Troque pelo texto certo no handoff.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><p>Nenhuma combinação de variantes do Figma conflita com o código.</p>
-<h4>ToggleIconButton</h4><ul>
-<li>⚠️ <strong>Aparência de cada estado:</strong> informe o ícone, a cor (<code>Type</code>) e o tipo de fundo (<code>Background type</code>) do estado ligado e do desligado. Para isso, dá para usar o Icon Button do Figma, que tem essas propriedades.
-</li>
-<li>⚠️ <strong>Texto para o leitor de tela:</strong> informe o texto de cada estado, descrevendo a ação (ex.: "Adicionar aos favoritos" e "Remover dos favoritos").
-</li>
-<li>⚠️ <strong>Fundo:</strong> o Toggle Icon Button não tem <code>Theme context</code> no Figma. No código, ele muda de cor sozinho conforme o fundo onde está.
-</li>
-<li>⚠️ <strong>Dev Mode:</strong> o trecho de código que o Figma mostra no Dev Mode vem sem ícones e com rótulos genéricos ("checked" e "unchecked"). Complete no handoff.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><p>Nenhuma combinação de variantes do Figma conflita com o código.</p>
-<h3>Comportamento no código (versão 18.0.0)</h3>
-<p class="nota">Tabelas de propriedades sem as props só técnicas. "Padrão" é o valor usado quando nada é informado.</p>
-<h4>ButtonPrimary / ButtonSecondary / ButtonDanger</h4><h5>Propriedades</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>children</code> (obrigatória)</td><td></td><td></td><td>🎨 Texto do botão. Também aceita ícones misturados ao texto. (eles recebem o tamanho certo automaticamente)</td></tr>
-<tr><td><code>small</code></td><td>sim/não</td><td></td><td>🎨 Versão compacta.</td></tr>
-<tr><td><code>showSpinner</code></td><td>sim/não</td><td></td><td>🎨 Mostra um spinner no lugar do conteúdo e desabilita o botão.</td></tr>
-<tr><td><code>loadingText</code></td><td></td><td></td><td>🎨 Texto exibido ao lado do spinner. A largura do botão se ajusta para caber o texto e o spinner.</td></tr>
-<tr><td><code>disabled</code></td><td>sim/não</td><td></td><td>🎨 Desabilita o botão.</td></tr>
-<tr><td><code>StartIcon</code></td><td></td><td></td><td>🎨 Ícone antes do texto.</td></tr>
-<tr><td><code>EndIcon</code></td><td></td><td></td><td>🎨 Ícone depois do texto.</td></tr>
-<tr><td><code>tabIndex</code></td><td>número</td><td></td><td>♿ Ordem de foco pelo teclado.</td></tr>
-</tbody></table>
-<p>¹ ℹ️ <strong>Ação do botão:</strong> use <strong>somente uma das props</strong>, entre <code>onPress</code>, <code>to</code>, <code>href</code>, <code>submit</code> e <code>fake</code>. O funcionamento das props <code>newTab</code>, <code>loadOnTop</code>, <code>fullPageOnWebView</code> e <code>onNavigate</code> estão atreladas a qual dessas propriedades de ação foi escolhida.</p>
-<p>ℹ️ O botão fica desabilitado automaticamente enquanto mostra o spinner (<code>showSpinner</code>, <code>Promise</code> do <code>onPress</code> ou envio do formulário).</p>
-<p>⚠️ Dentro de um <code>Form</code> do Design System, <strong>todos</strong> os botões ficam desabilitados enquanto o formulário está sendo enviado, não só o de <code>submit</code>.</p>
-<p>⚠️ Não foi possível testar o funcionamento das props <code>to=""</code> ou <code>href=""</code>, no playroom elas não redirecionam.</p>
-<h5>Diferença entre Button e ButtonLink</h5><table><thead><tr><th></th><th><code>ButtonPrimary</code> / <code>ButtonSecondary</code> / <code>ButtonDanger</code></th><th><code>ButtonLink</code></th></tr></thead><tbody>
-<tr><td><strong>Aparência</strong></td><td>Botão com fundo e/ou borda</td><td>Link de texto, sem fundo nem borda</td></tr>
-<tr><td><strong>Props exclusivas</strong></td><td><code>submit</code></td><td><code>type</code>, <code>withChevron</code>, <code>bleedLeft</code>, <code>bleedRight</code>, <code>bleedY</code></td></tr>
-<tr><td><strong>Seta (›)</strong></td><td>Nunca</td><td>Automática ao navegar (<code>to</code> ou <code>href</code>)</td></tr>
-<tr><td><strong>Envio de formulário</strong></td><td>Sim, com <code>submit</code></td><td>Não</td></tr>
-<tr><td><strong>No <code>ButtonGroup</code> / <code>ButtonLayout</code></strong></td><td>Nos espaços <code>primaryButton</code> e <code>secondaryButton</code></td><td>Só no espaço <code>link</code></td></tr>
-</tbody></table>
-<p>ℹ️ São componentes irmãos: usam a mesma base interna (<code>BaseButton</code>), mas têm props e funções diferentes. Por isso cada um tem seu próprio arquivo de documentação.</p>
-<h4>ButtonLink</h4><h5>Propriedades</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>children</code> (obrigatória)</td><td></td><td></td><td>🎨 Texto do botão. Também aceita ícones misturados ao texto. (eles recebem o tamanho certo automaticamente).</td></tr>
-<tr><td><code>type</code></td><td><code>'default' | 'danger' | 'neutral'</code></td><td><code>'default'</code></td><td>🎨 Cor/estilo do link.</td></tr>
-<tr><td><code>withChevron</code></td><td>sim/não</td><td><code>true</code> com <code>to</code> ou <code>href</code>; senão <code>false</code></td><td>🎨 Mostra uma seta (›) depois do texto. Quando a seta aparece, o <code>EndIcon</code> não é exibido.</td></tr>
-<tr><td><code>bleedLeft</code></td><td>sim/não</td><td></td><td>🎨 Remove o espaço interno à esquerda, alinhando o texto com o conteúdo ao redor.</td></tr>
-<tr><td><code>bleedRight</code></td><td>sim/não</td><td></td><td>🎨 Remove o espaço interno à direita.</td></tr>
-<tr><td><code>bleedY</code></td><td>sim/não</td><td></td><td>🎨 Remove o espaço interno em cima e embaixo.</td></tr>
-<tr><td><code>small</code></td><td>sim/não</td><td></td><td>🎨 Versão compacta.</td></tr>
-<tr><td><code>showSpinner</code></td><td>sim/não</td><td></td><td>🎨 Mostra um spinner no lugar do conteúdo e desabilita o link.</td></tr>
-<tr><td><code>loadingText</code></td><td></td><td></td><td>🎨 Texto exibido ao lado do spinner.</td></tr>
-<tr><td><code>disabled</code></td><td>sim/não</td><td></td><td>🎨 Desabilita o link.</td></tr>
-<tr><td><code>StartIcon</code></td><td></td><td></td><td>🎨 Ícone antes do texto.</td></tr>
-<tr><td><code>EndIcon</code></td><td></td><td></td><td>🎨 Ícone depois do texto. Não aparece quando a seta (<code>withChevron</code>) é exibida.</td></tr>
-<tr><td><code>tabIndex</code></td><td>número</td><td></td><td>♿ Ordem de foco pelo teclado.</td></tr>
-</tbody></table>
-<p>¹ ℹ️ <strong>Ação:</strong> use <strong>uma, e só uma</strong>, entre <code>onPress</code>, <code>to</code>, <code>href</code> e <code>fake</code>. Diferente dos outros botões, o <code>ButtonLink</code> <strong>não</strong> aceita <code>submit</code>.</p>
-<p>ℹ️ O link fica desabilitado automaticamente enquanto mostra o spinner.</p>
-<p>⚠️ Dentro de um <code>Form</code> do Design System, o link fica desabilitado enquanto o formulário está sendo enviado.</p>
-<p>⚠️ Em desenvolvimento, <code>to=""</code> ou <code>href=""</code> gera erro.</p>
-<h5>Diferença entre Button e ButtonLink</h5><table><thead><tr><th></th><th><code>ButtonPrimary</code> / <code>ButtonSecondary</code> / <code>ButtonDanger</code></th><th><code>ButtonLink</code></th></tr></thead><tbody>
-<tr><td><strong>Aparência</strong></td><td>Botão com fundo e/ou borda</td><td>Link de texto, sem fundo nem borda</td></tr>
-<tr><td><strong>Props exclusivas</strong></td><td><code>submit</code></td><td><code>type</code>, <code>withChevron</code>, <code>bleedLeft</code>, <code>bleedRight</code>, <code>bleedY</code></td></tr>
-<tr><td><strong>Seta (›)</strong></td><td>Nunca</td><td>Automática ao navegar (<code>to</code> ou <code>href</code>)</td></tr>
-<tr><td><strong>Envio de formulário</strong></td><td>Sim, com <code>submit</code></td><td>Não</td></tr>
-<tr><td><strong>No <code>ButtonGroup</code> / <code>ButtonLayout</code></strong></td><td>Nos espaços <code>primaryButton</code> e <code>secondaryButton</code></td><td>Só no espaço <code>link</code></td></tr>
-</tbody></table>
-<p>ℹ️ São componentes irmãos: usam a mesma base interna (<code>BaseButton</code>), mas têm props e funções diferentes. Por isso cada um tem seu próprio arquivo de documentação.</p>
-<h4>IconButton</h4><h5>Propriedades</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>Icon</code> (obrigatória)</td><td></td><td></td><td>🎨 Ícone exibido. O tamanho e a cor são definidos pelo botão.</td></tr>
-<tr><td><code>type</code></td><td><code>'neutral' | 'brand' | 'danger'</code></td><td><code>'neutral'</code></td><td>🎨 Cor do botão.</td></tr>
-<tr><td><code>backgroundType</code></td><td><code>'transparent' | 'solid' | 'soft'</code></td><td><code>'transparent'</code></td><td>🎨 Estilo do fundo: sem fundo, fundo sólido ou fundo suave. É ignorado sobre fundo <code>media</code>.</td></tr>
-<tr><td><code>small</code></td><td>sim/não</td><td></td><td>🎨 Versão compacta.</td></tr>
-<tr><td><code>disabled</code></td><td>sim/não</td><td></td><td>🎨 Desabilita o botão.</td></tr>
-<tr><td><code>showSpinner</code></td><td>sim/não</td><td></td><td>🎨 Mostra um spinner no lugar do ícone e desabilita o botão.</td></tr>
-<tr><td><code>bleedLeft</code></td><td>sim/não</td><td></td><td>🎨 Remove o espaço interno à esquerda, alinhando o ícone com o conteúdo ao redor.</td></tr>
-<tr><td><code>bleedRight</code></td><td>sim/não</td><td></td><td>🎨 Remove o espaço interno à direita.</td></tr>
-<tr><td><code>bleedY</code></td><td>sim/não</td><td></td><td>🎨 Remove o espaço interno em cima e embaixo.</td></tr>
-</tbody></table>
-<p>¹ℹ️ ️ <strong>Acessibilidade:</strong> é obrigatório passar <code>aria-label</code> <strong>ou</strong> <code>aria-labelledby</code> (só uma das duas). Como o botão não tem texto, sem isso o leitor de tela não informa a intenção do botão.</p>
-<p>ℹ️ <strong>Ação:</strong> use no máximo uma entre <code>onPress</code>, <code>to</code> e <code>href</code>. Sem nenhuma delas, o botão não tem ação própria; use assim dentro de um elemento que já é clicável.</p>
-<p>ℹ️ O componente não aceita <code>children</code>.</p>
-<h4>ToggleIconButton</h4><h5>Propriedades</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>checkedProps</code> (obrigatória)</td><td></td><td></td><td>🎨 Aparência do estado <strong>ligado</strong>. Veja <code>ToggleStateProps</code> abaixo.</td></tr>
-<tr><td><code>uncheckedProps</code> (obrigatória)</td><td></td><td></td><td>🎨 Aparência do estado <strong>desligado</strong>. Veja <code>ToggleStateProps</code> abaixo.</td></tr>
-<tr><td><code>small</code></td><td>sim/não</td><td></td><td>🎨 Versão compacta.</td></tr>
-<tr><td><code>disabled</code></td><td>sim/não</td><td></td><td>🎨 Desabilita o botão.</td></tr>
-<tr><td><code>showSpinner</code></td><td>sim/não</td><td></td><td>🎨 Mostra um spinner no lugar do ícone e desabilita o botão.</td></tr>
-<tr><td><code>bleedLeft</code></td><td>sim/não</td><td></td><td>🎨 Remove o espaço interno à esquerda, alinhando o ícone com o conteúdo ao redor.</td></tr>
-<tr><td><code>bleedRight</code></td><td>sim/não</td><td></td><td>🎨 Remove o espaço interno à direita.</td></tr>
-<tr><td><code>bleedY</code></td><td>sim/não</td><td></td><td>🎨 Remove o espaço interno em cima e embaixo.</td></tr>
-</tbody></table>
-<h6>ToggleStateProps</h6>
-<p>Objeto passado em <code>checkedProps</code> e <code>uncheckedProps</code>.</p>
-<table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>type</code></td><td><code>'neutral' | 'brand' | 'danger'</code></td><td><code>'neutral'</code></td><td>🎨 Cor do botão nesse estado.</td></tr>
-<tr><td><code>backgroundType</code></td><td><code>'transparent' | 'solid' | 'soft'</code></td><td><code>'transparent'</code></td><td>🎨 Estilo do fundo nesse estado.</td></tr>
-<tr><td><code>Icon</code> (obrigatória)</td><td></td><td></td><td>Ícone do estado.</td></tr>
-</tbody></table>
-<p>¹ ℹ️ Se o <code>onChange</code> retornar uma <code>Promise</code>, o estado só muda quando ela termina com sucesso. Se ela falhar, o botão continua no estado anterior.</p>
-<p>² ℹ️  <strong>Acessibilidade:</strong> cada estado precisa de <code>aria-label</code> <strong>ou</strong> <code>aria-labelledby</code>. Descrevendo a ação de cada estado (ex.: "Adicionar aos favoritos" / "Remover dos favoritos").</p>
-<p>ℹ️ O componente não aceita <code>children</code>, <code>onPress</code>, <code>to</code> nem <code>href</code>: a única ação é alternar o estado.</p>
-<h3>No Figma: propriedades e diferenças Desktop × Mobile</h3>
-<h4>ButtonLink</h4><p><strong>Figma:</strong> biblioteca Desktop › Button Link [D]</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><table><thead><tr><th>Propriedade</th><th>Desktop</th><th>Mobile</th><th>Diferença</th></tr></thead><tbody>
-<tr><td>Button Link</td><td>Existe</td><td>Sem ligação de código</td><td>O Design System só liga ao código o Button Link do Desktop</td></tr>
-</tbody></table>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td>Texto (camada <code>Action</code>)</td><td>texto livre</td><td><code>children</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Type</code></td><td><code>Default</code> · <code>Neutral</code> · <code>Danger</code></td><td><code>type</code></td><td>✅</td><td><code>Danger</code> também existe como componente próprio no código, o <code>ButtonLinkDanger</code>.</td></tr>
-<tr><td><code>State</code></td><td><code>Default</code> · <code>Pressed</code> · <code>Disabled</code> · <code>Loading</code></td><td><code>disabled</code>, <code>showSpinner</code></td><td>✅</td><td><code>Disabled</code> = <code>disabled</code>. <code>Loading</code> = <code>showSpinner</code> (o código também mostra o carregando sozinho enquanto a ação do clique está em andamento). <code>Pressed</code> não é prop: aparece sozinho quando o link é pressionado.</td></tr>
-<tr><td><code>Small</code></td><td><code>True</code> · <code>False</code></td><td><code>small</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Icon</code> + <code>Choose icon →</code></td><td><code>None</code> · <code>startIcon</code> · <code>endIcon</code> + ícone</td><td><code>StartIcon</code>, <code>EndIcon</code></td><td>⚠️</td><td>No Figma, o ícone fica antes <strong>ou</strong> depois do texto. No código são duas props separadas. O ícone depois do texto <strong>não aparece</strong> quando a seta de navegação (<code>withChevron</code>) está ligada.</td></tr>
-<tr><td><code>BleedLeft</code></td><td><code>True</code> · <code>False</code></td><td><code>bleedLeft</code></td><td>✅</td><td>Remove o espaço interno à esquerda.</td></tr>
-<tr><td><code>BleedRight</code></td><td><code>True</code> · <code>False</code></td><td><code>bleedRight</code></td><td>✅</td><td>Remove o espaço interno à direita.</td></tr>
-<tr><td><code>BleedY</code></td><td><code>True</code> · <code>False</code></td><td><code>bleedY</code></td><td>✅</td><td>Remove o espaço interno em cima e embaixo.</td></tr>
-<tr><td><code>Theme context</code></td><td><code>Default</code> · <code>Alternative</code> · <code>Brand</code> · <code>Negative</code> · <code>Media</code></td><td>sem prop</td><td>⚠️</td><td>No código o link muda de cor sozinho conforme o <strong>fundo onde está</strong>. Os fundos do Figma e do código são os mesmos.</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
-<h4>Button</h4><p><strong>Figma:</strong></p>
-<ul>
-<li>Button Primary: biblioteca Desktop › Button Primary [D]
-</li>
-<li>Button Secondary: biblioteca Desktop › Button Secondary [D]
-</li>
-<li>Button Danger: biblioteca Desktop › Button Danger [D] · biblioteca Mobile › Button Danger
-</li></ul>
-<p>Os três botões têm as mesmas propriedades no Figma e as mesmas props no código. A única diferença entre eles no Figma é que o Button Danger não tem <code>Theme context</code>.</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><table><thead><tr><th>Propriedade</th><th>Desktop</th><th>Mobile</th><th>Diferença</th></tr></thead><tbody>
-<tr><td>Valores de <code>Icon</code></td><td><code>None</code> · <code>startIcon</code> · <code>endIcon</code></td><td><code>None</code> · <code>StartIcon</code> · <code>EndIcon</code></td><td>Só o nome dos valores (maiúscula)</td></tr>
-<tr><td>Altura do Button Danger normal, sem ícone</td><td>48px</td><td>46px</td><td>Muda o design: 2px a menos no Mobile (com ícone ou carregando, o Mobile volta a 48px)</td></tr>
-<tr><td>Button Primary e Button Secondary</td><td>Existem</td><td>Sem ligação de código</td><td>O Design System só liga ao código os do Desktop</td></tr>
-</tbody></table>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td>Texto (camada <code>Action</code>)</td><td>texto livre</td><td><code>children</code></td><td>✅</td><td></td></tr>
-<tr><td><code>State</code></td><td><code>Default</code> · <code>Pressed</code> · <code>Disabled</code> · <code>Loading</code></td><td><code>disabled</code>, <code>showSpinner</code></td><td>✅</td><td><code>Disabled</code> = <code>disabled</code>. <code>Loading</code> = <code>showSpinner</code> (o código também mostra o carregando sozinho enquanto a ação do clique ou o envio do formulário está em andamento). <code>Pressed</code> não é prop: aparece sozinho quando o botão é pressionado.</td></tr>
-<tr><td><code>Small</code></td><td><code>True</code> · <code>False</code></td><td><code>small</code></td><td>✅</td><td>Altura de 32px (<code>True</code>) ou 48px (<code>False</code>).</td></tr>
-<tr><td><code>Icon</code> + <code>Choose icon →</code></td><td><code>None</code> · <code>startIcon</code> · <code>endIcon</code> + ícone</td><td><code>StartIcon</code>, <code>EndIcon</code></td><td>⚠️</td><td>No Figma, o ícone fica antes <strong>ou</strong> depois do texto. No código são duas props separadas, então dá para ter ícone antes <strong>e</strong> depois ao mesmo tempo.</td></tr>
-<tr><td><code>Theme context</code></td><td><code>Default</code> · <code>Brand</code> · <code>Negative</code> · <code>Media</code></td><td>sem prop</td><td>⚠️</td><td>Só no Button Primary e no Button Secondary. No código os botões mudam de cor sozinhos conforme o <strong>fundo onde estão</strong>. O código também tem o fundo <code>Alternative</code>, que não existe no Figma.</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
-<h4>IconButton</h4><p><strong>Figma:</strong> biblioteca Desktop › Icon Button [D] · biblioteca Mobile › Icon Button</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><table><thead><tr><th>Propriedade</th><th>Desktop</th><th>Mobile</th><th>Diferença</th></tr></thead><tbody>
-<tr><td>Tamanho do componente com <code>Small=true</code></td><td>32px</td><td>48px</td><td>Pelo tamanho, o Mobile inclui a área de toque mínima de 48px em volta do botão. No código, o botão pequeno tem 32px visíveis e a área de toque de 48px em telas sensíveis ao toque</td></tr>
-</tbody></table>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td><code>Choose icon</code></td><td>instância de ícone</td><td><code>Icon</code></td><td>✅</td><td>O tamanho e a cor do ícone são definidos pelo botão.</td></tr>
-<tr><td><code>Type</code></td><td><code>Brand</code> · <code>Neutral</code> · <code>Danger</code></td><td><code>type</code></td><td>✅</td><td>Padrão <code>Neutral</code> no código.</td></tr>
-<tr><td><code>Background type</code></td><td><code>Solid</code> · <code>Soft</code> · <code>Transparent</code> (<code>—</code> no fundo <code>Media</code>)</td><td><code>backgroundType</code></td><td>✅</td><td>Padrão <code>Transparent</code> no código. Sobre fundo <code>Media</code>, o código também ignora o tipo de fundo, igual ao Figma.</td></tr>
-<tr><td><code>State</code></td><td><code>Default</code> · <code>Disabled</code> · <code>Loading</code></td><td><code>disabled</code>, <code>showSpinner</code></td><td>✅</td><td><code>Disabled</code> = <code>disabled</code>. <code>Loading</code> = <code>showSpinner</code> (o código também mostra o carregando sozinho enquanto a ação do clique está em andamento).</td></tr>
-<tr><td><code>Small</code></td><td><code>true</code> · <code>false</code></td><td><code>small</code></td><td>✅</td><td>Botão de 32px (<code>true</code>) ou 48px (<code>false</code>).</td></tr>
-<tr><td><code>Theme context</code></td><td><code>Default</code> · <code>Alternative</code> · <code>Brand</code> · <code>Negative</code> · <code>Media</code></td><td>sem prop</td><td>⚠️</td><td>No código o botão muda de cor sozinho conforme o <strong>fundo onde está</strong>. Os fundos do Figma e do código são os mesmos.</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
-<h4>ToggleIconButton</h4><p><strong>Figma:</strong> biblioteca Desktop › Toggle Icon Button [D]</p>
-<p>ℹ️ No Figma, o Toggle Icon Button é bem mais simples que no código: só tem a propriedade <code>Checked</code>. No código, cada estado (ligado e desligado) tem o próprio ícone, cor e tipo de fundo, e o botão também tem versão pequena, desabilitado e carregando.</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><table><thead><tr><th>Propriedade</th><th>Desktop</th><th>Mobile</th><th>Diferença</th></tr></thead><tbody>
-<tr><td>Toggle Icon Button</td><td>Existe</td><td>Sem ligação de código</td><td>O Design System só liga ao código o Toggle Icon Button do Desktop</td></tr>
-</tbody></table>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td><code>Checked</code></td><td><code>true</code> · <code>false</code></td><td><code>checked</code> / <code>defaultChecked</code></td><td>✅</td><td>Ligado ou desligado.</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
-<h3>Dúvidas reais respondidas pelo suporte</h3>
-<p><strong>Dúvida:</strong> Quando usar a opção de navegação (chevron) no Button Link? <strong>Resposta:</strong> O chevron do Button Link é <strong>só para navegação</strong>. Em ações (ex.: "Cancelar", "Limpar filtros"), não use chevron. Vale em qualquer contexto: button fixed, sheet ou modal.</p>
-<p><sub>Ref. #16 · 05/2024</sub></p>
-<p><strong>Dúvida:</strong> No botão com loading, é preciso usar reticências ("Enviando...")? <strong>Resposta:</strong> <strong>Não são obrigatórias.</strong> Pode usar só spinner + texto (o guia de conteúdo recomenda evitar reticências).</p>
-<p><sub>Ref. #26 · 07/2024</sub></p>
-<p><strong>Dúvida:</strong> Como fazer o Button Link com o chevron pequeno certo? <strong>Resposta:</strong> Nas propriedades do Button Link, ative <strong>navigation</strong>: ela puxa o chevron correto do componente. Não use um chevron avulso da biblioteca de ícones.</p>
-<p><sub>Ref. #36 · 10/2024</sub></p>
-<p><strong>Dúvida:</strong> No hover, o Button Link parece desalinhar do grid. Está certo? <strong>Resposta:</strong> Sim. O hover aparece muito rápido (no mobile mais ainda); na maior parte do tempo o botão fica no estado inicial, que é o alinhado. Não precisa alinhar o hover ao texto.</p>
-<p><sub>Ref. #143 · 02/2025</sub></p>
-<p><strong>Dúvida:</strong> O loading do Button Link desalinha o botão. Dá para alinhar à esquerda ou pôr o loading à direita? <strong>Resposta:</strong> Use a propriedade <strong>bleedLeft</strong> (existe no Figma e no código) para alinhar o Button Link ao conteúdo. A <strong>posição do loading é padrão</strong> (centralizada na área do botão) e não pode ser mudada. Dúvidas de implementação: o dev deve usar o canal de suporte de desenvolvimento do Design System.</p>
-<p><sub>Ref. #156 · 02/2025</sub></p>
-<p><strong>Dúvida:</strong> Para editar informação, uso Icon Button de editar ou Button Link "Editar xxx"? <strong>Resposta:</strong> Para editar <strong>um único campo</strong>, use o <strong>botão com ícone de editar</strong>. Para editar um <strong>bloco de informações</strong>, use o <strong>Button Link</strong> "Editar xxx".</p>
-<p><sub>Ref. #902 · 03/2026</sub></p>
-<p><strong>Dúvida:</strong> Há botão flutuante com notificação (ex.: chat minimizado)? <strong>Resposta:</strong> Não há componente exato. Havia uma iniciativa semelhante (botão flutuante de IA) na nova versão do app: envolva Pesquisa e Evolução para convergir as soluções. A solução adotada foi <strong>IconButton + Badge</strong>, construída de forma <strong>atômica</strong> no Figma (o Icon Button não aceita Badge nativamente).</p>
-<p><sub>Ref. #1211 · 08/2026</sub></p>
-<p><strong>Dúvida:</strong> Que hierarquia de botão usar em listagens extensas (ex.: "Pagar fatura" e "Mostrar assinatura")? <strong>Resposta:</strong> Escolha pela <strong>importância da ação</strong>, não pela aparência. <strong>Primário</strong> para a ação principal e transacional (ex.: pagar); <strong>secundário</strong> para ação de menor ênfase; <strong>Button Link</strong> para consulta ou navegação (ex.: ver detalhes), o que evita peso visual excessivo. <strong>Não equalize botões de ações semanticamente diferentes</strong> só para ficarem iguais. Para um padrão entre jornadas, valide com Pesquisa e Evolução.</p>
-<p><sub>Ref. #1222 · 08/2026</sub></p>
-<p><strong>Dúvida:</strong> O botão em dev tem padding diferente do Figma e o texto quebra em alguns aparelhos. <strong>Resposta:</strong> No Storybook não há esse padding extra, e <strong>os botões não quebram</strong>: o texto do label fica com <strong>reticências</strong>. Verifique se o dev fez alterações manuais.</p>
-<p><sub>Ref. #1347 · 10/2026</sub></p>
+<li>⚠️ Não equalize botões de ações diferentes só para ficarem iguais visualmente (ver <a href="#suporte">dúvidas do suporte</a>).</li>
+<li>ℹ️ Para organizar dois ou mais botões juntos (primário, secundário e link), use <a href="componente-buttons-layout.html">Buttons layout</a>.</li>
+</ul>
 </section>
+
+<section id="tamanhos">
+<h2>Tamanhos dos botões</h2>
+<table>
+<thead><tr><th>Botão</th><th>Normal</th><th>Small</th></tr></thead>
+<tbody>
+<tr><td>Button (Primary, Secondary, Danger)</td><td>48px de altura (40px na densidade compacta); largura mínima 104px; texto Text3 medium; ícone 24px</td><td>32px de altura; largura mínima 80px; texto 14px/20px medium; ícone 20px</td></tr>
+<tr><td>Button Link</td><td>Largura mínima 24px; texto Text3 medium</td><td>Texto 14px/20px medium</td></tr>
+<tr><td>Icon Button</td><td>48px (ícone 24px + 12px de cada lado; 40px na densidade compacta)</td><td>32px (ícone 20px)</td></tr>
+</tbody>
+</table>
+<ul>
+<li>🎨 Cantos: token <code>borderRadii.button</code> (32px nas duas skins: botão em formato de pílula).</li>
+<li>🎨 Espaço interno do Button normal: 12px em cima e embaixo, 16px nas laterais. Small: 6px em cima e embaixo, 12px nas laterais.</li>
+<li>♿ Em telas de toque, o Icon Button pequeno mantém uma <strong>área de toque de 48px</strong>, mesmo mostrando 32px.</li>
+</ul>
+</section>
+
+<section id="texto">
+<h2>Texto do botão</h2>
+<ul>
+<li>⚠️ O texto do botão tem <strong>uma linha só</strong>. Se não couber, é cortado com reticências; o botão nunca quebra o texto em duas linhas.</li>
+<li>Use verbos curtos e diretos. Reticências no texto de carregamento ("Enviando...") não são obrigatórias.</li>
+</ul>
+</section>
+
+<section id="estados">
+<h2>Estados: normal, pressionado, desabilitado e carregando</h2>
+<dl>
+<dt>Pressionado e hover</dt>
+<dd>Aparecem sozinhos quando o usuário interage. Não é preciso especificar.</dd>
+<dt>Desabilitado</dt>
+<dd>O botão fica esmaecido e não pode ser clicado.</dd>
+<dt>Carregando</dt>
+<dd>Um spinner substitui o conteúdo do botão, centralizado. Opcionalmente, um <strong>texto de carregamento</strong> aparece ao lado do spinner (por exemplo, "Enviando"). No código, o carregando também aparece sozinho enquanto a ação do clique ou o envio do formulário estiver em andamento. A posição do spinner é fixa (centralizada) e não pode ser mudada.</dd>
+</dl>
+</section>
+
+<section id="icones">
+<h2>Ícones e chevron</h2>
+<ul>
+<li>🎨 O Button e o Button Link aceitam um ícone <strong>antes</strong> e/ou <strong>depois</strong> do texto. No código, os dois podem aparecer ao mesmo tempo.</li>
+<li>🎨 <strong>Chevron do Button Link:</strong> é uma seta pequena depois do texto, só para <strong>navegação</strong>. Em ações (por exemplo "Cancelar", "Limpar filtros") não use chevron, em qualquer contexto (rodapé fixo, sheet, modal).</li>
+<li>ℹ️ No código, o Button Link que leva para outra página mostra o chevron <strong>sozinho</strong>; ele só some se for desligado explicitamente.</li>
+<li>⚠️ Com o chevron ligado, o ícone depois do texto não aparece.</li>
+<li>🎨 No Figma, use a propriedade de navegação do Button Link para ter o chevron certo; não use um chevron avulso da biblioteca de ícones.</li>
+</ul>
+</section>
+
+<section id="bleed">
+<h2>Bleed do Button Link e do Icon Button</h2>
+<p>O Button Link e o Icon Button têm um espaço interno em volta do texto/ícone (a área do hover). As opções de bleed removem esse espaço para alinhar o conteúdo com o resto da tela:</p>
+<table>
+<thead><tr><th>Opção</th><th>Efeito</th></tr></thead>
+<tbody>
+<tr><td><code>BleedLeft</code></td><td>Remove o espaço à esquerda: o texto/ícone alinha com o conteúdo à esquerda.</td></tr>
+<tr><td><code>BleedRight</code></td><td>Remove o espaço à direita.</td></tr>
+<tr><td><code>BleedY</code></td><td>Remove o espaço em cima e embaixo.</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ No hover, o fundo do Button Link aparece além do alinhamento do texto. Isso é esperado: o estado que fica visível quase todo o tempo é o normal, que está alinhado.</p>
+</section>
+
+<section id="tipos-icon-button">
+<h2>Tipos e fundos do Icon Button</h2>
+<table>
+<thead><tr><th>Opção</th><th>Valores</th><th>Padrão no código</th></tr></thead>
+<tbody>
+<tr><td>Tipo</td><td>Neutral · Brand · Danger</td><td>Neutral</td></tr>
+<tr><td>Fundo</td><td>Transparent · Soft · Solid</td><td>Transparent</td></tr>
+</tbody>
+</table>
+<ul>
+<li>ℹ️ Em fundo Media, o tipo de fundo é ignorado (nos dois, Figma e código).</li>
+<li>⚠️ O Icon Button não aceita badge nativamente. Para um botão com notificação, combine Icon Button + <a href="componente-badge.html">Badge</a>.</li>
+<li>🎨 <strong>Toggle Icon Button:</strong> cada estado (ligado e desligado) tem seu próprio ícone, tipo, fundo e texto para leitor de tela.</li>
+</ul>
+</section>
+
+<section id="cores">
+<h2>Cores dos botões e contexto de tema</h2>
+<p>Os botões não têm propriedade de cor: as cores se ajustam ao fundo onde estão (Default, Alternative, Brand, Negative, Media). Os valores de cada token estão em <a href="variaveis-da-marca.html">Variáveis da marca</a>.</p>
+<ul>
+<li>Button Danger não muda com o fundo: é sempre vermelho.</li>
+<li>Button Link: tipos Default (cor de link), Neutral (cor de texto) e Danger.</li>
+</ul>
+</section>
+
+<section id="acessibilidade">
+<h2>Acessibilidade dos botões</h2>
+<ul>
+<li>♿ <strong>Icon Button e Toggle Icon Button precisam de um texto para leitor de tela</strong> (por exemplo, "Fechar", "Favoritar"). O Toggle precisa de um texto para cada estado. Indique no handoff.</li>
+<li>♿ Em telas de toque, a área mínima de toque é 48px.</li>
+<li>♿ Durante o carregamento, se houver texto de carregamento, ele é anunciado no lugar do spinner.</li>
+<li>♿ O botão que leva para outra página é anunciado como link; o que executa uma ação, como botão.</li>
+</ul>
+</section>
+
+<section id="figma">
+<h2>Botões no Figma (Desktop e Mobile)</h2>
+<h3>Propriedades no Figma e equivalente no código</h3>
+<table>
+<thead><tr><th>Propriedade no Figma</th><th>Valores</th><th>No código</th><th>Status</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td>Camada <code>Action</code></td><td>texto</td><td>texto do botão</td><td>✅</td><td>Uma linha, com reticências se não couber.</td></tr>
+<tr><td><code>State</code></td><td>Default · Pressed · Disabled · Loading</td><td><code>disabled</code>, <code>showSpinner</code></td><td>⚠️</td><td>Pressed não é opção no código: aparece sozinho. Loading também aparece sozinho durante a ação.</td></tr>
+<tr><td><code>Small</code></td><td>True · False</td><td><code>small</code></td><td>✅</td><td></td></tr>
+<tr><td><code>Icon</code> + <code>Choose icon</code></td><td>None · startIcon · endIcon (Mobile: StartIcon · EndIcon)</td><td><code>StartIcon</code>, <code>EndIcon</code></td><td>⚠️</td><td>No Figma, um ícone por vez; no código, pode haver os dois.</td></tr>
+<tr><td><code>Type</code> (Button Link)</td><td>Default · Neutral · Danger</td><td><code>type</code></td><td>✅</td><td>Danger também existe como componente próprio (Button Link Danger).</td></tr>
+<tr><td><code>BleedLeft</code>, <code>BleedRight</code>, <code>BleedY</code></td><td>True · False</td><td><code>bleedLeft</code>, <code>bleedRight</code>, <code>bleedY</code></td><td>✅</td><td>Button Link e Icon Button.</td></tr>
+<tr><td>Navegação (chevron) do Button Link</td><td>liga/desliga</td><td><code>withChevron</code></td><td>⚠️</td><td>No código, aparece sozinho em links que levam a outra página.</td></tr>
+<tr><td><code>Type</code> (Icon Button)</td><td>Brand · Neutral · Danger</td><td><code>type</code></td><td>✅</td><td>Padrão Neutral.</td></tr>
+<tr><td><code>Background type</code> (Icon Button)</td><td>Solid · Soft · Transparent</td><td><code>backgroundType</code></td><td>✅</td><td>Padrão Transparent.</td></tr>
+<tr><td><code>Checked</code> (Toggle Icon Button)</td><td>true · false</td><td><code>checked</code></td><td>✅</td><td></td></tr>
+<tr><td><code>Theme context</code></td><td>Default · Alternative · Brand · Negative · Media (varia por componente)</td><td>sem propriedade</td><td>⚠️</td><td>No código a cor vem do fundo em volta. Button Danger não tem Theme context.</td></tr>
+</tbody>
+</table>
+<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver <a href="#divergencias">Diferenças entre Figma e código</a>).</p>
+<h3>Trecho de código no Dev Mode por componente</h3>
+<table>
+<thead><tr><th>Componente</th><th>Desktop</th><th>Mobile</th></tr></thead>
+<tbody>
+<tr><td>Button Primary</td><td>Tem</td><td>Tem</td></tr>
+<tr><td>Button Secondary</td><td>Tem</td><td>Não tem</td></tr>
+<tr><td>Button Danger</td><td>Tem</td><td>Não tem</td></tr>
+<tr><td>Button Link</td><td>Tem</td><td>Não tem</td></tr>
+<tr><td>Button Link Danger</td><td>Tem</td><td>Não tem</td></tr>
+<tr><td>Icon Button</td><td>Tem</td><td>Tem</td></tr>
+<tr><td>Toggle Icon Button</td><td>Tem</td><td>Não tem</td></tr>
+</tbody>
+</table>
+<h3>Diferenças entre Desktop e Mobile no Figma</h3>
+<table>
+<thead><tr><th>Ponto</th><th>Desktop</th><th>Mobile</th></tr></thead>
+<tbody>
+<tr><td>Nome dos componentes</td><td>Com sufixo <code>[D]</code></td><td>Sem sufixo</td></tr>
+<tr><td>Valores de <code>Icon</code></td><td>startIcon · endIcon</td><td>StartIcon · EndIcon</td></tr>
+<tr><td>Nome da propriedade de ícone</td><td><code>Choose icon →</code></td><td><code>Choose icon</code></td></tr>
+<tr><td>Icon Button Small</td><td>Componente de 32px</td><td>Componente de 48px (inclui a área de toque)</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="divergencias">
+<h2>Diferenças entre Figma e código (pontos de atenção no handoff)</h2>
+<table>
+<thead><tr><th>#</th><th>Tema</th><th>No Figma</th><th>No código</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr id="dif-pressed"><td>1</td><td>Estado Pressed</td><td>Variante de <code>State</code>.</td><td>Não é opção: aparece sozinho ao pressionar.</td><td>Não especifique o pressed no handoff.</td></tr>
+<tr id="dif-loading"><td>2</td><td>Estado Loading</td><td>Variante de <code>State</code>.</td><td>Pode ser ligado manualmente, mas também aparece sozinho enquanto a ação do clique ou o envio do formulário está em andamento. Pode ter texto de carregamento ao lado do spinner.</td><td>Informe se há texto de carregamento.</td></tr>
+<tr id="dif-icones"><td>3</td><td>Ícones</td><td>Um ícone por vez: antes ou depois do texto.</td><td>Ícone antes e depois ao mesmo tempo é possível.</td><td>Se precisar dos dois, monte no Figma e avise.</td></tr>
+<tr id="dif-chevron"><td>4</td><td>Chevron do Button Link</td><td>Liga/desliga manual.</td><td>Aparece sozinho quando o link leva a outra página; esconde o ícone depois do texto. O trecho do Dev Mode não traz o chevron.</td><td>Informe se o link navega (com chevron) ou executa uma ação (sem chevron).</td></tr>
+<tr id="dif-texto"><td>5</td><td>Texto longo</td><td>A camada de texto pode crescer ou quebrar.</td><td>Uma linha só, com reticências.</td><td>Teste o texto mais longo no menor tamanho de tela.</td></tr>
+<tr id="dif-theme"><td>6</td><td><code>Theme context</code></td><td>Propriedade (valores variam por componente). Button Danger não tem.</td><td>Não é propriedade: a cor vem do fundo em volta. O código tem Alternative em todos os botões.</td><td>Indique em que fundo o botão fica.</td></tr>
+<tr id="dif-dev-mode-mobile"><td>7</td><td>Trecho de código no Mobile</td><td>Button Secondary, Button Danger, Button Link, Button Link Danger e Toggle Icon Button existem no Mobile.</td><td>Só Button Primary e Icon Button do Mobile mostram trecho de código no Dev Mode.</td><td>Para os outros, use como referência o trecho do componente Desktop (as propriedades são as mesmas).</td></tr>
+<tr id="dif-dev-mode-toggle"><td>8</td><td>Trecho do Toggle Icon Button</td><td>Mostra o estado <code>Checked</code>.</td><td>O trecho não traz os ícones nem os textos de cada estado.</td><td>Informe ícone, tipo, fundo e texto para leitor de tela de cada estado.</td></tr>
+<tr id="dif-icon-button-small"><td>9</td><td>Tamanho do Icon Button Small</td><td>Desktop: 32px. Mobile: 48px.</td><td>32px visíveis; em telas de toque, área de toque de 48px.</td><td>Desenhe 32px; a área de toque é garantida pelo código.</td></tr>
+<tr id="dif-label"><td>10</td><td>Texto para leitor de tela do Icon Button</td><td>Não há campo.</td><td>Obrigatório.</td><td>Indique o texto de cada Icon Button no handoff.</td></tr>
+<tr id="dif-badge"><td>11</td><td>Badge no Icon Button</td><td>Não existe opção; monta-se de forma atômica.</td><td>Possível combinando Icon Button e Badge.</td><td>Avise que o botão tem badge e de onde vem o número.</td></tr>
+<tr id="dif-densidade"><td>12</td><td>Altura na densidade compacta</td><td>Componentes desenhados em 48px.</td><td>Na densidade compacta, Button e Icon Button normais têm 40px.</td><td>Confirme a densidade do produto.</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ Sem diferença: tamanhos normal e Small do Button, bleeds, tipos do Button Link e tipos/fundos do Icon Button.</p>
+</section>
+
+<section id="handoff">
+<h2>Handoff: o que informar para quem desenvolve</h2>
+<ul>
+<li>O <strong>tipo</strong> de cada botão e o <strong>tamanho</strong> (normal ou Small).</li>
+<li>Se o botão <strong>navega</strong> (para onde) ou <strong>executa uma ação</strong>; no Button Link, se tem chevron.</li>
+<li>Os <strong>ícones</strong> antes/depois do texto.</li>
+<li>Se há <strong>texto de carregamento</strong>.</li>
+<li>O <strong>texto para leitor de tela</strong> de cada Icon Button e de cada estado do Toggle.</li>
+<li>Bleeds usados no Button Link e no Icon Button.</li>
+<li>Em que <strong>fundo</strong> o botão fica.</li>
+</ul>
+</section>
+
+<section id="suporte">
+<h2>Dúvidas reais respondidas pelo suporte</h2>
+<dl>
+<dt>Quando usar a opção de navegação (chevron) no Button Link?</dt>
+<dd>O chevron do Button Link é só para navegação. Em ações (ex.: "Cancelar", "Limpar filtros"), não use chevron. Vale em qualquer contexto: button fixed, sheet ou modal.<br><sub>Ref. #16 · 05/2024</sub></dd>
+<dt>No botão com loading, é preciso usar reticências ("Enviando...")?</dt>
+<dd>Não são obrigatórias. Pode usar só spinner + texto (o guia de conteúdo recomenda evitar reticências).<br><sub>Ref. #26 · 07/2024</sub></dd>
+<dt>Como fazer o Button Link com o chevron pequeno certo?</dt>
+<dd>Nas propriedades do Button Link, ative a navegação: ela puxa o chevron correto do componente. Não use um chevron avulso da biblioteca de ícones.<br><sub>Ref. #36 · 10/2024</sub></dd>
+<dt>No hover, o Button Link parece desalinhar do grid. Está certo?</dt>
+<dd>Sim. O hover aparece muito rápido (no mobile mais ainda); na maior parte do tempo o botão fica no estado inicial, que é o alinhado. Não precisa alinhar o hover ao texto.<br><sub>Ref. #143 · 02/2025</sub></dd>
+<dt>O loading do Button Link desalinha o botão. Dá para alinhar à esquerda ou pôr o loading à direita?</dt>
+<dd>Use a propriedade BleedLeft (existe no Figma e no código) para alinhar o Button Link ao conteúdo. A posição do loading é padrão (centralizada na área do botão) e não pode ser mudada. Dúvidas de implementação: quem desenvolve deve usar o canal de suporte de desenvolvimento.<br><sub>Ref. #156 · 02/2025</sub></dd>
+<dt>Posso acrescentar um Button Link abaixo do e-mail do usuário, como no app?</dt>
+<dd>É um padrão de tela: valide com a liderança e com Pesquisa e Evolução.<br><sub>Ref. #205 · 03/2025</sub></dd>
+<dt>Logos de YouTube e X distorcem dentro do Icon Button, e falta o logo do Discord.</dt>
+<dd>Os itens foram incluídos e atualizados na biblioteca Assets. Peça a System Ops sempre que faltar um logo.<br><sub>Ref. #561 · 10/2025</sub></dd>
+<dt>Para editar informação, uso Icon Button de editar ou Button Link "Editar xxx"?</dt>
+<dd>Para editar um único campo, use o botão com ícone de editar. Para editar um bloco de informações, use o Button Link "Editar xxx".<br><sub>Ref. #902 · 03/2026</sub></dd>
+<dt>Há botão flutuante com notificação (ex.: chat minimizado)?</dt>
+<dd>Não há componente exato. Havia uma iniciativa semelhante (botão flutuante de IA) na nova versão do app: envolva Pesquisa e Evolução para convergir as soluções. A solução adotada foi Icon Button + Badge, construída de forma atômica no Figma (o Icon Button não aceita Badge nativamente).<br><sub>Ref. #1211 · 08/2026</sub></dd>
+<dt>Que hierarquia de botão usar em listagens extensas (ex.: "Pagar fatura" e "Mostrar assinatura")?</dt>
+<dd>Escolha pela importância da ação, não pela aparência. Primário para a ação principal e transacional (ex.: pagar); secundário para ação de menor ênfase; Button Link para consulta ou navegação (ex.: ver detalhes), o que evita peso visual excessivo. Não equalize botões de ações semanticamente diferentes só para ficarem iguais. Para um padrão entre jornadas, valide com Pesquisa e Evolução.<br><sub>Ref. #1222 · 08/2026</sub></dd>
+<dt>O botão em dev tem padding diferente do Figma e o texto quebra em alguns aparelhos.</dt>
+<dd>No componente padrão não há esse padding extra, e os botões não quebram: o texto fica com reticências. Verifique se houve alterações manuais na implementação.<br><sub>Ref. #1347 · 10/2026</sub></dd>
+</dl>
+<p class="nota">Outras dúvidas: <a href="suporte-guias-e-duvidas.html">Suporte: guias e dúvidas</a>.</p>
+</section>
+
+<section id="faq">
+<h2>Perguntas frequentes sobre botões</h2>
+<dl>
+<dt>O texto do botão pode quebrar em duas linhas?</dt>
+<dd>Não. O texto tem uma linha só e é cortado com reticências se não couber.</dd>
+<dt>Qual a altura do botão?</dt>
+<dd>48px no tamanho normal (40px na densidade compacta) e 32px no Small.</dd>
+<dt>Posso ter ícone antes e depois do texto?</dt>
+<dd>No código, sim. No Figma, um de cada vez. Com chevron no Button Link, o ícone depois do texto não aparece.</dd>
+<dt>O Button Link sempre tem chevron?</dt>
+<dd>Só quando leva para outra página. Em ações, não use chevron.</dd>
+<dt>Preciso desenhar o estado pressionado?</dt>
+<dd>Não. Ele aparece sozinho no código.</dd>
+<dt>O Icon Button pode ter badge?</dt>
+<dd>Não nativamente. Combine Icon Button com Badge e avise no handoff.</dd>
+<dt>Qual o tamanho mínimo de toque do Icon Button pequeno?</dt>
+<dd>48px em telas de toque, mesmo com 32px visíveis.</dd>
+</dl>
+</section>
+
+<section id="historico">
+<h2>Histórico de mudanças dos botões</h2>
+<h3>Bibliotecas do Figma</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>5.3.0</td><td>Ícone no Button Link.</td></tr>
+<tr><td>6.0.0</td><td>Ícone depois do texto nos botões.</td></tr>
+<tr><td>6.1.0</td><td>Spinner no Button Link.</td></tr>
+<tr><td>8.1.0</td><td>Button Link Small; nova largura mínima dos botões.</td></tr>
+<tr><td>9.0.0</td><td>Botões separados em componentes diferentes.</td></tr>
+<tr><td>9.1.0</td><td>Bleeds do Button Link.</td></tr>
+<tr><td>12.0.0</td><td>Button Link Danger.</td></tr>
+<tr><td>12.3.0</td><td>Evolução do Icon Button; chevron do Button Link alinhado à linha de base do texto.</td></tr>
+<tr><td>13.0.0</td><td>Toggle Icon Button.</td></tr>
+<tr><td>20.6.0</td><td>Novo token de espaço interno dos botões.</td></tr>
+</tbody>
+</table>
+</section>
+</article>
+</main>
 <nav class="vizinhos" aria-label="Outros componentes"><p><a href="componente-breadcrumbs.html" rel="prev">← Breadcrumbs</a> · <a href="index.html#componentes">Todos os componentes</a> · <a href="componente-buttons-layout.html" rel="next">Buttons layout →</a></p></nav>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
-</body></html>
+</body>
+</html>

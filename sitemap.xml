@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://agente-ops.vercel.app/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://agente-ops.vercel.app/fundamentos.html</loc>
@@ -42,11 +42,11 @@
   </url>
   <url>
     <loc>https://agente-ops.vercel.app/componente-avatar.html</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://agente-ops.vercel.app/componente-badge.html</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://agente-ops.vercel.app/componente-blocks.html</loc>
@@ -62,35 +62,35 @@
   </url>
   <url>
     <loc>https://agente-ops.vercel.app/componente-breadcrumbs.html</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://agente-ops.vercel.app/componente-button.html</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://agente-ops.vercel.app/componente-buttons-layout.html</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://agente-ops.vercel.app/componente-callout.html</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://agente-ops.vercel.app/componente-card.html</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://agente-ops.vercel.app/componente-carousel.html</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://agente-ops.vercel.app/componente-checkbox.html</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://agente-ops.vercel.app/componente-chip.html</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://agente-ops.vercel.app/componente-circle.html</loc>
@@ -374,6 +374,6 @@
   </url>
   <url>
     <loc>https://agente-ops.vercel.app/bugs-conhecidos.html</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-11-27</lastmod>
   </url>
 </urlset>
