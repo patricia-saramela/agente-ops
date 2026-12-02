@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Logo, Logotipo, Logo da marca, Símbolo · Design System</title>
-<meta name="description" content="Logo (logotipo, logo da marca, símbolo) no Design System: formatos símbolo, símbolo com nome e vertical. Props, regras e diferenças no Figma.">
+<meta name="description" content="Logo no Design System: tipos Isotype, Imagotype e Vertical, tamanhos, cor por fundo, logo como link, logos de terceiros e diferenças entre Figma e código.">
 <link rel="canonical" href="https://agente-ops.vercel.app/componente-logo.html">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;color:#1a1a1a;max-width:1100px;margin:0 auto;padding:24px}
@@ -14,17 +14,24 @@ table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.92em}th,td{bo
 th{background:#f3eef7}code{background:#f2f2f2;padding:0 3px;border-radius:3px;font-size:.92em}
 blockquote{border-left:4px solid #c9b3dc;margin:.6em 0;padding:.2em 1em;background:#faf7fc}
 .cat{color:#666;margin-top:-.6em;font-size:.9em}.nota{color:#555;font-size:.9em}.meta{background:#f6f6f6;padding:10px 14px;border-radius:6px}
-nav ul{columns:3;font-size:.92em}nav li{break-inside:avoid}section.familia{border-top:4px solid #eee;margin-top:2em}
+nav.sumario ol{columns:2;font-size:.92em}nav.sumario li{break-inside:avoid}
+dt{font-weight:600;margin-top:.9em}dd{margin-left:0}
 sub{color:#777}
-.voltar{font-size:.9em}.resumo{font-size:1.08em}.desc{color:#555}</style>
+.voltar{font-size:.9em}.resumo{font-size:1.08em}</style>
 <script type="application/ld+json">
 [
  {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Logo",
-  "description": "Logo (logotipo, logo da marca, símbolo) no Design System: formatos símbolo, símbolo com nome e vertical. Props, regras e diferenças no Figma.",
+  "description": "Logo no Design System: tipos Isotype, Imagotype e Vertical, tamanhos, cor por fundo, logo como link, logos de terceiros e diferenças entre Figma e código.",
+  "keywords": "logo, logotipo, logo da marca, símbolo, isotype, imagotype, vertical, logo na navegação, logos de parceiros, logos de redes sociais",
+  "audience": {
+   "@type": "Audience",
+   "audienceType": "Designers de produto"
+  },
   "inLanguage": "pt-BR",
+  "dateModified": "2026-12-02",
   "url": "https://agente-ops.vercel.app/componente-logo.html",
   "isPartOf": {
    "@type": "WebSite",
@@ -49,53 +56,336 @@ sub{color:#777}
     "item": "https://agente-ops.vercel.app/componente-logo.html"
    }
   ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Faltam logos de alguns bancos na biblioteca Assets. Uso localmente ou peço inclusão?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Peça a inclusão a System Ops; os logos são adicionados à biblioteca Assets (nesse caso foram incluídos)."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Não há ícone do WhatsApp na biblioteca de ícones. O que usar?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Logos de redes sociais ficam na biblioteca Assets (página Social Media), onde o WhatsApp foi incluído. Se faltar algum, peça a System Ops. O estilo (default ou footer) deve ser validado com Pesquisa e Evolução."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Os logos da biblioteca Assets têm 40 × 40px, mas antes eu usava ícones de 24 × 24px. O que manter?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O que for do Design System deve ser mantido; System Ops ia estudar uma variação de 24px dos logos."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Logos de parceiros devem ser quadrados ou circulares?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Depende do conceito do produto, não é decisão de System Ops. Alinhe com Pesquisa e Evolução."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Logos de YouTube e X distorcem dentro do Icon Button, e falta o logo do Discord.",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Os itens foram incluídos e atualizados na biblioteca Assets. Peça a System Ops sempre que faltar um logo."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Onde está o logo do Discord para o Footer (ext)?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Logos de redes sociais ficam na biblioteca Assets; o do Discord foi publicado. Alterações no Footer (ext) são feitas pelo time Core."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Os devs exportam ícones de apps da biblioteca Assets em baixa resolução, e faltam alguns logos.",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Existe um repositório de assets para uso em produção: confira se os devs estão usando esse. Logos novos podem ser pedidos a System Ops, que os publica no Figma (a inclusão no código demora mais). Envie referências dos logos."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual a diferença entre Isotype, Imagotype e Vertical?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Isotype é só o símbolo; Imagotype é o símbolo com o nome ao lado; Vertical é o símbolo com o nome embaixo."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual o tamanho do Logo?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "No código, 48px de altura se nada for informado; na barra de navegação, 40px no mobile e 48px no desktop. No Figma o componente vem com 24px: sempre informe a altura no handoff."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso mudar a cor do Logo?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "A cor muda sozinha conforme o fundo. No código existe uma cor personalizada, mas use só quando necessário e confira o contraste."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Como o Logo fica no modo escuro?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "No código, roxo (#660099) em qualquer fundo. No Figma, as variáveis do modo escuro mostram outras cores."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Onde encontro logos de parceiros, bancos e redes sociais?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Na biblioteca Assets. Se faltar algum, peça a System Ops."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Existe Logo na biblioteca Desktop?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não como componente para usar sozinho. Use o Logo da biblioteca Mobile em qualquer tamanho de tela."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O Logo pode ser um link?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim. Informe para onde leva e o texto para o leitor de tela."
+    }
+   }
+  ]
  }
 ]
 </script>
 </head>
 <body>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
+<main>
+<article>
 <h1>Logo</h1>
-<p class="resumo">O Logo mostra o logotipo da marca nos formatos símbolo, símbolo com nome ou vertical. Use o Logo comum para seguir o tema em uso, e o logo fixo da marca quando ele deve aparecer sempre, qualquer que seja o tema.</p>
-<p class="cat">Parte 5 · Referência por componente</p><p>Cada página de componente tem: <strong>Resumo</strong>; <strong>Regras que não aparecem no Figma</strong>; <strong>Comportamento no código</strong> (o que acontece de fato na tela); <strong>No Figma</strong> (propriedades e diferenças Desktop × Mobile); e <strong>Dúvidas reais respondidas pelo suporte</strong>. Legenda: 🎨 muda o visual; ♿ acessibilidade; ⚠️ ponto de atenção; ℹ️ informação.</p><section class="familia" id="c-logo">
-<p class="cat">Componentes</p>
-<h3>Resumo</h3>
-<p>Logotipo da marca, nos formatos símbolo, símbolo com nome ou vertical.</p>
+<p class="resumo">O <strong>Logo</strong> mostra a marca em três formatos: só o símbolo (Isotype), símbolo com nome (Imagotype) ou empilhado (Vertical). A cor muda sozinha conforme o fundo, e ele pode ser um link.</p>
+<div class="meta">
+<p><strong>No Figma:</strong> <code>Logo</code> e <code>Static/Logo da marca</code> na biblioteca Mobile. A biblioteca Desktop não tem componente de Logo próprio.<br>
+<strong>No código (nomes para o handoff):</strong> <code>Logo</code> (mostra a marca do tema em uso), com as props <code>type</code>, <code>size</code> e <code>color</code>.<br>
+<strong>Também chamado de:</strong> logotipo, logo da marca, símbolo, marca, isotipo, imagotipo.<br>
+<strong>Atualizado em:</strong> 02/12/2026.</p>
+<p>Legenda: 🎨 muda o visual · ♿ acessibilidade · ⚠️ ponto de atenção · ℹ️ informação.</p>
+</div>
+
+<nav class="sumario" aria-label="Nesta página">
+<h2 id="sumario">Nesta página</h2>
+<ol>
+<li><a href="#quando-usar">Quando usar e quando não usar o Logo</a></li>
+<li><a href="#anatomia">Tipos e medidas do Logo</a></li>
+<li><a href="#cores">Cores do Logo</a></li>
+<li><a href="#acessibilidade">Acessibilidade do Logo</a></li>
+<li><a href="#figma">Logo no Figma</a></li>
+<li><a href="#divergencias">Diferenças entre Figma e código (pontos de atenção no handoff)</a></li>
+<li><a href="#handoff">Handoff: o que informar para quem desenvolve</a></li>
+<li><a href="#suporte">Dúvidas reais respondidas pelo suporte</a></li>
+<li><a href="#faq">Perguntas frequentes sobre o Logo</a></li>
+<li><a href="#historico">Histórico de mudanças do Logo</a></li>
+</ol>
+</nav>
+
+<section id="quando-usar">
+<h2>Quando usar e quando não usar o Logo</h2>
+<h3>Use o Logo quando</h3>
 <ul>
-<li><strong><code>Logo</code></strong>: mostra o logo da marca do tema em uso (ex.: com a skin padrão da marca, mostra o logo da marca).
-</li>
-<li><strong>logo fixo da marca</strong>: mostra sempre o logo da marca, qualquer que seja o tema.
-</li></ul>
-<p>Todos têm as mesmas props.</p>
-<h3>Regras que não aparecem no Figma (pontos de atenção no handoff)</h3>
-<h4>Logo</h4><ul>
-<li>⚠️ <strong>Dev Mode:</strong> o trecho de código que o Figma mostra no Dev Mode para o logo da marca usa um nome de componente que não existe no código: confira com o desenvolvimento o nome do componente de logo da marca. Para o componente Logo, o trecho é sempre <code>&lt;Logo /&gt;</code>, sem <code>type</code>.
-</li>
-<li>⚠️ <strong>Marca Tu:</strong> existe no Figma, mas não tem componente no código.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><p>Nenhuma combinação de variantes do Figma conflita com o código.</p>
-<h3>Comportamento no código (versão 18.0.0)</h3>
-<p class="nota">Tabelas de propriedades sem as props só técnicas. "Padrão" é o valor usado quando nada é informado.</p>
-<h4>Logo e logo fixo da marca</h4><h5>Propriedades</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>type</code></td><td><code>'isotype' | 'imagotype' | 'vertical'</code></td><td><code>'isotype'</code></td><td>🎨 Formato: <code>'isotype'</code> é só o símbolo, <code>'imagotype'</code> é o símbolo com o nome ao lado, <code>'vertical'</code> é o símbolo com o nome embaixo.</td></tr>
-<tr><td><code>size</code></td><td></td><td><code>48</code></td><td>🎨 Altura do logo em px. Pode variar por tamanho de tela.</td></tr>
-<tr><td><code>color</code></td><td></td><td></td><td>🎨 Cor do logo. Sem ela, usa as cores da marca, ajustadas ao fundo (<code>ThemeVariant</code>) e ao tema escuro.</td></tr>
-</tbody></table>
-<p>¹ ℹ️ <strong>Ação:</strong> use no máximo uma entre <code>onPress</code>, <code>to</code> e <code>href</code>. Sem nenhuma, o logo não é clicável.</p>
-<p>ℹ️ O <code>Logo</code> sem marca definida (tema desconhecido) mostra o logo padrão do Design System.</p>
-<h3>No Figma: propriedades e diferenças Desktop × Mobile</h3>
-<h4>Logo</h4><p><strong>Figma:</strong> biblioteca Mobile › Logo · biblioteca Mobile › Static/Logo da marca</p>
-<p>ℹ️ No Figma Mobile, o componente <strong>Logo</strong> não tem propriedades próprias: ele contém o logo de uma marca (ex.: <strong>Static/Logo da marca</strong>), que tem as propriedades. Há um componente por marca do grupo. A comparação abaixo usa o da marca; os das outras marcas seguem o mesmo padrão.</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><table><thead><tr><th>Propriedade</th><th>Desktop</th><th>Mobile</th><th>Diferença</th></tr></thead><tbody>
-<tr><td>Logo</td><td>Sem ligação de código</td><td>Existe</td><td>O Design System só liga ao código os logos do Mobile</td></tr>
-</tbody></table>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td><code>Type</code></td><td><code>Isotype</code> · <code>Imagotype</code> · <code>Vertical</code></td><td><code>type</code></td><td>✅</td><td>Padrão <code>Isotype</code> no código.</td></tr>
-<tr><td>Marca (componente usado)</td><td>a marca (e outras marcas do grupo)</td><td><code>Logo</code> (marca do tema) ou logo fixo da marca</td><td>⚠️</td><td>No código, o <code>Logo</code> mostra a marca do tema em uso. Não existe componente de código para a marca <strong>Tu</strong>.</td></tr>
-<tr><td><code>Theme context</code></td><td><code>Default</code> · <code>Brand</code> · <code>Negative</code></td><td>sem prop</td><td>⚠️</td><td>No código o logo muda de cor sozinho conforme o <strong>fundo onde está</strong>.</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
+<li>Precisa mostrar a marca na tela: barra de navegação, tela de carregamento, cabeçalho de e-mail ou de página institucional.</li>
+<li>O logo leva para a página inicial (o Logo pode ser um link).</li>
+</ul>
+<h3>Não use o Logo quando</h3>
+<ul>
+<li>Precisa do logo de um parceiro, banco, app ou rede social: esses ficam na biblioteca Assets (ver <a href="#suporte">Dúvidas do suporte</a>).</li>
+<li>A barra de navegação já mostra o logo: ela já traz o Logo embutido, não coloque outro.</li>
+<li>Quer usar o logo como ícone dentro de botões ou listas: use os ícones da biblioteca de ícones.</li>
+</ul>
 </section>
+
+<section id="anatomia">
+<h2>Tipos e medidas do Logo</h2>
+<table>
+<thead><tr><th>Tipo</th><th>O que mostra</th><th>Proporção</th><th>No tamanho padrão do código (48px de altura)</th></tr></thead>
+<tbody>
+<tr><td><strong>Isotype</strong> (padrão)</td><td>Só o símbolo.</td><td>Quadrado (1:1)</td><td>48 × 48px</td></tr>
+<tr><td><strong>Imagotype</strong></td><td>Símbolo e nome lado a lado.</td><td>Horizontal (cerca de 2,7:1)</td><td>cerca de 130 × 48px</td></tr>
+<tr><td><strong>Vertical</strong></td><td>Símbolo e nome empilhados.</td><td>Quadrado (1:1)</td><td>48 × 48px</td></tr>
+</tbody>
+</table>
+<ul>
+<li>📏 O tamanho é definido pela <strong>altura</strong>; a largura acompanha a proporção do tipo.</li>
+<li>📏 A altura pode ser diferente por tamanho de tela (mobile, tablet, desktop).</li>
+<li>📏 Na barra de navegação, o Logo tem <strong>40px</strong> de altura no mobile e <strong>48px</strong> no desktop.</li>
+</ul>
+</section>
+
+<section id="cores">
+<h2>Cores do Logo</h2>
+<p>A cor muda sozinha conforme o fundo. Valores do código:</p>
+<table>
+<thead><tr><th>Fundo</th><th>Token</th><th>Modo claro</th><th>Modo escuro</th></tr></thead>
+<tbody>
+<tr><td>Default e Alternative</td><td><code>brand</code></td><td>#660099</td><td>#660099</td></tr>
+<tr><td>Brand e Media</td><td><code>neutralHighBrand</code></td><td>#FFFFFF</td><td>#660099</td></tr>
+<tr><td>Negative</td><td><code>neutralHighNegative</code></td><td>#FFFFFF</td><td>#660099</td></tr>
+</tbody>
+</table>
+<p>Os valores são iguais na Skin padrão e na Skin Evolution: o logo usa sempre a paleta clara da Skin padrão. No modo escuro, o código mostra o logo roxo em qualquer fundo.</p>
+<p>No código também é possível passar uma <strong>cor personalizada</strong> (prop <code>color</code>), que substitui a cor automática.</p>
+<p class="nota">⚠️ No Figma, o modo escuro usa outros valores. Ver <a href="#dif-escuro">diferença nº 3</a>.</p>
+</section>
+
+<section id="acessibilidade">
+<h2>Acessibilidade do Logo</h2>
+<ul>
+<li>♿ Sozinho, o Logo é decorativo: o leitor de tela <strong>não anuncia</strong> o logo.</li>
+<li>♿ Quando o Logo é um link, ele precisa de um texto para o leitor de tela que diga para onde leva (por exemplo, “Página inicial”). Informe esse texto no handoff.</li>
+<li>⚠️ Se o nome da marca precisa ser lido, ele deve estar em texto na tela ou no texto do link, não só no logo.</li>
+<li>♿ Use a cor automática: ela já garante contraste com cada fundo. Cores personalizadas precisam ser checadas.</li>
+</ul>
+</section>
+
+<section id="figma">
+<h2>Logo no Figma</h2>
+<p>O Logo fica na biblioteca <strong>Mobile</strong>. Há dois jeitos de usar:</p>
+<ul>
+<li><code>Logo</code>: componente que contém um logo interno com as propriedades <code>Theme context</code>, <code>Type</code> e <code>Brand</code> (marca). As propriedades ficam no logo interno.</li>
+<li><code>Static/Logo da marca</code>: logo fixo da marca, com <code>Theme context</code> e <code>Type</code> (9 variantes).</li>
+</ul>
+<h3>Propriedades no Figma e equivalente no código</h3>
+<table>
+<thead><tr><th>Propriedade no Figma</th><th>Valores</th><th>No código</th><th>Status</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td><code>Type</code></td><td>Isotype · Imagotype · Vertical (padrão Isotype)</td><td><code>type</code></td><td>✅</td><td>Padrão Isotype nos dois.</td></tr>
+<tr><td><code>Theme context</code></td><td>Default · Brand · Negative</td><td>sem propriedade</td><td>⚠️</td><td>No código a cor vem do fundo. Alternative usa a cor do Default; Media usa a cor do Brand.</td></tr>
+<tr><td><code>Brand</code> (só no <code>Logo</code>)</td><td>marca do logo</td><td>sem propriedade</td><td>⚠️</td><td>No código o <code>Logo</code> mostra sozinho a marca do produto. No Figma, escolha a marca do produto nessa propriedade (ou use o <code>Static/Logo da marca</code>, que já vem com ela).</td></tr>
+<tr><td>Tamanho</td><td>24px de altura</td><td><code>size</code> (padrão 48px)</td><td>⚠️</td><td>Ver <a href="#dif-tamanho">diferença nº 1</a>.</td></tr>
+<tr><td>—</td><td>—</td><td><code>color</code></td><td>⚠️</td><td>Cor personalizada só no código.</td></tr>
+<tr><td>—</td><td>—</td><td>link ou ação ao tocar</td><td>⚠️</td><td>No Figma não há estado de link; informe no handoff.</td></tr>
+</tbody>
+</table>
+<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver <a href="#divergencias">Diferenças entre Figma e código</a>).</p>
+<h3>Diferenças entre Desktop e Mobile no Figma</h3>
+<p>A biblioteca Desktop não tem um componente de Logo para usar sozinho: em telas desktop, use o Logo da biblioteca Mobile. Componentes do Desktop que mostram a marca (barras de navegação, tela de carregamento) já trazem o logo embutido.</p>
+</section>
+
+<section id="divergencias">
+<h2>Diferenças entre Figma e código (pontos de atenção no handoff)</h2>
+<table>
+<thead><tr><th>#</th><th>Tema</th><th>No Figma</th><th>No código</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr id="dif-tamanho"><td>1</td><td>Tamanho padrão</td><td>24px de altura (Isotype e Vertical 24 × 24px; Imagotype 65 × 24px).</td><td>48px de altura se nada for informado. Na barra de navegação: 40px no mobile e 48px no desktop.</td><td>Sempre informe a altura do logo, e se ela muda por tamanho de tela.</td></tr>
+<tr id="dif-theme"><td>2</td><td><code>Theme context</code></td><td>Default, Brand, Negative.</td><td>Não é propriedade: a cor vem do fundo. Também há Alternative (cor do Default) e Media (cor do Brand).</td><td>Indique em que fundo o logo fica.</td></tr>
+<tr id="dif-escuro"><td>3</td><td>Cor no modo escuro</td><td>Cores ligadas a variáveis: no modo escuro, o logo segue os valores escuros dos tokens (roxo mais claro no Default; quase branco no Brand e no Negative).</td><td>No modo escuro, o logo fica #660099 em qualquer fundo.</td><td>Espere ver o logo roxo no modo escuro do produto, inclusive em fundo Brand e Negative. Confira o contraste se o fundo for escuro.</td></tr>
+<tr id="dif-brand"><td>4</td><td>Marca</td><td>Propriedade <code>Brand</code> no <code>Logo</code>: a marca é escolhida à mão.</td><td>O <code>Logo</code> mostra a marca do produto automaticamente, nas duas skins (padrão e Evolution).</td><td>Confira se a instância está com a marca do produto, ou use o <code>Static/Logo da marca</code>.</td></tr>
+<tr id="dif-cor"><td>5</td><td>Cor personalizada</td><td>Sem opção no componente.</td><td>Prop <code>color</code> substitui a cor automática.</td><td>Use só quando a cor automática não serve, e informe o token.</td></tr>
+<tr id="dif-link"><td>6</td><td>Logo como link</td><td>Sem estado de link.</td><td>O Logo pode ter link ou ação ao tocar.</td><td>Informe para onde o logo leva e o texto para o leitor de tela.</td></tr>
+<tr id="dif-desktop"><td>7</td><td>Biblioteca Desktop</td><td>Sem componente de Logo próprio.</td><td>O mesmo componente para todos os tamanhos de tela.</td><td>Use o Logo da biblioteca Mobile também em telas desktop.</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ Sem diferença: os três tipos (Isotype, Imagotype, Vertical), o padrão Isotype e as proporções.</p>
+</section>
+
+<section id="handoff">
+<h2>Handoff: o que informar para quem desenvolve</h2>
+<ul>
+<li>O <strong>tipo</strong> (Isotype, Imagotype ou Vertical).</li>
+<li>A <strong>altura</strong> do logo em cada tamanho de tela.</li>
+<li>Em que <strong>fundo</strong> ele fica.</li>
+<li>Se é <strong>link</strong>: para onde leva e o texto para o leitor de tela.</li>
+<li>Se usa <strong>cor personalizada</strong> (e qual token).</li>
+</ul>
+</section>
+
+<section id="suporte">
+<h2>Dúvidas reais respondidas pelo suporte</h2>
+<dl>
+<dt>Faltam logos de alguns bancos na biblioteca Assets. Uso localmente ou peço inclusão?</dt>
+<dd>Peça a inclusão a System Ops; os logos são adicionados à biblioteca Assets (nesse caso foram incluídos).<br><sub>Ref. #186 · 03/2025</sub></dd>
+<dt>Não há ícone do WhatsApp na biblioteca de ícones. O que usar?</dt>
+<dd>Logos de redes sociais ficam na biblioteca Assets (página Social Media), onde o WhatsApp foi incluído. Se faltar algum, peça a System Ops. O estilo (default ou footer) deve ser validado com Pesquisa e Evolução.<br><sub>Ref. #277 · 05/2025</sub></dd>
+<dt>Os logos da biblioteca Assets têm 40 × 40px, mas antes eu usava ícones de 24 × 24px. O que manter?</dt>
+<dd>O que for do Design System deve ser mantido; System Ops ia estudar uma variação de 24px dos logos.<br><sub>Ref. #437 · 08/2025</sub></dd>
+<dt>Logos de parceiros devem ser quadrados ou circulares?</dt>
+<dd>Depende do conceito do produto, não é decisão de System Ops. Alinhe com Pesquisa e Evolução.<br><sub>Ref. #521 · 09/2025</sub></dd>
+<dt>Logos de YouTube e X distorcem dentro do Icon Button, e falta o logo do Discord.</dt>
+<dd>Os itens foram incluídos e atualizados na biblioteca Assets. Peça a System Ops sempre que faltar um logo.<br><sub>Ref. #561 · 10/2025</sub></dd>
+<dt>Onde está o logo do Discord para o Footer (ext)?</dt>
+<dd>Logos de redes sociais ficam na biblioteca Assets; o do Discord foi publicado. Alterações no Footer (ext) são feitas pelo time Core.<br><sub>Ref. #963 · 04/2026</sub></dd>
+<dt>Os devs exportam ícones de apps da biblioteca Assets em baixa resolução, e faltam alguns logos.</dt>
+<dd>Existe um repositório de assets para uso em produção: confira se os devs estão usando esse. Logos novos podem ser pedidos a System Ops, que os publica no Figma (a inclusão no código demora mais). Envie referências dos logos.<br><sub>Ref. #1238 · 08/2026</sub></dd>
+</dl>
+<p class="nota">Outras dúvidas: <a href="suporte-guias-e-duvidas.html">Suporte: guias e dúvidas</a>.</p>
+</section>
+
+<section id="faq">
+<h2>Perguntas frequentes sobre o Logo</h2>
+<dl>
+<dt>Qual a diferença entre Isotype, Imagotype e Vertical?</dt>
+<dd>Isotype é só o símbolo; Imagotype é o símbolo com o nome ao lado; Vertical é o símbolo com o nome embaixo.</dd>
+<dt>Qual o tamanho do Logo?</dt>
+<dd>No código, 48px de altura se nada for informado; na barra de navegação, 40px no mobile e 48px no desktop. No Figma o componente vem com 24px: sempre informe a altura no handoff.</dd>
+<dt>Posso mudar a cor do Logo?</dt>
+<dd>A cor muda sozinha conforme o fundo. No código existe uma cor personalizada, mas use só quando necessário e confira o contraste.</dd>
+<dt>Como o Logo fica no modo escuro?</dt>
+<dd>No código, roxo (#660099) em qualquer fundo. No Figma, as variáveis do modo escuro mostram outras cores.</dd>
+<dt>Onde encontro logos de parceiros, bancos e redes sociais?</dt>
+<dd>Na biblioteca Assets. Se faltar algum, peça a System Ops.</dd>
+<dt>Existe Logo na biblioteca Desktop?</dt>
+<dd>Não como componente para usar sozinho. Use o Logo da biblioteca Mobile em qualquer tamanho de tela.</dd>
+<dt>O Logo pode ser um link?</dt>
+<dd>Sim. Informe para onde leva e o texto para o leitor de tela.</dd>
+</dl>
+</section>
+
+<section id="historico">
+<h2>Histórico de mudanças do Logo</h2>
+<h3>Componente no código</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>15.19.0</td><td>Logo carrega mais rápido.</td></tr>
+<tr><td>16.2.0</td><td>Cor personalizada (prop <code>color</code>).</td></tr>
+<tr><td>16.57.0</td><td>Correção de deslocamento do layout causado pelo logo (principalmente na barra de navegação).</td></tr>
+</tbody>
+</table>
+<h3>Bibliotecas do Figma</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>7.0.1</td><td>Logo passa da biblioteca de ícones para a biblioteca Mobile.</td></tr>
+<tr><td>8.3.0</td><td>Documentação do Logo.</td></tr>
+<tr><td>14.1.0</td><td>Comportamento do logo na barra de navegação principal.</td></tr>
+<tr><td>15.0.0 · 15.1.0</td><td>Logo compatível com variáveis e cores personalizadas.</td></tr>
+<tr><td>17.2.0</td><td>Proporção do Logo com o recurso de aspect ratio do Figma.</td></tr>
+<tr><td>19.0.0</td><td>Correção: cor do logo não mudava com a marca.</td></tr>
+</tbody>
+</table>
+</section>
+</article>
+</main>
 <nav class="vizinhos" aria-label="Outros componentes"><p><a href="componente-loading-screen.html" rel="prev">← Loading Screen</a> · <a href="index.html#componentes">Todos os componentes</a> · <a href="componente-master-detail-layout.html" rel="next">MasterDetailLayout →</a></p></nav>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
-</body></html>
+</body>
+</html>

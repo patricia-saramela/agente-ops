@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Counter, Contador, Seletor de quantidade · Design System</title>
-<meta name="description" content="Counter (contador, seletor de quantidade) no Design System: botões − e + para escolher quantidades. Regras, props no código e diferenças no Figma.">
+<title>Counter, Contador de quantidade, Stepper numérico · Design System</title>
+<meta name="description" content="Counter no Design System: contador de quantidade com botões – e +, mínimo, máximo, lixeira para remover, cores, acessibilidade e diferenças Figma × código.">
 <link rel="canonical" href="https://agente-ops.vercel.app/componente-counter.html">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;color:#1a1a1a;max-width:1100px;margin:0 auto;padding:24px}
@@ -14,17 +14,24 @@ table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.92em}th,td{bo
 th{background:#f3eef7}code{background:#f2f2f2;padding:0 3px;border-radius:3px;font-size:.92em}
 blockquote{border-left:4px solid #c9b3dc;margin:.6em 0;padding:.2em 1em;background:#faf7fc}
 .cat{color:#666;margin-top:-.6em;font-size:.9em}.nota{color:#555;font-size:.9em}.meta{background:#f6f6f6;padding:10px 14px;border-radius:6px}
-nav ul{columns:3;font-size:.92em}nav li{break-inside:avoid}section.familia{border-top:4px solid #eee;margin-top:2em}
+nav.sumario ol{columns:2;font-size:.92em}nav.sumario li{break-inside:avoid}
+dt{font-weight:600;margin-top:.9em}dd{margin-left:0}
 sub{color:#777}
-.voltar{font-size:.9em}.resumo{font-size:1.08em}.desc{color:#555}</style>
+.voltar{font-size:.9em}.resumo{font-size:1.08em}</style>
 <script type="application/ld+json">
 [
  {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Counter",
-  "description": "Counter (contador, seletor de quantidade) no Design System: botões − e + para escolher quantidades. Regras, props no código e diferenças no Figma.",
+  "description": "Counter no Design System: contador de quantidade com botões – e +, mínimo, máximo, lixeira para remover, cores, acessibilidade e diferenças Figma × código.",
+  "keywords": "counter, contador, contador de quantidade, quantidade, stepper numérico, botão mais e menos, remover item, lixeira, MinValue, MaxValue",
+  "audience": {
+   "@type": "Audience",
+   "audienceType": "Designers de produto"
+  },
   "inLanguage": "pt-BR",
+  "dateModified": "2026-12-02",
   "url": "https://agente-ops.vercel.app/componente-counter.html",
   "isPartOf": {
    "@type": "WebSite",
@@ -49,69 +56,317 @@ sub{color:#777}
     "item": "https://agente-ops.vercel.app/componente-counter.html"
    }
   ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "No Counter com Remove e MinValue, dá para deixar a lixeira desabilitada (impedir de excluir o último item)?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. A ação de remover aparece quando o contador chega ao mínimo e serve justamente para remover. Para impedir que o valor caia abaixo do mínimo, use MinValue sem Remove: o – fica desabilitado. Disabled desabilita o componente inteiro. Para outro comportamento, abra uma sugestão de melhoria explicando objetivo e impacto."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O Counter Desktop dentro do slot de um Boxed Row ficava com o espaço interno quebrado e o MinValue não desabilitava o –.",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O bug do Counter foi corrigido, mas o do slot não pôde ser resolvido sem quebrar o slot. Recomendação: crie um componente local com o Counter e coloque-o manualmente no Boxed Row."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O usuário pode clicar no número do Counter e digitar a quantidade?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. O Counter só permite alterar o valor pelos botões – e +."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso trocar o Counter por um botão \"Excluir\" (via slot ou actions)?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O Counter já mostra a opção de excluir quando chega ao mínimo. Para um botão de excluir, use o Button Link com ícone no início ou no fim. Trocar o padrão de tela é decisão de Pesquisa e Evolução."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Quais são o valor mínimo e o máximo do Counter?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Por padrão, mínimo 0 e máximo 999. Os dois podem ser definidos no handoff."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Quando aparece a lixeira no Counter?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Só quando existe a ação de remover e o valor está no mínimo. Acima do mínimo, aparece o botão –."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Dá para digitar o valor no Counter?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. Para digitar, use o Integer Field."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O Counter muda de largura?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não muda enquanto o número muda, mas a largura depende de quantos dígitos tem o máximo."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O Counter funciona em fundo Brand ou Negative?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim. No modo claro, o contorno fica branco nesses fundos. O Figma só tem a versão para fundo Default."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O leitor de tela anuncia a mudança de valor?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim, a cada clique, com o valor, o nome do que está sendo contado e o mínimo e o máximo, se definidos."
+    }
+   }
+  ]
  }
 ]
 </script>
 </head>
 <body>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
+<main>
+<article>
 <h1>Counter</h1>
-<p class="resumo">O Counter é um seletor de quantidade com um botão de diminuir, o valor atual e um botão de aumentar. Use para escolher quantidades, como itens no carrinho ou linhas de um plano; ele pode trocar o botão de diminuir por uma lixeira para remover o item.</p>
-<p class="cat">Parte 5 · Referência por componente</p><p>Cada página de componente tem: <strong>Resumo</strong>; <strong>Regras que não aparecem no Figma</strong>; <strong>Comportamento no código</strong> (o que acontece de fato na tela); <strong>No Figma</strong> (propriedades e diferenças Desktop × Mobile); e <strong>Dúvidas reais respondidas pelo suporte</strong>. Legenda: 🎨 muda o visual; ♿ acessibilidade; ⚠️ ponto de atenção; ℹ️ informação.</p><section class="familia" id="c-counter">
-<p class="cat">Componentes</p>
-<h3>Resumo</h3>
-<p>Seletor de quantidade com um botão de diminuir (−), o valor atual e um botão de aumentar (+). Usado para escolher quantidades, como itens no carrinho ou número de linhas de um plano. Pode trocar o botão de diminuir por uma lixeira quando o valor chega ao mínimo, para remover o item.</p>
-<h3>Regras que não aparecem no Figma (pontos de atenção no handoff)</h3>
-<h4>Counter</h4><ul>
-<li>⚠️ <strong>Limites:</strong> informe o valor inicial, o mínimo e o máximo. Sem eles, o código usa mínimo <code>0</code> e máximo <code>999</code>.
-</li>
-<li>⚠️ <strong>Lixeira:</strong> só aparece quando o valor está no mínimo. Indique no fluxo o que acontece ao clicar nela (ex.: o item sai do carrinho).
-</li>
-<li>⚠️ <strong>Fundo:</strong> o Counter não tem <code>Theme context</code> no Figma. No código, a borda muda sozinha sobre fundo <code>Brand</code>, <code>Negative</code> ou <code>Media</code>.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><table><thead><tr><th>Combinação</th><th>Figma</th><th>Código</th></tr></thead><tbody>
-<tr><td><code>Remove</code> + <code>MinValue</code></td><td>Lixeira no lugar do botão de diminuir</td><td>Igual. ✅</td></tr>
-<tr><td><code>Remove</code> + <code>Disabled</code> (sem <code>MinValue</code>)</td><td>Existe</td><td>A lixeira só aparece no mínimo. Fora do mínimo, o código mostra o botão de diminuir desabilitado. ⚠️</td></tr>
-</tbody></table>
-<h3>Comportamento no código (versão 18.0.0)</h3>
-<p class="nota">Tabelas de propriedades sem as props só técnicas. "Padrão" é o valor usado quando nada é informado.</p>
-<h4>Counter</h4><h5>Propriedades</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>disabled</code></td><td>sim/não</td><td></td><td>🎨 Desabilita o contador: fica esmaecido e os botões não respondem.</td></tr>
-<tr><td><code>onRemove</code></td><td></td><td></td><td>🎨 Mostra uma lixeira (vermelha) no lugar do botão de diminuir quando o valor está no mínimo, e executa esta função ao clicar nela.</td></tr>
-<tr><td><code>value</code></td><td>número</td><td></td><td>Valor atual no modo controlado. Use junto com <code>onChangeValue</code> e atualize o valor a cada mudança.</td></tr>
-<tr><td><code>defaultValue</code></td><td>número</td><td>valor de <code>min</code></td><td>Valor inicial no modo não controlado (o próprio contador guarda o valor).</td></tr>
-<tr><td><code>min</code></td><td>número</td><td><code>0</code></td><td>Valor mínimo. No mínimo, o botão de diminuir fica desabilitado (ou vira lixeira, com <code>onRemove</code>).</td></tr>
-<tr><td><code>max</code></td><td>número</td><td><code>999</code></td><td>Valor máximo. No máximo, o botão de aumentar fica desabilitado. Se for menor que <code>min</code>, é tratado como igual a <code>min</code>.</td></tr>
-<tr><td><code>removeLabel</code></td><td></td><td></td><td>♿ Rótulo da lixeira lido pelo leitor de tela. Sem ele, usa o texto do tema ou a tradução padrão (<code>'Remover elemento'</code>).</td></tr>
-<tr><td><code>increaseLabel</code></td><td></td><td></td><td>♿ Rótulo do botão de aumentar. Sem ele, usa o texto do tema ou a tradução padrão (<code>'aumentar valor'</code>).</td></tr>
-<tr><td><code>decreaseLabel</code></td><td></td><td></td><td>♿ Rótulo do botão de diminuir. Sem ele, usa o texto do tema ou a tradução padrão (<code>'diminuir valor'</code>).</td></tr>
-<tr><td><code>valueLabel</code></td><td></td><td></td><td>♿ Nome do valor lido pelo leitor de tela depois do número (ex.: <code>'linhas'</code> → "2, linhas"). Sem ele, usa o texto do tema ou a tradução padrão (<code>'quantidade'</code>).</td></tr>
-</tbody></table>
-<p>ℹ️ <strong>Controlado × não controlado:</strong> com <code>value</code>, quem controla o valor é você (atualize <code>value</code> no <code>onChangeValue</code>). Sem <code>value</code>, o contador guarda o valor sozinho, começando em <code>defaultValue</code>.</p>
-<p>ℹ️ <strong>Limites:</strong> o valor exibido fica sempre entre <code>min</code> e <code>max</code>. Um <code>value</code> ou <code>defaultValue</code> fora desse intervalo é ajustado para o limite mais próximo.</p>
-<p>ℹ️ <strong>Leitor de tela:</strong> a cada mudança, o valor é anunciado com o nome e os limites, por exemplo "2, linhas, mínimo 1, máximo 5". Os limites só entram no anúncio quando <code>min</code> e <code>max</code> são passados.</p>
-<p>ℹ️ O componente não aceita <code>children</code>.</p>
-<p>⚠️ O Counter não é um campo de formulário: não tem <code>name</code> e não guarda o valor num <code>Form</code>. Para enviar o valor, guarde-o no estado (modo controlado) e envie junto com os dados do formulário.</p>
-<h3>No Figma: propriedades e diferenças Desktop × Mobile</h3>
-<h4>Counter</h4><p><strong>Figma:</strong> biblioteca Desktop › Counter [D] · biblioteca Mobile › Counter</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><p>Desktop e Mobile têm as mesmas propriedades e valores.</p>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td><code>Remove</code></td><td><code>True</code> · <code>False</code></td><td><code>onRemove</code></td><td>⚠️</td><td>Troca o botão de diminuir por uma lixeira. No código, a lixeira <strong>só aparece quando o valor está no mínimo</strong>; fora do mínimo, continua o botão de diminuir.</td></tr>
-<tr><td><code>Disabled</code></td><td><code>True</code> · <code>False</code></td><td><code>disabled</code></td><td>✅</td><td></td></tr>
-<tr><td><code>MinValue</code></td><td><code>True</code> · <code>False</code></td><td><code>min</code> + valor atual</td><td>⚠️</td><td>Não é prop: no código, esse estado aparece sozinho quando o valor chega ao <code>min</code> (padrão <code>0</code>). O botão de diminuir fica desabilitado (ou vira lixeira, com <code>onRemove</code>).</td></tr>
-<tr><td><code>MaxValue</code></td><td><code>True</code> · <code>False</code></td><td><code>max</code> + valor atual</td><td>⚠️</td><td>Não é prop: no código, esse estado aparece sozinho quando o valor chega ao <code>max</code> (padrão <code>999</code>). O botão de aumentar fica desabilitado.</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
-<h3>Dúvidas reais respondidas pelo suporte</h3>
-<p><strong>Dúvida:</strong> No Counter com <strong>Remove</strong> e <strong>MinValue</strong>, dá para deixar a lixeira desabilitada (impedir de excluir o último item)? <strong>Resposta:</strong> <strong>Não.</strong> A ação remove aparece quando o contador chega a 1 e serve justamente para remover. Para impedir que o valor caia abaixo do mínimo, use <strong>MinValue</strong> (sem Remove): o "–" fica desabilitado. <strong>Disabled</strong> desabilita o componente inteiro. Para outro comportamento, abra uma sugestão de melhoria explicando objetivo e impacto.</p>
-<p><sub>Ref. #73 · 12/2024 · ⚠️ limitação atual</sub></p>
-<p><strong>Dúvida:</strong> O Counter desktop dentro do slot (zona C) de um Boxed Row ficava com padding quebrado e o MinValue não desabilitava o "–". <strong>Resposta:</strong> O bug do Counter foi corrigido, mas o do slot não pôde ser resolvido sem quebrar o slot. Recomendação: <strong>crie um componente local com o Counter e coloque-o manualmente no Boxed Row</strong>.</p>
-<p><sub>Ref. #105 · 01/2025</sub></p>
-<p><strong>Dúvida:</strong> O usuário pode clicar no número do Counter e digitar a quantidade? <strong>Resposta:</strong> <strong>Não.</strong> O Counter só permite alterar o valor pelos botões <strong>–</strong> e <strong>+</strong>.</p>
-<p><sub>Ref. #106 · 01/2025</sub></p>
-<p><strong>Dúvida:</strong> Posso trocar o Counter por um botão "Excluir" (via slot/actions)? <strong>Resposta:</strong> O <strong>Counter já mostra a opção de excluir quando chega a 1</strong>. Para um botão de excluir, use o <strong>Button Link</strong> com <strong>StartIcon/EndIcon</strong> (havia bug do chevron no Button Link Danger). Trocar o padrão de tela é decisão de Pesquisa e Evolução.</p>
-<p><sub>Ref. #1204 · 08/2026</sub></p>
+<p class="resumo">O <strong>Counter</strong> permite aumentar ou diminuir uma quantidade com os botões <strong>–</strong> e <strong>+</strong>. Tem valor mínimo e máximo e, se configurado, troca o botão de diminuir por uma <strong>lixeira</strong> quando a quantidade chega ao mínimo, para remover o item.</p>
+<div class="meta">
+<p><strong>No Figma:</strong> <code>Counter [D]</code> na biblioteca Desktop; <code>Counter</code> na biblioteca Mobile.<br>
+<strong>No código (nomes para o handoff):</strong> <code>Counter</code>.<br>
+<strong>Também chamado de:</strong> contador, contador de quantidade, seletor de quantidade, stepper numérico, botão mais e menos.<br>
+<strong>Atualizado em:</strong> 02/12/2026.</p>
+<p>Legenda: 🎨 muda o visual · ♿ acessibilidade · ⚠️ ponto de atenção · ℹ️ informação.</p>
+</div>
+
+<nav class="sumario" aria-label="Nesta página">
+<h2 id="sumario">Nesta página</h2>
+<ol>
+<li><a href="#quando-usar">Quando usar e quando não usar o Counter</a></li>
+<li><a href="#anatomia">Anatomia e medidas do Counter</a></li>
+<li><a href="#comportamento">Comportamento do Counter: mínimo, máximo e remover</a></li>
+<li><a href="#cores">Cores do Counter</a></li>
+<li><a href="#acessibilidade">Acessibilidade do Counter</a></li>
+<li><a href="#figma">Counter no Figma (Desktop e Mobile)</a></li>
+<li><a href="#divergencias">Diferenças entre Figma e código (pontos de atenção no handoff)</a></li>
+<li><a href="#handoff">Handoff: o que informar para quem desenvolve</a></li>
+<li><a href="#suporte">Dúvidas reais respondidas pelo suporte</a></li>
+<li><a href="#faq">Perguntas frequentes sobre o Counter</a></li>
+<li><a href="#historico">Histórico de mudanças do Counter</a></li>
+</ol>
+</nav>
+
+<section id="quando-usar">
+<h2>Quando usar e quando não usar o Counter</h2>
+<h3>Use o Counter quando</h3>
+<ul>
+<li>A pessoa escolhe uma quantidade pequena, normalmente começando de um valor próximo (itens no carrinho, número de linhas, dependentes).</li>
+<li>Cada clique muda o valor em 1.</li>
+<li>Precisa permitir remover o item quando a quantidade chega ao mínimo (lixeira).</li>
+</ul>
+<h3>Não use o Counter quando</h3>
+<ul>
+<li>A pessoa precisa digitar o número: o Counter não aceita digitação. Use o <a href="componente-integer.html">Integer Field</a>.</li>
+<li>O valor é grande ou muda em saltos grandes: use um campo numérico ou o <a href="componente-slider.html">Slider</a>.</li>
+<li>Só precisa de um botão de excluir: use um Button Link (ver <a href="#suporte">dúvidas do suporte</a>).</li>
+</ul>
 </section>
+
+<section id="anatomia">
+<h2>Anatomia e medidas do Counter</h2>
+<table>
+<thead><tr><th>Parte</th><th>Descrição</th><th>Medida</th></tr></thead>
+<tbody>
+<tr><td>Container</td><td>Fundo de container, cantos arredondados (token <code>borderRadii.button</code>, 32px) e contorno de 1px.</td><td>40px de altura; 3px de espaço interno</td></tr>
+<tr><td>Botão de diminuir (–)</td><td>Ícone de subtrair. No mínimo, fica desabilitado ou vira lixeira.</td><td>Botão de 32 × 32px, área de toque de 40 × 40px, ícone de 20px</td></tr>
+<tr><td>Valor</td><td>Número atual, texto Text3 regular.</td><td>16px no mobile, 18px no desktop; altura de linha 24px</td></tr>
+<tr><td>Botão de aumentar (+)</td><td>Ícone de adicionar. No máximo, fica desabilitado.</td><td>Botão de 32 × 32px, área de toque de 40 × 40px, ícone de 20px</td></tr>
+<tr><td>Lixeira</td><td>Substitui o botão de diminuir quando o valor está no mínimo e existe a ação de remover.</td><td>Ícone de 20px</td></tr>
+</tbody>
+</table>
+<ul>
+<li>📏 Espaço entre botões e valor: 8px.</li>
+<li>📏 A largura reservada para o número depende do máximo: cabe a quantidade de dígitos do máximo (no mínimo 3). Assim o Counter não muda de largura quando o número muda. Com máximo 9999, por exemplo, ele fica mais largo que no Figma.</li>
+</ul>
+</section>
+
+<section id="comportamento">
+<h2>Comportamento do Counter: mínimo, máximo e remover</h2>
+<table>
+<thead><tr><th>Situação</th><th>O que acontece</th></tr></thead>
+<tbody>
+<tr><td>Valores padrão</td><td>Mínimo 0 e máximo 999. Sem valor inicial, começa no mínimo.</td></tr>
+<tr><td>Valor no mínimo, sem remover</td><td>O botão – fica desabilitado (ícone cinza, 50% de opacidade).</td></tr>
+<tr><td>Valor no mínimo, com remover</td><td>O botão – vira lixeira vermelha, com uma animação de troca. Clicar na lixeira remove o item; o valor não diminui.</td></tr>
+<tr><td>Valor acima do mínimo, com remover</td><td>Continua o botão –. A lixeira só aparece no mínimo.</td></tr>
+<tr><td>Valor no máximo</td><td>O botão + fica desabilitado.</td></tr>
+<tr><td>Valor inicial fora do intervalo</td><td>É ajustado para o mínimo ou o máximo.</td></tr>
+<tr><td>Desabilitado</td><td>O Counter inteiro fica com 50% de opacidade e sem interação.</td></tr>
+<tr><td>Passar o mouse ou tocar num botão</td><td>Aparece um círculo de fundo atrás do ícone (lilás; rosa na lixeira) que cresce levemente ao pressionar.</td></tr>
+<tr><td>Clicar no número</td><td>Nada: não é possível digitar.</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ Não existe opção de lixeira desabilitada no mínimo: para impedir que o valor caia abaixo de um número, use o mínimo sem a ação de remover.</p>
+</section>
+
+<section id="cores">
+<h2>Cores do Counter</h2>
+<table>
+<thead><tr><th>Elemento</th><th>Token</th><th>Skin padrão (claro / escuro)</th><th>Skin Evolution (claro / escuro)</th></tr></thead>
+<tbody>
+<tr><td>Fundo</td><td><code>backgroundContainer</code></td><td>#FFFFFF / #242424</td><td>#FFFFFF / #252233</td></tr>
+<tr><td>Contorno (fundos Default e Alternative, e modo escuro)</td><td><code>inputBorder</code></td><td>#8A8C90 / #6D7D88</td><td>#9187A8 / #665D7A</td></tr>
+<tr><td>Contorno (fundos Brand, Negative e Media, modo claro)</td><td><code>backgroundContainer</code></td><td>#FFFFFF</td><td>#FFFFFF</td></tr>
+<tr><td>Ícones – e + ativos</td><td><code>controlActivated</code></td><td>#660099 / #8433AD</td><td>#660099 / #7A2FB3</td></tr>
+<tr><td>Ícones – e + desabilitados</td><td><code>control</code></td><td>#8A8C90 / #313235</td><td>#9187A8 / #2D2A3D</td></tr>
+<tr><td>Lixeira</td><td><code>controlError</code></td><td>#CC1F59 / #CC1F59</td><td>#CC1F59 / #CC1F59</td></tr>
+<tr><td>Círculo de hover (– e +)</td><td><code>brandLow</code></td><td>#EFE5F4 / #313235</td><td>#EEE7F3 / #2D2A3D</td></tr>
+<tr><td>Círculo de hover (lixeira)</td><td><code>errorLow</code></td><td>#FCE4EF / #313235</td><td>#FCE4EF / #2D2A3D</td></tr>
+<tr><td>Número</td><td><code>textPrimary</code></td><td>#000000 / #EEEEEE</td><td>#0E0C14 / #EAE6F0</td></tr>
+</tbody>
+</table>
+<p>O número usa sempre a cor de texto do fundo Default, porque fica sobre o fundo branco do container, mesmo quando o Counter está num fundo Brand ou Negative.</p>
+</section>
+
+<section id="acessibilidade">
+<h2>Acessibilidade do Counter</h2>
+<ul>
+<li>♿ Os botões são lidos como "diminuir valor", "aumentar valor" e, com a lixeira, "Remover elemento". Esses textos podem ser trocados: em listas com vários Counters, peça textos específicos, como "Remover Plano Controle".</li>
+<li>♿ O valor é lido com contexto: por exemplo, "3, quantidade, mínimo 1, máximo 10". O nome "quantidade" também pode ser trocado (por exemplo, "linhas").</li>
+<li>♿ Cada mudança de valor é anunciada automaticamente pelo leitor de tela.</li>
+<li>♿ Área de toque de 40 × 40px em cada botão, maior que o círculo visível de 32px.</li>
+<li>⚠️ Quando o Counter não tem um rótulo visível por perto, informe no handoff o que está sendo contado.</li>
+</ul>
+</section>
+
+<section id="figma">
+<h2>Counter no Figma (Desktop e Mobile)</h2>
+<h3>Propriedades no Figma e equivalente no código</h3>
+<table>
+<thead><tr><th>Propriedade no Figma</th><th>Valores</th><th>No código</th><th>Status</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td><code>Remove</code></td><td>True · False</td><td>ação de remover</td><td>⚠️</td><td>No código, a lixeira só aparece quando o valor está no mínimo.</td></tr>
+<tr><td><code>Disabled</code></td><td>True · False</td><td>desabilitado</td><td>✅</td><td></td></tr>
+<tr><td><code>MinValue</code></td><td>True · False</td><td>mínimo + valor atual</td><td>⚠️</td><td>Não é escolha: o estado aparece sozinho quando o valor chega ao mínimo (padrão 0).</td></tr>
+<tr><td><code>MaxValue</code></td><td>True · False</td><td>máximo + valor atual</td><td>⚠️</td><td>Não é escolha: o estado aparece sozinho quando o valor chega ao máximo (padrão 999).</td></tr>
+</tbody>
+</table>
+<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver <a href="#divergencias">Diferenças entre Figma e código</a>).</p>
+<h3>Variantes disponíveis no Figma</h3>
+<p>São 6 variantes, todas com 112 × 40px: padrão; desabilitado; desabilitado com Remove; no máximo; no mínimo; no mínimo com Remove. <code>Remove=True</code> só existe no mínimo ou desabilitado.</p>
+<h3>Diferenças entre Desktop e Mobile no Figma</h3>
+<p>Desktop (<code>Counter [D]</code>) e Mobile (<code>Counter</code>) têm as mesmas propriedades, variantes e tamanho.</p>
+</section>
+
+<section id="divergencias">
+<h2>Diferenças entre Figma e código (pontos de atenção no handoff)</h2>
+<table>
+<thead><tr><th>#</th><th>Tema</th><th>No Figma</th><th>No código</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr id="dif-min-max"><td>1</td><td><code>MinValue</code> e <code>MaxValue</code></td><td>Variantes escolhidas pelo designer.</td><td>Automáticos: dependem do valor atual, do mínimo (padrão 0) e do máximo (padrão 999).</td><td>Informe valor inicial, mínimo e máximo.</td></tr>
+<tr id="dif-remove"><td>2</td><td><code>Remove</code></td><td>Variante com lixeira.</td><td>A lixeira só aparece no mínimo; acima dele, continua o –. Não há lixeira desabilitada no mínimo.</td><td>Informe o que acontece ao remover (o item some? pede confirmação?).</td></tr>
+<tr id="dif-theme"><td>3</td><td>Fundo da tela</td><td>Não há <code>Theme context</code>: o componente só está desenhado para fundo Default.</td><td>Em fundos Brand, Negative e Media (modo claro), o contorno fica branco.</td><td>Ao usar em fundo colorido, considere o contorno branco.</td></tr>
+<tr id="dif-largura"><td>4</td><td>Largura</td><td>Fixa: 112px.</td><td>Depende dos dígitos do máximo (mínimo de 3 dígitos reservados).</td><td>Com máximo acima de 999, preveja um Counter mais largo.</td></tr>
+<tr id="dif-a11y"><td>5</td><td>Textos lidos pelo leitor de tela</td><td>Não aparecem.</td><td>Textos padrão ("diminuir valor", "aumentar valor", "Remover elemento", "quantidade") que podem ser trocados.</td><td>Informe os textos quando houver vários Counters na tela ou quando "quantidade" não descreve bem o valor.</td></tr>
+<tr id="dif-slot"><td>6</td><td>Counter no slot do Boxed Row (Desktop)</td><td>O espaço interno quebra e o – não fica desabilitado no mínimo.</td><td>Funciona normalmente.</td><td>No Figma, monte um componente local com o Counter e coloque-o à mão no Boxed Row.</td></tr>
+<tr id="dif-dev-mode"><td>7</td><td>Trecho de código no Dev Mode</td><td>—</td><td>Sempre traz valor inicial 1, sem mínimo e máximo, e uma ação de remover vazia.</td><td>Informe valor inicial, mínimo, máximo e a ação de remover.</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ Sem diferença: altura de 40px, ícones, botão desabilitado e estado desabilitado do componente inteiro.</p>
+</section>
+
+<section id="handoff">
+<h2>Handoff: o que informar para quem desenvolve</h2>
+<ul>
+<li><strong>Valor inicial</strong>, <strong>mínimo</strong> e <strong>máximo</strong>.</li>
+<li>Se existe a ação de <strong>remover</strong> e o que acontece depois dela.</li>
+<li>Os <strong>textos lidos pelo leitor de tela</strong>, se os padrões não bastarem.</li>
+<li>Se o Counter fica em <strong>fundo colorido</strong>.</li>
+</ul>
+</section>
+
+<section id="suporte">
+<h2>Dúvidas reais respondidas pelo suporte</h2>
+<dl>
+<dt>No Counter com Remove e MinValue, dá para deixar a lixeira desabilitada (impedir de excluir o último item)?</dt>
+<dd>Não. A ação de remover aparece quando o contador chega ao mínimo e serve justamente para remover. Para impedir que o valor caia abaixo do mínimo, use MinValue sem Remove: o – fica desabilitado. Disabled desabilita o componente inteiro. Para outro comportamento, abra uma sugestão de melhoria explicando objetivo e impacto.<br><sub>Ref. #73 · 12/2024 · ⚠️ limitação atual</sub></dd>
+<dt>O Counter Desktop dentro do slot de um Boxed Row ficava com o espaço interno quebrado e o MinValue não desabilitava o –.</dt>
+<dd>O bug do Counter foi corrigido, mas o do slot não pôde ser resolvido sem quebrar o slot. Recomendação: crie um componente local com o Counter e coloque-o manualmente no Boxed Row.<br><sub>Ref. #105 · 01/2025</sub></dd>
+<dt>O usuário pode clicar no número do Counter e digitar a quantidade?</dt>
+<dd>Não. O Counter só permite alterar o valor pelos botões – e +.<br><sub>Ref. #106 · 01/2025</sub></dd>
+<dt>Posso trocar o Counter por um botão "Excluir" (via slot ou actions)?</dt>
+<dd>O Counter já mostra a opção de excluir quando chega ao mínimo. Para um botão de excluir, use o Button Link com ícone no início ou no fim. Trocar o padrão de tela é decisão de Pesquisa e Evolução.<br><sub>Ref. #1204 · 08/2026</sub></dd>
+</dl>
+<p class="nota">Outras dúvidas: <a href="suporte-guias-e-duvidas.html">Suporte: guias e dúvidas</a>.</p>
+</section>
+
+<section id="faq">
+<h2>Perguntas frequentes sobre o Counter</h2>
+<dl>
+<dt>Quais são o valor mínimo e o máximo do Counter?</dt>
+<dd>Por padrão, mínimo 0 e máximo 999. Os dois podem ser definidos no handoff.</dd>
+<dt>Quando aparece a lixeira no Counter?</dt>
+<dd>Só quando existe a ação de remover e o valor está no mínimo. Acima do mínimo, aparece o botão –.</dd>
+<dt>Dá para digitar o valor no Counter?</dt>
+<dd>Não. Para digitar, use o Integer Field.</dd>
+<dt>O Counter muda de largura?</dt>
+<dd>Não muda enquanto o número muda, mas a largura depende de quantos dígitos tem o máximo.</dd>
+<dt>O Counter funciona em fundo Brand ou Negative?</dt>
+<dd>Sim. No modo claro, o contorno fica branco nesses fundos. O Figma só tem a versão para fundo Default.</dd>
+<dt>O leitor de tela anuncia a mudança de valor?</dt>
+<dd>Sim, a cada clique, com o valor, o nome do que está sendo contado e o mínimo e o máximo, se definidos.</dd>
+</dl>
+</section>
+
+<section id="historico">
+<h2>Histórico de mudanças do Counter</h2>
+<h3>Componente no código</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>14.29.0</td><td>Criação do Counter.</td></tr>
+<tr><td>15.11.0</td><td>Anúncio do valor para leitor de tela.</td></tr>
+<tr><td>16.24.0</td><td>Contorno com o token <code>inputBorder</code>, igual aos campos.</td></tr>
+</tbody>
+</table>
+<h3>Bibliotecas do Figma</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>11.2.0</td><td>Estilos alinhados à especificação e separados dos campos.</td></tr>
+<tr><td>11.3.0</td><td>Criação do Counter.</td></tr>
+<tr><td>14.0.0</td><td>Anúncio do valor para leitor de tela.</td></tr>
+<tr><td>16.1.0</td><td>Correção de espaços internos e do MinValue no Desktop.</td></tr>
+<tr><td>16.4.0</td><td>Sufixo [D] no nome do componente Desktop.</td></tr>
+<tr><td>17.1.0</td><td>Contorno igual ao dos campos.</td></tr>
+<tr><td>20.8.0</td><td>Token de cor para os ícones de + e –.</td></tr>
+</tbody>
+</table>
+</section>
+</article>
+</main>
 <nav class="vizinhos" aria-label="Outros componentes"><p><a href="componente-circle.html" rel="prev">← Circle</a> · <a href="index.html#componentes">Todos os componentes</a> · <a href="componente-date.html" rel="next">Data e hora →</a></p></nav>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
-</body></html>
+</body>
+</html>

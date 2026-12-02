@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hero, Cover Hero, Banner, Destaque, Hero image · Design System</title>
-<meta name="description" content="Hero (Cover Hero, banner de destaque) no Design System: imagem ou vídeo grande com título e botões no topo da página. Regras, props e Figma.">
+<meta name="description" content="Hero e Cover Hero no Design System: destaque com imagem ou vídeo, fundos, altura, slot lateral, slideshow, acessibilidade e diferenças entre Figma e código.">
 <link rel="canonical" href="https://agente-ops.vercel.app/componente-hero.html">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;color:#1a1a1a;max-width:1100px;margin:0 auto;padding:24px}
@@ -14,17 +14,24 @@ table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.92em}th,td{bo
 th{background:#f3eef7}code{background:#f2f2f2;padding:0 3px;border-radius:3px;font-size:.92em}
 blockquote{border-left:4px solid #c9b3dc;margin:.6em 0;padding:.2em 1em;background:#faf7fc}
 .cat{color:#666;margin-top:-.6em;font-size:.9em}.nota{color:#555;font-size:.9em}.meta{background:#f6f6f6;padding:10px 14px;border-radius:6px}
-nav ul{columns:3;font-size:.92em}nav li{break-inside:avoid}section.familia{border-top:4px solid #eee;margin-top:2em}
+nav.sumario ol{columns:2;font-size:.92em}nav.sumario li{break-inside:avoid}
+dt{font-weight:600;margin-top:.9em}dd{margin-left:0}
 sub{color:#777}
-.voltar{font-size:.9em}.resumo{font-size:1.08em}.desc{color:#555}</style>
+.voltar{font-size:.9em}.resumo{font-size:1.08em}</style>
 <script type="application/ld+json">
 [
  {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Hero (Hero, Cover Hero)",
-  "description": "Hero (Cover Hero, banner de destaque) no Design System: imagem ou vídeo grande com título e botões no topo da página. Regras, props e Figma.",
+  "description": "Hero e Cover Hero no Design System: destaque com imagem ou vídeo, fundos, altura, slot lateral, slideshow, acessibilidade e diferenças entre Figma e código.",
+  "keywords": "hero, cover hero, banner, destaque, hero image, banner principal, imagem de destaque, slideshow, side slot, vídeo de fundo",
+  "audience": {
+   "@type": "Audience",
+   "audienceType": "Designers de produto"
+  },
   "inLanguage": "pt-BR",
+  "dateModified": "2026-12-02",
   "url": "https://agente-ops.vercel.app/componente-hero.html",
   "isPartOf": {
    "@type": "WebSite",
@@ -49,137 +56,366 @@ sub{color:#777}
     "item": "https://agente-ops.vercel.app/componente-hero.html"
    }
   ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Dá para alterar largura e altura do Cover Hero, do Slideshow e dos cards dentro do Carousel?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Em todos, a altura pode ser alterada; a largura é sempre responsiva."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual a duração máxima de vídeo ou animação num hero com mídia?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O limite de 5 segundos vale só para animações ou vídeos sem controles de pausar, parar ou ocultar. Com controles, não há limite de duração. Sugestão (não oficial) para conteúdo de CMS: 5 a 15 segundos, em loop, sem áudio, pausando ao sair da tela."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual a diferença entre Hero e Cover Hero?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "No Hero, a mídia fica ao lado do texto (desktop) ou acima (celular). No Cover Hero, a mídia ou a cor cobre o bloco e o texto fica por cima."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual a altura mínima do Hero?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "400px em telas menores e 460px nas maiores, exceto quando não há espaço vertical."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso mudar a largura do Hero?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. A largura é sempre a da tela. A altura pode ser definida."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O Hero pode ter vídeo?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim, os dois. No Cover Hero, o botão de pausar aparece sozinho."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso colocar a imagem do Hero à direita?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim, no desktop. No celular e no tablet, a mídia fica sempre em cima."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O Hero tem botão secundário?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não, só botão primário e link. O Cover Hero tem os três."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Como fazer vários heros em sequência?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Coloque-os num Slideshow, com bullets e autoplay opcionais."
+    }
+   }
+  ]
  }
 ]
 </script>
 </head>
 <body>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
+<main>
+<article>
 <h1>Hero (Hero, Cover Hero)</h1>
-<p class="resumo">O Hero é um bloco de destaque com uma imagem ou vídeo grande e um texto com título, descrição e botões. Use no topo de páginas de produto ou campanha. O Cover Hero coloca a mídia no fundo inteiro, com o texto por cima.</p>
-<p class="cat">Parte 5 · Referência por componente</p><p>Cada página de componente tem: <strong>Resumo</strong>; <strong>Regras que não aparecem no Figma</strong>; <strong>Comportamento no código</strong> (o que acontece de fato na tela); <strong>No Figma</strong> (propriedades e diferenças Desktop × Mobile); e <strong>Dúvidas reais respondidas pelo suporte</strong>. Legenda: 🎨 muda o visual; ♿ acessibilidade; ⚠️ ponto de atenção; ℹ️ informação.</p><section class="familia" id="c-hero">
-<p class="cat">Componentes</p>
-<h3>Resumo</h3>
-<h4>Hero</h4>
-<p>Bloco de destaque com uma imagem ou um vídeo grande e um texto ao lado, com título, descrição e botões. Usado no topo de páginas de produto ou campanha.</p>
-<p>No celular e no tablet, a mídia fica em cima, ocupando toda a largura, e o texto embaixo. No desktop, a mídia e o texto ficam lado a lado.</p>
-<h4>CoverHero</h4>
-<p>Bloco de destaque com uma imagem, um vídeo ou uma cor <strong>ocupando todo o fundo</strong>, e o texto por cima. Usado no topo de páginas de campanha.</p>
-<h3>Regras que não aparecem no Figma (pontos de atenção no handoff)</h3>
-<h4>CoverHero</h4><ul>
-<li>⚠️ <strong>Dev Mode:</strong> o trecho de código que o Figma mostra no Dev Mode só traz <code>title="Title"</code>, <code>centered</code> e <code>noPaddingY</code>. O fundo, os textos e os botões não aparecem. Confira tudo no Figma.
-</li>
-<li>⚠️ <strong>Slideshow:</strong> com <code>Slideshow</code> ligado no Figma, o código usa o componente <code>Slideshow</code> com os CoverHeroes dentro; os bullets e o autoplay são props dele.
-</li>
-<li>⚠️ <strong>Cor personalizada:</strong> com <code>Custom color</code>, informe a cor no handoff.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><p>Nenhuma combinação de variantes do Figma conflita com o código.</p>
-<h4>Hero</h4><ul>
-<li>⚠️ <strong>Slideshow:</strong> com <code>Slideshow</code> ligado no Figma, o código usa o componente <code>Slideshow</code> com os heroes dentro; os bullets e o autoplay são props dele.
-</li>
-<li>⚠️ <strong>Sem botão secundário:</strong> o <code>Hero</code> do código só aceita botão principal e link. Para dois botões, use o <code>CoverHero</code>.
-</li>
-<li>⚠️ <strong>Altura fixa:</strong> com <code>Height=Fixed</code>, informe a altura no handoff.
-</li>
-<li>⚠️ <strong>Dev Mode:</strong> o trecho de código que o Figma mostra no Dev Mode não traz a posição da mídia nem a altura.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><table><thead><tr><th>Combinação</th><th>Figma</th><th>Código</th></tr></thead><tbody>
-<tr><td><code>Actions</code> com botão secundário</td><td>O grupo de botões permite</td><td>O <code>Hero</code> não tem botão secundário. ⚠️</td></tr>
-</tbody></table>
-<h3>Comportamento no código (versão 18.0.0)</h3>
-<p class="nota">Tabelas de propriedades sem as props só técnicas. "Padrão" é o valor usado quando nada é informado.</p>
-<h4>Hero</h4><h5>Propriedades</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>background</code></td><td><code>'default' | 'alternative' | 'brand' | 'brand-secondary' | 'none'</code></td><td><code>'default'</code></td><td>🎨 Fundo do hero. <code>'brand-secondary'</code> usa o fundo <code>negative</code>. <code>'none'</code> deixa o fundo transparente e usa as cores do fundo onde o hero está.</td></tr>
-<tr><td><code>desktopMediaPosition</code></td><td><code>'left' | 'right'</code></td><td><code>'left'</code></td><td>🎨 No desktop, lado em que a mídia fica.</td></tr>
-<tr><td><code>height</code></td><td></td><td><code>'100%'</code></td><td>🎨 Altura do hero. Números viram px.</td></tr>
-<tr><td><code>noPaddingY</code></td><td>sim/não</td><td></td><td>🎨 Remove o espaçamento em cima e embaixo do texto (no celular e no tablet).</td></tr>
-<tr><td><code>descriptionLinesMax</code></td><td>número</td><td></td><td>🎨 Número máximo de linhas da descrição.</td></tr>
-<tr><td><code>media</code> (obrigatória)</td><td></td><td></td><td>Imagem ou vídeo do hero.</td></tr>
-<tr><td><code>headline</code></td><td></td><td></td><td>Tag acima do título.</td></tr>
-<tr><td><code>pretitle</code></td><td></td><td></td><td>Texto pequeno acima do título.</td></tr>
-<tr><td><code>title</code></td><td></td><td></td><td>Título, em fonte grande.</td></tr>
-<tr><td><code>description</code></td><td></td><td></td><td>Texto abaixo do título.</td></tr>
-<tr><td><code>slot</code></td><td></td><td></td><td>Conteúdo livre abaixo dos textos.</td></tr>
-<tr><td><code>button</code></td><td></td><td></td><td>Botão principal.</td></tr>
-<tr><td><code>buttonLink</code></td><td></td><td></td><td>Link de ação.</td></tr>
-</tbody></table>
-<p>ℹ️ O <code>Hero</code> não aceita botão secundário: só <code>button</code> e <code>buttonLink</code>.</p>
-<p>ℹ️ Dentro de um <code>Slideshow</code> com bullets, o hero ganha espaço extra embaixo para os bullets.</p>
-<p>ℹ️ No celular e no tablet, o hero encosta nas bordas da tela. No desktop, a mídia ganha os cantos arredondados do tema.</p>
-<h4>CoverHero</h4><h5>Propriedades</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>variant</code></td><td><code>'default' | 'brand' | 'negative' | 'alternative' | 'media' | 'inverse'</code></td><td><code>'default'</code></td><td>🎨 Cor de fundo, quando não há imagem nem vídeo. Só com fundo de cor. <code>'inverse'</code> está depreciado e equivale a <code>'brand'</code>.</td></tr>
-<tr><td><code>background</code></td><td></td><td></td><td>🎨 Cor de fundo personalizada. Só com fundo de cor.</td></tr>
-<tr><td><code>centered</code></td><td>sim/não</td><td></td><td>🎨 Centraliza o texto. No tablet e no desktop, não centraliza quando há <code>sideSlot</code>.</td></tr>
-<tr><td><code>aspectRatio</code></td><td><code>'1:1' | '16:9' | '7:10' | '4:3' | 'auto' | number</code></td><td><code>'auto'</code></td><td>🎨 Proporção do hero.</td></tr>
-<tr><td><code>minHeight</code></td><td></td><td></td><td>🎨 Altura mínima do hero. Ignorada quando há <code>aspectRatio</code>.</td></tr>
-<tr><td><code>noPaddingY</code></td><td>sim/não</td><td></td><td>🎨 Remove o espaçamento em cima e embaixo.</td></tr>
-<tr><td><code>pretitleLinesMax</code></td><td>número</td><td></td><td>🎨 Número máximo de linhas do pré-título.</td></tr>
-<tr><td><code>titleLinesMax</code></td><td>número</td><td></td><td>🎨 Número máximo de linhas do título.</td></tr>
-<tr><td><code>descriptionLinesMax</code></td><td>número</td><td></td><td>🎨 Número máximo de linhas da descrição.</td></tr>
-<tr><td><code>title</code> (obrigatória)</td><td></td><td></td><td>Título, em fonte grande.</td></tr>
-<tr><td><code>backgroundImage</code> (obrigatória)</td><td></td><td></td><td>URL da imagem de fundo.</td></tr>
-<tr><td><code>backgroundVideo</code> (obrigatória)</td><td></td><td></td><td>Vídeo de fundo.</td></tr>
-<tr><td><code>poster</code></td><td></td><td></td><td>Imagem exibida enquanto o vídeo carrega. Só com <code>backgroundVideo</code>.</td></tr>
-<tr><td><code>headline</code></td><td></td><td></td><td>Tag acima do título.</td></tr>
-<tr><td><code>pretitle</code></td><td></td><td></td><td>Texto pequeno acima do título.</td></tr>
-<tr><td><code>description</code></td><td></td><td></td><td>Texto abaixo do título.</td></tr>
-<tr><td><code>slot</code></td><td></td><td></td><td>Conteúdo livre abaixo dos textos.</td></tr>
-<tr><td><code>sideSlot</code></td><td></td><td></td><td>Conteúdo ao lado do texto (no tablet e no desktop).</td></tr>
-<tr><td><code>button</code></td><td></td><td></td><td>Botão principal.</td></tr>
-<tr><td><code>secondaryButton</code></td><td></td><td></td><td>Botão secundário.</td></tr>
-<tr><td><code>buttonLink</code></td><td></td><td></td><td>Link de ação.</td></tr>
-</tbody></table>
-<p>¹ ℹ️ <strong>Fundo:</strong> use <strong>um</strong> tipo de fundo: imagem (<code>backgroundImage</code>), vídeo (<code>backgroundVideo</code>, com <code>poster</code> opcional) ou cor (<code>variant</code> e/ou <code>background</code>). Sem imagem nem vídeo, o fundo é de cor.</p>
-<h3>No Figma: propriedades e diferenças Desktop × Mobile</h3>
-<h4>CoverHero</h4><p><strong>Figma:</strong> biblioteca Mobile › CoverHero</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><table><thead><tr><th>Propriedade</th><th>Desktop</th><th>Mobile</th><th>Diferença</th></tr></thead><tbody>
-<tr><td>CoverHero</td><td>Sem ligação de código</td><td>Existe</td><td>O Design System só liga ao código o CoverHero do Mobile</td></tr>
-</tbody></table>
-<h5>Propriedades do Figma → código</h5><p>ℹ️ Tag, pré-título, descrição, botões e slot são propriedades da instância <strong>Content</strong>, exposta dentro do componente: aparecem no painel do CoverHero, logo abaixo das propriedades dele.</p>
-<table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td><code>Background</code></td><td><code>Image</code> · <code>Video</code> · <code>Color</code> · <code>Custom color</code></td><td><code>backgroundImage</code> / <code>backgroundVideo</code> / <code>variant</code> / <code>background</code></td><td>✅</td><td><code>Image</code> = imagem de fundo; <code>Video</code> = vídeo de fundo; <code>Color</code> = cor do tema (<code>variant</code>); <code>Custom color</code> = cor personalizada (<code>background</code>).</td></tr>
-<tr><td><code>Theme variant</code></td><td><code>Media</code> · <code>Default</code> · <code>Brand</code> · <code>Negative</code> · <code>Alternative</code></td><td><code>variant</code></td><td>⚠️</td><td>Com imagem ou vídeo, o Figma usa <code>Media</code>; no código, o <code>variant</code> só vale com fundo de cor.</td></tr>
-<tr><td><code>Centered</code></td><td><code>True</code> · <code>False</code></td><td><code>centered</code></td><td>✅</td><td></td></tr>
-<tr><td><code>NoPaddingY</code></td><td><code>True</code> · <code>False</code></td><td><code>noPaddingY</code></td><td>✅</td><td></td></tr>
-<tr><td>Título (camada <code>Title</code>)</td><td>texto livre</td><td><code>title</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Tag</code></td><td>ligado/desligado</td><td><code>headline</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Pretitle</code></td><td>ligado/desligado</td><td><code>pretitle</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Description</code></td><td>ligado/desligado</td><td><code>description</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Slot</code> + <code>Replace slot</code></td><td>ligado/desligado + instância</td><td><code>slot</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Side slot</code> + <code>Replace Side Slot</code></td><td>ligado/desligado + instância</td><td><code>sideSlot</code></td><td>✅</td><td>No código, só aparece no tablet e no desktop.</td></tr>
-<tr><td><code>Actions</code></td><td>ligado/desligado</td><td><code>button</code>, <code>secondaryButton</code>, <code>buttonLink</code></td><td>⚠️</td><td>No Figma, <code>Actions</code> liga o grupo de botões inteiro. No código, cada botão é uma prop separada e combinável.</td></tr>
-<tr><td><code>Slideshow</code></td><td>ligado/desligado</td><td>componente <code>Slideshow</code></td><td>⚠️</td><td>No código, não é uma prop do CoverHero: o CoverHero é colocado dentro do componente <code>Slideshow</code>, que passa os itens.</td></tr>
-<tr><td><code>Slideshow bullets</code></td><td>ligado/desligado</td><td><code>withBullets</code> (do <code>Slideshow</code>)</td><td>⚠️</td><td>Prop do <code>Slideshow</code>, não do CoverHero.</td></tr>
-<tr><td><code>Slideshow autoplay</code></td><td>ligado/desligado</td><td><code>autoplay</code> (do <code>Slideshow</code>)</td><td>⚠️</td><td>Prop do <code>Slideshow</code>, não do CoverHero.</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
-<h4>Hero</h4><p><strong>Figma:</strong> biblioteca Desktop › Hero [D] · biblioteca Mobile › Hero</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><table><thead><tr><th>Propriedade</th><th>Desktop</th><th>Mobile</th><th>Diferença</th></tr></thead><tbody>
-<tr><td><code>Image position</code></td><td><code>Left</code> · <code>Right</code></td><td>Não existe</td><td>Só o Desktop tem; no código, a posição da mídia também só vale no desktop</td></tr>
-<tr><td><code>Aspect ratio</code> da mídia (instância <code>Media type</code>)</td><td><code>True</code> · <code>False</code></td><td>Não existe</td><td>Só o Desktop tem essa propriedade na mídia</td></tr>
-</tbody></table>
-<h5>Propriedades do Figma → código</h5><p>ℹ️ Tag, pré-título, descrição, botões e slot são propriedades da instância <strong>Content</strong>, exposta dentro do componente: aparecem no painel do Hero, logo abaixo das propriedades dele.</p>
-<table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td>Título (camada <code>Title</code>)</td><td>texto livre</td><td><code>title</code></td><td>✅</td><td></td></tr>
-<tr><td>Mídia (instância <code>Media type</code>)</td><td>imagem ou vídeo</td><td><code>media</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Background</code></td><td><code>Default</code> · <code>Brand</code> · <code>Brand Secondary</code> · <code>Alternative</code></td><td><code>background</code></td><td>✅</td><td><code>Brand Secondary</code> = <code>'brand-secondary'</code>. O código também tem <code>'none'</code> (fundo transparente), que não existe no Figma.</td></tr>
-<tr><td><code>Image position</code> (só Desktop)</td><td><code>Left</code> · <code>Right</code></td><td><code>desktopMediaPosition</code></td><td>✅</td><td>Só no desktop.</td></tr>
-<tr><td><code>Height</code></td><td><code>Hug</code> · <code>Fixed</code></td><td><code>height</code></td><td>⚠️</td><td><code>Hug</code> = sem altura definida (acompanha o conteúdo). <code>Fixed</code> = altura fixa; no código, informe o valor em <code>height</code>.</td></tr>
-<tr><td><code>NoPaddingY</code></td><td><code>True</code> · <code>False</code></td><td><code>noPaddingY</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Tag</code></td><td>ligado/desligado</td><td><code>headline</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Pretitle</code></td><td>ligado/desligado</td><td><code>pretitle</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Description</code></td><td>ligado/desligado</td><td><code>description</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Slot</code> + <code>Replace slot</code></td><td>ligado/desligado + instância</td><td><code>slot</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Actions</code></td><td>ligado/desligado</td><td><code>button</code>, <code>buttonLink</code></td><td>⚠️</td><td>No Figma, <code>Actions</code> liga o grupo de botões inteiro. No código, cada botão é uma prop separada, e o <code>Hero</code> só tem botão principal e link (sem botão secundário).</td></tr>
-<tr><td><code>Slideshow</code></td><td>ligado/desligado</td><td>componente <code>Slideshow</code></td><td>⚠️</td><td>No código, não é uma prop do hero: o hero é colocado dentro do componente <code>Slideshow</code>, que passa os itens.</td></tr>
-<tr><td><code>Slideshow bullets</code></td><td>ligado/desligado</td><td><code>withBullets</code> (do <code>Slideshow</code>)</td><td>⚠️</td><td>Prop do <code>Slideshow</code>, não do hero.</td></tr>
-<tr><td><code>Slideshow autoplay</code></td><td>ligado/desligado</td><td><code>autoplay</code> (do <code>Slideshow</code>)</td><td>⚠️</td><td>Prop do <code>Slideshow</code>, não do hero.</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
-<h3>Dúvidas reais respondidas pelo suporte</h3>
-<p><strong>Dúvida:</strong> Dá para alterar largura e altura do Cover Hero, do Slideshow e dos cards dentro do Carousel? <strong>Resposta:</strong> Em todos, a <strong>altura pode ser alterada</strong>; a <strong>largura é sempre responsiva</strong>.</p>
-<p><sub>Ref. #470 · 08/2025</sub></p>
+<p class="resumo">O <strong>Hero</strong> e o <strong>Cover Hero</strong> são blocos grandes de destaque no topo de uma página. No <strong>Hero</strong>, a mídia (imagem ou vídeo) fica ao lado do texto no desktop e acima dele no celular. No <strong>Cover Hero</strong>, a imagem, o vídeo ou a cor cobre o bloco inteiro e o texto fica por cima. Os dois podem ser usados em sequência dentro de um Slideshow.</p>
+<div class="meta">
+<p><strong>No Figma:</strong> <code>Hero [D]</code> e <code>Cover Hero [D]</code> na biblioteca Desktop; <code>Hero</code> e <code>CoverHero</code> na biblioteca Mobile.<br>
+<strong>No código (nomes para o handoff):</strong> <code>Hero</code> e <code>CoverHero</code> (dentro de <code>Slideshow</code> quando há vários).<br>
+<strong>Também chamado de:</strong> banner, banner principal, destaque, hero image, imagem de destaque, capa, cover.<br>
+<strong>Atualizado em:</strong> 02/12/2026.</p>
+<p>Legenda: 🎨 muda o visual · ♿ acessibilidade · ⚠️ ponto de atenção · ℹ️ informação.</p>
+</div>
+
+<nav class="sumario" aria-label="Nesta página">
+<h2 id="sumario">Nesta página</h2>
+<ol>
+<li><a href="#quando-usar">Quando usar e quando não usar o Hero</a></li>
+<li><a href="#anatomia">Anatomia do Hero e do Cover Hero</a></li>
+<li><a href="#layout">Layout do Hero por tamanho de tela</a></li>
+<li><a href="#cores">Fundos e cores do Hero</a></li>
+<li><a href="#slideshow">Hero e Cover Hero em Slideshow</a></li>
+<li><a href="#acessibilidade">Acessibilidade do Hero</a></li>
+<li><a href="#figma">Hero no Figma (Desktop e Mobile)</a></li>
+<li><a href="#divergencias">Diferenças entre Figma e código (pontos de atenção no handoff)</a></li>
+<li><a href="#handoff">Handoff: o que informar para quem desenvolve</a></li>
+<li><a href="#suporte">Dúvidas reais respondidas pelo suporte</a></li>
+<li><a href="#faq">Perguntas frequentes sobre o Hero</a></li>
+<li><a href="#historico">Histórico de mudanças do Hero</a></li>
+</ol>
+</nav>
+
+<section id="quando-usar">
+<h2>Quando usar e quando não usar o Hero</h2>
+<h3>Use o Hero quando</h3>
+<ul>
+<li>A página abre com um destaque visual e a imagem tem tanto peso quanto o texto (lançamentos, campanhas, produtos).</li>
+<li>A imagem não pode ter texto por cima (por exemplo, foto de produto com muitos detalhes).</li>
+</ul>
+<h3>Use o Cover Hero quando</h3>
+<ul>
+<li>O visual é o protagonista e o texto pode ficar por cima da imagem, do vídeo ou de uma cor.</li>
+<li>Precisa de conteúdo extra ao lado do texto no desktop (slot lateral).</li>
+</ul>
+<h3>Não use quando</h3>
+<ul>
+<li>Só precisa do título da página: use o <a href="componente-header.html">Header</a>.</li>
+<li>O destaque fica no meio do conteúdo e tem tamanho de card: use um <a href="componente-card.html">Cover Card</a>.</li>
+<li>Há vários destaques lado a lado: use o <a href="componente-carousel.html">Carousel</a>.</li>
+</ul>
 </section>
+
+<section id="anatomia">
+<h2>Anatomia do Hero e do Cover Hero</h2>
+<table>
+<thead><tr><th>Parte</th><th>Hero</th><th>Cover Hero</th></tr></thead>
+<tbody>
+<tr><td>Mídia</td><td>Imagem ou vídeo ao lado (desktop) ou acima (celular e tablet). Obrigatória.</td><td>Imagem, vídeo, cor do tema ou cor personalizada cobrindo o bloco.</td></tr>
+<tr><td>Tag</td><td colspan="2">Etiqueta opcional acima do título.</td></tr>
+<tr><td>Pré-título</td><td colspan="2">Text3 regular.</td></tr>
+<tr><td>Título</td><td colspan="2">Text8: 32/40px no celular, 48/56px no desktop (as duas skins). Nível 1 por padrão.</td></tr>
+<tr><td>Descrição</td><td>Text3, cor de texto secundário.</td><td>Text3; cor de texto primário sobre imagem ou vídeo, secundário sobre cor.</td></tr>
+<tr><td>Slot</td><td colspan="2">Conteúdo livre abaixo da descrição.</td></tr>
+<tr><td>Slot lateral</td><td>Não existe.</td><td>Conteúdo à direita do texto (4 de 12 colunas) no tablet e no desktop; vai para baixo do texto no celular.</td></tr>
+<tr><td>Ações</td><td>Botão primário e link.</td><td>Botão primário, secundário e link.</td></tr>
+</tbody>
+</table>
+<h3>Medidas no código</h3>
+<table>
+<thead><tr><th>Medida</th><th>Hero</th><th>Cover Hero</th></tr></thead>
+<tbody>
+<tr><td>Altura mínima</td><td>400px até 1023px; 460px a partir de 1024px</td><td>400px no celular; 460px a partir de 768px</td></tr>
+<tr><td>Espaço vertical interno</td><td>24px no celular; 56px no desktop</td><td>24px no celular; 56px no tablet e no desktop</td></tr>
+<tr><td>Sem espaço vertical</td><td>Tira a altura mínima e o espaço embaixo; no celular e no tablet, o espaço de 24px acima do texto continua.</td><td>Tira a altura mínima e o espaço em cima e embaixo.</td></tr>
+<tr><td>Espaço até os botões</td><td>24px no celular; 32px a partir de 768px</td><td>24px</td></tr>
+<tr><td>Espaço entre textos</td><td colspan="2">8px entre pré-título e título; 16px até a descrição; 16px abaixo da Tag (8px no tablet e desktop no Cover Hero)</td></tr>
+<tr><td>Altura</td><td>Acompanha o conteúdo ou fixa (definida no handoff)</td><td>Acompanha o conteúdo, altura mínima definida, ou proporção fixa</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="layout">
+<h2>Layout do Hero por tamanho de tela</h2>
+<ul>
+<li>🖥️ <strong>Desktop (1024px ou mais):</strong> duas colunas iguais. Mídia à esquerda (padrão) ou à direita, com cantos arredondados de 24px; texto na outra coluna, centralizado na vertical, a 24px da mídia.</li>
+<li>📱 <strong>Celular e tablet (até 1023px):</strong> mídia em cima, de ponta a ponta e sem cantos arredondados; texto embaixo. A posição da mídia não muda.</li>
+<li>🔘 Os botões ficam alinhados no fim do bloco de texto.</li>
+</ul>
+<h3>Layout do Cover Hero</h3>
+<ul>
+<li>A mídia cobre todo o bloco, de ponta a ponta. Sobre imagem e vídeo há uma camada escura de 40% e o texto ganha uma sombra leve, para leitura.</li>
+<li>Pré-título e descrição ocupam até 75% da largura do conteúdo no tablet e no desktop.</li>
+<li><strong>Centralizado:</strong> textos e botões centralizados. Com slot lateral, no tablet e no desktop o texto volta a ficar alinhado à esquerda.</li>
+<li>Com vídeo, o botão de pausar/reproduzir aparece sozinho no canto.</li>
+</ul>
+</section>
+
+<section id="cores">
+<h2>Fundos e cores do Hero</h2>
+<table>
+<thead><tr><th>Fundo</th><th>Token</th><th>Skin padrão (claro / escuro)</th><th>Skin Evolution (claro / escuro)</th><th>Onde</th></tr></thead>
+<tbody>
+<tr><td>Default</td><td><code>background</code></td><td>#FFFFFF / #191919</td><td>#FFFFFF / #16131E</td><td>Hero e Cover Hero</td></tr>
+<tr><td>Alternative</td><td><code>backgroundAlternative</code></td><td>#F6F6F6 / #191919</td><td>#F1EFF6 / #16131E</td><td>Hero e Cover Hero</td></tr>
+<tr><td>Brand</td><td><code>backgroundBrand</code></td><td>#660099 / #191919</td><td>#660099 / #16131E</td><td>Hero e Cover Hero</td></tr>
+<tr><td>Brand Secondary</td><td><code>backgroundBrandSecondary</code></td><td>#8433AD / #191919</td><td>#7A2FB3 / #16131E</td><td>Só Hero (textos com as cores do contexto Negative)</td></tr>
+<tr><td>Negative</td><td><code>backgroundNegative</code></td><td>#461E5F / #191919</td><td>#380057 / #16131E</td><td>Só Cover Hero</td></tr>
+<tr><td>Transparente</td><td>—</td><td colspan="2">Herda o fundo em volta</td><td>Só Hero, só no código</td></tr>
+<tr><td>Cor personalizada</td><td>—</td><td colspan="2">Qualquer cor ou degradê</td><td>Só Cover Hero</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="slideshow">
+<h2>Hero e Cover Hero em Slideshow</h2>
+<ul>
+<li>Vários heros podem ser exibidos em sequência dentro de um Slideshow, com bullets e autoplay opcionais (ver <a href="componente-carousel.html">Carousel</a>).</li>
+<li>Com bullets, o Hero ganha 48px de espaço embaixo no celular para os bullets, e o Cover Hero ganha 24px extras.</li>
+<li>Vídeo ou animação sem controles de pausar, parar ou ocultar deve durar no máximo 5 segundos (ver <a href="#suporte">dúvidas do suporte</a>).</li>
+</ul>
+</section>
+
+<section id="acessibilidade">
+<h2>Acessibilidade do Hero</h2>
+<ul>
+<li>♿ O título é de nível 1 por padrão; o nível pode ser trocado. O pré-título também pode ser um título; nesse caso a ordem de leitura se ajusta sem mudar o visual.</li>
+<li>♿ O Cover Hero pode ter um nome próprio para o leitor de tela (o bloco é uma região).</li>
+<li>♿ Sobre imagem ou vídeo, a camada escura e a sombra no texto ajudam o contraste, mas confira o contraste com a imagem real.</li>
+<li>♿ Vídeo de fundo tem botão de pausar. Movimento sem controle não deve passar de 5 segundos.</li>
+<li>⚠️ Textos dentro da imagem não são lidos: use os campos de texto do componente.</li>
+</ul>
+</section>
+
+<section id="figma">
+<h2>Hero no Figma (Desktop e Mobile)</h2>
+<p class="nota">ℹ️ Tag, pré-título, descrição, botões e slot são propriedades da instância interna de conteúdo (<code>_Hero/Content</code>), que aparecem no painel logo abaixo das propriedades do componente.</p>
+<h3>Hero: propriedades e equivalente no código</h3>
+<table>
+<thead><tr><th>Propriedade no Figma</th><th>Valores</th><th>No código</th><th>Status</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td>Título e descrição (camadas)</td><td>texto</td><td>título, descrição</td><td>✅</td><td>No código a descrição pode ter limite de linhas.</td></tr>
+<tr><td>Mídia (instância <code>Media type</code>)</td><td>Image · Video; no Desktop, <code>Aspect ratio</code> e <code>Video Controls</code></td><td>mídia</td><td>✅</td><td></td></tr>
+<tr><td><code>Background</code></td><td>Default · Brand · Brand Secondary · Alternative</td><td>fundo</td><td>✅</td><td>O código também tem fundo transparente.</td></tr>
+<tr><td><code>Image position</code> (Desktop)</td><td>Left · Right</td><td>posição da mídia no desktop</td><td>✅</td><td>Só vale a partir de 1024px.</td></tr>
+<tr><td><code>Height</code></td><td>Hug · Fixed</td><td>altura</td><td>⚠️</td><td>Fixed: informe o valor da altura.</td></tr>
+<tr><td><code>NoPaddingY</code></td><td>True · False</td><td>sem espaço vertical</td><td>✅</td><td></td></tr>
+<tr><td><code>Tag</code>, <code>Pretitle</code>, <code>Description</code></td><td>liga/desliga</td><td>headline, pré-título, descrição</td><td>✅</td><td></td></tr>
+<tr><td><code>Slot</code> + <code>Replace slot</code></td><td>liga/desliga + instância</td><td>slot</td><td>✅</td><td></td></tr>
+<tr><td><code>Side slot</code> (Mobile)</td><td>liga/desliga</td><td>não existe no Hero</td><td>⚠️</td><td>Só o Cover Hero tem slot lateral no código.</td></tr>
+<tr><td><code>Actions</code></td><td>liga/desliga</td><td>botão primário e link</td><td>⚠️</td><td>No Figma liga o grupo inteiro; no código cada um é independente, e o Hero não tem botão secundário.</td></tr>
+<tr><td><code>Slideshow</code>, <code>Slideshow bullets</code>, <code>Slideshow autoplay</code></td><td>liga/desliga</td><td>componente Slideshow em volta</td><td>⚠️</td><td>Não são opções do Hero.</td></tr>
+</tbody>
+</table>
+<h3>Cover Hero: propriedades e equivalente no código</h3>
+<table>
+<thead><tr><th>Propriedade no Figma</th><th>Valores</th><th>No código</th><th>Status</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td><code>Background</code></td><td>Image · Video · Color · Custom color</td><td>imagem, vídeo, cor do tema ou cor personalizada</td><td>✅</td><td></td></tr>
+<tr><td><code>Theme variant</code></td><td>Media · Default · Brand · Alternative · Negative</td><td>variant</td><td>⚠️</td><td>Com imagem ou vídeo, o código usa Media sozinho; o variant só vale com fundo de cor.</td></tr>
+<tr><td><code>Centered</code></td><td>True · False</td><td>centralizado</td><td>✅</td><td></td></tr>
+<tr><td><code>NoPaddingY</code></td><td>True · False</td><td>sem espaço vertical</td><td>✅</td><td></td></tr>
+<tr><td><code>Side slot</code> + <code>🔄 Replace Side Slot</code></td><td>Desktop: variante True · False; Mobile: liga/desliga na instância de conteúdo</td><td>slot lateral</td><td>⚠️</td><td>No celular, o slot lateral vai para baixo do texto.</td></tr>
+<tr><td><code>Tag</code>, <code>Pretitle</code>, <code>Description</code>, <code>Slot</code></td><td>liga/desliga</td><td>headline, pré-título, descrição, slot</td><td>✅</td><td>No código, cada texto pode ter limite de linhas.</td></tr>
+<tr><td><code>Actions</code></td><td>liga/desliga</td><td>botão primário, secundário e link</td><td>⚠️</td><td>No código, cada botão é independente.</td></tr>
+<tr><td><code>Slideshow</code>, <code>Slideshow bullets</code>, <code>Slideshow autoplay</code></td><td>liga/desliga</td><td>componente Slideshow em volta</td><td>⚠️</td><td>Não são opções do Cover Hero.</td></tr>
+</tbody>
+</table>
+<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver <a href="#divergencias">Diferenças entre Figma e código</a>).</p>
+<h3>Diferenças entre Desktop e Mobile no Figma</h3>
+<table>
+<thead><tr><th>Ponto</th><th>Desktop</th><th>Mobile</th></tr></thead>
+<tbody>
+<tr><td><code>Image position</code> do Hero</td><td>Left · Right</td><td>Não existe</td></tr>
+<tr><td><code>Aspect ratio</code> e <code>Video Controls</code> da mídia do Hero</td><td>Existem</td><td>Não existem</td></tr>
+<tr><td><code>Side slot</code> no Hero</td><td>Não existe</td><td>Existe na instância de conteúdo</td></tr>
+<tr><td><code>Side slot</code> no Cover Hero</td><td>Variante do componente (True · False)</td><td>Liga/desliga na instância de conteúdo</td></tr>
+<tr><td>Altura do Cover Hero</td><td>460px (400px sem espaço vertical)</td><td>306px (258px sem espaço vertical)</td></tr>
+<tr><td>Ligação com o código</td><td>Hero e Cover Hero (o Cover Hero Desktop sem trecho de código no Dev Mode)</td><td>Hero e Cover Hero</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="divergencias">
+<h2>Diferenças entre Figma e código (pontos de atenção no handoff)</h2>
+<table>
+<thead><tr><th>#</th><th>Tema</th><th>No Figma</th><th>No código</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr id="dif-altura-cover-mobile"><td>1</td><td>Altura do Cover Hero no celular</td><td>306px (258px sem espaço vertical).</td><td>Altura mínima de 400px no celular (sem mínimo quando não há espaço vertical).</td><td>Desenhe o Cover Hero com pelo menos 400px de altura no celular, ou informe que não há espaço vertical.</td></tr>
+<tr id="dif-side-slot-hero"><td>2</td><td>Slot lateral no Hero Mobile</td><td>Existe na instância de conteúdo.</td><td>O Hero não tem slot lateral.</td><td>Não use; para slot lateral, use o Cover Hero.</td></tr>
+<tr id="dif-side-slot-cover"><td>3</td><td>Slot lateral do Cover Hero no celular</td><td>—</td><td>Vai para baixo do texto.</td><td>Desenhe a versão do celular com o slot embaixo.</td></tr>
+<tr id="dif-secundario"><td>4</td><td>Botão secundário no Hero</td><td>O grupo de botões pode mostrar secundário.</td><td>O Hero só tem botão primário e link.</td><td>Use só primário e link no Hero.</td></tr>
+<tr id="dif-actions"><td>5</td><td><code>Actions</code></td><td>Liga o grupo inteiro.</td><td>Cada botão é independente.</td><td>Informe quais botões, textos e destinos.</td></tr>
+<tr id="dif-height"><td>6</td><td>Altura fixa</td><td><code>Height=Fixed</code>.</td><td>Valor em pixels ou em altura de tela.</td><td>Informe o valor exato.</td></tr>
+<tr id="dif-proporcao"><td>7</td><td>Proporção do Cover Hero</td><td>Não existe.</td><td>Proporção fixa opcional (1:1, 16:9, 7:10, 4:3 ou número). A opção "4:3" gera, na prática, proporção 9:10.</td><td>Informe a proporção como número (largura ÷ altura) para evitar a troca.</td></tr>
+<tr id="dif-theme-variant"><td>8</td><td><code>Theme variant</code> do Cover Hero</td><td>Escolhido pelo designer.</td><td>Com imagem ou vídeo, vira Media sozinho.</td><td>Escolha o variant só para fundos de cor.</td></tr>
+<tr id="dif-posicao-midia"><td>9</td><td>Posição da mídia do Hero</td><td>Left ou Right no Desktop.</td><td>Só vale a partir de 1024px; abaixo disso, mídia sempre em cima.</td><td>Desenhe tablet e celular com a mídia em cima.</td></tr>
+<tr id="dif-nopadding-hero"><td>10</td><td><code>NoPaddingY</code> do Hero no celular</td><td>Tira o espaço vertical.</td><td>Até 1023px, só tira o espaço embaixo; o espaço de 24px acima do texto continua.</td><td>Considere os 24px acima do texto no celular e no tablet.</td></tr>
+<tr id="dif-transparente"><td>11</td><td>Fundo transparente do Hero</td><td>Não existe.</td><td>Existe: herda o fundo em volta.</td><td>Informe se o Hero fica sobre outro fundo.</td></tr>
+<tr id="dif-slideshow"><td>12</td><td><code>Slideshow</code></td><td>Propriedades do Hero.</td><td>Outro componente em volta, com bullets e autoplay.</td><td>Informe a quantidade de slides, bullets, autoplay e tempo.</td></tr>
+<tr id="dif-linhas"><td>13</td><td>Limite de linhas</td><td>Não é propriedade.</td><td>Pré-título, título e descrição podem ter limite de linhas.</td><td>Informe o limite, se houver.</td></tr>
+<tr id="dif-dev-mode"><td>14</td><td>Trecho de código no Dev Mode</td><td>—</td><td>Hero: traz fundo, mídia, título, descrição e espaço vertical. Cover Hero Mobile: só título, centralizado e espaço vertical. Cover Hero Desktop: sem trecho.</td><td>Informe fundo, mídia, textos, botões e slots.</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ Sem diferença: fundos Default, Brand, Brand Secondary e Alternative do Hero; textos; Tag; slot; centralizado.</p>
+</section>
+
+<section id="handoff">
+<h2>Handoff: o que informar para quem desenvolve</h2>
+<ul>
+<li><strong>Tipo</strong> (Hero ou Cover Hero), <strong>fundo</strong> e <strong>mídia</strong> (imagem, vídeo, cor).</li>
+<li><strong>Altura</strong> (acompanha o conteúdo, fixa, mínima ou proporção).</li>
+<li><strong>Botões</strong>: quais, textos e destinos.</li>
+<li>Conteúdo do <strong>slot</strong> e do <strong>slot lateral</strong>.</li>
+<li>Se está num <strong>Slideshow</strong>: quantidade, bullets, autoplay.</li>
+<li>Texto alternativo da imagem e <strong>nível do título</strong>.</li>
+</ul>
+</section>
+
+<section id="suporte">
+<h2>Dúvidas reais respondidas pelo suporte</h2>
+<dl>
+<dt>Dá para alterar largura e altura do Cover Hero, do Slideshow e dos cards dentro do Carousel?</dt>
+<dd>Em todos, a altura pode ser alterada; a largura é sempre responsiva.<br><sub>Ref. #470 · 08/2025</sub></dd>
+<dt>Qual a duração máxima de vídeo ou animação num hero com mídia?</dt>
+<dd>O limite de 5 segundos vale só para animações ou vídeos sem controles de pausar, parar ou ocultar. Com controles, não há limite de duração. Sugestão (não oficial) para conteúdo de CMS: 5 a 15 segundos, em loop, sem áudio, pausando ao sair da tela.<br><sub>Ref. #1259 · 08/2026</sub></dd>
+</dl>
+<p class="nota">Outras dúvidas: <a href="suporte-guias-e-duvidas.html">Suporte: guias e dúvidas</a>.</p>
+</section>
+
+<section id="faq">
+<h2>Perguntas frequentes sobre o Hero</h2>
+<dl>
+<dt>Qual a diferença entre Hero e Cover Hero?</dt>
+<dd>No Hero, a mídia fica ao lado do texto (desktop) ou acima (celular). No Cover Hero, a mídia ou a cor cobre o bloco e o texto fica por cima.</dd>
+<dt>Qual a altura mínima do Hero?</dt>
+<dd>400px em telas menores e 460px nas maiores, exceto quando não há espaço vertical.</dd>
+<dt>Posso mudar a largura do Hero?</dt>
+<dd>Não. A largura é sempre a da tela. A altura pode ser definida.</dd>
+<dt>O Hero pode ter vídeo?</dt>
+<dd>Sim, os dois. No Cover Hero, o botão de pausar aparece sozinho.</dd>
+<dt>Posso colocar a imagem do Hero à direita?</dt>
+<dd>Sim, no desktop. No celular e no tablet, a mídia fica sempre em cima.</dd>
+<dt>O Hero tem botão secundário?</dt>
+<dd>Não, só botão primário e link. O Cover Hero tem os três.</dd>
+<dt>Como fazer vários heros em sequência?</dt>
+<dd>Coloque-os num Slideshow, com bullets e autoplay opcionais.</dd>
+</dl>
+</section>
+
+<section id="historico">
+<h2>Histórico de mudanças do Hero</h2>
+<h3>Componente no código</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>13.3.0</td><td>Criação do Hero.</td></tr>
+<tr><td>14.4.0</td><td>Layout de tablet.</td></tr>
+<tr><td>15.1.0</td><td>Nível do título configurável.</td></tr>
+<tr><td>15.3.0</td><td>Opção sem espaço vertical e fundo transparente.</td></tr>
+<tr><td>15.4.0</td><td>Fundo com degradê; espaço para bullets do Slideshow.</td></tr>
+<tr><td>16.6.0</td><td>Melhorias de acessibilidade no Hero e no Cover Hero.</td></tr>
+<tr><td>16.54.0</td><td>Espaço interno do Hero no celular restaurado.</td></tr>
+</tbody>
+</table>
+<h3>Bibliotecas do Figma</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>7.3.0</td><td>Criação do Hero.</td></tr>
+<tr><td>14.0.0</td><td>Criação do Cover Hero; espaço vertical do Hero.</td></tr>
+<tr><td>19.2.0</td><td>Novos controles do Slideshow no Hero.</td></tr>
+<tr><td>20.6.0</td><td>Novos tokens de espaço vertical do Hero.</td></tr>
+</tbody>
+</table>
+</section>
+</article>
+</main>
 <nav class="vizinhos" aria-label="Outros componentes"><p><a href="componente-header.html" rel="prev">← Header</a> · <a href="index.html#componentes">Todos os componentes</a> · <a href="componente-horizontal-scroll.html" rel="next">HorizontalScroll →</a></p></nav>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
-</body></html>
+</body>
+</html>

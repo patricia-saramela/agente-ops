@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Drawer, Drawers, Painel lateral, Gaveta, Side panel · Design System</title>
-<meta name="description" content="Drawer (painel lateral, gaveta, side panel) no Design System: painel que abre por cima da tela com conteúdo e ações. Regras, props no código e Figma.">
+<title>Drawer, Side Drawer, Painel lateral, Gaveta · Design System</title>
+<meta name="description" content="Drawer no Design System: painel lateral com título, conteúdo e botões, abertura pela direita ou por baixo, medidas, fechar e diferenças entre Figma e código.">
 <link rel="canonical" href="https://agente-ops.vercel.app/componente-drawer.html">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;color:#1a1a1a;max-width:1100px;margin:0 auto;padding:24px}
@@ -14,17 +14,24 @@ table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.92em}th,td{bo
 th{background:#f3eef7}code{background:#f2f2f2;padding:0 3px;border-radius:3px;font-size:.92em}
 blockquote{border-left:4px solid #c9b3dc;margin:.6em 0;padding:.2em 1em;background:#faf7fc}
 .cat{color:#666;margin-top:-.6em;font-size:.9em}.nota{color:#555;font-size:.9em}.meta{background:#f6f6f6;padding:10px 14px;border-radius:6px}
-nav ul{columns:3;font-size:.92em}nav li{break-inside:avoid}section.familia{border-top:4px solid #eee;margin-top:2em}
+nav.sumario ol{columns:2;font-size:.92em}nav.sumario li{break-inside:avoid}
+dt{font-weight:600;margin-top:.9em}dd{margin-left:0}
 sub{color:#777}
-.voltar{font-size:.9em}.resumo{font-size:1.08em}.desc{color:#555}</style>
+.voltar{font-size:.9em}.resumo{font-size:1.08em}</style>
 <script type="application/ld+json">
 [
  {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Drawer",
-  "description": "Drawer (painel lateral, gaveta, side panel) no Design System: painel que abre por cima da tela com conteúdo e ações. Regras, props no código e Figma.",
+  "description": "Drawer no Design System: painel lateral com título, conteúdo e botões, abertura pela direita ou por baixo, medidas, fechar e diferenças entre Figma e código.",
+  "keywords": "drawer, side drawer, painel lateral, gaveta, off-canvas, painel deslizante, overlay, dismiss, botões no rodapé",
+  "audience": {
+   "@type": "Audience",
+   "audienceType": "Designers de produto"
+  },
   "inLanguage": "pt-BR",
+  "dateModified": "2026-12-02",
   "url": "https://agente-ops.vercel.app/componente-drawer.html",
   "isPartOf": {
    "@type": "WebSite",
@@ -49,112 +56,367 @@ sub{color:#777}
     "item": "https://agente-ops.vercel.app/componente-drawer.html"
    }
   ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "O Side Drawer (ext) tem um slot; como colocar vários itens (por exemplo, 7 Boxed Rows)?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Monte um template local com a quantidade necessária de Boxed Rows e aplique-o como slot."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Quantos níveis de navegação são permitidos dentro do Side Drawer?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O Side Drawer (ext) foi uma solução provisória. Hoje existe o Drawer na biblioteca principal: use esse. Por boas práticas e acessibilidade, evite navegação dentro do Drawer."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso montar um seletor de cor com Circles? Posso aumentar o espaço entre o título e o slot do Drawer?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "(1) Não existe componente de seletor de cor com bolinhas (poderia ser estudado); no app usa-se o Select. (2) O espaço entre título e slot não pode ser alterado no componente; se o conteúdo do slot precisar de espaço extra no topo, descreva no handoff onde o dev deve adicionar."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O clique no X do Side Drawer não diferencia em qual etapa a pessoa estava.",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "A URL não muda entre as etapas: tecnicamente é a mesma página. Isso deve ser resolvido com o dev responsável e com Research Ops."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "No tablet (768 × 1024), o Drawer em produção se comporta como no desktop. Ajusto o Figma?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não ajuste o Figma. O dev deve levar o problema ao canal de suporte de desenvolvimento. Observação: no código atual, a partir de 768px de largura o Drawer abre pela direita, como no desktop (ver diferenças)."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O dev diz que não consegue fixar o Button Fixed Footer Layout no rodapé do Drawer.",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "No código, o Drawer já tem os botões como opções próprias (no padrão do Figma); o dev não deve adicionar outro Fixed Footer. Persistindo, o dev deve procurar o canal de suporte de desenvolvimento."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "De onde o Drawer abre?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Da direita no tablet e no desktop (a partir de 768px). No celular, sobe de baixo e ocupa a tela inteira."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual a largura do Drawer no desktop?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "No mínimo 468px, com 388px de área útil. A largura pode ser maior, definida no handoff, até a largura da tela menos 40px."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Como o Drawer fecha?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Pelos botões do rodapé e, se permitido, pelo X, tocando no fundo escurecido ou com a tecla Esc."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Quantos botões o Drawer pode ter?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Até três: primário, secundário e link."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso mudar o espaço entre o título e o conteúdo?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. O espaço é fixo (16px). Espaços extras ficam dentro do slot e devem ser descritos no handoff."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O Side Drawer (ext) ainda pode ser usado?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. Ele está descontinuado; use o Drawer da biblioteca principal."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso usar o Drawer no celular?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Pode, ele vira uma tela inteira que sobe de baixo. Para escolhas rápidas no celular, prefira um modal ou um Sheet."
+    }
+   }
+  ]
  }
 ]
 </script>
 </head>
 <body>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
+<main>
+<article>
 <h1>Drawer</h1>
-<p class="resumo">O Drawer é um painel que abre por cima da tela, com o fundo escurecido, entrando pela direita no tablet e no desktop. Use para mostrar detalhes ou opções sem sair da página, como filtros ou o resumo de um pedido. Foi feito para a web; no celular, prefira um modal.</p>
-<p class="cat">Parte 5 · Referência por componente</p><p>Cada página de componente tem: <strong>Resumo</strong>; <strong>Regras que não aparecem no Figma</strong>; <strong>Comportamento no código</strong> (o que acontece de fato na tela); <strong>No Figma</strong> (propriedades e diferenças Desktop × Mobile); e <strong>Dúvidas reais respondidas pelo suporte</strong>. Legenda: 🎨 muda o visual; ♿ acessibilidade; ⚠️ ponto de atenção; ℹ️ informação.</p><section class="familia" id="c-drawer">
-<p class="cat">Componentes</p>
-<h3>Resumo</h3>
-<p>Painel que abre por cima da tela, com o fundo escurecido: no celular, sobe a partir da parte de baixo e ocupa a tela inteira; no tablet e no desktop, entra pela direita, ocupa a altura toda e tem os cantos da esquerda arredondados. Tem título, subtítulo, descrição, conteúdo livre e até três ações no rodapé. Use para mostrar detalhes ou opções sem sair da página, como filtros ou o resumo de um pedido.</p>
-<p>⚠️ <strong>Uso na web:</strong> o Drawer foi feito para ser usado na web (tablet e desktop). No celular, é recomendado usar um modal no lugar (ver Modals).</p>
-<h3>Regras que não aparecem no Figma (pontos de atenção no handoff)</h3>
-<h4>Drawer</h4><ul>
-<li>⚠️ <strong>Celular:</strong> para telas de celular, desenhe um modal no lugar do Drawer.
-</li>
-<li>⚠️ <strong>Fechar:</strong> informe se o usuário pode fechar sem escolher uma ação (X e toque fora). No código, a tecla Esc fecha sempre.
-</li>
-<li>⚠️ <strong>Linhas divisórias:</strong> no código, as linhas abaixo do título e acima dos botões só aparecem quando o conteúdo rola. Não precisa controlar isso no design.
-</li>
-<li>⚠️ <strong>Dev Mode:</strong> o trecho de código mostra só <code>title</code>, <code>subtitle</code>, <code>description</code>, <code>onClose</code> e um texto fixo "Content". Não mostra os botões, o X (<code>onDismiss</code>) nem o conteúdo do slot.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><table><thead><tr><th>Combinação</th><th>Figma</th><th>Código</th></tr></thead><tbody>
-<tr><td>Só o link no rodapé</td><td>Não existe</td><td>Existe, só com <code>buttonLink</code>. ⚠️ Diferente.</td></tr>
-<tr><td>Só o botão secundário</td><td>Só no Desktop</td><td>Existe, só com <code>secondaryButton</code>. ⚠️ Diferente no Mobile.</td></tr>
-<tr><td>Sem X e sem jeito de fechar (<code>Dismiss=False</code>, <code>Actions=False</code>)</td><td>Existe</td><td>Fecha só pela tecla Esc. ⚠️ Diferente: evite.</td></tr>
-</tbody></table>
-<h3>Comportamento no código (versão 18.0.0)</h3>
-<p class="nota">Tabelas de propriedades sem as props só técnicas. "Padrão" é o valor usado quando nada é informado.</p>
-<h4>Drawer</h4><h5>Propriedades</h5><h6>Drawer</h6>
-<table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>width</code></td><td>número</td><td></td><td>🎨 Largura em px no tablet e no desktop. Ignorada no celular.¹</td></tr>
-<tr><td><code>onClose</code> (obrigatória)</td><td></td><td></td><td>Chamada depois que o drawer termina de fechar, por qualquer motivo. Nela, <strong>tire o <code>Drawer</code> da tela</strong> (deixe de renderizá-lo).²</td></tr>
-<tr><td><code>title</code></td><td></td><td></td><td>Título, fixo no topo.</td></tr>
-<tr><td><code>subtitle</code></td><td></td><td></td><td>Subtítulo, no início da área com rolagem.</td></tr>
-<tr><td><code>description</code></td><td></td><td></td><td>Descrição em cor secundária, abaixo do subtítulo.</td></tr>
-<tr><td><code>onDismiss</code></td><td></td><td></td><td>Chamada quando o usuário fecha sem escolher uma ação. <strong>Com ela, o drawer ganha o botão X e fecha ao tocar fora.</strong>²</td></tr>
-<tr><td><code>children</code></td><td></td><td></td><td>Conteúdo livre, abaixo da descrição.</td></tr>
-<tr><td><code>button</code></td><td></td><td></td><td>Botão principal no rodapé (ver "Objeto de botão").</td></tr>
-<tr><td><code>secondaryButton</code></td><td></td><td></td><td>Botão secundário no rodapé.</td></tr>
-<tr><td><code>buttonLink</code></td><td></td><td></td><td>Link no rodapé.</td></tr>
-<tr><td><code>titleAs</code></td><td></td><td><code>'h2'</code></td><td>♿ Nível de título do HTML (<code>h1</code> a <code>h6</code>) usado no título. Não muda a aparência.</td></tr>
-<tr><td><code>dismissLabel</code></td><td></td><td>texto do tema ("Fechar")</td><td>♿ Texto lido pelo leitor de tela no botão X.</td></tr>
-</tbody></table>
-<h6>Objeto de botão (<code>button</code>, <code>secondaryButton</code>, <code>buttonLink</code>)</h6>
-<table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>text</code> (obrigatória)</td><td></td><td></td><td>Texto do botão.</td></tr>
-<tr><td><code>onPress</code></td><td></td><td></td><td>Chamada no clique, <strong>depois</strong> que o drawer fecha.</td></tr>
-<tr><td><code>disabled</code></td><td>sim/não</td><td></td><td>Botão desabilitado.</td></tr>
-</tbody></table>
-<p>¹ ℹ️ <strong>Tamanho:</strong> no celular, o drawer ocupa a tela inteira. No tablet e no desktop, a altura é a da tela e a largura mínima é de 388px mais as margens internas, e a máxima é a largura da tela menos 40px.</p>
-<p>² ℹ️ <strong>Como o drawer fecha:</strong></p>
-<table><thead><tr><th>Ação do usuário</th><th>Fecha?</th><th>O que é chamado</th></tr></thead><tbody>
-<tr><td>Clique num botão do rodapé</td><td>Sim</td><td><code>onClose</code> e depois o <code>onPress</code> do botão</td></tr>
-<tr><td>Botão X</td><td>Só com <code>onDismiss</code> (sem ela, o X não aparece)</td><td><code>onClose</code> e depois <code>onDismiss</code></td></tr>
-<tr><td>Toque fora (no fundo escuro)</td><td>Só com <code>onDismiss</code></td><td><code>onClose</code> e depois <code>onDismiss</code></td></tr>
-<tr><td>Tecla Esc</td><td><strong>Sempre</strong></td><td><code>onClose</code> e depois <code>onDismiss</code>, se existir</td></tr>
-</tbody></table>
-<p>³ ⚠️ <strong>Acessibilidade dos botões:</strong> os campos <code>aria-*</code> do objeto de botão são ignorados pelo código. Use um <code>text</code> que explique a ação sozinho.</p>
-<p>⁴ ℹ️ <strong>Drawer com formulário (<code>form</code>):</strong> os campos colocados no <code>children</code> passam a fazer parte do formulário.</p>
+<p class="resumo">O <strong>Drawer</strong> é um painel que abre por cima da tela, com fundo escurecido, para mostrar conteúdo ou uma tarefa curta sem sair da página. No tablet e no desktop ele entra pela <strong>direita</strong>; no celular, ocupa a tela inteira e sobe de <strong>baixo</strong>. Tem título, subtítulo, descrição, área livre de conteúdo e até três ações no rodapé.</p>
+<div class="meta">
+<p><strong>No Figma:</strong> <code>Drawer [D]</code> na biblioteca Desktop; <code>Drawer</code> na biblioteca Mobile. O antigo <code>Side Drawer (ext) [D]</code> da biblioteca Extended está descontinuado.<br>
+<strong>No código (nomes para o handoff):</strong> <code>Drawer</code>.<br>
+<strong>Também chamado de:</strong> side drawer, painel lateral, gaveta, off-canvas, painel deslizante.<br>
+<strong>Atualizado em:</strong> 02/12/2026.</p>
+<p>Legenda: 🎨 muda o visual · ♿ acessibilidade · ⚠️ ponto de atenção · ℹ️ informação.</p>
+</div>
+
+<nav class="sumario" aria-label="Nesta página">
+<h2 id="sumario">Nesta página</h2>
+<ol>
+<li><a href="#quando-usar">Quando usar e quando não usar o Drawer</a></li>
+<li><a href="#anatomia">Anatomia e medidas do Drawer</a></li>
+<li><a href="#comportamento">Comportamento do Drawer: abrir, fechar e rolar</a></li>
+<li><a href="#cores">Cores do Drawer</a></li>
+<li><a href="#acessibilidade">Acessibilidade do Drawer</a></li>
+<li><a href="#figma">Drawer no Figma (Desktop e Mobile)</a></li>
+<li><a href="#divergencias">Diferenças entre Figma e código (pontos de atenção no handoff)</a></li>
+<li><a href="#handoff">Handoff: o que informar para quem desenvolve</a></li>
+<li><a href="#suporte">Dúvidas reais respondidas pelo suporte</a></li>
+<li><a href="#faq">Perguntas frequentes sobre o Drawer</a></li>
+<li><a href="#historico">Histórico de mudanças do Drawer</a></li>
+</ol>
+</nav>
+
+<section id="quando-usar">
+<h2>Quando usar e quando não usar o Drawer</h2>
+<h3>Use o Drawer quando</h3>
 <ul>
-<li>O <code>button</code> envia o formulário: o <code>onPress</code> dele é <strong>ignorado</strong>. Use o <code>form.onSubmit</code>.
-</li>
-<li>O formulário é validado antes do envio. Com erro, o drawer continua aberto e mostra os erros.
-</li>
-<li>Sem erros, o <code>onSubmit</code> é chamado e o drawer <strong>fecha quando ele termina</strong> (se devolver uma <code>Promise</code>, espera ela terminar). Se a <code>Promise</code> falhar, o drawer continua aberto.
-</li>
-<li>O <code>secondaryButton</code> e o <code>buttonLink</code> continuam funcionando como antes: fecham o drawer e chamam o <code>onPress</code>, sem enviar o formulário.
-</li></ul>
-<p>⚠️ <strong>Esc sem <code>onDismiss</code>:</strong> o código promete que o drawer só fecha com <code>onDismiss</code>, mas a tecla Esc fecha sempre. Se o usuário não puder sair sem escolher uma ação, não conte com isso.</p>
-<p>ℹ️ <strong>Rolagem:</strong> o título e o rodapé ficam fixos; só o meio rola. Quando há rolagem, aparece uma linha divisória abaixo do título e acima dos botões.</p>
-<p>ℹ️ <strong>Botões no rodapé:</strong> lado a lado no desktop; no celular, ocupam a largura toda, um embaixo do outro. Sem <code>button</code>, <code>secondaryButton</code> e <code>buttonLink</code>, o rodapé não aparece.</p>
-<p>ℹ️ Enquanto o drawer está aberto, o foco do teclado fica preso dentro dele.</p>
-<h3>No Figma: propriedades e diferenças Desktop × Mobile</h3>
-<h4>Drawer</h4><p><strong>Figma:</strong> biblioteca Desktop › Drawer [D] · biblioteca Mobile › Drawer</p>
-<p>⚠️ <strong>Uso na web:</strong> o Drawer foi feito para ser usado na web (tablet e desktop). No celular, é recomendado usar um modal no lugar (ver Modals).</p>
-<p>ℹ️ Os botões e o link ficam na instância interna <strong>Button Fixed Footer Layout [D]</strong> (Desktop) ou <strong>Button Fixed Footer Layout</strong> (Mobile), e o botão X na instância <strong>.dismissAction</strong>.</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><table><thead><tr><th>Propriedade</th><th>Desktop</th><th>Mobile</th><th>Diferença</th></tr></thead><tbody>
-<tr><td>Botões e link (instância interna)</td><td><code>Variant</code>: <code>Primary+Link</code>, <code>Primary</code>, <code>Secondary+Link</code>, <code>Secondary</code>, <code>Primary+Secondary</code>, <code>Primary+Secondary+Link</code></td><td><code>Secondary</code> e <code>Add link</code> (<code>On</code> · <code>Off</code>), com o botão principal sempre visível, e <code>Shadow</code> (<code>Yes</code> · <code>No</code>)</td><td>No Mobile não dá para ter só o botão secundário, e há a opção de sombra no rodapé. Os botões ficam empilhados na largura toda no Mobile, igual ao código</td></tr>
-</tbody></table>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td><code>Title</code></td><td><code>True</code> · <code>False</code></td><td><code>title</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Subtitle</code></td><td><code>True</code> · <code>False</code></td><td><code>subtitle</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Description</code></td><td><code>True</code> · <code>False</code></td><td><code>description</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Slot</code> + <code>🔄 Replace Slot</code></td><td><code>True</code> · <code>False</code> + instância</td><td><code>children</code></td><td>✅</td><td>Conteúdo livre abaixo da descrição.</td></tr>
-<tr><td><code>Dismiss</code></td><td><code>True</code> · <code>False</code></td><td><code>onDismiss</code></td><td>⚠️</td><td>O X aparece com <code>onDismiss</code>, igual ao Figma. Mas no código <code>onDismiss</code> também faz o drawer fechar ao tocar fora, e a tecla Esc fecha o drawer <strong>mesmo com <code>Dismiss=False</code></strong>.</td></tr>
-<tr><td><code>Actions</code> + botões da instância interna</td><td><code>True</code> · <code>False</code> + combinação de botões</td><td><code>button</code>, <code>secondaryButton</code>, <code>buttonLink</code></td><td>✅</td><td>Cada botão vira uma prop com o texto e a ação. Sem nenhuma das três, o rodapé não aparece (<code>Actions=False</code>).</td></tr>
-<tr><td><code>Content overflow</code></td><td><code>True</code> · <code>False</code></td><td>sem prop</td><td>⚠️</td><td>No código é automático: a linha acima dos botões aparece sozinha quando o conteúdo rola. O mesmo vale para a linha abaixo do título, que no Figma está sempre visível.</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
-<h3>Dúvidas reais respondidas pelo suporte</h3>
-<p><strong>Dúvida:</strong> O Side Drawer (ext) tem um slot; como colocar vários itens (ex.: 7 Boxed Rows)? <strong>Resposta:</strong> Monte um <strong>template local</strong> com a quantidade necessária de Boxed Rows do Design System e aplique-o como slot.</p>
-<p><sub>Ref. #40 · 10/2024</sub></p>
-<p><strong>Dúvida:</strong> Quantos níveis de navegação são permitidos dentro do Side Drawer? <strong>Resposta:</strong> O <strong>Side Drawer (ext)</strong> foi uma solução <strong>provisória</strong> de MVP. Hoje existe o <strong>Drawer</strong> na biblioteca principal do Design System: use esse. Por boas práticas e acessibilidade, <strong>evite navegação dentro do drawer</strong>.</p>
-<p><sub>Ref. #241 · 04/2025</sub></p>
-<p><strong>Dúvida:</strong> Posso montar um seletor de cor com Circles? Posso aumentar o espaço entre o título e o slot do Drawer? <strong>Resposta:</strong> (1) Não existe componente de seletor de cor com bolinhas (poderia ser estudado); no app usa-se o <strong>Select</strong>. (2) O espaçamento entre título e slot <strong>não pode ser alterado</strong> no componente; se o conteúdo do slot precisar de padding superior, <strong>descreva no handoff</strong> onde o dev deve adicionar.</p>
-<p><sub>Ref. #768 · 01/2026</sub></p>
-<p><strong>Dúvida:</strong> O clique no X do Side Drawer não diferencia a etapa para analytics. <strong>Resposta:</strong> A URL não muda entre as etapas, tecnicamente é a mesma página. Isso deve ser resolvido com o dev responsável e com Research Ops (no caso, a squad contornou).</p>
-<p><sub>Ref. #918 · 03/2026</sub></p>
-<p><strong>Dúvida:</strong> No tablet (768×1024), o Drawer em produção se comporta como no desktop. Ajusto o Figma? <strong>Resposta:</strong> <strong>Não.</strong> No Storybook e no Playroom o Drawer abre <strong>de baixo</strong> no tablet, como documentado. O dev deve levar o problema ao canal de suporte de desenvolvimento.</p>
-<p><sub>Ref. #1077 · 06/2026</sub></p>
-<p>⚠️ <strong>Divergente do código (vale o código):</strong> no código atual, no tablet o Drawer entra <strong>pela direita</strong>, como no desktop. Só no celular ele sobe de baixo.</p>
-<p><strong>Dúvida:</strong> O dev diz que não consegue fixar o Button Fixed Footer Layout no rodapé do Drawer. <strong>Resposta:</strong> No código, o Drawer <strong>já tem os botões como propriedades</strong> (no padrão do Figma); o dev não deve adicionar outro Fixed Footer. Persistindo, o dev deve procurar o canal de suporte de desenvolvimento.</p>
-<p><sub>Ref. #1147 · 07/2026</sub></p>
+<li>Precisa mostrar detalhes, filtros ou um formulário curto sem tirar a pessoa da página.</li>
+<li>O conteúdo é complementar à tela que está por trás e a pessoa volta para ela em seguida.</li>
+<li>O uso principal é na web, em tablet e desktop.</li>
+</ul>
+<h3>Não use o Drawer quando</h3>
+<ul>
+<li>Precisa de navegação em vários níveis dentro do painel: evite, por boas práticas e acessibilidade.</li>
+<li>É uma confirmação ou um aviso curto: use um modal (ver <a href="componente-modals.html">Modals</a>).</li>
+<li>No celular, para escolhas rápidas: prefira um modal ou um <a href="componente-sheet.html">Sheet</a>.</li>
+<li>É um menu de navegação do site: use a navegação lateral (ver <a href="componente-sidenav.html">Sidenav</a>).</li>
+</ul>
 </section>
+
+<section id="anatomia">
+<h2>Anatomia e medidas do Drawer</h2>
+<table>
+<thead><tr><th>Parte</th><th>Descrição</th></tr></thead>
+<tbody>
+<tr><td>Fundo escurecido (overlay)</td><td>Cobre a página por trás.</td></tr>
+<tr><td>Painel</td><td>Fundo da página; no tablet e no desktop, cantos esquerdos arredondados (24px).</td></tr>
+<tr><td>Botão fechar (X)</td><td>Canto superior direito, a 8px das bordas. Só aparece se o Drawer puder ser fechado.</td></tr>
+<tr><td>Título</td><td>Fixo no topo, não rola. Divisória abaixo dele quando o conteúdo rola.</td></tr>
+<tr><td>Subtítulo</td><td>Text4 regular.</td></tr>
+<tr><td>Descrição</td><td>Text3 regular, cor de texto secundário.</td></tr>
+<tr><td>Conteúdo (slot)</td><td>Área livre abaixo da descrição. Rola quando não cabe.</td></tr>
+<tr><td>Rodapé com ações</td><td>Botão primário, secundário e link, fixos embaixo. Divisória acima quando há conteúdo escondido.</td></tr>
+</tbody>
+</table>
+<h3>Medidas no código</h3>
+<table>
+<thead><tr><th>Medida</th><th>Celular (até 767px)</th><th>Tablet e desktop (768px ou mais)</th></tr></thead>
+<tbody>
+<tr><td>Largura</td><td>Tela inteira</td><td>Mínimo 468px (área de conteúdo de 388px); máximo: largura da tela menos 40px. Pode ser definida no handoff.</td></tr>
+<tr><td>Altura</td><td>Tela inteira</td><td>Altura toda da tela</td></tr>
+<tr><td>Espaço interno no topo</td><td>32px</td><td>40px</td></tr>
+<tr><td>Espaço interno nas laterais</td><td>16px</td><td>40px</td></tr>
+<tr><td>Espaço interno embaixo</td><td>16px</td><td>24px</td></tr>
+<tr><td>Espaço acima dos botões</td><td>16px</td><td>24px</td></tr>
+<tr><td>Título</td><td>20px / altura de linha 24px, medium</td><td>28px / 32px, medium</td></tr>
+<tr><td>Espaço entre título e conteúdo</td><td colspan="2">16px (não pode ser alterado)</td></tr>
+<tr><td>Espaço entre subtítulo, descrição e slot</td><td colspan="2">16px</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ Em telas com menos de 550px de altura (por exemplo, um tablet deitado com teclado aberto), o Drawer se comporta como no celular.</p>
+</section>
+
+<section id="comportamento">
+<h2>Comportamento do Drawer: abrir, fechar e rolar</h2>
+<ul>
+<li>🎬 Abre com animação de 350ms: desliza da direita (tablet e desktop) ou de baixo (celular), e o fundo escurece junto.</li>
+<li>❌ <strong>Fechar pelo usuário</strong> (quando permitido): pelo X, tocando no fundo escurecido ou com a tecla Esc. Sem essa opção, não há X nem fechamento pelo fundo.</li>
+<li>🔘 Os botões do rodapé fecham o Drawer e depois executam a ação.</li>
+<li>📝 O Drawer pode funcionar como formulário: o botão primário envia, e o Drawer fecha depois do envio.</li>
+<li>🚫 Cada botão pode ficar desabilitado.</li>
+<li>📜 O título e o rodapé ficam fixos; só o meio rola. As divisórias abaixo do título e acima dos botões aparecem sozinhas quando há conteúdo escondido.</li>
+<li>⌨️ O foco fica preso dentro do Drawer enquanto ele está aberto.</li>
+</ul>
+</section>
+
+<section id="cores">
+<h2>Cores do Drawer</h2>
+<table>
+<thead><tr><th>Elemento</th><th>Token</th><th>Skin padrão (claro / escuro)</th><th>Skin Evolution (claro / escuro)</th></tr></thead>
+<tbody>
+<tr><td>Painel</td><td><code>background</code></td><td>#FFFFFF / #191919</td><td>#FFFFFF / #16131E</td></tr>
+<tr><td>Fundo escurecido</td><td><code>backgroundOverlay</code></td><td>preto 60% / #242424 80%</td><td>#0E0C14 60% / #252233 80%</td></tr>
+<tr><td>Descrição</td><td><code>textSecondary</code></td><td>#666666 / #DDDDDD</td><td>#665D7A / #DCD8E5</td></tr>
+<tr><td>Divisórias</td><td><code>divider</code></td><td>#DDDDDD / branco 5%</td><td>#DCD8E5 / branco 5%</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="acessibilidade">
+<h2>Acessibilidade do Drawer</h2>
+<ul>
+<li>♿ É anunciado como uma janela modal (diálogo): o restante da página fica inacessível enquanto ele está aberto.</li>
+<li>♿ O foco fica preso no Drawer até ele fechar.</li>
+<li>♿ O título é um título de nível 2 por padrão; o nível pode ser trocado no handoff.</li>
+<li>♿ O X é lido como "Fechar" por padrão; o texto pode ser trocado.</li>
+<li>♿ A tecla Esc fecha o Drawer quando ele pode ser fechado pelo usuário.</li>
+<li>⚠️ Evite navegação em vários níveis dentro do Drawer: fica difícil saber onde se está e como voltar.</li>
+</ul>
+</section>
+
+<section id="figma">
+<h2>Drawer no Figma (Desktop e Mobile)</h2>
+<h3>Propriedades no Figma e equivalente no código</h3>
+<table>
+<thead><tr><th>Propriedade no Figma</th><th>Valores</th><th>No código</th><th>Status</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td><code>Title</code></td><td>liga/desliga</td><td>título</td><td>✅</td><td></td></tr>
+<tr><td><code>Subtitle</code></td><td>liga/desliga</td><td>subtítulo</td><td>✅</td><td></td></tr>
+<tr><td><code>Description</code></td><td>liga/desliga</td><td>descrição</td><td>✅</td><td></td></tr>
+<tr><td><code>Slot</code> + <code>🔄 Replace Slot</code></td><td>liga/desliga + instância</td><td>conteúdo</td><td>✅</td><td>Conteúdo livre abaixo da descrição.</td></tr>
+<tr><td><code>Dismiss</code></td><td>liga/desliga</td><td>fechar pelo usuário</td><td>⚠️</td><td>No código, além do X, liga o fechamento pelo fundo escurecido e pela tecla Esc.</td></tr>
+<tr><td><code>Actions</code> + botões da instância interna</td><td>liga/desliga + combinação de botões</td><td>botão primário, secundário e link</td><td>✅</td><td>Sem nenhum botão, o rodapé não aparece.</td></tr>
+<tr><td><code>Content overflow</code></td><td>liga/desliga</td><td>sem propriedade</td><td>⚠️</td><td>No código, as divisórias aparecem sozinhas quando o conteúdo rola.</td></tr>
+</tbody>
+</table>
+<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver <a href="#divergencias">Diferenças entre Figma e código</a>).</p>
+<p class="nota">ℹ️ Os botões ficam na instância interna <code>Button Fixed Footer Layout [D]</code> (Desktop) ou <code>Button Fixed Footer Layout</code> (Mobile). Para mudar a largura do painel no Desktop, ajuste o "Space Between" da camada ℹ️ indicada no componente.</p>
+<h3>Diferenças entre Desktop e Mobile no Figma</h3>
+<table>
+<thead><tr><th>Ponto</th><th>Desktop</th><th>Mobile</th></tr></thead>
+<tbody>
+<tr><td>Combinação de botões (instância interna)</td><td><code>Variant</code>: Primary+Link, Primary, Secondary+Link, Secondary, Primary+Secondary, Primary+Secondary+Link</td><td><code>Secondary</code> (On · Off) e <code>Add link</code> (On · Off), com o primário sempre visível, e <code>Shadow</code> (Yes · No)</td></tr>
+<tr><td>Só botão secundário</td><td>Existe</td><td>Não existe</td></tr>
+<tr><td><code>Slot</code> ao inserir</td><td>Ligado</td><td>Desligado</td></tr>
+<tr><td>Tamanho</td><td>Painel de 468px de largura numa tela de 1512px</td><td>375 × 667px (tela inteira)</td></tr>
+<tr><td>Espaço interno lateral e no topo</td><td>24px nas laterais, 32px no topo</td><td>16px nas laterais, 32px no topo</td></tr>
+<tr><td>Botão fechar</td><td>Fora da área de texto, no canto do painel</td><td>Ao lado do título, dentro da área de conteúdo</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="divergencias">
+<h2>Diferenças entre Figma e código (pontos de atenção no handoff)</h2>
+<table>
+<thead><tr><th>#</th><th>Tema</th><th>No Figma</th><th>No código</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr id="dif-padding"><td>1</td><td>Espaço interno no Desktop</td><td>24px nas laterais e 32px no topo; área de conteúdo de 420px num painel de 468px.</td><td>40px nas laterais e 40px no topo; área de conteúdo de 388px num painel de 468px.</td><td>Considere 388px de largura útil no desktop; o conteúdo fica mais estreito que no Figma.</td></tr>
+<tr id="dif-dismiss"><td>2</td><td><code>Dismiss</code></td><td>Mostra o X.</td><td>Mostra o X e também fecha pelo fundo escurecido e pela tecla Esc.</td><td>Informe se a pessoa pode fechar o Drawer sem escolher uma ação.</td></tr>
+<tr id="dif-overflow"><td>3</td><td><code>Content overflow</code></td><td>Liga a divisória acima dos botões; a divisória abaixo do título é uma camada escondida.</td><td>As duas divisórias aparecem sozinhas quando há conteúdo escondido.</td><td>Não é preciso informar.</td></tr>
+<tr id="dif-tablet"><td>4</td><td>Tablet</td><td>Não há versão de tablet.</td><td>A partir de 768px de largura (e 550px de altura), abre pela direita, como no desktop.</td><td>Use o Desktop como referência para tablet. Se o produto mostrar outro comportamento, quem desenvolve deve levar ao canal de suporte de desenvolvimento.</td></tr>
+<tr id="dif-largura"><td>5</td><td>Largura</td><td>Ajustada à mão (Space Between).</td><td>Mínimo de 468px e máximo da tela menos 40px; largura definida pelo dev. Ignorada no celular.</td><td>Informe a largura do painel no desktop.</td></tr>
+<tr id="dif-botoes"><td>6</td><td>Botões do rodapé</td><td>Instância do Button Fixed Footer Layout, com sombra opcional no Mobile.</td><td>Os botões são opções do próprio Drawer; não se adiciona outro Fixed Footer. Sem sombra: há a divisória automática.</td><td>Informe texto e ação de cada botão e se algum fica desabilitado.</td></tr>
+<tr id="dif-formulario"><td>7</td><td>Formulário</td><td>Não representado.</td><td>O Drawer pode ser um formulário: o primário envia e o Drawer fecha depois.</td><td>Informe se o conteúdo é um formulário e o que acontece ao enviar.</td></tr>
+<tr id="dif-a11y"><td>8</td><td>Nível do título e texto do X</td><td>Não aparecem.</td><td>Título de nível 2 e X lido como "Fechar", ambos configuráveis.</td><td>Informe se precisam mudar.</td></tr>
+<tr id="dif-dev-mode"><td>9</td><td>Trecho de código no Dev Mode</td><td>—</td><td>Só reflete título, subtítulo e descrição; não traz botões, fechar nem conteúdo.</td><td>Informe botões, fechar, largura e conteúdo.</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ Sem diferença: textos, espaço de 16px entre título e conteúdo, medidas no celular e combinação de botões.</p>
+</section>
+
+<section id="handoff">
+<h2>Handoff: o que informar para quem desenvolve</h2>
+<ul>
+<li><strong>Largura</strong> do painel no desktop.</li>
+<li>Se a pessoa pode <strong>fechar</strong> sem escolher (X, fundo, Esc).</li>
+<li><strong>Botões</strong>: textos, ações e se algum fica desabilitado.</li>
+<li>Se o conteúdo é um <strong>formulário</strong>.</li>
+<li>Espaços extras dentro do slot, se o conteúdo precisar (o espaço entre título e slot é fixo).</li>
+</ul>
+</section>
+
+<section id="suporte">
+<h2>Dúvidas reais respondidas pelo suporte</h2>
+<dl>
+<dt>O Side Drawer (ext) tem um slot; como colocar vários itens (por exemplo, 7 Boxed Rows)?</dt>
+<dd>Monte um template local com a quantidade necessária de Boxed Rows e aplique-o como slot.<br><sub>Ref. #40 · 10/2024</sub></dd>
+<dt>Quantos níveis de navegação são permitidos dentro do Side Drawer?</dt>
+<dd>O Side Drawer (ext) foi uma solução provisória. Hoje existe o Drawer na biblioteca principal: use esse. Por boas práticas e acessibilidade, evite navegação dentro do Drawer.<br><sub>Ref. #241 · 04/2025</sub></dd>
+<dt>Posso montar um seletor de cor com Circles? Posso aumentar o espaço entre o título e o slot do Drawer?</dt>
+<dd>(1) Não existe componente de seletor de cor com bolinhas (poderia ser estudado); no app usa-se o Select. (2) O espaço entre título e slot não pode ser alterado no componente; se o conteúdo do slot precisar de espaço extra no topo, descreva no handoff onde o dev deve adicionar.<br><sub>Ref. #768 · 01/2026</sub></dd>
+<dt>O clique no X do Side Drawer não diferencia em qual etapa a pessoa estava.</dt>
+<dd>A URL não muda entre as etapas: tecnicamente é a mesma página. Isso deve ser resolvido com o dev responsável e com Research Ops.<br><sub>Ref. #918 · 03/2026</sub></dd>
+<dt>No tablet (768 × 1024), o Drawer em produção se comporta como no desktop. Ajusto o Figma?</dt>
+<dd>Não ajuste o Figma. O dev deve levar o problema ao canal de suporte de desenvolvimento. Observação: no código atual, a partir de 768px de largura o Drawer abre pela direita, como no desktop (ver <a href="#dif-tablet">diferenças</a>).<br><sub>Ref. #1077 · 06/2026</sub></dd>
+<dt>O dev diz que não consegue fixar o Button Fixed Footer Layout no rodapé do Drawer.</dt>
+<dd>No código, o Drawer já tem os botões como opções próprias (no padrão do Figma); o dev não deve adicionar outro Fixed Footer. Persistindo, o dev deve procurar o canal de suporte de desenvolvimento.<br><sub>Ref. #1147 · 07/2026</sub></dd>
+</dl>
+<p class="nota">Outras dúvidas: <a href="suporte-guias-e-duvidas.html">Suporte: guias e dúvidas</a>.</p>
+</section>
+
+<section id="faq">
+<h2>Perguntas frequentes sobre o Drawer</h2>
+<dl>
+<dt>De onde o Drawer abre?</dt>
+<dd>Da direita no tablet e no desktop (a partir de 768px). No celular, sobe de baixo e ocupa a tela inteira.</dd>
+<dt>Qual a largura do Drawer no desktop?</dt>
+<dd>No mínimo 468px, com 388px de área útil. A largura pode ser maior, definida no handoff, até a largura da tela menos 40px.</dd>
+<dt>Como o Drawer fecha?</dt>
+<dd>Pelos botões do rodapé e, se permitido, pelo X, tocando no fundo escurecido ou com a tecla Esc.</dd>
+<dt>Quantos botões o Drawer pode ter?</dt>
+<dd>Até três: primário, secundário e link.</dd>
+<dt>Posso mudar o espaço entre o título e o conteúdo?</dt>
+<dd>Não. O espaço é fixo (16px). Espaços extras ficam dentro do slot e devem ser descritos no handoff.</dd>
+<dt>O Side Drawer (ext) ainda pode ser usado?</dt>
+<dd>Não. Ele está descontinuado; use o Drawer da biblioteca principal.</dd>
+<dt>Posso usar o Drawer no celular?</dt>
+<dd>Pode, ele vira uma tela inteira que sobe de baixo. Para escolhas rápidas no celular, prefira um modal ou um Sheet.</dd>
+</dl>
+</section>
+
+<section id="historico">
+<h2>Histórico de mudanças do Drawer</h2>
+<h3>Componente no código</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>16.8.0</td><td>Criação do Drawer.</td></tr>
+<tr><td>16.35.0</td><td>Botões desabilitados.</td></tr>
+<tr><td>17.11.0</td><td>Drawer como formulário.</td></tr>
+</tbody>
+</table>
+<h3>Bibliotecas do Figma</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>16.0.0</td><td>Criação do Drawer.</td></tr>
+<tr><td>18.1.0</td><td>Descrição no Drawer.</td></tr>
+<tr><td>20.3.0</td><td>X alinhado ao título.</td></tr>
+<tr><td>20.4.0</td><td>Token próprio para o título.</td></tr>
+<tr><td>20.5.0</td><td>Painel redimensionável e novo tamanho do X.</td></tr>
+<tr><td>20.6.0</td><td>Novos tokens de espaço interno.</td></tr>
+<tr><td>20.7.0</td><td>Tamanho do slot.</td></tr>
+</tbody>
+</table>
+</section>
+</article>
+</main>
 <nav class="vizinhos" aria-label="Outros componentes"><p><a href="componente-double-field.html" rel="prev">← DoubleField</a> · <a href="index.html#componentes">Todos os componentes</a> · <a href="componente-email.html" rel="next">Email Field →</a></p></nav>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
-</body></html>
+</body>
+</html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Menu, Menus, Dropdown, Menu suspenso, Mais opções · Design System</title>
-<meta name="description" content="Menu (dropdown, menu suspenso, mais opções) no Design System: lista de opções que abre a partir de um botão. Regras, props no código e Figma.">
+<meta name="description" content="Menu no Design System: lista suspensa de ações, itens com ícone, descrição, checkbox e destrutivo, posição, largura e diferenças entre Figma e código.">
 <link rel="canonical" href="https://agente-ops.vercel.app/componente-menu.html">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;color:#1a1a1a;max-width:1100px;margin:0 auto;padding:24px}
@@ -14,17 +14,24 @@ table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.92em}th,td{bo
 th{background:#f3eef7}code{background:#f2f2f2;padding:0 3px;border-radius:3px;font-size:.92em}
 blockquote{border-left:4px solid #c9b3dc;margin:.6em 0;padding:.2em 1em;background:#faf7fc}
 .cat{color:#666;margin-top:-.6em;font-size:.9em}.nota{color:#555;font-size:.9em}.meta{background:#f6f6f6;padding:10px 14px;border-radius:6px}
-nav ul{columns:3;font-size:.92em}nav li{break-inside:avoid}section.familia{border-top:4px solid #eee;margin-top:2em}
+nav.sumario ol{columns:2;font-size:.92em}nav.sumario li{break-inside:avoid}
+dt{font-weight:600;margin-top:.9em}dd{margin-left:0}
 sub{color:#777}
-.voltar{font-size:.9em}.resumo{font-size:1.08em}.desc{color:#555}</style>
+.voltar{font-size:.9em}.resumo{font-size:1.08em}</style>
 <script type="application/ld+json">
 [
  {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Menu",
-  "description": "Menu (dropdown, menu suspenso, mais opções) no Design System: lista de opções que abre a partir de um botão. Regras, props no código e Figma.",
+  "description": "Menu no Design System: lista suspensa de ações, itens com ícone, descrição, checkbox e destrutivo, posição, largura e diferenças entre Figma e código.",
+  "keywords": "menu, dropdown, menu suspenso, mais opções, menu de ações, menu item, kebab, três pontinhos, menu contextual, MenuItem, MenuSection",
+  "audience": {
+   "@type": "Audience",
+   "audienceType": "Designers de produto"
+  },
   "inLanguage": "pt-BR",
+  "dateModified": "2026-12-02",
   "url": "https://agente-ops.vercel.app/componente-menu.html",
   "isPartOf": {
    "@type": "WebSite",
@@ -49,75 +56,362 @@ sub{color:#777}
     "item": "https://agente-ops.vercel.app/componente-menu.html"
    }
   ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Há componentes no Design System equivalentes aos do iOS 26 usados num conceito?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "System Ops mapeava os componentes novos do projeto. No caso mostrado, o equivalente é o Menu (sem o efeito “Liquid Glass”)."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso customizar o Menu com outros conteúdos? E usar o menu hambúrguer do Main Navigation Bar para outro conteúdo?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O Menu aceita algumas customizações (ex.: topo com avatar e textos; há exemplo no Playroom). O menu hambúrguer do Main Navigation Bar só existe para mostrar, em telas menores, os itens de navegação do desktop; se não há itens, ele nem aparece. Para abrir outro conteúdo a partir do header, use um Drawer acionado por outro elemento."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual a largura do Menu?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Entre 136px e 280px. Sem largura definida, acompanha o texto mais longo."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Quantos itens o Menu pode ter?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "No Figma, até 6. No código não há limite: com muitos itens, a caixa ganha rolagem."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual a altura de um item do Menu?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "48px no código, no mobile e no desktop (sem descrição). No Figma Mobile o item tem 46px."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O Menu pode abrir para cima?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim. Ele pode abrir abaixo, acima, à esquerda ou à direita do botão, e inverte o lado sozinho se faltar espaço."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O Menu fecha quando marco um checkbox?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. Com checkbox, o menu continua aberto. Itens de ação e de link fecham o menu."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Como separar grupos de itens?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "No Figma, com a propriedade Divider no item. No código, os itens são agrupados e a divisória aparece entre os grupos."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual a diferença entre Menu e Select?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O Menu mostra ações. O Select é um campo de formulário para escolher um valor."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso colocar outro conteúdo dentro do Menu?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim, de forma limitada (por exemplo, um topo com avatar e textos). No Figma, use o slot do Menu."
+    }
+   }
+  ]
  }
 ]
 </script>
 </head>
 <body>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
+<main>
+<article>
 <h1>Menu</h1>
-<p class="resumo">O Menu é um menu suspenso que abre a partir de um elemento, como um botão de ícone "mais opções", e mostra uma lista de ações. Use para agrupar ações secundárias sem ocupar espaço na tela; as opções podem ser separadas em seções.</p>
-<p class="cat">Parte 5 · Referência por componente</p><p>Cada página de componente tem: <strong>Resumo</strong>; <strong>Regras que não aparecem no Figma</strong>; <strong>Comportamento no código</strong> (o que acontece de fato na tela); <strong>No Figma</strong> (propriedades e diferenças Desktop × Mobile); e <strong>Dúvidas reais respondidas pelo suporte</strong>. Legenda: 🎨 muda o visual; ♿ acessibilidade; ⚠️ ponto de atenção; ℹ️ informação.</p><section class="familia" id="c-menu">
-<p class="cat">Componentes</p>
-<h3>Resumo</h3>
-<p>Menu suspenso que abre a partir de um elemento (ex.: um botão de ícone "mais opções") e mostra uma lista de opções.</p>
+<p class="resumo">O <strong>Menu</strong> é uma caixa suspensa que abre a partir de um botão e mostra uma lista de ações. Cada item pode ter ícone ou imagem, descrição, checkbox ou estilo destrutivo, e os itens podem ser agrupados com divisórias.</p>
+<div class="meta">
+<p><strong>No Figma:</strong> <code>Menu [D]</code> na biblioteca Desktop; <code>Menu</code> na biblioteca Mobile. Os itens são instâncias de <code>Menu Item</code>.<br>
+<strong>No código (nomes para o handoff):</strong> <code>Menu</code> (abre e posiciona a caixa) com <code>MenuItem</code> (cada opção) e <code>MenuSection</code> (grupo com divisória).<br>
+<strong>Também chamado de:</strong> dropdown, menu suspenso, mais opções, menu de ações, menu contextual, menu de três pontinhos, overflow menu.<br>
+<strong>Atualizado em:</strong> 02/12/2026.</p>
+<p>Legenda: 🎨 muda o visual · ♿ acessibilidade · ⚠️ ponto de atenção · ℹ️ informação.</p>
+</div>
+
+<nav class="sumario" aria-label="Nesta página">
+<h2 id="sumario">Nesta página</h2>
+<ol>
+<li><a href="#quando-usar">Quando usar e quando não usar o Menu</a></li>
+<li><a href="#anatomia">Anatomia e medidas do Menu</a></li>
+<li><a href="#itens">Tipos de item do Menu</a></li>
+<li><a href="#comportamento">Comportamento: abertura, posição e rolagem</a></li>
+<li><a href="#cores">Cores do Menu</a></li>
+<li><a href="#acessibilidade">Acessibilidade do Menu</a></li>
+<li><a href="#figma">Menu no Figma (Desktop e Mobile)</a></li>
+<li><a href="#divergencias">Diferenças entre Figma e código (pontos de atenção no handoff)</a></li>
+<li><a href="#handoff">Handoff: o que informar para quem desenvolve</a></li>
+<li><a href="#suporte">Dúvidas reais respondidas pelo suporte</a></li>
+<li><a href="#faq">Perguntas frequentes sobre o Menu</a></li>
+<li><a href="#historico">Histórico de mudanças do Menu</a></li>
+</ol>
+</nav>
+
+<section id="quando-usar">
+<h2>Quando usar e quando não usar o Menu</h2>
+<h3>Use o Menu quando</h3>
 <ul>
-<li><strong><code>Menu</code></strong>: controla a abertura, a posição e o teclado. Recebe o elemento que abre o menu (<code>renderTarget</code>) e o conteúdo (<code>renderMenu</code>).
-</li>
-<li><strong><code>MenuItem</code></strong>: cada opção do menu.
-</li>
-<li><strong><code>MenuSection</code></strong>: agrupa opções, com uma linha divisória entre os grupos.
-</li></ul>
-<h3>Regras que não aparecem no Figma (pontos de atenção no handoff)</h3>
-<h4>Menu</h4><ul>
-<li>⚠️ <strong>Posição:</strong> informe de qual elemento o menu abre e para qual lado. O código troca o lado sozinho quando não há espaço.
-</li>
-<li>⚠️ <strong>Dev Mode:</strong> o trecho de código que o Figma mostra no Dev Mode é sempre um exemplo fixo com duas opções; não reflete os itens do design.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><p>Nenhuma combinação de variantes do Figma conflita com o código.</p>
-<h3>Comportamento no código (versão 18.0.0)</h3>
-<p class="nota">Tabelas de propriedades sem as props só técnicas. "Padrão" é o valor usado quando nada é informado.</p>
-<h4>Menu / MenuItem / MenuSection</h4><h5>Propriedades</h5><h6>Menu</h6>
-<table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>width</code></td><td>número</td><td></td><td>🎨 Largura do menu em px, entre 136 e 280 (valores fora disso são ajustados). Nunca passa da largura da tela.</td></tr>
-<tr><td><code>placement</code></td><td><code>'top' | 'bottom' | 'left' | 'right'</code></td><td><code>'bottom'</code></td><td>🎨 Lado do elemento em que o menu abre. Se não houver espaço, o menu abre do lado oposto.</td></tr>
-<tr><td><code>alignment</code></td><td><code>'start' | 'middle' | 'end'</code></td><td><code>'start'</code></td><td>🎨 Alinhamento do menu em relação ao elemento.</td></tr>
-</tbody></table>
-<h6>MenuItem</h6>
-<table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>destructive</code></td><td>sim/não</td><td></td><td>🎨 Opção destrutiva (ex.: "Excluir"), na cor de erro.</td></tr>
-<tr><td><code>disabled</code></td><td>sim/não</td><td></td><td>🎨 Opção desabilitada.</td></tr>
-<tr><td><code>label</code> (obrigatória)</td><td></td><td></td><td>Texto da opção.</td></tr>
-<tr><td><code>description</code></td><td></td><td></td><td>Texto abaixo do rótulo, em cor secundária.</td></tr>
-<tr><td><code>Icon</code></td><td></td><td></td><td>Ícone à esquerda.</td></tr>
-<tr><td><code>asset</code></td><td></td><td></td><td>Imagem ou outro elemento à esquerda, no lugar do ícone.</td></tr>
-<tr><td><code>controlType</code></td><td><code>'checkbox'</code></td><td></td><td>Mostra um checkbox à direita da opção. Só com <code>onPress</code>.</td></tr>
-<tr><td><code>checked</code></td><td>sim/não</td><td></td><td>Estado do checkbox. Só com <code>controlType="checkbox"</code>.</td></tr>
-</tbody></table>
-<p>¹ ℹ️ <strong>Ação:</strong> use uma, e só uma, entre <code>onPress</code>, <code>href</code> e <code>to</code>.</p>
-<h6>MenuSection</h6>
-<table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>children</code></td><td></td><td></td><td>As opções do grupo.</td></tr>
-</tbody></table>
-<p>ℹ️ O menu abre por cima da tela, com um fundo transparente que fecha o menu ao ser clicado. Pelo teclado: setas para navegar, Enter/Espaço para escolher e Esc para fechar.</p>
-<p>ℹ️ A prop <code>position</code> está depreciada e não foi documentada; use <code>placement</code> e <code>alignment</code>.</p>
-<h3>No Figma: propriedades e diferenças Desktop × Mobile</h3>
-<h4>Menu</h4><p><strong>Figma:</strong> biblioteca Desktop › Menu [D] · biblioteca Mobile › Menu</p>
-<p>ℹ️ No Figma, o Menu é a caixa com até 6 itens (<code>Item 1</code> a <code>Item 6</code>, o último escondido por padrão). Cada item é uma instância própria. No código, o <code>Menu</code> controla a abertura e recebe os itens (<code>MenuItem</code>) pelo <code>renderMenu</code>.</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><table><thead><tr><th>Propriedade</th><th>Desktop</th><th>Mobile</th><th>Diferença</th></tr></thead><tbody>
-<tr><td>Altura de cada item</td><td>48px</td><td>46px</td><td>Muda o design: 2px a menos no Mobile</td></tr>
-</tbody></table>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td>Itens (<code>Item 1</code> a <code>Item 6</code>)</td><td>instâncias</td><td><code>MenuItem</code> dentro do <code>renderMenu</code></td><td>⚠️</td><td>No Figma, o menu tem no máximo 6 itens. No código, não há limite; com muitos itens, o menu ganha rolagem.</td></tr>
-<tr><td>Largura</td><td>136px</td><td><code>width</code></td><td>✅</td><td>136px é a largura mínima do código; a máxima é 280px.</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
-<h3>Dúvidas reais respondidas pelo suporte</h3>
-<p><strong>Dúvida:</strong> Há componentes no Design System equivalentes aos do iOS 26 usados num conceito? <strong>Resposta:</strong> System Ops mapeava os componentes novos do projeto. No caso mostrado, o equivalente é o <strong>Menu</strong> (sem o efeito "Liquid Glass").</p>
-<p><sub>Ref. #635 · 10/2025</sub></p>
-<p><strong>Dúvida:</strong> Posso customizar o Menu com outros conteúdos? E usar o menu hambúrguer do Main Navigation Bar para outro conteúdo? <strong>Resposta:</strong> O <strong>Menu</strong> aceita algumas customizações (ex.: topo com avatar e textos; há exemplo no Playroom). O <strong>menu hambúrguer</strong> do Main Navigation Bar só existe para mostrar, em telas menores, os itens de navegação do desktop; se não há itens, ele nem aparece. Para abrir outro conteúdo a partir do header, use um <strong>Drawer</strong> acionado por outro elemento.</p>
-<p><sub>Ref. #1383 · 11/2026</sub></p>
+<li>Há várias ações sobre um mesmo elemento e não cabe mostrar todas (o clássico botão de “mais opções”).</li>
+<li>As ações são secundárias e podem ficar escondidas até a pessoa pedir.</li>
+<li>Precisa de uma lista curta de filtros ou opções que a pessoa liga e desliga (itens com checkbox).</li>
+</ul>
+<h3>Não use o Menu quando</h3>
+<ul>
+<li>A pessoa precisa escolher um valor para um campo de formulário: use o <a href="componente-select.html">Select</a>.</li>
+<li>Há uma ou duas ações principais: mostre como botões.</li>
+<li>O conteúdo é navegação principal do produto: use a barra de navegação.</li>
+<li>O conteúdo é longo ou tem campos: use um <a href="componente-drawer.html">Drawer</a>, um <a href="componente-sheet.html">Sheet</a> ou um <a href="componente-popover.html">Popover</a>.</li>
+</ul>
 </section>
+
+<section id="anatomia">
+<h2>Anatomia e medidas do Menu</h2>
+<ol>
+<li><strong>Elemento que abre o menu</strong>: um botão (geralmente um Icon Button). Não faz parte do Menu: é escolhido pelo produto.</li>
+<li><strong>Caixa</strong>: fundo de container, cantos de <strong>16px</strong>, padding de <strong>8px</strong> e sombra.</li>
+<li><strong>Itens</strong>: cada um com padding de 8px nas laterais e 12px em cima e embaixo.
+<ul>
+<li>Ícone (24px) ou imagem pequena opcional, à esquerda, com 8px até o texto.</li>
+<li>Texto do item; descrição opcional embaixo, em cor secundária, com 2px de espaço.</li>
+<li>Checkbox opcional à direita, com 16px de distância do texto.</li>
+</ul></li>
+<li><strong>Divisória entre grupos</strong>: linha com 8px de espaço acima e abaixo.</li>
+</ol>
+<table>
+<thead><tr><th>Medida</th><th>Mobile (abaixo de 1024px)</th><th>Desktop (1024px ou mais)</th></tr></thead>
+<tbody>
+<tr><td>Texto do item</td><td>16/24</td><td>18/24</td></tr>
+<tr><td>Descrição</td><td>14/20</td><td>16/24</td></tr>
+<tr><td>Altura do item sem descrição</td><td>48px</td><td>48px</td></tr>
+<tr><td>Largura da caixa</td><td colspan="2">Mínimo 136px e máximo 280px (nunca maior que a tela).</td></tr>
+<tr><td>Distância do botão</td><td colspan="2">8px.</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="itens">
+<h2>Tipos de item do Menu</h2>
+<table>
+<thead><tr><th>Item</th><th>Como funciona</th><th>Ao tocar</th></tr></thead>
+<tbody>
+<tr><td>Ação</td><td>Executa uma ação.</td><td>O menu fecha.</td></tr>
+<tr><td>Link</td><td>Leva para outra página (pode abrir em nova aba).</td><td>O menu fecha.</td></tr>
+<tr><td>Checkbox</td><td>Liga ou desliga uma opção; o checkbox fica à direita do texto.</td><td>O menu <strong>continua aberto</strong>, para marcar várias opções.</td></tr>
+<tr><td>Destrutivo</td><td>Texto e ícone em vermelho (<code>textLinkDanger</code>, #CC1F59); fundo rosado ao passar o mouse. Para ações como excluir.</td><td>O menu fecha.</td></tr>
+<tr><td>Desabilitado</td><td>Fica com 50% de opacidade e não responde ao toque; o teclado pula o item.</td><td>Nada acontece.</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="comportamento">
+<h2>Comportamento: abertura, posição e rolagem</h2>
+<ul>
+<li>🖱️ <strong>Abre e fecha</strong> no toque do botão. Fecha também ao tocar fora, ao apertar Esc ou ao escolher uma ação.</li>
+<li>🖱️ <strong>Animação</strong>: abre crescendo a partir do botão e aparecendo (120ms); fecha sumindo (120ms).</li>
+<li>📐 <strong>Posição</strong>: abaixo do botão por padrão. Também pode abrir acima, à esquerda ou à direita, alinhado ao início, ao meio ou ao fim do botão.</li>
+<li>📐 Se não houver espaço do lado escolhido, o menu <strong>abre do lado oposto</strong>. Ele também se desloca para não sair da tela.</li>
+<li>📐 Com muitos itens, a caixa fica do tamanho do espaço disponível e ganha <strong>rolagem</strong>.</li>
+<li>📐 Sem largura definida, a caixa acompanha o texto mais longo, entre 136px e 280px.</li>
+</ul>
+</section>
+
+<section id="cores">
+<h2>Cores do Menu</h2>
+<table>
+<thead><tr><th>Elemento</th><th>Token</th><th>Skin padrão (claro / escuro)</th><th>Skin Evolution (claro / escuro)</th></tr></thead>
+<tbody>
+<tr><td>Fundo da caixa</td><td><code>backgroundContainer</code></td><td>#FFFFFF / #242424</td><td>#FFFFFF / #252233</td></tr>
+<tr><td>Borda da caixa</td><td><code>popupBorder</code></td><td>transparente / #6D7D88</td><td>transparente / #665D7A</td></tr>
+<tr><td>Item com mouse em cima</td><td><code>backgroundContainerHover</code></td><td>preto 5% / branco 5%</td><td>preto 5% / branco 5%</td></tr>
+<tr><td>Item pressionado</td><td><code>backgroundContainerPressed</code></td><td>preto 8% / branco 8%</td><td>preto 8% / branco 8%</td></tr>
+<tr><td>Texto e ícone do item</td><td><code>neutralHigh</code></td><td colspan="2">cor de texto principal</td></tr>
+<tr><td>Descrição</td><td><code>textSecondary</code></td><td colspan="2">cor de texto secundária</td></tr>
+<tr><td>Texto e ícone destrutivos</td><td><code>textLinkDanger</code></td><td>#CC1F59 / #CC1F59</td><td>#CC1F59 / #CC1F59</td></tr>
+<tr><td>Item destrutivo com mouse em cima</td><td><code>buttonLinkDangerBackgroundPressed</code></td><td>#FCE4EF / branco 8%</td><td>#FCE4EF / branco 8%</td></tr>
+</tbody>
+</table>
+<p>A caixa também tem uma sombra (0 2px 4px, preto 20%). Em telas de toque não há cor de hover, só a de pressionado.</p>
+</section>
+
+<section id="acessibilidade">
+<h2>Acessibilidade do Menu</h2>
+<ul>
+<li>♿ O leitor de tela anuncia a caixa como menu e cada opção como item de menu (ou item de menu com checkbox). O botão anuncia que abre um menu e se ele está aberto ou fechado.</li>
+<li>⌨️ Teclado: setas para cima e para baixo (ou esquerda e direita) passam pelos itens, pulando os desabilitados; Enter escolhe; Esc fecha. Se o menu abre pelo teclado, o foco vai para o primeiro item disponível.</li>
+<li>♿ O botão que abre o menu precisa de um nome para o leitor de tela (por exemplo, “Mais opções”), principalmente quando é só um ícone.</li>
+<li>⚠️ Não passe informação só pela cor: o item destrutivo precisa de um texto claro (“Excluir”, “Remover”).</li>
+<li>⚠️ Itens desabilitados ficam com 50% de opacidade e podem ter contraste baixo. Prefira esconder ações que nunca ficam disponíveis.</li>
+</ul>
+</section>
+
+<section id="figma">
+<h2>Menu no Figma (Desktop e Mobile)</h2>
+<h3>Propriedades do Menu no Figma e equivalente no código</h3>
+<table>
+<thead><tr><th>Propriedade no Figma</th><th>Valores</th><th>No código</th><th>Status</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td><code>Item 1</code> a <code>Item 5</code></td><td>On · Off (todos On)</td><td><code>MenuItem</code> dentro do menu</td><td>⚠️</td><td>O Item 6 existe na camada, escondido. No código não há limite de itens.</td></tr>
+<tr><td><code>Show Slot</code> (Desktop) · <code>Show slot</code> (Mobile)</td><td>On · Off (padrão Off)</td><td>conteúdo livre dentro do menu</td><td>✅</td><td>O código aceita outros conteúdos dentro da caixa.</td></tr>
+<tr><td>Largura</td><td>136px</td><td><code>width</code></td><td>⚠️</td><td>No código: entre 136px e 280px.</td></tr>
+<tr><td>—</td><td>—</td><td><code>placement</code> · <code>alignment</code></td><td>⚠️</td><td>Posição em relação ao botão: só no código.</td></tr>
+</tbody>
+</table>
+<h3>Propriedades do item (Menu Item) no Figma e equivalente no código</h3>
+<table>
+<thead><tr><th>Propriedade no Figma</th><th>Valores</th><th>No código</th><th>Status</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td><code>Icon</code> (Desktop)</td><td>On · Off (padrão On)</td><td><code>Icon</code></td><td>✅</td><td>No Mobile, essa propriedade está marcada como descontinuada (padrão Off).</td></tr>
+<tr><td><code>Choose icon</code></td><td>troca de ícone</td><td><code>Icon</code></td><td>✅</td><td>Ícone de 24px.</td></tr>
+<tr><td><code>Asset</code> (só Mobile)</td><td>On · Off (padrão Off)</td><td><code>asset</code></td><td>⚠️</td><td>Não existe no Desktop.</td></tr>
+<tr><td><code>Description</code></td><td>On · Off (padrão Off)</td><td><code>description</code></td><td>✅</td><td></td></tr>
+<tr><td><code>Checkbox</code></td><td>On · Off (padrão Off)</td><td><code>controlType="checkbox"</code> e <code>checked</code></td><td>✅</td><td>No código, o menu continua aberto ao marcar.</td></tr>
+<tr><td><code>Destructive</code></td><td>False · True</td><td><code>destructive</code></td><td>✅</td><td></td></tr>
+<tr><td><code>State</code></td><td>Default · Disabled</td><td><code>disabled</code></td><td>⚠️</td><td>O código também tem hover e pressionado.</td></tr>
+<tr><td><code>Divider</code></td><td>On · Off (padrão Off)</td><td><code>MenuSection</code></td><td>⚠️</td><td>No código a divisória vem do agrupamento dos itens; a do último grupo some sozinha.</td></tr>
+<tr><td>—</td><td>—</td><td><code>href</code> · <code>to</code> · <code>onPress</code></td><td>⚠️</td><td>Se o item é link ou ação: só no código.</td></tr>
+</tbody>
+</table>
+<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver <a href="#divergencias">Diferenças entre Figma e código</a>).</p>
+<h3>Diferenças entre Desktop e Mobile no Figma</h3>
+<table>
+<thead><tr><th>Tema</th><th>Desktop (<code>Menu [D]</code>)</th><th>Mobile (<code>Menu</code>)</th></tr></thead>
+<tbody>
+<tr><td>Altura do item</td><td>48px</td><td>46px</td></tr>
+<tr><td>Texto do item</td><td>18/24</td><td>16/22</td></tr>
+<tr><td>Ícone no item</td><td>Ligado por padrão (<code>Icon</code>)</td><td>Desligado por padrão; a propriedade <code>Icon</code> está descontinuada</td></tr>
+<tr><td>Imagem no item (<code>Asset</code>)</td><td>Não existe</td><td>Existe</td></tr>
+<tr><td>Altura da caixa com 5 itens</td><td>256px</td><td>246px</td></tr>
+<tr><td>Nome da propriedade de slot</td><td><code>Show Slot</code></td><td><code>Show slot</code></td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="divergencias">
+<h2>Diferenças entre Figma e código (pontos de atenção no handoff)</h2>
+<table>
+<thead><tr><th>#</th><th>Tema</th><th>No Figma</th><th>No código</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr id="dif-altura-mobile"><td>1</td><td>Altura do item no Mobile</td><td>46px, com texto 16/22.</td><td>48px, com texto 16/24.</td><td>Conte 2px a mais por item no produto. A caixa com 5 itens fica com 256px, não 246px.</td></tr>
+<tr id="dif-quantidade"><td>2</td><td>Quantidade de itens</td><td>Até 6 (Item 1 a Item 6).</td><td>Sem limite; com muitos itens, a caixa ganha rolagem.</td><td>Para mais de 6 itens, desenhe a caixa com rolagem ou repense o conteúdo.</td></tr>
+<tr id="dif-largura"><td>3</td><td>Largura</td><td>136px.</td><td>Entre 136px e 280px; sem largura definida, acompanha o texto mais longo.</td><td>Informe a largura se ela for fixa. Textos longos passam para a linha de baixo depois de 280px.</td></tr>
+<tr id="dif-posicao"><td>4</td><td>Posição</td><td>Sem propriedade; posicionado à mão.</td><td>Abaixo, acima, à esquerda ou à direita do botão, alinhado ao início, meio ou fim, a 8px. Inverte o lado se faltar espaço.</td><td>Informe o lado e o alinhamento.</td></tr>
+<tr id="dif-hover"><td>5</td><td>Hover e pressionado</td><td>Só Default e Disabled.</td><td>Fundo de hover e de pressionado; no destrutivo, fundo rosado.</td><td>Não é preciso desenhar esses estados.</td></tr>
+<tr id="dif-divider"><td>6</td><td>Divisória</td><td>Propriedade <code>Divider</code> em cada item.</td><td>Os itens são agrupados; a divisória fica entre os grupos, com 8px acima e abaixo, e não aparece depois do último grupo.</td><td>Mostre os grupos no design.</td></tr>
+<tr id="dif-asset"><td>7</td><td>Imagem no item</td><td>Só no Mobile (<code>Asset</code>).</td><td>Disponível em todos os tamanhos de tela.</td><td>No Desktop, desenhe a imagem à mão ou use a instância do Mobile.</td></tr>
+<tr id="dif-icon-mobile"><td>8</td><td>Ícone no Mobile</td><td>Propriedade <code>Icon</code> descontinuada e desligada por padrão.</td><td>Ícone opcional, igual em todos os tamanhos.</td><td>Use o ícone pelo <code>Choose icon</code>.</td></tr>
+<tr id="dif-checkbox"><td>9</td><td>Item com checkbox</td><td>Não mostra o comportamento.</td><td>O menu continua aberto depois de marcar.</td><td>Informe como a escolha é confirmada (fechar ao tocar fora, por exemplo).</td></tr>
+<tr id="dif-link"><td>10</td><td>Item que é link</td><td>Sem distinção.</td><td>Ação ou link (que pode abrir em nova aba).</td><td>Informe o que cada item faz.</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ Sem diferença: cantos de 16px, padding de 8px na caixa, padding dos itens, ícone de 24px, descrição, destrutivo e desabilitado, e altura do item no Desktop (48px).</p>
+</section>
+
+<section id="handoff">
+<h2>Handoff: o que informar para quem desenvolve</h2>
+<ul>
+<li>O <strong>botão</strong> que abre o menu e o nome dele para o leitor de tela.</li>
+<li>Os <strong>itens</strong>, na ordem, com ícone ou imagem, descrição e grupos.</li>
+<li>O que cada item faz: <strong>ação ou link</strong>, e quais são destrutivos ou desabilitados.</li>
+<li>Para itens com <strong>checkbox</strong>: o estado inicial e quando a escolha vale.</li>
+<li>O <strong>lado</strong> e o <strong>alinhamento</strong> em relação ao botão, e a largura, se for fixa.</li>
+</ul>
+</section>
+
+<section id="suporte">
+<h2>Dúvidas reais respondidas pelo suporte</h2>
+<dl>
+<dt>Há componentes no Design System equivalentes aos do iOS 26 usados num conceito?</dt>
+<dd>System Ops mapeava os componentes novos do projeto. No caso mostrado, o equivalente é o Menu (sem o efeito “Liquid Glass”).<br><sub>Ref. #635 · 10/2025</sub></dd>
+<dt>Posso customizar o Menu com outros conteúdos? E usar o menu hambúrguer do Main Navigation Bar para outro conteúdo?</dt>
+<dd>O Menu aceita algumas customizações (ex.: topo com avatar e textos; há exemplo no Playroom). O menu hambúrguer do Main Navigation Bar só existe para mostrar, em telas menores, os itens de navegação do desktop; se não há itens, ele nem aparece. Para abrir outro conteúdo a partir do header, use um Drawer acionado por outro elemento.<br><sub>Ref. #1383 · 11/2026</sub></dd>
+</dl>
+<p class="nota">Outras dúvidas: <a href="suporte-guias-e-duvidas.html">Suporte: guias e dúvidas</a>.</p>
+</section>
+
+<section id="faq">
+<h2>Perguntas frequentes sobre o Menu</h2>
+<dl>
+<dt>Qual a largura do Menu?</dt>
+<dd>Entre 136px e 280px. Sem largura definida, acompanha o texto mais longo.</dd>
+<dt>Quantos itens o Menu pode ter?</dt>
+<dd>No Figma, até 6. No código não há limite: com muitos itens, a caixa ganha rolagem.</dd>
+<dt>Qual a altura de um item do Menu?</dt>
+<dd>48px no código, no mobile e no desktop (sem descrição). No Figma Mobile o item tem 46px.</dd>
+<dt>O Menu pode abrir para cima?</dt>
+<dd>Sim. Ele pode abrir abaixo, acima, à esquerda ou à direita do botão, e inverte o lado sozinho se faltar espaço.</dd>
+<dt>O Menu fecha quando marco um checkbox?</dt>
+<dd>Não. Com checkbox, o menu continua aberto. Itens de ação e de link fecham o menu.</dd>
+<dt>Como separar grupos de itens?</dt>
+<dd>No Figma, com a propriedade <code>Divider</code> no item. No código, os itens são agrupados e a divisória aparece entre os grupos.</dd>
+<dt>Qual a diferença entre Menu e Select?</dt>
+<dd>O Menu mostra ações. O Select é um campo de formulário para escolher um valor.</dd>
+<dt>Posso colocar outro conteúdo dentro do Menu?</dt>
+<dd>Sim, de forma limitada (por exemplo, um topo com avatar e textos). No Figma, use o slot do Menu.</dd>
+</dl>
+</section>
+
+<section id="historico">
+<h2>Histórico de mudanças do Menu</h2>
+<h3>Componente no código</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>9.4.0</td><td>Criação do Menu.</td></tr>
+<tr><td>13.6.0</td><td>O menu passa a abrir por cima do layout, sem ser cortado por containers.</td></tr>
+<tr><td>14.26.0</td><td>Ajustes de estilo e criação de MenuItem e MenuSection.</td></tr>
+<tr><td>14.27.0</td><td>Melhorias de acessibilidade.</td></tr>
+<tr><td>16.5.0</td><td>Menu na barra de navegação principal.</td></tr>
+<tr><td>16.62.0</td><td>Descrição no item.</td></tr>
+<tr><td>16.63.0</td><td>Item pode ser ação ou link.</td></tr>
+<tr><td>16.68.0</td><td>Nova interação dos itens com checkbox.</td></tr>
+<tr><td>17.2.0</td><td>Imagem no item; fundo de destrutivo no hover.</td></tr>
+<tr><td>17.7.0</td><td>Abertura nas 4 posições.</td></tr>
+</tbody>
+</table>
+<h3>Bibliotecas do Figma</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>10.0.0</td><td>Criação do Menu.</td></tr>
+<tr><td>16.0.0</td><td>Menu da barra de navegação.</td></tr>
+<tr><td>22.0.0</td><td>Especificação das 4 posições, descrição no item e interação do checkbox.</td></tr>
+</tbody>
+</table>
+</section>
+</article>
+</main>
 <nav class="vizinhos" aria-label="Outros componentes"><p><a href="componente-master-detail-layout.html" rel="prev">← MasterDetailLayout</a> · <a href="index.html#componentes">Todos os componentes</a> · <a href="componente-meter.html" rel="next">Meter →</a></p></nav>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
-</body></html>
+</body>
+</html>

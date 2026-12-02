@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>List, Lista, Row, Boxed Row, Row List · Design System</title>
-<meta name="description" content="List (lista, Row, Boxed Row, Row List, Boxed Row List) no Design System: linhas com título, ícone e controle à direita. Regras, props e Figma.">
+<meta name="description" content="List no Design System: Row, Boxed Row, listas com marcadores e numeradas, asset, controles, dupla interação, small, acessibilidade e diferenças Figma × código.">
 <link rel="canonical" href="https://agente-ops.vercel.app/componente-list.html">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;color:#1a1a1a;max-width:1100px;margin:0 auto;padding:24px}
@@ -14,17 +14,24 @@ table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.92em}th,td{bo
 th{background:#f3eef7}code{background:#f2f2f2;padding:0 3px;border-radius:3px;font-size:.92em}
 blockquote{border-left:4px solid #c9b3dc;margin:.6em 0;padding:.2em 1em;background:#faf7fc}
 .cat{color:#666;margin-top:-.6em;font-size:.9em}.nota{color:#555;font-size:.9em}.meta{background:#f6f6f6;padding:10px 14px;border-radius:6px}
-nav ul{columns:3;font-size:.92em}nav li{break-inside:avoid}section.familia{border-top:4px solid #eee;margin-top:2em}
+nav.sumario ol{columns:2;font-size:.92em}nav.sumario li{break-inside:avoid}
+dt{font-weight:600;margin-top:.9em}dd{margin-left:0}
 sub{color:#777}
-.voltar{font-size:.9em}.resumo{font-size:1.08em}.desc{color:#555}</style>
+.voltar{font-size:.9em}.resumo{font-size:1.08em}</style>
 <script type="application/ld+json">
 [
  {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "List (Row, Boxed Row, listas)",
-  "description": "List (lista, Row, Boxed Row, Row List, Boxed Row List) no Design System: linhas com título, ícone e controle à direita. Regras, props e Figma.",
+  "description": "List no Design System: Row, Boxed Row, listas com marcadores e numeradas, asset, controles, dupla interação, small, acessibilidade e diferenças Figma × código.",
+  "keywords": "list, lista, row, boxed row, row list, boxed row list, linha de lista, item de lista, unordered list, ordered list, list item, dupla interação, chevron, detail",
+  "audience": {
+   "@type": "Audience",
+   "audienceType": "Designers de produto"
+  },
   "inLanguage": "pt-BR",
+  "dateModified": "2026-12-02",
   "url": "https://agente-ops.vercel.app/componente-list.html",
   "isPartOf": {
    "@type": "WebSite",
@@ -49,195 +56,616 @@ sub{color:#777}
     "item": "https://agente-ops.vercel.app/componente-list.html"
    }
   ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Numa lista de Rows, depois que o cliente seleciona uma opção, as outras ficam desabilitadas ou somem?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Consulte a demo interativa do componente na documentação do Design System para ver o comportamento."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Numa Row, o Icon Button fica a 28px da margem final, e Radio/Checkbox a 16px. Está certo?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim. O espaço maior considera a área do Icon Button (que pode ter fundo sólido) e a área mínima de clique de 48px."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Para que serve a opção Centered da Row?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Use Centered só quando a Row tem uma linha (apenas título e detail). Ela centraliza o asset e a linha do título. Com mais linhas, não use."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Numa Row com dois dados de mesmo peso, posso mudar o token do subtitle para texto secundário ou usar a description em duas linhas?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. Não se alteram manualmente os tokens de cor dos componentes: siga a hierarquia de tokens (o subtitle usa textPrimary). Não é possível fazer quebra de linha manual na Row. Valide padrões de uso com Pesquisa e Evolução e mantenha as bibliotecas atualizadas."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Na tela de sucesso, se o texto de uma Row for longo, posso usar reticências em vez de quebrar a linha?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Evite reticências. O comportamento padrão é quebrar a linha. Pelas diretrizes de conteúdo e acessibilidade, reticências deixam a informação incompleta e podem ser ignoradas pelo leitor de tela."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "A imagem 1:1 da Row Mobile tem 64px, como no Desktop. Posso usar 40px?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim. Para mudar, altere o gap da camada Change \"Space Between\": como o aspect ratio é 1:1, altura e largura se ajustam juntas."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O detail da Row quebra dentro da Success Feedback Screen [D]. Aumento a largura do conteúdo?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O detail foi pensado para textos curtos. A área da direita (onde fica o detail) não deve passar de 40% da largura da linha; acima disso, o detail vira multilinha. Para textos maiores, use description, e valide com Pesquisa e Evolução."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "No desktop, posso usar Rows lado a lado? A Row pode não ter Title?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Rows só podem ser aplicadas em formato de lista (uma embaixo da outra). Para opções lado a lado, use o Media Card (por exemplo, com checkbox nas top actions). O Title é o único item obrigatório da Row."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Na Row, posso usar o subtitle com cor secundária para o preço \"De\" e a description com cor primária para o \"Por\"?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não se troca o preset de cor da Row. Alternativa: desenhe o \"De/Por\" num frame e use-o no slot, desligando subtitle e description. Não coloque botão dentro do slot: a Row tem duas interações possíveis (a área principal e o controle, por exemplo um checkbox) e um botão no slot conflita com a ação principal. Use a própria área principal para \"mais detalhes\"."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Grupos de Rows + input num novo visual de loja. Há impeditivo?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O app já tem um padrão para esse tipo de layout. Criar um novo padrão para algo que já existe precisa passar por Pesquisa e Evolução. Do lado de System não há impedimento."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Na Zone A da Row, o Circle com ícone vem na cor da marca. Posso usar fundo cinza?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O Circle usa as cores da marca. O padrão em produção para esses fluxos é usar o ícone sem o fundo (por exemplo, central de faturas)."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso ter um Button Link no slot e um Icon Button na lateral da Row?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "A Row pode ter duas interações: o Icon Button e a área principal. O link fica figurativo: cerca de 90% da Row é área clicável e 10% fica para o Icon Button."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso usar reticências no nome longo de uma assinatura na Row?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não é recomendado: reticências são má prática, especialmente para acessibilidade. Busque com o time de conteúdo uma forma de encurtar o texto."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "A imagem da Row no desktop fica com fundo branco?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Só se a imagem tiver fundo branco; não é padrão do componente."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso pôr botões (tipo chips) dentro de um Boxed Row (FAQ)?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Dá para fazer, mas o tamanho e o espaçamento dos botões ficam pouco acessíveis (na Row, duas ações lado a lado são separadas por divisória). Sugestão: mantenha os chips fora da caixa, no tamanho normal."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual componente de código corresponde ao Boxed Row com switch do Figma?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "É o Boxed Row List, usado com o switch."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Os ícones do List Item Mobile e Desktop parecem diferentes.",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Use no Mobile o componente com o mesmo nome do Desktop (Unordered List › List Item), que tem o mesmo marcador. A falha ao desligar \"Last item\" é provavelmente bug do Figma."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso usar o ícone de fundo quadrado (como no Data Card snap da nova versão do app) também na web?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim, faz sentido para consistência. No Mobile, selecione Squared em Icon background, ajuste o canto do Square com a variable mediaSmall e use os tokens neutralLow (fundo) e neutralHigh (ícone). Na época, a Row Desktop não tinha essa opção; hoje existe Icon Background=Square. No código, os devs usam o Square com raio de 12px."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso fazer um carousel com Boxed Rows + Snap Cards?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "É uma composição nova: alinhe com o time de Pesquisa e Evolução (que estudava essas aplicações de Snap Card) para manter consistência com as outras jornadas."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Row com detail e ícone no final fica sobreposta.",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "É bug: bugs de componente devem ser abertos pelo formulário de bug do Design System."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "No desktop, até onde a List (Row/Boxed Row) estica?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "No desktop, Row e Boxed Row ocupam 8 colunas do grid de 12. Use o template de 12 colunas ou o de 8+4."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso usar o token inputBorder no contorno de um agrupamento (Row + input + link)?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. inputBorder é só para campos. Para outros elementos, use border."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "No iOS, o leitor de tela não respeita o foco visual das Rows de uma lista.",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Bugs de acessibilidade devem ser abertos no board do time de Acessibilidade para análise."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "A borda do Boxed Row é diferente da do input. Posso igualar?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O Boxed Row não é campo, então usa o token de borda comum, e não dá para trocar."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual a diferença entre Row e Boxed Row?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "A Row fica sobre o fundo da página, separada por divisórias. A Boxed Row fica dentro de uma caixa, sem divisórias, com 16px entre caixas."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O que é obrigatório numa Row?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Só o título."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Quando aparece a seta › na Row?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sozinha, em linhas clicáveis sem controle à direita."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O que é a dupla interação?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Uma linha com ação principal e um controle à direita (switch, checkbox, radio ou botão de ícone), com duas áreas de clique separadas por uma linha vertical."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "A última Row tem divisória?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. A divisória da última linha some sozinha."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso usar reticências em textos da Row?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Evite. O padrão é quebrar a linha."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual a altura mínima de uma Row small?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "48px."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "A Boxed Row mostra que está selecionada?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim, com um contorno de 2px na cor de controle ativo."
+    }
+   }
+  ]
  }
 ]
 </script>
 </head>
 <body>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
+<main>
+<article>
 <h1>List (Row, Boxed Row, listas)</h1>
-<p class="resumo">As listas do Design System são feitas de linhas (Row) com título e, se preciso, ícone ou imagem, textos secundários e um controle à direita, como seta, switch ou checkbox. Use em listas de opções, configurações e menus de navegação. A Row vai num Row List, separada por linhas; a Boxed Row fica numa caixa, dentro de um Boxed Row List.</p>
-<p class="cat">Parte 5 · Referência por componente</p><p>Cada página de componente tem: <strong>Resumo</strong>; <strong>Regras que não aparecem no Figma</strong>; <strong>Comportamento no código</strong> (o que acontece de fato na tela); <strong>No Figma</strong> (propriedades e diferenças Desktop × Mobile); e <strong>Dúvidas reais respondidas pelo suporte</strong>. Legenda: 🎨 muda o visual; ♿ acessibilidade; ⚠️ ponto de atenção; ℹ️ informação.</p><section class="familia" id="c-list">
-<p class="cat">Componentes</p>
-<h3>Resumo</h3>
-<h4>Row / BoxedRow</h4>
-<p>Linha de lista com título e, opcionalmente, ícone ou imagem à esquerda, textos secundários, detalhe, badge e um controle à direita (seta, switch, checkbox, radio ou botão de ícone). Usada em listas de opções, configurações e menus de navegação.</p>
+<p class="resumo">A <strong>List</strong> organiza itens em linhas, um embaixo do outro. A <strong>Row</strong> é a linha simples, separada por divisórias; a <strong>Boxed Row</strong> é a linha dentro de uma caixa. Cada linha tem título obrigatório e pode ter asset à esquerda, textos de apoio e, à direita, seta, switch, checkbox, radio, botão de ícone ou texto de detalhe. Também existem as listas de texto com marcadores (<strong>Unordered List</strong>) e numeradas (<strong>Ordered List</strong>).</p>
+<div class="meta">
+<p><strong>No Figma:</strong> <code>Row [D]</code>, <code>Boxed Row [D]</code>, <code>Unordered List - List item [D]</code> e <code>Ordered List - List item [D]</code> na biblioteca Desktop; <code>Row</code>, <code>Boxed Row</code>, <code>Unordered List - List item</code> e <code>Ordered List - List item</code> na biblioteca Mobile.<br>
+<strong>No código (nomes para o handoff):</strong> <code>Row</code> dentro de <code>RowList</code>; <code>BoxedRow</code> dentro de <code>BoxedRowList</code>; <code>ListItem</code> dentro de <code>UnorderedList</code> ou <code>OrderedList</code>.<br>
+<strong>Também chamado de:</strong> lista, linha, item de lista, row list, boxed row list, lista com marcadores, lista numerada, bullet list.<br>
+<strong>Atualizado em:</strong> 02/12/2026.</p>
+<p>Legenda: 🎨 muda o visual · ♿ acessibilidade · ⚠️ ponto de atenção · ℹ️ informação.</p>
+</div>
+
+<nav class="sumario" aria-label="Nesta página">
+<h2 id="sumario">Nesta página</h2>
+<ol>
+<li><a href="#quando-usar">Quando usar e quando não usar a List</a></li>
+<li><a href="#anatomia">Anatomia da Row</a></li>
+<li><a href="#comportamento">Comportamento da Row e da Boxed Row</a></li>
+<li><a href="#listas-texto">Unordered List e Ordered List</a></li>
+<li><a href="#cores">Cores da List</a></li>
+<li><a href="#acessibilidade">Acessibilidade da List</a></li>
+<li><a href="#figma">List no Figma (Desktop e Mobile)</a></li>
+<li><a href="#divergencias">Diferenças entre Figma e código (pontos de atenção no handoff)</a></li>
+<li><a href="#handoff">Handoff: o que informar para quem desenvolve</a></li>
+<li><a href="#suporte">Dúvidas reais respondidas pelo suporte</a></li>
+<li><a href="#faq">Perguntas frequentes sobre a List</a></li>
+<li><a href="#historico">Histórico de mudanças da List</a></li>
+</ol>
+</nav>
+
+<section id="quando-usar">
+<h2>Quando usar e quando não usar a List</h2>
+<h3>Use a Row ou a Boxed Row quando</h3>
 <ul>
-<li><strong><code>Row</code></strong>: linha simples, separada das outras por uma linha divisória. Vai dentro de um <code>RowList</code>.
-</li>
-<li><strong><code>BoxedRow</code></strong>: a mesma linha dentro de uma caixa. Vai dentro de um <code>BoxedRowList</code>.
-</li></ul>
-<p>As duas têm as mesmas props. O <code>BoxedRow</code> tem, a mais, <code>variant</code> e <code>selected</code>.</p>
-<h4>RowList / BoxedRowList</h4>
-<p>Contêineres de lista que agrupam linhas.</p>
+<li>Precisa mostrar itens do mesmo tipo em sequência: opções de menu, configurações, produtos, faturas.</li>
+<li>Cada item leva a outra tela (seta), liga ou desliga algo (switch), é selecionado (checkbox ou radio) ou tem uma ação rápida (botão de ícone).</li>
+<li><strong>Row:</strong> listas longas sobre o fundo da página. <strong>Boxed Row:</strong> itens que precisam de destaque ou separação clara, com 16px entre caixas.</li>
+</ul>
+<h3>Use a Unordered List ou a Ordered List quando</h3>
 <ul>
-<li><strong><code>RowList</code></strong>: agrupa <code>Row</code>, com linhas divisórias entre elas.
-</li>
-<li><strong><code>BoxedRowList</code></strong>: agrupa <code>BoxedRow</code>, cada uma numa caixa, com 16px de espaço entre elas.
-</li></ul>
-<h4>UnorderedList / OrderedList / ListItem</h4>
-<p>Listas de texto com marcadores, para conteúdo corrido (ex.: benefícios de um plano, passos de um processo).</p>
+<li>Precisa listar pontos dentro de um texto (benefícios, regras, passos). A Ordered List numera os itens.</li>
+</ul>
+<h3>Não use quando</h3>
 <ul>
-<li><strong><code>UnorderedList</code></strong>: lista com marcadores (pontos).
-</li>
-<li><strong><code>OrderedList</code></strong>: lista numerada.
-</li>
-<li><strong><code>ListItem</code></strong>: cada item da lista.
-</li></ul>
-<h3>Regras que não aparecem no Figma (pontos de atenção no handoff)</h3>
-<h4>Row</h4><ul>
-<li>⚠️ <strong>Mobile:</strong> no Figma Mobile, o tipo de asset, a tag e o conteúdo da direita ficam escondidos dentro da instância <code>List Structure</code>; confira dentro dela.
-</li>
-<li>⚠️ <strong>Lista compacta:</strong> o tamanho dos textos vem da lista (<code>RowList small</code>), não de cada linha.
-</li>
-<li>⚠️ <strong>Dev Mode:</strong> o trecho de código que o Figma mostra no Dev Mode usa a prop <code>extra</code> para o slot, mas essa prop <strong>não existe</strong> no código; o certo é <code>slot</code>.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><table><thead><tr><th>Combinação</th><th>Figma</th><th>Código</th></tr></thead><tbody>
-<tr><td><code>Title</code> desligado</td><td>Linha sem título</td><td>Não é possível: <code>title</code> é obrigatório. ⚠️</td></tr>
-<tr><td><code>Divider</code> ligado no Boxed Row ou desligado no Row</td><td>Divisória escolhida à mão</td><td>O código ignora: o <code>Row</code> sempre tem e o <code>BoxedRow</code> nunca tem. ⚠️</td></tr>
-<tr><td><code>Small</code> em só algumas linhas</td><td>Linhas de tamanhos diferentes na mesma lista</td><td>O tamanho é da lista inteira. ⚠️</td></tr>
-</tbody></table>
-<h4>UnorderedList / OrderedList</h4><ul>
-<li>⚠️ <strong>Níveis:</strong> para itens de segundo ou terceiro nível, indique no handoff quais itens ficam dentro de quais.
-</li>
-<li>⚠️ <strong>Tamanho do texto:</strong> o item não define o tamanho do texto no código; informe o estilo de texto usado.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><p>Nenhuma combinação de variantes do Figma conflita com o código.</p>
-<h3>Comportamento no código (versão 18.0.0)</h3>
-<p class="nota">Tabelas de propriedades sem as props só técnicas. "Padrão" é o valor usado quando nada é informado.</p>
-<h4>Row / BoxedRow</h4><h5>Propriedades</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>danger</code></td><td>sim/não</td><td></td><td>🎨 Título na cor de erro, para ações destrutivas (ex.: "Excluir conta"). No <code>BoxedRow</code>, não pode ser usado com <code>variant="brand"</code>.</td></tr>
-<tr><td><code>disabled</code></td><td>sim/não</td><td></td><td>🎨 Linha desabilitada: esmaecida e sem resposta ao clique.</td></tr>
-<tr><td><code>withChevron</code></td><td>sim/não</td><td></td><td>🎨 Mostra a seta (›) à direita. Sem ela, a seta aparece sozinha nas linhas clicáveis sem controle.</td></tr>
-<tr><td><code>titleLinesMax</code></td><td>número</td><td></td><td>🎨 Número máximo de linhas do título.</td></tr>
-<tr><td><code>subtitleLinesMax</code></td><td>número</td><td></td><td>🎨 Número máximo de linhas do subtítulo.</td></tr>
-<tr><td><code>descriptionLinesMax</code></td><td>número</td><td></td><td>🎨 Número máximo de linhas da descrição.</td></tr>
-<tr><td><code>variant</code></td><td><code>'default' | 'brand'</code></td><td><code>'default'</code></td><td>🎨 Só no <code>BoxedRow</code>. Cor da caixa.</td></tr>
-<tr><td><code>selected</code></td><td>sim/não</td><td></td><td>🎨 Só no <code>BoxedRow</code>. Contorno de selecionado. Com checkbox, switch ou radio, o contorno aparece sozinho quando a linha está marcada.</td></tr>
-<tr><td><code>title</code> (obrigatória)</td><td></td><td></td><td>Título da linha.</td></tr>
-<tr><td><code>headline</code></td><td></td><td></td><td>Texto ou tag acima do título.</td></tr>
-<tr><td><code>subtitle</code></td><td></td><td></td><td>Texto abaixo do título.</td></tr>
-<tr><td><code>description</code></td><td></td><td></td><td>Texto abaixo do subtítulo, em cor secundária.</td></tr>
-<tr><td><code>detail</code></td><td></td><td></td><td>Texto curto à direita (ex.: um valor ou uma data).</td></tr>
-<tr><td><code>asset</code></td><td></td><td></td><td>Ícone ou imagem à esquerda. Se tiver <code>alt</code> ou <code>aria-label</code>, esse texto entra no rótulo da linha.</td></tr>
-<tr><td><code>badge</code></td><td></td><td></td><td>Badge à direita do texto: <code>true</code> mostra um ponto, um número mostra o valor.</td></tr>
-<tr><td><code>slot</code></td><td></td><td></td><td>Conteúdo livre abaixo dos textos.</td></tr>
-<tr><td><code>right</code></td><td></td><td></td><td>Conteúdo livre à direita, antes do controle ou da seta.</td></tr>
-<tr><td><code>touchableRole</code></td><td></td><td></td><td>♿ Papel da área clicável.</td></tr>
-<tr><td><code>tabIndex</code></td><td>número</td><td></td><td>♿ Ordem de foco pelo teclado.</td></tr>
-<tr><td><code>atomicReading</code></td><td>sim/não</td><td></td><td>♿ Linha sem ação: o leitor de tela lê a linha inteira de uma vez.</td></tr>
-</tbody></table>
-<p>¹ ℹ️ <strong>Ação:</strong> use no máximo uma ação na linha: clique (<code>onPress</code>, <code>to</code> ou <code>href</code>) ou um controle (<code>switch</code>, <code>checkbox</code>, <code>radioValue</code> ou <code>iconButton</code>). Com controle, <code>onPress</code> pode ser usado junto para dar uma ação separada à linha.</p>
-<p>ℹ️ O componente não aceita <code>children</code>: o conteúdo vem das props.</p>
-<p>ℹ️ O tamanho dos textos vem da lista: <code>RowList small</code> ou <code>BoxedRowList small</code> deixa todas as linhas compactas.</p>
-<h4>RowList / BoxedRowList</h4><h5>Propriedades</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>small</code></td><td>sim/não</td><td><code>false</code></td><td>🎨 Versão compacta: todas as linhas da lista ficam com textos menores.</td></tr>
-<tr><td><code>children</code> (obrigatória)</td><td></td><td></td><td>As linhas (<code>Row</code> no <code>RowList</code>, <code>BoxedRow</code> no <code>BoxedRowList</code>).</td></tr>
-</tbody></table>
-<h4>UnorderedList / OrderedList / ListItem</h4><h5>Propriedades</h5><h6>UnorderedList e OrderedList</h6>
-<table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>children</code> (obrigatória)</td><td></td><td></td><td>Os itens (<code>ListItem</code>).</td></tr>
-</tbody></table>
-<h6>ListItem</h6>
-<table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>withMarker</code></td><td>sim/não</td><td><code>true</code></td><td>🎨 Mostra o marcador do item. Com <code>false</code>, o item fica sem marcador.</td></tr>
-<tr><td><code>Icon</code></td><td></td><td></td><td>🎨 Ícone no lugar do marcador. Fica do tamanho do texto.</td></tr>
-<tr><td><code>icon</code></td><td></td><td></td><td>🎨 Elemento no lugar do marcador (ex.: um ícone com cor própria).</td></tr>
-<tr><td><code>children</code> (obrigatória)</td><td></td><td></td><td>Conteúdo do item.</td></tr>
-</tbody></table>
-<p>ℹ️ Os textos dos itens não têm tamanho próprio: use um componente de texto dentro do <code>ListItem</code> (ex.: <code>Text3</code>).</p>
-<h3>No Figma: propriedades e diferenças Desktop × Mobile</h3>
-<h4>Row</h4><p><strong>Figma:</strong></p>
-<ul>
-<li>Row: biblioteca Desktop › Row [D]
-</li>
-<li>Boxed Row: biblioteca Desktop › Boxed Row [D] · biblioteca Mobile › Boxed Row
-</li></ul>
-<p>ℹ️ No Figma, as propriedades dos textos, do asset, do badge, do slot e da divisória ficam na instância interna <strong>List Structure</strong>, exposta no painel do Row. No Desktop, as instâncias de dentro dela também são expostas: <strong>Zone A - Assets</strong> (tipo de asset), <strong>Zone B - Headline</strong> (tag acima do título) e <strong>Zone C - Presets</strong> (conteúdo da direita).</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><table><thead><tr><th>Propriedade</th><th>Desktop</th><th>Mobile</th><th>Diferença</th></tr></thead><tbody>
-<tr><td>Valores de <code>Centered</code> (Boxed Row)</td><td><code>On</code> · <code>Off</code></td><td><code>True</code> · <code>False</code></td><td>Só o nome dos valores</td></tr>
-<tr><td>Instâncias internas expostas (Boxed Row)</td><td><code>List Structure</code>, <code>Zone A - Assets</code>, <code>Zone B - Headline</code> e <code>Zone C - Presets</code></td><td>Só <code>List Structure</code></td><td>No Mobile, o tipo de asset, a tag e o conteúdo da direita não aparecem no painel; é preciso entrar na instância</td></tr>
-<tr><td>Row</td><td>Existe</td><td>Sem ligação de código</td><td>O Design System só liga ao código o Row do Desktop</td></tr>
-</tbody></table>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td><code>Title</code> + camada (List Structure)</td><td>ligado/desligado + texto</td><td><code>title</code></td><td>⚠️</td><td>No código, <code>title</code> é obrigatório: não existe linha sem título.</td></tr>
-<tr><td><code>Headline</code> (List Structure) + <code>Zone B - Headline</code></td><td>ligado/desligado + tag</td><td><code>headline</code></td><td>✅</td><td>No código, <code>headline</code> aceita um texto ou uma <code>Tag</code>.</td></tr>
-<tr><td><code>Subtitle</code> + camada (List Structure)</td><td>ligado/desligado + texto</td><td><code>subtitle</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Description</code> + camada (List Structure)</td><td>ligado/desligado + texto</td><td><code>description</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Asset</code> (List Structure) + <code>Zone A - Assets</code></td><td>ligado/desligado + <code>Icon</code>, <code>Icon Background</code> (<code>None</code> · <code>Circle</code> · <code>Square</code>), <code>Image</code> com <code>Aspect Ratio</code> (<code>Circle</code> · <code>1:1</code> · <code>16:9</code> · <code>7:10</code>), <code>Avatar</code></td><td><code>asset</code></td><td>✅</td><td>No código, <code>asset</code> recebe o elemento pronto: um ícone (dentro de <code>Circle</code> ou <code>Square</code> para ter fundo), uma <code>Image</code> com a proporção ou um <code>Avatar</code>.</td></tr>
-<tr><td><code>Badge</code> (List Structure)</td><td>ligado/desligado</td><td><code>badge</code></td><td>✅</td><td>No código, <code>badge</code> também aceita um número.</td></tr>
-<tr><td><code>Slot</code> + <code>🔄 Replace Slot</code> (List Structure)</td><td>ligado/desligado + instância</td><td><code>slot</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Divider</code> (List Structure)</td><td>ligado/desligado</td><td>sem prop</td><td>⚠️</td><td>No código não dá para escolher: o <code>Row</code> sempre tem divisória (menos a última linha da lista) e o <code>BoxedRow</code> nunca tem.</td></tr>
-<tr><td><code>Small</code> (List Structure)</td><td><code>True</code> · <code>False</code></td><td><code>small</code> (do <code>RowList</code>)</td><td>⚠️</td><td>No código é uma prop da lista inteira (<code>RowList small</code>), não de cada linha.</td></tr>
-<tr><td><code>Type</code> (Zone C - Presets)</td><td><code>Navigation</code> · <code>Switch</code> · <code>Checkbox</code> · <code>Radio</code> · <code>Icon button</code> · <code>None</code></td><td><code>withChevron</code> · <code>switch</code> · <code>checkbox</code> · <code>radioValue</code> · <code>iconButton</code></td><td>✅</td><td><code>Navigation</code> = seta (›), que no código aparece sozinha nas linhas clicáveis. <code>None</code> = nada à direita.</td></tr>
-<tr><td><code>Detail</code> (Zone C - Presets)</td><td>ligado/desligado</td><td><code>detail</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Slot</code> + <code>🔄 Replace Slot</code> (Zone C - Presets)</td><td>ligado/desligado + instância</td><td><code>right</code></td><td>✅</td><td>Conteúdo livre à direita.</td></tr>
-<tr><td><code>Double interaction?</code> (Zone C - Presets)</td><td><code>True</code> · <code>False</code></td><td><code>onPress</code> + controle</td><td>✅</td><td>No código, a linha com <code>onPress</code> e um controle (switch, checkbox ou botão de ícone) vira duas áreas de clique separadas por uma linha vertical.</td></tr>
-<tr><td><code>Disabled</code></td><td><code>True</code> · <code>False</code></td><td><code>disabled</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Danger</code></td><td><code>True</code> · <code>False</code></td><td><code>danger</code></td><td>✅</td><td>No Figma e no código, <code>Danger</code> não existe com <code>Variant=Brand</code> no Boxed Row.</td></tr>
-<tr><td><code>Variant</code></td><td><code>Default</code> · <code>Brand</code></td><td><code>variant</code></td><td>✅</td><td>Só no Boxed Row.</td></tr>
-<tr><td><code>Centered</code></td><td><code>On</code>/<code>True</code> · <code>Off</code>/<code>False</code></td><td>sem prop</td><td>✅</td><td>No código, a centralização vertical é automática: a linha fica centralizada quando tem uma linha de texto só.</td></tr>
-<tr><td><code>Negative box</code></td><td><code>true</code> · <code>false</code></td><td>sem prop</td><td>⚠️</td><td>Só no Row. Pelo nome, corresponde ao <code>NegativeBox</code> em volta da lista, que remove a margem lateral. Confirme com quem desenvolve.</td></tr>
-<tr><td><code>Theme context</code></td><td><code>Default</code> · <code>Brand</code> · <code>Negative</code></td><td>sem prop</td><td>⚠️</td><td>No código a linha se ajusta sozinha ao <strong>fundo onde está</strong>. O código também tem os fundos <code>Alternative</code> e <code>Media</code>.</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
-<h4>UnorderedList / OrderedList</h4><p><strong>Figma:</strong></p>
-<ul>
-<li>Unordered List: biblioteca Desktop › Unordered List - List item [D]
-</li>
-<li>Ordered List: biblioteca Desktop › Ordered List - List item [D]
-</li></ul>
-<p>ℹ️ No Figma, cada instância é <strong>um item</strong> da lista. No código, a lista (<code>UnorderedList</code> ou <code>OrderedList</code>) agrupa os itens (<code>ListItem</code>).</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><table><thead><tr><th>Propriedade</th><th>Desktop</th><th>Mobile</th><th>Diferença</th></tr></thead><tbody>
-<tr><td>Unordered List e Ordered List</td><td>Existem</td><td>Sem ligação de código</td><td>O Design System só liga ao código os do Desktop</td></tr>
-</tbody></table>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td>Texto (camada <code>Text</code>)</td><td>texto livre</td><td><code>children</code> (<code>ListItem</code>)</td><td>✅</td><td></td></tr>
-<tr><td><code>Marker type</code> + <code>Icon</code> / <code>Custom marker</code></td><td><code>Default</code> · <code>Icon</code> · <code>Custom</code> · <code>None</code> + instância</td><td><code>Icon</code> / <code>icon</code> / <code>withMarker</code> (<code>ListItem</code>)</td><td>✅</td><td><code>Default</code> = marcador padrão; <code>Icon</code> = ícone escolhido em <code>Icon</code> (prop <code>Icon</code>); <code>Custom</code> = elemento escolhido em <code>Custom marker</code> (prop <code>icon</code>); <code>None</code> = <code>withMarker={false}</code>.</td></tr>
-<tr><td><code>Content</code> + <code>Custom content</code></td><td><code>Default</code> · <code>Custom</code> + instância</td><td><code>children</code> (<code>ListItem</code>)</td><td>✅</td><td>No código, o item aceita qualquer conteúdo.</td></tr>
-<tr><td><code>Last item</code></td><td>ligado/desligado</td><td>sem prop</td><td>✅</td><td>No código, o espaçamento do último item é automático.</td></tr>
-<tr><td><code>Level</code></td><td><code>Main</code> · <code>Second</code> · <code>Third</code></td><td>lista dentro de lista</td><td>⚠️</td><td>Não é prop: no código, o segundo e o terceiro nível são uma lista colocada dentro de um item.</td></tr>
-<tr><td><code>Theme context</code></td><td><code>Default</code> · <code>Brand</code> · <code>Negative</code></td><td>sem prop</td><td>⚠️</td><td>No código a lista se ajusta sozinha ao <strong>fundo onde está</strong>.</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
-<h3>Dúvidas reais respondidas pelo suporte</h3>
-<p><strong>Dúvida:</strong> Numa lista de Rows, depois que o cliente seleciona uma opção, as outras ficam desabilitadas ou somem? <strong>Resposta:</strong> Consulte a <strong>demo interativa</strong> do componente na documentação do Design System para ver o comportamento.</p>
-<p><sub>Ref. #92 · 12/2024</sub></p>
-<p><strong>Dúvida:</strong> Numa Row, o Icon Button fica a 28px da margem final, e Radio/Checkbox a 16px. Está certo? <strong>Resposta:</strong> <strong>Sim.</strong> O espaço maior considera a área do Icon Button (que pode ter fundo sólido) e a <strong>área mínima de clique de 48px</strong>.</p>
-<p><sub>Ref. #147 · 02/2025</sub></p>
-<p><strong>Dúvida:</strong> Para que serve a opção <strong>Centered</strong> da Row, que não aparece no Playroom? <strong>Resposta:</strong> Use <strong>Centered</strong> só quando a Row tem <strong>uma linha</strong> (apenas título e detail). Ela centraliza o asset e a linha do título. Com mais linhas, não use.</p>
-<p><sub>Ref. #176 · 02/2025</sub></p>
-<p><strong>Dúvida:</strong> Numa Row com dois dados de mesmo peso, posso mudar o token do subtitle para text secondary ou usar a description em duas linhas? <strong>Resposta:</strong> <strong>Não.</strong> Não se alteram manualmente os tokens de cor dos componentes: siga a hierarquia de tokens (o subtitle usa <strong>TextPrimary</strong>). <strong>Não é possível</strong> fazer quebra de linha manual na Row. Valide padrões de uso com Pesquisa e Evolução e mantenha as bibliotecas atualizadas.</p>
-<p><sub>Ref. #198 · 03/2025</sub></p>
-<p><strong>Dúvida:</strong> Na tela de sucesso, se o texto de uma Row for longo, posso usar reticências em vez de quebrar a linha? <strong>Resposta:</strong> <strong>Evite reticências.</strong> O comportamento padrão é quebrar a linha. Pelas diretrizes de conteúdo e acessibilidade, reticências deixam a informação incompleta e podem ser ignoradas pelo leitor de tela.</p>
-<p><sub>Ref. #318 · 05/2025</sub></p>
-<p><strong>Dúvida:</strong> A imagem 1:1 da Row mobile tem 64px, como no desktop. Posso usar 40px? <strong>Resposta:</strong> <strong>Sim, pode usar 40px.</strong> Para mudar, altere o gap da camada <strong>Change "Space Between"</strong>: como o aspect ratio é 1:1, altura e largura se ajustam juntas.</p>
-<p><sub>Ref. #474 · 08/2025</sub></p>
-<p><strong>Dúvida:</strong> O detail da Row quebra dentro da Success Feedback Screen [D]. Aumento a largura do conteúdo? <strong>Resposta:</strong> O <strong>detail</strong> foi pensado para textos <strong>curtos</strong>. A Seção C (onde fica o detail) <strong>não deve passar de 40% da largura da linha</strong>; acima disso, o detail vira multilinha. Para textos maiores, use <strong>description</strong>, e valide com Pesquisa e Evolução.</p>
-<p><sub>Ref. #506 · 09/2025</sub></p>
-<p><strong>Dúvida:</strong> No desktop, posso usar Rows lado a lado? A Row pode não ter Title? <strong>Resposta:</strong> <strong>Rows só podem ser aplicadas em formato de lista</strong> (uma embaixo da outra). Para opções lado a lado, use o <strong>Media Card</strong> (ex.: com checkbox no top actions). O <strong>Title é o único item obrigatório</strong> da Row.</p>
-<p><sub>Ref. #789 · 01/2026</sub></p>
-<p><strong>Dúvida:</strong> Na Row, posso usar o subtitle com textSecondary para o preço "De" e a description com textPrimary para o "Por"? <strong>Resposta:</strong> <strong>Não</strong> se troca o preset de cor da Row. Alternativa: desenhe o "De/Por" num frame e use-o <strong>no slot</strong>, desligando subtitle e description. <strong>Não coloque botão dentro do slot</strong>: a Row tem duas interações possíveis (<strong>OnPress</strong> na área principal e <strong>Control</strong>, ex.: checkbox) e um botão no slot conflita com o OnPress. Use a própria área de OnPress para "mais detalhes".</p>
-<p><sub>Ref. #911 · 03/2026</sub></p>
-<p><strong>Dúvida:</strong> Grupos de Rows + input num novo visual de loja. Há impeditivo? <strong>Resposta:</strong> O app já tem um padrão para esse tipo de layout. Criar um <strong>novo padrão</strong> para algo que já existe precisa passar por <strong>Pesquisa e Evolução</strong>. Do lado de System não há impedimento.</p>
-<p><sub>Ref. #937 · 03/2026</sub></p>
-<p><strong>Dúvida:</strong> Na Zone A da Row, o Circle com ícone vem na cor da marca. Posso usar fundo cinza? <strong>Resposta:</strong> O Circle usa as cores da marca. O padrão em produção para esses fluxos é usar o <strong>ícone sem o fundo</strong> (ex.: central de faturas).</p>
-<p><sub>Ref. #969 · 04/2026</sub></p>
-<p><strong>Dúvida:</strong> Posso ter um Button Link no slot e um Icon Button na lateral da Row? <strong>Resposta:</strong> A Row pode ter <strong>duas interações</strong>: o Icon Button e a área principal. O link fica figurativo: cerca de <strong>90%</strong> da Row é área clicável e <strong>10%</strong> fica para o Icon Button.</p>
-<p><sub>Ref. #978 · 04/2026</sub></p>
-<p><strong>Dúvida:</strong> Posso usar reticências no nome longo de uma assinatura na Row? <strong>Resposta:</strong> <strong>Não é recomendado</strong>: reticências são má prática, especialmente para acessibilidade. Busque com o time de conteúdo uma forma de encurtar o texto.</p>
-<p><sub>Ref. #987 · 04/2026</sub></p>
-<p><strong>Dúvida:</strong> A imagem da Row no desktop fica com fundo branco? <strong>Resposta:</strong> Só se a <strong>imagem</strong> tiver fundo branco; não é padrão do componente.</p>
-<p><sub>Ref. #1042 · 05/2026</sub></p>
-<p><strong>Dúvida:</strong> Posso pôr botões (tipo chips) dentro de um Boxed Row (FAQ)? <strong>Resposta:</strong> Dá para fazer, mas o tamanho e o espaçamento dos botões ficam pouco acessíveis (na Row, duas ações lado a lado são separadas por divider). Sugestão: mantenha os <strong>chips fora do box</strong>, no tamanho normal.</p>
-<p><sub>Ref. #1089 · 06/2026</sub></p>
-<p><strong>Dúvida:</strong> Qual componente de código corresponde ao Boxed Row com switch do Figma? <strong>Resposta:</strong> É o <strong>Boxed Row List</strong> do Design System, usado com o switch.</p>
-<p><sub>Ref. #1129 · 06/2026</sub></p>
-<p><strong>Dúvida:</strong> Os ícones do List Item mobile e desktop parecem diferentes. <strong>Resposta:</strong> Use no mobile o componente com o <strong>mesmo nome do desktop</strong> (Unordered List › List Item), que tem o mesmo bullet. A falha ao desligar "Last item" é provavelmente bug do Figma.</p>
-<p><sub>Ref. #1186 · 07/2026</sub></p>
-<p><strong>Dúvida:</strong> Posso usar o ícone de fundo quadrado (como no Data Card snap da nova versão do app) também na web? <strong>Resposta:</strong> Sim, faz sentido para consistência. No mobile, selecione <strong>Squared</strong> em icon background, ajuste o corner do Square com a variable <strong>mediaSmall</strong> e use os tokens <strong>neutralLow</strong> (fundo) e <strong>neutralHigh</strong> (ícone). Na Row desktop do Figma ainda não há essa opção: use o <strong>Circled Icon</strong> com esses tokens e indique no handoff. No código, os devs usam o Square com raio de 12px.</p>
-<p><sub>Ref. #1260 · 08/2026</sub></p>
+<li>Quer itens lado a lado: Rows só são usadas em lista, uma embaixo da outra. Para opções lado a lado, use cards (por exemplo, Media Card com checkbox nas top actions).</li>
+<li>O conteúdo abre e fecha no lugar: use o <a href="componente-accordion.html">Accordion</a>.</li>
+<li>Precisa de botões dentro da linha: a Row já tem duas interações possíveis (a área principal e o controle à direita); um botão no slot conflita com elas.</li>
+</ul>
 </section>
+
+<section id="anatomia">
+<h2>Anatomia da Row</h2>
+<table>
+<thead><tr><th>Área</th><th>Parte</th><th>Descrição</th></tr></thead>
+<tbody>
+<tr><td rowspan="1">A (esquerda)</td><td>Asset</td><td>Ícone (sem fundo, em Circle ou em Square), imagem (circular, 1:1, 16:9 ou 7:10) ou Avatar. Cantos de imagem com o token <code>mediaSmall</code>. Fica centralizado quando a linha tem um texto só.</td></tr>
+<tr><td rowspan="5">B (centro)</td><td>Headline</td><td>Texto curto ou Tag acima do título (Text1), 4px acima do título.</td></tr>
+<tr><td>Título</td><td>Obrigatório. Text3 (Text2 na versão small), peso do token <code>rowTitle</code>.</td></tr>
+<tr><td>Subtítulo</td><td>Text2 (Text1 na small), cor de texto primário.</td></tr>
+<tr><td>Descrição</td><td>Text2 (Text1 na small), cor de texto secundário.</td></tr>
+<tr><td>Slot</td><td>Conteúdo livre abaixo dos textos.</td></tr>
+<tr><td rowspan="3">C (direita)</td><td>Badge</td><td>Ponto ou número, a 16px dos textos.</td></tr>
+<tr><td>Detail</td><td>Texto curto à direita (Text2, cor secundária), para valores e datas.</td></tr>
+<tr><td>Controle ou seta</td><td>Seta (›), switch, checkbox, radio, botão de ícone, ou conteúdo livre.</td></tr>
+</tbody>
+</table>
+<h3>Medidas da Row no código</h3>
+<ul>
+<li>📏 Espaço interno: 16px em cima e embaixo. Laterais com o token <code>boxedDefaultPadding</code>: 16px (skin padrão) e 16px no celular / 24px no desktop (skin Evolution).</li>
+<li>📏 Altura mínima da área de texto: 56px. Na versão <strong>small</strong>, a linha inteira tem no mínimo 48px.</li>
+<li>📏 Espaço entre asset e textos: 16px. Entre textos e conteúdo da direita: 16px. Entre detail e controle: 8px; entre detail e seta: 4px.</li>
+<li>📏 2px entre título, subtítulo, descrição e slot.</li>
+<li>📏 A divisória começa alinhada aos textos (depois do asset).</li>
+<li>📏 No desktop, a lista ocupa 8 das 12 colunas do grid.</li>
+<li>📏 O detail é para textos curtos: a área da direita não deve passar de 40% da largura da linha; acima disso, o texto quebra em várias linhas.</li>
+</ul>
+</section>
+
+<section id="comportamento">
+<h2>Comportamento da Row e da Boxed Row</h2>
+<table>
+<thead><tr><th>Situação</th><th>O que acontece</th></tr></thead>
+<tbody>
+<tr><td>Linha clicável (leva a outra tela ou faz uma ação)</td><td>A seta › aparece sozinha. Fundo de hover e de toque. A seta pode ser escondida.</td></tr>
+<tr><td>Linha com switch, checkbox ou radio, sem outra ação</td><td>A linha inteira liga, marca ou seleciona o controle. Sem seta.</td></tr>
+<tr><td>Linha com ação principal + controle (<strong>dupla interação</strong>)</td><td>Duas áreas de clique separadas por uma linha vertical: a área principal (cerca de 90% da linha) e o controle à direita.</td></tr>
+<tr><td>Linha com botão de ícone</td><td>O botão de ícone é uma ação separada; pode ser combinado com a ação da linha.</td></tr>
+<tr><td>Divisórias (Row)</td><td>Toda Row tem divisória embaixo, menos a última da lista. Não dá para escolher.</td></tr>
+<tr><td>Divisórias (Boxed Row)</td><td>Nunca tem divisória; as caixas ficam a 16px uma da outra.</td></tr>
+<tr><td>Boxed Row selecionada</td><td>Contorno de 2px na cor de controle ativo, a 2px da caixa. Aparece sozinho quando o checkbox, o radio ou o switch está marcado, ou quando marcada como selecionada.</td></tr>
+<tr><td>Desabilitada</td><td>Textos, asset, badge, detail e seta com 50% de opacidade.</td></tr>
+<tr><td>Danger</td><td>Título e asset em vermelho. Não existe na Boxed Row com fundo Brand.</td></tr>
+<tr><td>Uma linha de texto só</td><td>Asset e conteúdo da direita centralizados na vertical, sozinhos.</td></tr>
+<tr><td>Texto longo</td><td>Quebra em várias linhas, com hifenização automática. Limite de linhas é opcional, mas evite reticências.</td></tr>
+<tr><td>Small</td><td>Opção da lista inteira: textos menores e altura mínima de 48px.</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="listas-texto">
+<h2>Unordered List e Ordered List</h2>
+<ul>
+<li>Marcador padrão (ponto ou número), ícone, marcador personalizado ou sem marcador.</li>
+<li>📏 Espaço entre itens: 8px no celular, 16px no desktop. Recuo: 24px no celular e 32px + 8px no desktop.</li>
+<li>📏 Com ícone: 8px (celular) ou 16px (desktop) entre ícone e texto; o ícone acompanha o tamanho do texto.</li>
+<li>Segundo e terceiro níveis: uma lista dentro de um item.</li>
+<li>O último item não tem espaço embaixo (automático).</li>
+</ul>
+</section>
+
+<section id="cores">
+<h2>Cores da List</h2>
+<table>
+<thead><tr><th>Elemento</th><th>Token</th><th>Skin padrão (claro / escuro)</th><th>Skin Evolution (claro / escuro)</th></tr></thead>
+<tbody>
+<tr><td>Título, subtítulo, asset</td><td><code>textPrimary</code></td><td>#000000 / #EEEEEE</td><td>#0E0C14 / #EAE6F0</td></tr>
+<tr><td>Descrição e detail</td><td><code>textSecondary</code></td><td>#666666 / #DDDDDD</td><td>#665D7A / #DCD8E5</td></tr>
+<tr><td>Título e asset (danger)</td><td><code>textError</code></td><td>#CC1F59 / #CC1F59</td><td>#CC1F59 / #CC1F59</td></tr>
+<tr><td>Seta ›</td><td><code>chevronIndicator</code></td><td>#666666 / #666666</td><td>#665D7A / #665D7A</td></tr>
+<tr><td>Hover</td><td><code>backgroundContainerHover</code></td><td>preto 5% / branco 5%</td><td>#16131E 5% / branco 5%</td></tr>
+<tr><td>Pressionado</td><td><code>backgroundContainerPressed</code></td><td>preto 8% / branco 8%</td><td>#16131E 8% / branco 8%</td></tr>
+<tr><td>Caixa da Boxed Row (Default)</td><td><code>backgroundContainer</code></td><td>#FFFFFF / #242424</td><td>#FFFFFF / #252233</td></tr>
+<tr><td>Caixa da Boxed Row (Brand)</td><td><code>backgroundContainerBrand</code></td><td>#660099 / #242424</td><td>#660099 / #252233</td></tr>
+<tr><td>Contorno de seleção</td><td><code>controlActivated</code></td><td>#660099 / #8433AD</td><td>#660099 / #7A2FB3</td></tr>
+<tr><td>Divisórias</td><td><code>divider</code></td><td>#DDDDDD / branco 5%</td><td>#DCD8E5 / branco 5%</td></tr>
+</tbody>
+</table>
+<p>Em fundos Brand, Negative e Media, textos, seta e contorno de seleção usam as versões do token para esses fundos. Não se trocam manualmente os tokens de cor da Row (por exemplo, subtítulo em cor secundária).</p>
+</section>
+
+<section id="acessibilidade">
+<h2>Acessibilidade da List</h2>
+<ul>
+<li>♿ RowList, BoxedRowList, UnorderedList e OrderedList são anunciadas como lista, com a quantidade de itens. A lista pode ter um nome próprio.</li>
+<li>♿ Numa linha clicável, o leitor de tela lê o conteúdo inteiro, incluindo o texto alternativo da imagem do asset.</li>
+<li>♿ Em linhas só informativas, o conteúdo é lido como um bloco único.</li>
+<li>♿ O título pode ser marcado como título de seção (nível configurável).</li>
+<li>♿ Evite reticências: a informação fica incompleta e pode ser ignorada pelo leitor de tela.</li>
+<li>♿ A lista pode anunciar mudanças de conteúdo automaticamente (por exemplo, ao filtrar).</li>
+<li>♿ Área de toque mínima de 48px para o botão de ícone; por isso ele fica mais longe da borda (28px) que o checkbox e o radio (16px).</li>
+</ul>
+</section>
+
+<section id="figma">
+<h2>List no Figma (Desktop e Mobile)</h2>
+<p class="nota">ℹ️ Na Row e na Boxed Row, os textos, o asset, o badge, o slot, a divisória e o small ficam na instância interna <code>List Structure</code>. As áreas internas <code>Zone A - Assets</code>, <code>Zone B - Headline</code> e <code>Zone C - Presets</code> definem o asset, a Tag acima do título e o conteúdo da direita.</p>
+<h3>Row e Boxed Row: propriedades e equivalente no código</h3>
+<table>
+<thead><tr><th>Propriedade no Figma</th><th>Valores</th><th>No código</th><th>Status</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td><code>Title</code> (List Structure)</td><td>liga/desliga + texto</td><td>título</td><td>⚠️</td><td>No código o título é obrigatório.</td></tr>
+<tr><td><code>Headline</code> + <code>Zone B - Headline</code></td><td>liga/desliga + Tag</td><td>headline</td><td>✅</td><td>No código, texto ou Tag.</td></tr>
+<tr><td><code>Subtitle</code>, <code>Description</code></td><td>liga/desliga + texto</td><td>subtítulo, descrição</td><td>✅</td><td></td></tr>
+<tr><td><code>Asset</code> + <code>Zone A - Assets</code></td><td><code>Icon</code> On · Off; <code>Icon Background</code> None · Circle · Square (Mobile: Squared); <code>Image</code> On · Off com <code>Aspect Ratio</code> Circle · 1:1 · 16:9 · 7:10; <code>Avatar</code></td><td>asset</td><td>✅</td><td>No código, o asset recebe o elemento pronto (ícone, Circle, Square, Image ou Avatar).</td></tr>
+<tr><td><code>Badge</code></td><td>liga/desliga</td><td>badge</td><td>⚠️</td><td>No código, ponto ou número.</td></tr>
+<tr><td><code>Slot</code> + <code>🔄 Replace Slot</code></td><td>liga/desliga + instância</td><td>slot</td><td>✅</td><td></td></tr>
+<tr><td><code>Divider</code></td><td>liga/desliga</td><td>sem propriedade</td><td>⚠️</td><td>Row sempre tem (menos a última); Boxed Row nunca tem.</td></tr>
+<tr><td><code>Small</code></td><td>True · False</td><td>small da lista</td><td>⚠️</td><td>No código vale para a lista inteira, não para uma linha.</td></tr>
+<tr><td><code>Type</code> (Zone C)</td><td>Navigation · Switch · Checkbox · Radio · Icon button · None</td><td>seta, switch, checkbox, radio, botão de ícone</td><td>✅</td><td>Navigation: no código a seta aparece sozinha em linhas clicáveis.</td></tr>
+<tr><td><code>Detail</code> (Zone C)</td><td>liga/desliga</td><td>detail</td><td>✅</td><td></td></tr>
+<tr><td><code>Slot</code> (Zone C)</td><td>liga/desliga + instância</td><td>conteúdo da direita</td><td>✅</td><td></td></tr>
+<tr><td><code>Double interaction?</code> (Zone C)</td><td>True · False</td><td>ação da linha + controle</td><td>✅</td><td>No código, é automático quando a linha tem ação e controle.</td></tr>
+<tr><td><code>Disabled</code></td><td>True · False</td><td>desabilitado</td><td>✅</td><td></td></tr>
+<tr><td><code>Danger</code></td><td>True · False</td><td>danger</td><td>✅</td><td>Não existe com Boxed Row Brand.</td></tr>
+<tr><td><code>Variant</code> (Boxed Row)</td><td>Default · Brand</td><td>variant</td><td>✅</td><td></td></tr>
+<tr><td><code>Centered</code></td><td>Row: True · False; Boxed Row Desktop: On · Off; Boxed Row Mobile: True · False</td><td>sem propriedade</td><td>⚠️</td><td>No código, centraliza sozinho quando há um texto só.</td></tr>
+<tr><td><code>Negative box</code> (Row)</td><td>true · false</td><td>NegativeBox em volta da lista</td><td>⚠️</td><td>Componente de layout separado.</td></tr>
+<tr><td><code>Theme context</code></td><td>Default · Brand · Negative</td><td>sem propriedade</td><td>⚠️</td><td>No código, a cor vem do fundo. Também há Alternative e Media.</td></tr>
+</tbody>
+</table>
+<h3>Unordered List e Ordered List: propriedades</h3>
+<table>
+<thead><tr><th>Propriedade no Figma</th><th>Valores</th><th>No código</th><th>Status</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td>Texto (camada Text)</td><td>texto</td><td>conteúdo do item</td><td>✅</td><td></td></tr>
+<tr><td><code>Marker type</code> + <code>Icon</code> / <code>Custom marker</code></td><td>Default · Icon · Custom · None + instância</td><td>marcador, ícone, sem marcador</td><td>✅</td><td></td></tr>
+<tr><td><code>Content</code> + <code>Custom content</code></td><td>Default · Custom + instância</td><td>conteúdo do item</td><td>✅</td><td>O item aceita qualquer conteúdo.</td></tr>
+<tr><td><code>Last item</code></td><td>liga/desliga</td><td>sem propriedade</td><td>✅</td><td>Automático no código.</td></tr>
+<tr><td><code>Level</code></td><td>Main · Second · Third</td><td>lista dentro de lista</td><td>⚠️</td><td>Não é propriedade.</td></tr>
+<tr><td><code>Theme context</code></td><td>Default · Brand · Negative</td><td>sem propriedade</td><td>⚠️</td><td>No código, a cor vem do fundo.</td></tr>
+</tbody>
+</table>
+<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver <a href="#divergencias">Diferenças entre Figma e código</a>).</p>
+<h3>Diferenças entre Desktop e Mobile no Figma</h3>
+<table>
+<thead><tr><th>Ponto</th><th>Desktop</th><th>Mobile</th></tr></thead>
+<tbody>
+<tr><td>Valores de <code>Centered</code> na Boxed Row</td><td>On · Off</td><td>True · False</td></tr>
+<tr><td>Fundo quadrado do ícone (Zone A)</td><td><code>Icon Background=Square</code></td><td><code>Icon background=Squared</code></td></tr>
+<tr><td>Largura de referência da Row</td><td>808px</td><td>375px</td></tr>
+<tr><td>Ligação com o código</td><td>Row, Boxed Row, Unordered List e Ordered List</td><td>Só Boxed Row (Row e listas de texto sem trecho de código no Dev Mode)</td></tr>
+<tr><td>Demais propriedades</td><td colspan="2">Iguais.</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="divergencias">
+<h2>Diferenças entre Figma e código (pontos de atenção no handoff)</h2>
+<table>
+<thead><tr><th>#</th><th>Tema</th><th>No Figma</th><th>No código</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr id="dif-titulo"><td>1</td><td>Título</td><td>Pode ser desligado.</td><td>Obrigatório.</td><td>Toda linha precisa de título.</td></tr>
+<tr id="dif-divider"><td>2</td><td>Divisória</td><td>Liga/desliga em cada linha.</td><td>Automática: Row sempre tem, menos a última; Boxed Row nunca tem.</td><td>Não desenhe divisória na última Row nem em Boxed Rows.</td></tr>
+<tr id="dif-small"><td>3</td><td><code>Small</code></td><td>Por linha.</td><td>Para a lista inteira.</td><td>Use o mesmo tamanho em todas as linhas da lista.</td></tr>
+<tr id="dif-chevron"><td>4</td><td>Seta (Navigation)</td><td>Escolhida no Type.</td><td>Aparece sozinha em linhas clicáveis (pode ser escondida).</td><td>Informe o destino de cada linha.</td></tr>
+<tr id="dif-dupla"><td>5</td><td>Dupla interação</td><td>Propriedade.</td><td>Automática quando há ação da linha e controle.</td><td>Informe as duas ações.</td></tr>
+<tr id="dif-centered"><td>6</td><td><code>Centered</code></td><td>Propriedade.</td><td>Automático com um texto só.</td><td>Use Centered só em linhas com um texto (título e detail).</td></tr>
+<tr id="dif-badge"><td>7</td><td><code>Badge</code></td><td>Liga/desliga.</td><td>Ponto ou número.</td><td>Informe se é número e de onde vem.</td></tr>
+<tr id="dif-selecao"><td>8</td><td>Contorno de seleção da Boxed Row</td><td>Não representado como propriedade.</td><td>Contorno de 2px quando o controle está marcado ou a linha está selecionada.</td><td>Informe se a Boxed Row mostra o contorno de selecionada.</td></tr>
+<tr id="dif-square"><td>9</td><td>Ícone com fundo quadrado</td><td>Desktop: Square; Mobile: Squared.</td><td>Square com cantos de 12px.</td><td>Use os tokens neutralLow (fundo) e neutralHigh (ícone) e indique no handoff.</td></tr>
+<tr id="dif-negative-box"><td>10</td><td><code>Negative box</code></td><td>Propriedade da Row.</td><td>Componente de layout em volta da lista.</td><td>Informe se a lista encosta nas bordas.</td></tr>
+<tr id="dif-theme"><td>11</td><td><code>Theme context</code></td><td>Default, Brand, Negative.</td><td>Automático pelo fundo; também Alternative e Media.</td><td>Indique o fundo.</td></tr>
+<tr id="dif-level"><td>12</td><td><code>Level</code> das listas de texto</td><td>Propriedade.</td><td>Lista dentro de um item.</td><td>Informe a hierarquia.</td></tr>
+<tr id="dif-boxed-slot-counter"><td>13</td><td>Counter no slot da Boxed Row (Desktop)</td><td>Espaço interno quebra.</td><td>Funciona.</td><td>Use um componente local com o Counter (ver <a href="componente-counter.html">Counter</a>).</td></tr>
+<tr id="dif-linhas"><td>14</td><td>Limite de linhas e hifenização</td><td>Não aparecem.</td><td>Hifenização automática; limite de linhas opcional para título, subtítulo e descrição.</td><td>Evite limite de linhas; se precisar, informe.</td></tr>
+<tr id="dif-dev-mode"><td>15</td><td>Trecho de código no Dev Mode</td><td>—</td><td>Mostra a linha solta, sem a lista em volta; não traz ação, controle, detail, headline, small nem Variant.</td><td>Informe esses itens.</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ Sem diferença: textos, asset, slot, disabled, danger, Variant da Boxed Row e marcadores das listas de texto.</p>
+</section>
+
+<section id="handoff">
+<h2>Handoff: o que informar para quem desenvolve</h2>
+<ul>
+<li><strong>Tipo de lista</strong> (Row, Boxed Row, marcadores, numerada) e se é <strong>small</strong>.</li>
+<li><strong>Ação</strong> de cada linha (destino) e <strong>controle</strong> à direita.</li>
+<li><strong>Asset</strong>: tipo, tamanho e texto alternativo.</li>
+<li><strong>Badge</strong>, <strong>detail</strong> e se há <strong>danger</strong> ou linha desabilitada.</li>
+<li><strong>Seleção</strong>: única (radio) ou múltipla (checkbox) e o contorno da Boxed Row.</li>
+<li>Nome da lista para o leitor de tela, se houver.</li>
+</ul>
+</section>
+
+<section id="suporte">
+<h2>Dúvidas reais respondidas pelo suporte</h2>
+<dl>
+<dt>Numa lista de Rows, depois que o cliente seleciona uma opção, as outras ficam desabilitadas ou somem?</dt>
+<dd>Consulte a demo interativa do componente na documentação do Design System para ver o comportamento.<br><sub>Ref. #92 · 12/2024</sub></dd>
+<dt>Numa Row, o Icon Button fica a 28px da margem final, e Radio/Checkbox a 16px. Está certo?</dt>
+<dd>Sim. O espaço maior considera a área do Icon Button (que pode ter fundo sólido) e a área mínima de clique de 48px.<br><sub>Ref. #147 · 02/2025</sub></dd>
+<dt>Para que serve a opção Centered da Row?</dt>
+<dd>Use Centered só quando a Row tem uma linha (apenas título e detail). Ela centraliza o asset e a linha do título. Com mais linhas, não use.<br><sub>Ref. #176 · 02/2025</sub></dd>
+<dt>Numa Row com dois dados de mesmo peso, posso mudar o token do subtitle para texto secundário ou usar a description em duas linhas?</dt>
+<dd>Não. Não se alteram manualmente os tokens de cor dos componentes: siga a hierarquia de tokens (o subtitle usa textPrimary). Não é possível fazer quebra de linha manual na Row. Valide padrões de uso com Pesquisa e Evolução e mantenha as bibliotecas atualizadas.<br><sub>Ref. #198 · 03/2025</sub></dd>
+<dt>Na tela de sucesso, se o texto de uma Row for longo, posso usar reticências em vez de quebrar a linha?</dt>
+<dd>Evite reticências. O comportamento padrão é quebrar a linha. Pelas diretrizes de conteúdo e acessibilidade, reticências deixam a informação incompleta e podem ser ignoradas pelo leitor de tela.<br><sub>Ref. #318 · 05/2025</sub></dd>
+<dt>A imagem 1:1 da Row Mobile tem 64px, como no Desktop. Posso usar 40px?</dt>
+<dd>Sim. Para mudar, altere o gap da camada Change "Space Between": como o aspect ratio é 1:1, altura e largura se ajustam juntas.<br><sub>Ref. #474 · 08/2025</sub></dd>
+<dt>O detail da Row quebra dentro da Success Feedback Screen [D]. Aumento a largura do conteúdo?</dt>
+<dd>O detail foi pensado para textos curtos. A área da direita (onde fica o detail) não deve passar de 40% da largura da linha; acima disso, o detail vira multilinha. Para textos maiores, use description, e valide com Pesquisa e Evolução.<br><sub>Ref. #506 · 09/2025</sub></dd>
+<dt>No desktop, posso usar Rows lado a lado? A Row pode não ter Title?</dt>
+<dd>Rows só podem ser aplicadas em formato de lista (uma embaixo da outra). Para opções lado a lado, use o Media Card (por exemplo, com checkbox nas top actions). O Title é o único item obrigatório da Row.<br><sub>Ref. #789 · 01/2026</sub></dd>
+<dt>Na Row, posso usar o subtitle com cor secundária para o preço "De" e a description com cor primária para o "Por"?</dt>
+<dd>Não se troca o preset de cor da Row. Alternativa: desenhe o "De/Por" num frame e use-o no slot, desligando subtitle e description. Não coloque botão dentro do slot: a Row tem duas interações possíveis (a área principal e o controle, por exemplo um checkbox) e um botão no slot conflita com a ação principal. Use a própria área principal para "mais detalhes".<br><sub>Ref. #911 · 03/2026</sub></dd>
+<dt>Grupos de Rows + input num novo visual de loja. Há impeditivo?</dt>
+<dd>O app já tem um padrão para esse tipo de layout. Criar um novo padrão para algo que já existe precisa passar por Pesquisa e Evolução. Do lado de System não há impedimento.<br><sub>Ref. #937 · 03/2026</sub></dd>
+<dt>Na Zone A da Row, o Circle com ícone vem na cor da marca. Posso usar fundo cinza?</dt>
+<dd>O Circle usa as cores da marca. O padrão em produção para esses fluxos é usar o ícone sem o fundo (por exemplo, central de faturas).<br><sub>Ref. #969 · 04/2026</sub></dd>
+<dt>Posso ter um Button Link no slot e um Icon Button na lateral da Row?</dt>
+<dd>A Row pode ter duas interações: o Icon Button e a área principal. O link fica figurativo: cerca de 90% da Row é área clicável e 10% fica para o Icon Button.<br><sub>Ref. #978 · 04/2026</sub></dd>
+<dt>Posso usar reticências no nome longo de uma assinatura na Row?</dt>
+<dd>Não é recomendado: reticências são má prática, especialmente para acessibilidade. Busque com o time de conteúdo uma forma de encurtar o texto.<br><sub>Ref. #987 · 04/2026</sub></dd>
+<dt>A imagem da Row no desktop fica com fundo branco?</dt>
+<dd>Só se a imagem tiver fundo branco; não é padrão do componente.<br><sub>Ref. #1042 · 05/2026</sub></dd>
+<dt>Posso pôr botões (tipo chips) dentro de um Boxed Row (FAQ)?</dt>
+<dd>Dá para fazer, mas o tamanho e o espaçamento dos botões ficam pouco acessíveis (na Row, duas ações lado a lado são separadas por divisória). Sugestão: mantenha os chips fora da caixa, no tamanho normal.<br><sub>Ref. #1089 · 06/2026</sub></dd>
+<dt>Qual componente de código corresponde ao Boxed Row com switch do Figma?</dt>
+<dd>É o Boxed Row List, usado com o switch.<br><sub>Ref. #1129 · 06/2026</sub></dd>
+<dt>Os ícones do List Item Mobile e Desktop parecem diferentes.</dt>
+<dd>Use no Mobile o componente com o mesmo nome do Desktop (Unordered List › List Item), que tem o mesmo marcador. A falha ao desligar "Last item" é provavelmente bug do Figma.<br><sub>Ref. #1186 · 07/2026</sub></dd>
+<dt>Posso usar o ícone de fundo quadrado (como no Data Card snap da nova versão do app) também na web?</dt>
+<dd>Sim, faz sentido para consistência. No Mobile, selecione Squared em Icon background, ajuste o canto do Square com a variable mediaSmall e use os tokens neutralLow (fundo) e neutralHigh (ícone). Na época, a Row Desktop não tinha essa opção; hoje existe <code>Icon Background=Square</code>. No código, os devs usam o Square com raio de 12px.<br><sub>Ref. #1260 · 08/2026</sub></dd>
+<dt>Posso fazer um carousel com Boxed Rows + Snap Cards?</dt>
+<dd>É uma composição nova: alinhe com o time de Pesquisa e Evolução (que estudava essas aplicações de Snap Card) para manter consistência com as outras jornadas.<br><sub>Ref. #193 · 03/2025</sub></dd>
+<dt>Row com detail e ícone no final fica sobreposta.</dt>
+<dd>É bug: bugs de componente devem ser abertos pelo formulário de bug do Design System.<br><sub>Ref. #767 · 01/2026</sub></dd>
+<dt>No desktop, até onde a List (Row/Boxed Row) estica?</dt>
+<dd>No desktop, Row e Boxed Row ocupam 8 colunas do grid de 12. Use o template de 12 colunas ou o de 8+4.<br><sub>Ref. #1052 · 05/2026</sub></dd>
+<dt>Posso usar o token inputBorder no contorno de um agrupamento (Row + input + link)?</dt>
+<dd>Não. inputBorder é só para campos. Para outros elementos, use border.<br><sub>Ref. #788 · 01/2026</sub></dd>
+<dt>No iOS, o leitor de tela não respeita o foco visual das Rows de uma lista.</dt>
+<dd>Bugs de acessibilidade devem ser abertos no board do time de Acessibilidade para análise.<br><sub>Ref. #751 · 12/2025</sub></dd>
+<dt>A borda do Boxed Row é diferente da do input. Posso igualar?</dt>
+<dd>O Boxed Row não é campo, então usa o token de borda comum, e não dá para trocar.<br><sub>Ref. #924 · 03/2026</sub></dd>
+</dl>
+<p class="nota">Outras dúvidas: <a href="suporte-guias-e-duvidas.html">Suporte: guias e dúvidas</a>.</p>
+</section>
+
+<section id="faq">
+<h2>Perguntas frequentes sobre a List</h2>
+<dl>
+<dt>Qual a diferença entre Row e Boxed Row?</dt>
+<dd>A Row fica sobre o fundo da página, separada por divisórias. A Boxed Row fica dentro de uma caixa, sem divisórias, com 16px entre caixas.</dd>
+<dt>O que é obrigatório numa Row?</dt>
+<dd>Só o título.</dd>
+<dt>Quando aparece a seta › na Row?</dt>
+<dd>Sozinha, em linhas clicáveis sem controle à direita.</dd>
+<dt>O que é a dupla interação?</dt>
+<dd>Uma linha com ação principal e um controle à direita (switch, checkbox, radio ou botão de ícone), com duas áreas de clique separadas por uma linha vertical.</dd>
+<dt>A última Row tem divisória?</dt>
+<dd>Não. A divisória da última linha some sozinha.</dd>
+<dt>Posso usar reticências em textos da Row?</dt>
+<dd>Evite. O padrão é quebrar a linha.</dd>
+<dt>Qual a altura mínima de uma Row small?</dt>
+<dd>48px.</dd>
+<dt>A Boxed Row mostra que está selecionada?</dt>
+<dd>Sim, com um contorno de 2px na cor de controle ativo.</dd>
+</dl>
+</section>
+
+<section id="historico">
+<h2>Histórico de mudanças da List</h2>
+<h3>Componente no código</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>14.29.0</td><td>Última divisória removida nas listas.</td></tr>
+<tr><td>16.45.0</td><td>Texto alternativo do asset lido junto com a linha; ajuste de cores.</td></tr>
+<tr><td>17.1.0</td><td>Versão small e novo alinhamento da divisória.</td></tr>
+<tr><td>17.4.0</td><td>Contorno de seleção na Boxed Row.</td></tr>
+<tr><td>17.9.0</td><td>Token de espaço interno da versão small.</td></tr>
+</tbody>
+</table>
+<h3>Bibliotecas do Figma</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>9.0.0</td><td>Texto à direita, estados desabilitados, hover e pressionado.</td></tr>
+<tr><td>9.1.0</td><td>Radio com dupla interação.</td></tr>
+<tr><td>11.2.0</td><td>Última divisória removida.</td></tr>
+<tr><td>13.2.0</td><td>Danger nas listas.</td></tr>
+<tr><td>17.0.0</td><td>Imagem no asset e detail.</td></tr>
+<tr><td>19.0.0</td><td>Propriedade Negative box na Row.</td></tr>
+<tr><td>19.2.0</td><td>Listas com marcadores.</td></tr>
+<tr><td>21.1.1</td><td>Opção None no Type da Zone C (Desktop).</td></tr>
+<tr><td>22.0.0</td><td>Contorno de seleção na Boxed Row; novo espaço lateral; ícone com fundo redimensionável.</td></tr>
+</tbody>
+</table>
+</section>
+</article>
+</main>
 <nav class="vizinhos" aria-label="Outros componentes"><p><a href="componente-integer.html" rel="prev">← Integer Field</a> · <a href="index.html#componentes">Todos os componentes</a> · <a href="componente-loading-bar.html" rel="next">Loading Bar →</a></p></nav>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
-</body></html>
+</body>
+</html>

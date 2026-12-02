@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Header, Cabeçalho, Main Section Header · Design System</title>
-<meta name="description" content="Header (cabeçalho, Header Layout, Main Section Header) no Design System: topo da página com título e descrição. Regras, props no código e Figma.">
+<meta name="description" content="Header no Design System: cabeçalho de página com pré-título, título, descrição, slot, breadcrumbs, fundo Brand, Main Section Header e diferenças Figma × código.">
 <link rel="canonical" href="https://agente-ops.vercel.app/componente-header.html">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;color:#1a1a1a;max-width:1100px;margin:0 auto;padding:24px}
@@ -14,17 +14,24 @@ table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.92em}th,td{bo
 th{background:#f3eef7}code{background:#f2f2f2;padding:0 3px;border-radius:3px;font-size:.92em}
 blockquote{border-left:4px solid #c9b3dc;margin:.6em 0;padding:.2em 1em;background:#faf7fc}
 .cat{color:#666;margin-top:-.6em;font-size:.9em}.nota{color:#555;font-size:.9em}.meta{background:#f6f6f6;padding:10px 14px;border-radius:6px}
-nav ul{columns:3;font-size:.92em}nav li{break-inside:avoid}section.familia{border-top:4px solid #eee;margin-top:2em}
+nav.sumario ol{columns:2;font-size:.92em}nav.sumario li{break-inside:avoid}
+dt{font-weight:600;margin-top:.9em}dd{margin-left:0}
 sub{color:#777}
-.voltar{font-size:.9em}.resumo{font-size:1.08em}.desc{color:#555}</style>
+.voltar{font-size:.9em}.resumo{font-size:1.08em}</style>
 <script type="application/ld+json">
 [
  {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Header (Header, Main Section Header)",
-  "description": "Header (cabeçalho, Header Layout, Main Section Header) no Design System: topo da página com título e descrição. Regras, props no código e Figma.",
+  "description": "Header no Design System: cabeçalho de página com pré-título, título, descrição, slot, breadcrumbs, fundo Brand, Main Section Header e diferenças Figma × código.",
+  "keywords": "header, cabeçalho, cabeçalho de página, main section header, header layout, pretitle, bleed, slot, breadcrumbs, small header",
+  "audience": {
+   "@type": "Audience",
+   "audienceType": "Designers de produto"
+  },
   "inLanguage": "pt-BR",
+  "dateModified": "2026-12-02",
   "url": "https://agente-ops.vercel.app/componente-header.html",
   "isPartOf": {
    "@type": "WebSite",
@@ -49,130 +56,400 @@ sub{color:#777}
     "item": "https://agente-ops.vercel.app/componente-header.html"
    }
   ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "O Header Mobile tem 32px de espaço à direita e 16px à esquerda. Está certo? Posso zerar?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Está correto. No código, a margem é de 16px e o texto tem mais 16px de margem interna, para que textos longos quebrem melhor; no Figma isso aparece como 32px. Não altere. Sugestões de mudança passam pela liderança e por Ops, e no caso do Header dependem do time global."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso usar o componente Header para criar mais de um título na mesma página?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Pode haver vários cabeçalhos com hierarquias diferentes (por exemplo, cabeçalho da página e cabeçalhos de seção em páginas longas). Nunca use dois títulos principais (nível 1 ou Main Section Header) na mesma página. Evite também barra de navegação grande seguida de cabeçalho robusto no app. Para títulos de seção, a melhor opção é o componente Title."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso tirar o espaço esquerdo do Header na web?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O Header segue a largura da tela de ponta a ponta. Ajuste a largura do componente para a da tela e o espaçamento fica correto."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "No desktop do e-commerce, só o header e o mini cart ficam fixos durante a rolagem?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim. O resto do conteúdo e o footer acompanham a rolagem; o footer só aparece no fim. A rolagem da página é a nativa do navegador."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual a diferença entre Header e Main Section Header?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O Header abre qualquer página, com pré-título, título, descrição e slot. O Main Section Header é maior, para a página principal de uma seção, com título de nível 1, descrição e um botão opcional."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O Header pode ter fundo da marca?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim: Variant=Brand."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O que é o bleed do Header?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O slot fica metade sobre o fundo da marca e metade sobre o fundo da página. Só funciona com fundo Brand."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Os breadcrumbs aparecem no celular?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. Só a partir de 1024px."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O slot pode ficar ao lado do título?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim, só no desktop. Em telas menores, ele volta para baixo."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso ter dois Headers na mesma página?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim, com hierarquias diferentes. Nunca dois títulos de nível 1."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O texto do Header é cortado com reticências?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. Quebra em quantas linhas forem necessárias."
+    }
+   }
+  ]
  }
 ]
 </script>
 </head>
 <body>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
+<main>
+<article>
 <h1>Header (Header, Main Section Header)</h1>
-<p class="resumo">O Header é o cabeçalho do topo de uma página, com pré-título, título e descrição, e o Header Layout é a área que o recebe, com fundo e breadcrumbs. Use no início de telas internas para dizer onde o usuário está. O Main Section Header é a versão maior, para a página principal de uma seção.</p>
-<p class="cat">Parte 5 · Referência por componente</p><p>Cada página de componente tem: <strong>Resumo</strong>; <strong>Regras que não aparecem no Figma</strong>; <strong>Comportamento no código</strong> (o que acontece de fato na tela); <strong>No Figma</strong> (propriedades e diferenças Desktop × Mobile); e <strong>Dúvidas reais respondidas pelo suporte</strong>. Legenda: 🎨 muda o visual; ♿ acessibilidade; ⚠️ ponto de atenção; ℹ️ informação.</p><section class="familia" id="c-header">
-<p class="cat">Componentes</p>
-<h3>Resumo</h3>
-<h4>Header / HeaderLayout</h4>
-<p>Cabeçalho do topo de uma página, com pré-título, título e descrição. Usado no início de telas internas para dizer onde o usuário está.</p>
+<p class="resumo">O <strong>Header</strong> é o cabeçalho do topo de uma página: pré-título, título e descrição, com um espaço opcional (slot) para conteúdo como um card ou um carrossel. Pode ter fundo normal ou da marca e, no desktop, breadcrumbs. O <strong>Main Section Header</strong> é o cabeçalho maior das páginas principais de uma seção, com título, descrição e um botão.</p>
+<div class="meta">
+<p><strong>No Figma:</strong> <code>Header [D]</code> e <code>MainSectionHeader [D]</code> na biblioteca Desktop; <code>Header</code> na biblioteca Mobile.<br>
+<strong>No código (nomes para o handoff):</strong> <code>Header</code> (textos) dentro de <code>HeaderLayout</code> (área, fundo, breadcrumbs e slot); <code>MainSectionHeader</code> dentro de <code>MainSectionHeaderLayout</code>.<br>
+<strong>Também chamado de:</strong> cabeçalho, cabeçalho de página, topo da página, page header, main section header, header layout.<br>
+<strong>Atualizado em:</strong> 02/12/2026.</p>
+<p>Legenda: 🎨 muda o visual · ♿ acessibilidade · ⚠️ ponto de atenção · ℹ️ informação.</p>
+</div>
+
+<nav class="sumario" aria-label="Nesta página">
+<h2 id="sumario">Nesta página</h2>
+<ol>
+<li><a href="#quando-usar">Quando usar e quando não usar o Header</a></li>
+<li><a href="#anatomia">Anatomia do Header</a></li>
+<li><a href="#tipografia">Tipografia do Header</a></li>
+<li><a href="#slot">Slot do Header: posição e bleed</a></li>
+<li><a href="#cores">Cores do Header</a></li>
+<li><a href="#main-section-header">Main Section Header</a></li>
+<li><a href="#acessibilidade">Acessibilidade do Header</a></li>
+<li><a href="#figma">Header no Figma (Desktop e Mobile)</a></li>
+<li><a href="#divergencias">Diferenças entre Figma e código (pontos de atenção no handoff)</a></li>
+<li><a href="#handoff">Handoff: o que informar para quem desenvolve</a></li>
+<li><a href="#suporte">Dúvidas reais respondidas pelo suporte</a></li>
+<li><a href="#faq">Perguntas frequentes sobre o Header</a></li>
+<li><a href="#historico">Histórico de mudanças do Header</a></li>
+</ol>
+</nav>
+
+<section id="quando-usar">
+<h2>Quando usar e quando não usar o Header</h2>
+<h3>Use o Header quando</h3>
 <ul>
-<li><strong><code>Header</code></strong>: os textos do cabeçalho.
-</li>
-<li><strong><code>HeaderLayout</code></strong>: a área do topo da página que recebe o <code>Header</code>, com espaçamento, fundo (normal ou da marca), breadcrumbs e um conteúdo extra (<code>slot</code>).
-</li></ul>
-<h4>MainSectionHeader / MainSectionHeaderLayout</h4>
-<p>Cabeçalho grande para as páginas principais de uma seção (ex.: a página inicial de "Conta" ou "Loja"), com título, descrição e um botão opcional.</p>
+<li>Precisa abrir uma página com o título dela e, se for o caso, um contexto curto (pré-título, descrição).</li>
+<li>Quer destacar um conteúdo logo no topo (saldo, plano, oferta) usando o slot.</li>
+</ul>
+<h3>Use o Main Section Header quando</h3>
 <ul>
-<li><strong><code>MainSectionHeader</code></strong>: os textos e o botão.
-</li>
-<li><strong><code>MainSectionHeaderLayout</code></strong>: a área do topo que recebe o <code>MainSectionHeader</code>, com espaçamento e fundo (normal ou da marca). No desktop, o conteúdo ocupa a metade esquerda.
-</li></ul>
-<h3>Regras que não aparecem no Figma (pontos de atenção no handoff)</h3>
-<h4>Header</h4><ul>
-<li>⚠️ <strong>Dev Mode:</strong> o trecho de código que o Figma mostra no Dev Mode só traz o <code>Header</code> (os textos). O fundo, os breadcrumbs, o espaçamento e o slot ficam no <code>HeaderLayout</code> e não aparecem no trecho.
-</li>
-<li>⚠️ <strong>Slot ao lado:</strong> só existe no desktop. No celular, o slot sempre fica abaixo do cabeçalho.
-</li>
-<li>⚠️ <strong>Cabeçalho no app nativo:</strong> dentro do app, o cabeçalho pode ser mostrado pelo próprio app; nesse caso, o <code>HeaderLayout</code> fica sem o <code>header</code>.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><table><thead><tr><th>Combinação</th><th>Figma</th><th>Código</th></tr></thead><tbody>
-<tr><td><code>Slot position=Bleed</code> + <code>Variant=Default</code></td><td>Existe</td><td>O <code>bleed</code> só tem efeito com <code>variant="brand"</code>; com fundo normal, o slot fica abaixo do cabeçalho, como no <code>Default</code>. ⚠️</td></tr>
-</tbody></table>
-<h4>MainSectionHeader</h4><ul>
-<li>⚠️ <strong>Dev Mode:</strong> o trecho de código que o Figma mostra no Dev Mode só traz o <code>MainSectionHeader</code>, sem o <code>MainSectionHeaderLayout</code> e sem o <code>variant</code>.
-</li>
-<li>⚠️ <strong>Botões:</strong> indique no handoff se o header tem botão e qual (primário ou secundário). O Figma mostra o <code>Button Group</code> sempre, e o trecho do Dev Mode não traz o <code>button</code>.
-</li>
-<li>⚠️ <strong>Desktop:</strong> no código, o conteúdo ocupa só a metade esquerda da tela no desktop.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><table><thead><tr><th>Combinação</th><th>Figma</th><th>Código</th></tr></thead><tbody>
-<tr><td>Header sem botões</td><td>Não dá para esconder os botões pelo componente (é preciso desanexar ou editar a instância)</td><td>Basta não passar <code>button</code>. ⚠️</td></tr>
-<tr><td>Mais de um botão (grupo)</td><td>O <code>Button Group</code> permite vários botões</td><td>Só um botão (<code>button</code>). ⚠️</td></tr>
-</tbody></table>
-<h3>Comportamento no código (versão 18.0.0)</h3>
-<p class="nota">Tabelas de propriedades sem as props só técnicas. "Padrão" é o valor usado quando nada é informado.</p>
-<h4>Header / HeaderLayout</h4><h5>Propriedades</h5><h6>Header</h6>
-<table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>small</code></td><td>sim/não</td><td><code>false</code></td><td>🎨 Versão compacta: título e descrição em fonte menor.</td></tr>
-<tr><td><code>titleSize</code></td><td><code>'title1' | 'title2' | 'title3' | 'title4'</code></td><td></td><td>🎨 Tamanho do título. Sem ela, usa <code>title4</code> (ou <code>title3</code> com <code>small</code>).</td></tr>
-<tr><td><code>headline</code></td><td></td><td></td><td>Conteúdo acima do título (ex.: uma <code>Tag</code>).</td></tr>
-<tr><td><code>pretitle</code></td><td></td><td></td><td>Texto pequeno acima do título. Na forma de objeto, permite mudar a cor, a decoração e o limite de linhas.</td></tr>
-<tr><td><code>title</code></td><td></td><td></td><td>Título do cabeçalho.</td></tr>
-<tr><td><code>description</code></td><td></td><td></td><td>Texto abaixo do título, em cor secundária.</td></tr>
-</tbody></table>
-<h6>HeaderLayout</h6>
-<table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>variant</code></td><td><code>'default' | 'brand'</code></td><td><code>'default'</code></td><td>🎨 Fundo da área do cabeçalho: normal ou na cor da marca (com textos claros).</td></tr>
-<tr><td><code>sideBySideSlotOnDesktop</code></td><td>sim/não</td><td><code>false</code></td><td>🎨 No desktop, coloca o <code>slot</code> ao lado do cabeçalho (em duas colunas) em vez de abaixo dele.</td></tr>
-<tr><td><code>bleed</code></td><td>sim/não</td><td><code>false</code></td><td>🎨 Com <code>variant="brand"</code> e <code>slot</code>, o slot fica metade sobre o fundo da marca e metade sobre o fundo da página.</td></tr>
-<tr><td><code>noPaddingY</code></td><td>sim/não</td><td><code>false</code></td><td>🎨 Remove o espaçamento em cima e embaixo da área do cabeçalho.</td></tr>
-<tr><td><code>header</code></td><td></td><td></td><td>O cabeçalho (normalmente um <code>Header</code>). Pode ficar vazio, por exemplo quando o app nativo mostra o cabeçalho.</td></tr>
-<tr><td><code>breadcrumbs</code></td><td></td><td></td><td>Breadcrumbs exibidos acima do cabeçalho.</td></tr>
-<tr><td><code>slot</code></td><td></td><td></td><td>Conteúdo extra abaixo (ou ao lado) do cabeçalho, como um card de destaque.</td></tr>
-</tbody></table>
-<p>ℹ️ Os componentes não aceitam <code>children</code>: o conteúdo vem das props.</p>
-<p>ℹ️ <strong>Ordem de leitura:</strong> o título e o pré-título são lidos na ordem do nível de heading. Visualmente, o pré-título sempre fica acima do título.</p>
-<p>ℹ️ Com <code>variant="brand"</code>, a cor de "puxar a tela" no topo (overscroll) também passa a ser a cor da marca.</p>
-<h4>MainSectionHeader / MainSectionHeaderLayout</h4><h5>Propriedades</h5><h6>MainSectionHeader</h6>
-<table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>title</code> (obrigatória)</td><td></td><td></td><td>Título, em fonte grande.</td></tr>
-<tr><td><code>description</code></td><td></td><td></td><td>Texto abaixo do título.</td></tr>
-<tr><td><code>button</code></td><td></td><td></td><td>Botão abaixo dos textos.</td></tr>
-</tbody></table>
-<h6>MainSectionHeaderLayout</h6>
-<table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>variant</code></td><td><code>'default' | 'brand'</code></td><td><code>'default'</code></td><td>🎨 Fundo da área: normal ou na cor da marca.</td></tr>
-<tr><td><code>children</code> (obrigatória)</td><td></td><td></td><td>O <code>MainSectionHeader</code>.</td></tr>
-</tbody></table>
-<p>ℹ️ Com <code>variant="brand"</code>, a cor de "puxar a tela" no topo (overscroll) também passa a ser a cor da marca.</p>
-<h3>No Figma: propriedades e diferenças Desktop × Mobile</h3>
-<h4>Header</h4><p><strong>Figma:</strong> biblioteca Desktop › Header [D] · biblioteca Mobile › Header</p>
-<p>ℹ️ <strong>Estrutura diferente:</strong> no Figma, o Header é um componente só, com os textos e a área do topo da página. No código são dois: o <code>Header</code> (os textos) e o <code>HeaderLayout</code> (a área, com fundo, breadcrumbs e slot).</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><table><thead><tr><th>Propriedade</th><th>Desktop</th><th>Mobile</th><th>Diferença</th></tr></thead><tbody>
-<tr><td>Camada do pré-título</td><td><code>Pre-title</code></td><td><code>Pretitle</code></td><td>Só o nome</td></tr>
-<tr><td><code>Small</code></td><td>Não existe</td><td><code>True</code> · <code>False</code></td><td>Só o Mobile tem a versão compacta</td></tr>
-<tr><td>Posição do slot</td><td><code>Slot position</code>: <code>Default</code> · <code>Bleed</code> · <code>Side by side</code></td><td><code>Bleed</code>: <code>True</code> · <code>False</code></td><td>Estrutura diferente: o Mobile não tem o slot ao lado (<code>Side by side</code>), que só existe no desktop</td></tr>
-<tr><td><code>Breadcrumbs</code></td><td><code>True</code> · <code>False</code></td><td>Não existe</td><td>Só o Desktop tem breadcrumbs</td></tr>
-</tbody></table>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td>Pré-título (camada <code>Pre-title</code>)</td><td>texto livre</td><td><code>pretitle</code> (<code>Header</code>)</td><td>✅</td><td></td></tr>
-<tr><td>Título (camada <code>Title</code>)</td><td>texto livre</td><td><code>title</code> (<code>Header</code>)</td><td>✅</td><td></td></tr>
-<tr><td>Descrição (camada <code>Description</code>)</td><td>texto livre</td><td><code>description</code> (<code>Header</code>)</td><td>✅</td><td></td></tr>
-<tr><td><code>Small</code></td><td><code>True</code> · <code>False</code></td><td><code>small</code> (<code>Header</code>)</td><td>✅</td><td>Só no Mobile do Figma; no código funciona em todas as telas.</td></tr>
-<tr><td><code>Variant</code></td><td><code>Default</code> · <code>Brand</code></td><td><code>variant</code> (<code>HeaderLayout</code>)</td><td>✅</td><td>Fundo normal ou da marca.</td></tr>
-<tr><td><code>Breadcrumbs</code></td><td><code>True</code> · <code>False</code></td><td><code>breadcrumbs</code> (<code>HeaderLayout</code>)</td><td>✅</td><td></td></tr>
-<tr><td><code>PaddingY</code></td><td><code>True</code> · <code>False</code></td><td><code>noPaddingY</code> (<code>HeaderLayout</code>)</td><td>✅</td><td>Invertido: <code>PaddingY=False</code> = <code>noPaddingY</code>.</td></tr>
-<tr><td><code>Slot type</code></td><td><code>Slot</code> · <code>Carousel</code></td><td><code>slot</code> (<code>HeaderLayout</code>)</td><td>✅</td><td>No código, o <code>slot</code> recebe qualquer conteúdo (ex.: um carrossel ou um card).</td></tr>
-<tr><td><code>Slot position</code></td><td><code>Default</code> · <code>Bleed</code> · <code>Side by side</code></td><td><code>bleed</code>, <code>sideBySideSlotOnDesktop</code> (<code>HeaderLayout</code>)</td><td>⚠️</td><td><code>Bleed</code> = <code>bleed</code> (só funciona com <code>variant="brand"</code>). <code>Side by side</code> = <code>sideBySideSlotOnDesktop</code> (só no desktop).</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
-<h4>MainSectionHeader</h4><p><strong>Figma:</strong> biblioteca Desktop › MainSectionHeader [D]</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><table><thead><tr><th>Propriedade</th><th>Desktop</th><th>Mobile</th><th>Diferença</th></tr></thead><tbody>
-<tr><td>MainSectionHeader</td><td>Existe</td><td>Sem ligação de código</td><td>O Design System só liga ao código o MainSectionHeader do Desktop</td></tr>
-</tbody></table>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td>Título (camada <code>Title</code>)</td><td>texto livre</td><td><code>title</code></td><td>✅</td><td></td></tr>
-<tr><td>Descrição (camada <code>Description</code>)</td><td>texto livre</td><td><code>description</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Variant</code></td><td><code>Default</code> · <code>Brand</code></td><td><code>variant</code> (<code>MainSectionHeaderLayout</code>)</td><td>✅</td><td>Fundo normal ou da marca.</td></tr>
-<tr><td><code>PaddingX</code></td><td><code>True</code></td><td>sem prop</td><td>✅</td><td>No código, o espaçamento lateral vem sempre do <code>MainSectionHeaderLayout</code>.</td></tr>
-<tr><td>Botões (camada <code>Button Group</code>)</td><td>sempre visível, sem propriedade</td><td><code>button</code></td><td>⚠️</td><td>No Figma não há propriedade para mostrar ou esconder os botões: eles aparecem sempre. No código, o botão só aparece se <code>button</code> for passado, e é <strong>um único</strong> botão (<code>ButtonPrimary</code> ou <code>ButtonSecondary</code>), não um grupo.</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
-<h3>Dúvidas reais respondidas pelo suporte</h3>
-<p><strong>Dúvida:</strong> O Header mobile tem 32px de padding à direita e 16px à esquerda. Está certo? Posso zerar? <strong>Resposta:</strong> Está correto. No código, a margem é de 16px e o texto tem mais 16px de margem interna, para que textos longos quebrem melhor; no Figma isso aparece como 32px. Não altere. Sugestões de mudança passam pela liderança e por Ops, e no caso do Header dependem do time global.</p>
-<p><sub>Ref. #83 · 12/2024</sub></p>
-<p><strong>Dúvida:</strong> Posso usar o componente Header para criar mais de um título na mesma página? <strong>Resposta:</strong> Pode haver vários cabeçalhos com <strong>hierarquias diferentes</strong> (ex.: cabeçalho da página + cabeçalhos de seção em páginas longas). <strong>Nunca use dois títulos principais</strong> (h1 / Main Section Header) na mesma página. Evite também barra de navegação grande seguida de cabeçalho robusto no app. Para títulos de seção, a melhor opção é usar o componente <strong>Title</strong>.</p>
-<p><sub>Ref. #611 · 10/2025</sub></p>
-<p><strong>Dúvida:</strong> Posso tirar o padding esquerdo do header na web? <strong>Resposta:</strong> O header segue a <strong>largura da tela de ponta a ponta</strong>. Ajuste a largura do componente para a da tela e o espaçamento fica correto.</p>
-<p><sub>Ref. #1251 · 08/2026</sub></p>
+<li>A página é a principal de uma seção (por exemplo, a página inicial de "Conta" ou "Loja") e precisa de um título grande, uma descrição e no máximo um botão.</li>
+</ul>
+<h3>Não use quando</h3>
+<ul>
+<li>Precisa de títulos de seção dentro da página: use o <a href="componente-title.html">Title</a>.</li>
+<li>Precisa de imagem de destaque com texto: use o <a href="componente-hero.html">Hero</a>.</li>
+<li>Já há uma barra de navegação grande no app: evite somar um cabeçalho robusto logo abaixo.</li>
+</ul>
+<p class="nota">⚠️ Uma página pode ter vários cabeçalhos com hierarquias diferentes, mas nunca dois títulos principais (o Main Section Header ou outro título de nível 1).</p>
 </section>
+
+<section id="anatomia">
+<h2>Anatomia do Header</h2>
+<table>
+<thead><tr><th>Parte</th><th>Descrição</th></tr></thead>
+<tbody>
+<tr><td>Breadcrumbs</td><td>Só no desktop (a partir de 1024px). Ficam acima dos textos, com 32px de espaço abaixo. Escondidos no tablet e no celular.</td></tr>
+<tr><td>Tag (headline)</td><td>Etiqueta opcional acima do título.</td></tr>
+<tr><td>Pré-título</td><td>Texto curto acima do título.</td></tr>
+<tr><td>Título</td><td>Título da página. Normal ou menor (small).</td></tr>
+<tr><td>Descrição</td><td>Texto de apoio, cor de texto secundário.</td></tr>
+<tr><td>Slot</td><td>Conteúdo livre abaixo dos textos (card, carrossel, valores). No desktop, pode ficar ao lado dos textos.</td></tr>
+</tbody>
+</table>
+<ul>
+<li>📏 Espaço entre pré-título, Tag, título e descrição: 8px.</li>
+<li>📏 Espaço entre os textos e o slot: 24px no celular, 32px no desktop.</li>
+<li>📏 Os textos têm 16px de margem extra à direita, para que textos longos quebrem melhor (no Figma Mobile aparece como 32px à direita).</li>
+<li>📏 Os textos não são cortados: quebram em quantas linhas forem necessárias.</li>
+</ul>
+<h3>Espaço interno do Header no código</h3>
+<table>
+<thead><tr><th>Situação</th><th>Celular</th><th>Desktop</th></tr></thead>
+<tbody>
+<tr><td>Topo</td><td>32px</td><td>48px (16px quando há breadcrumbs)</td></tr>
+<tr><td>Embaixo</td><td>24px</td><td>48px (32px com bleed)</td></tr>
+<tr><td>Sem espaço vertical</td><td colspan="2">0px no topo e embaixo (exceto com bleed, que mantém o espaço embaixo)</td></tr>
+<tr><td>Laterais</td><td colspan="2">Margens de página do layout responsivo</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="tipografia">
+<h2>Tipografia do Header</h2>
+<table>
+<thead><tr><th>Texto</th><th>Skin padrão (celular / desktop)</th><th>Skin Evolution (celular / desktop)</th></tr></thead>
+<tbody>
+<tr><td>Pré-título</td><td>16/24px · 18/24px</td><td>14/20px · 16/24px</td></tr>
+<tr><td>Título</td><td>24/32px · 32/40px</td><td>20/24px · 28/32px</td></tr>
+<tr><td>Título (small)</td><td>18/24px · 24/28px</td><td>16/24px · 18/24px</td></tr>
+<tr><td>Descrição</td><td>16/24px · 18/24px</td><td>16/24px · 18/24px</td></tr>
+<tr><td>Descrição (small)</td><td>14/20px · 16/24px</td><td>14/20px · 16/24px</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ Tamanho / altura de linha. O título é medium; os demais, regular. O tamanho do título pode ser trocado no código por outro nível de Title.</p>
+</section>
+
+<section id="slot">
+<h2>Slot do Header: posição e bleed</h2>
+<table>
+<thead><tr><th>Posição</th><th>Como fica</th><th>Onde funciona</th></tr></thead>
+<tbody>
+<tr><td>Abaixo dos textos (padrão)</td><td>O slot fica embaixo do título e da descrição.</td><td>Todas as telas</td></tr>
+<tr><td>Ao lado (side by side)</td><td>Textos à esquerda e slot à direita, em duas colunas iguais.</td><td>Só desktop; no celular e no tablet o slot volta para baixo.</td></tr>
+<tr><td>Bleed</td><td>O slot fica metade sobre o fundo da marca e metade sobre o fundo da página (os primeiros 40px com a cor da marca).</td><td>Só com fundo Brand e com slot.</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="cores">
+<h2>Cores do Header</h2>
+<table>
+<thead><tr><th>Elemento</th><th>Token</th><th>Skin padrão (claro / escuro)</th><th>Skin Evolution (claro / escuro)</th></tr></thead>
+<tbody>
+<tr><td>Fundo (Brand)</td><td><code>backgroundBrand</code></td><td>#660099 / #191919</td><td>#660099 / #16131E</td></tr>
+<tr><td>Fundo (Default)</td><td><code>background</code></td><td>#FFFFFF / #191919</td><td>#FFFFFF / #16131E</td></tr>
+<tr><td>Pré-título e título (Default)</td><td><code>textPrimary</code></td><td>#000000 / #EEEEEE</td><td>#0E0C14 / #EAE6F0</td></tr>
+<tr><td>Descrição (Default)</td><td><code>textSecondary</code></td><td>#666666 / #DDDDDD</td><td>#665D7A / #DCD8E5</td></tr>
+<tr><td>Pré-título e título (Brand)</td><td><code>textPrimaryInverse</code></td><td>#FFFFFF / #EEEEEE</td><td>#FFFFFF / #EAE6F0</td></tr>
+<tr><td>Descrição (Brand)</td><td><code>textSecondaryInverse</code></td><td>#E0CCEB / #DDDDDD</td><td>#DCC3EA / #DCD8E5</td></tr>
+</tbody>
+</table>
+<p>No fundo Brand, a área de rolagem acima do topo (ao puxar a página para baixo no celular) também fica com a cor da marca.</p>
+</section>
+
+<section id="main-section-header">
+<h2>Main Section Header</h2>
+<ul>
+<li>Título grande (nível 1 por padrão) e descrição; botão opcional abaixo (um só, primário ou secundário).</li>
+<li>📏 Título: 28/32px no celular e 40/48px no desktop. Descrição: 24/32px no celular e 32/40px no desktop. Igual nas duas skins.</li>
+<li>📏 Espaço entre título e descrição: 12px no celular, 16px no desktop. Espaço até o botão: 32px.</li>
+<li>📏 Espaço interno: 12px no topo e 24px embaixo no celular; 48px no topo e embaixo no desktop.</li>
+<li>📏 No desktop, ocupa a metade esquerda da grade (6 de 12 colunas).</li>
+<li>🎨 Fundo Default ou Brand.</li>
+</ul>
+</section>
+
+<section id="acessibilidade">
+<h2>Acessibilidade do Header</h2>
+<ul>
+<li>♿ O título do Header é de nível 2 por padrão; o do Main Section Header, de nível 1. Os níveis podem ser trocados.</li>
+<li>♿ O pré-título também pode ser um título. Quando ele tem nível maior que o título, o leitor de tela lê primeiro o título e depois o pré-título, mantendo a ordem lógica, sem mudar o visual.</li>
+<li>♿ Use só um título de nível 1 por página.</li>
+</ul>
+</section>
+
+<section id="figma">
+<h2>Header no Figma (Desktop e Mobile)</h2>
+<h3>Header: propriedades e equivalente no código</h3>
+<table>
+<thead><tr><th>Propriedade no Figma</th><th>Valores</th><th>No código</th><th>Status</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td><code>Pretitle</code>, <code>Title</code>, <code>Description</code></td><td>liga/desliga + texto</td><td>pré-título, título, descrição</td><td>✅</td><td>No Desktop, ficam na instância interna <code>Text content</code>.</td></tr>
+<tr><td><code>Tag</code></td><td>liga/desliga</td><td>headline</td><td>✅</td><td>No Desktop, na instância interna <code>Text content</code>.</td></tr>
+<tr><td><code>Content</code></td><td>liga/desliga</td><td>header</td><td>✅</td><td>Sem conteúdo, sobra só a área (útil quando o app nativo mostra o título).</td></tr>
+<tr><td><code>Small</code> (Mobile)</td><td>True · False</td><td>small</td><td>✅</td><td>No código funciona em todas as telas.</td></tr>
+<tr><td><code>Variant</code></td><td>Default · Brand</td><td>fundo do HeaderLayout</td><td>✅</td><td>Padrão do Figma: Brand. Padrão do código: Default.</td></tr>
+<tr><td><code>Breadcrumbs</code> (Desktop)</td><td>True · False</td><td>breadcrumbs</td><td>✅</td><td>No código, escondidos abaixo de 1024px.</td></tr>
+<tr><td><code>PaddingY</code></td><td>True · False</td><td>sem espaço vertical</td><td>✅</td><td>Invertido: <code>PaddingY=False</code> = sem espaço vertical.</td></tr>
+<tr><td><code>Slot</code> + <code>🔄 Replace</code></td><td>liga/desliga + instância</td><td>slot</td><td>✅</td><td></td></tr>
+<tr><td><code>Slot type</code></td><td>Slot · Carousel</td><td>slot</td><td>✅</td><td>No código, o slot recebe qualquer conteúdo.</td></tr>
+<tr><td><code>Slot position</code> (Desktop)</td><td>Default · Side by side · Bleed</td><td>slot ao lado no desktop; bleed</td><td>⚠️</td><td>Bleed só funciona com fundo Brand.</td></tr>
+<tr><td><code>Bleed</code> (Mobile)</td><td>True · False</td><td>bleed</td><td>✅</td><td>Só existe com Variant=Brand.</td></tr>
+<tr><td><code>❗Title [Deprecated]</code> (Mobile)</td><td>liga/desliga</td><td>—</td><td>⚠️</td><td>Propriedade descontinuada: use <code>Title</code>.</td></tr>
+</tbody>
+</table>
+<h3>Main Section Header: propriedades</h3>
+<table>
+<thead><tr><th>Propriedade no Figma</th><th>Valores</th><th>No código</th><th>Status</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td>Título e descrição (camadas)</td><td>texto</td><td>título, descrição</td><td>✅</td><td></td></tr>
+<tr><td><code>Variant</code></td><td>Default · Brand</td><td>fundo do MainSectionHeaderLayout</td><td>✅</td><td></td></tr>
+<tr><td><code>PaddingX</code></td><td>só True</td><td>sem propriedade</td><td>✅</td><td>O espaço lateral vem sempre do layout.</td></tr>
+<tr><td>Botões (camada Button Group)</td><td>sempre visíveis</td><td>botão</td><td>⚠️</td><td>No código, um único botão (primário ou secundário), e só se for definido.</td></tr>
+</tbody>
+</table>
+<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver <a href="#divergencias">Diferenças entre Figma e código</a>).</p>
+<h3>Diferenças entre Desktop e Mobile no Figma</h3>
+<table>
+<thead><tr><th>Ponto</th><th>Desktop</th><th>Mobile</th></tr></thead>
+<tbody>
+<tr><td>Textos e Tag</td><td>Propriedades da instância interna <code>Text content</code></td><td>Propriedades do próprio Header</td></tr>
+<tr><td>Nome da camada do pré-título</td><td><code>Pre-title</code></td><td><code>Pretitle</code></td></tr>
+<tr><td><code>Small</code></td><td>Não existe</td><td>True · False</td></tr>
+<tr><td>Posição do slot</td><td><code>Slot position</code>: Default · Side by side · Bleed</td><td><code>Bleed</code>: True · False (sem slot ao lado)</td></tr>
+<tr><td>Bleed com fundo Default</td><td>Existe a variante</td><td>Não existe</td></tr>
+<tr><td><code>Breadcrumbs</code></td><td>True · False</td><td>Não existe</td></tr>
+<tr><td>Main Section Header</td><td>Existe</td><td>Não existe na biblioteca</td></tr>
+<tr><td>Largura</td><td>1512px</td><td>375px</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="divergencias">
+<h2>Diferenças entre Figma e código (pontos de atenção no handoff)</h2>
+<table>
+<thead><tr><th>#</th><th>Tema</th><th>No Figma</th><th>No código</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr id="dif-estrutura"><td>1</td><td>Estrutura</td><td>Um componente com textos e área.</td><td>Dois: Header (textos) e HeaderLayout (área, fundo, breadcrumbs e slot).</td><td>Nada a fazer; só saiba que são duas peças.</td></tr>
+<tr id="dif-bleed-default"><td>2</td><td>Bleed com fundo Default</td><td>Existe variante no Desktop.</td><td>Bleed só funciona com fundo Brand e com slot.</td><td>Não use bleed em fundo Default.</td></tr>
+<tr id="dif-tipografia"><td>3</td><td>Tamanho dos textos</td><td>Mobile: pré-título 16/22, título 24/28 (small 18/24), descrição 16/22 (small 14/20). Desktop: pré-título 18/24, título 28/32, descrição 18/24.</td><td>Depende da skin (ver <a href="#tipografia">Tipografia</a>). Na skin padrão, o título é 24/32 no celular e 32/40 no desktop.</td><td>Confira na skin do produto; a altura de linha do Figma é menor que a do código.</td></tr>
+<tr id="dif-padding-direita"><td>4</td><td>Margem à direita no Mobile</td><td>32px à direita e 16px à esquerda.</td><td>16px de margem de página + 16px de margem extra dos textos.</td><td>Está correto; não altere.</td></tr>
+<tr id="dif-breadcrumbs"><td>5</td><td>Breadcrumbs</td><td>Só no Desktop.</td><td>Escondidos abaixo de 1024px.</td><td>Não desenhe breadcrumbs no tablet nem no celular.</td></tr>
+<tr id="dif-side"><td>6</td><td>Slot ao lado</td><td>Só no Desktop.</td><td>Abaixo de 1024px o slot volta para baixo dos textos; com bleed, vira bleed abaixo.</td><td>Desenhe também a versão empilhada para telas menores.</td></tr>
+<tr id="dif-small"><td>7</td><td>Small</td><td>Só no Mobile.</td><td>Funciona em todas as telas.</td><td>Informe se o desktop também usa a versão menor.</td></tr>
+<tr id="dif-variant-padrao"><td>8</td><td>Fundo padrão</td><td>Brand ao inserir.</td><td>Default se nada for informado.</td><td>Informe sempre o fundo.</td></tr>
+<tr id="dif-msh-botao"><td>9</td><td>Botões do Main Section Header</td><td>Grupo de botões sempre visível.</td><td>Um único botão, primário ou secundário, opcional.</td><td>Use no máximo um botão e informe qual.</td></tr>
+<tr id="dif-msh-mobile"><td>10</td><td>Main Section Header no celular</td><td>Sem componente no Mobile.</td><td>Funciona em todas as telas (título 28/32, descrição 24/32).</td><td>Use o Desktop como referência e informe as medidas do celular.</td></tr>
+<tr id="dif-titulo"><td>11</td><td>Nível e tamanho do título</td><td>Não aparecem.</td><td>Nível 2 (Header) e 1 (Main Section Header); tamanho do título do Header pode ser trocado.</td><td>Informe o nível do título na hierarquia da página.</td></tr>
+<tr id="dif-dev-mode"><td>12</td><td>Trecho de código no Dev Mode</td><td>—</td><td>Só traz os textos (e o small no Mobile); não traz fundo, slot, breadcrumbs nem espaço vertical.</td><td>Informe essas opções no handoff.</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ Sem diferença: pré-título, título, descrição, Tag, fundo Default e Brand, opção sem espaço vertical.</p>
+</section>
+
+<section id="handoff">
+<h2>Handoff: o que informar para quem desenvolve</h2>
+<ul>
+<li><strong>Fundo</strong> (Default ou Brand) e se usa a versão <strong>small</strong>.</li>
+<li>Conteúdo e <strong>posição do slot</strong> (abaixo, ao lado no desktop, bleed).</li>
+<li><strong>Breadcrumbs</strong> no desktop.</li>
+<li>Se tira o <strong>espaço vertical</strong>.</li>
+<li><strong>Nível do título</strong> na hierarquia da página.</li>
+</ul>
+</section>
+
+<section id="suporte">
+<h2>Dúvidas reais respondidas pelo suporte</h2>
+<dl>
+<dt>O Header Mobile tem 32px de espaço à direita e 16px à esquerda. Está certo? Posso zerar?</dt>
+<dd>Está correto. No código, a margem é de 16px e o texto tem mais 16px de margem interna, para que textos longos quebrem melhor; no Figma isso aparece como 32px. Não altere. Sugestões de mudança passam pela liderança e por Ops, e no caso do Header dependem do time global.<br><sub>Ref. #83 · 12/2024</sub></dd>
+<dt>Posso usar o componente Header para criar mais de um título na mesma página?</dt>
+<dd>Pode haver vários cabeçalhos com hierarquias diferentes (por exemplo, cabeçalho da página e cabeçalhos de seção em páginas longas). Nunca use dois títulos principais (nível 1 ou Main Section Header) na mesma página. Evite também barra de navegação grande seguida de cabeçalho robusto no app. Para títulos de seção, a melhor opção é o componente Title.<br><sub>Ref. #611 · 10/2025</sub></dd>
+<dt>Posso tirar o espaço esquerdo do Header na web?</dt>
+<dd>O Header segue a largura da tela de ponta a ponta. Ajuste a largura do componente para a da tela e o espaçamento fica correto.<br><sub>Ref. #1251 · 08/2026</sub></dd>
+<dt>No desktop do e-commerce, só o header e o mini cart ficam fixos durante a rolagem?</dt>
+<dd>Sim. O resto do conteúdo e o footer acompanham a rolagem; o footer só aparece no fim. A rolagem da página é a nativa do navegador.<br><sub>Ref. #179 · 02/2025</sub></dd>
+</dl>
+<p class="nota">Outras dúvidas: <a href="suporte-guias-e-duvidas.html">Suporte: guias e dúvidas</a>.</p>
+</section>
+
+<section id="faq">
+<h2>Perguntas frequentes sobre o Header</h2>
+<dl>
+<dt>Qual a diferença entre Header e Main Section Header?</dt>
+<dd>O Header abre qualquer página, com pré-título, título, descrição e slot. O Main Section Header é maior, para a página principal de uma seção, com título de nível 1, descrição e um botão opcional.</dd>
+<dt>O Header pode ter fundo da marca?</dt>
+<dd>Sim: Variant=Brand.</dd>
+<dt>O que é o bleed do Header?</dt>
+<dd>O slot fica metade sobre o fundo da marca e metade sobre o fundo da página. Só funciona com fundo Brand.</dd>
+<dt>Os breadcrumbs aparecem no celular?</dt>
+<dd>Não. Só a partir de 1024px.</dd>
+<dt>O slot pode ficar ao lado do título?</dt>
+<dd>Sim, só no desktop. Em telas menores, ele volta para baixo.</dd>
+<dt>Posso ter dois Headers na mesma página?</dt>
+<dd>Sim, com hierarquias diferentes. Nunca dois títulos de nível 1.</dd>
+<dt>O texto do Header é cortado com reticências?</dt>
+<dd>Não. Quebra em quantas linhas forem necessárias.</dd>
+</dl>
+</section>
+
+<section id="historico">
+<h2>Histórico de mudanças do Header</h2>
+<h3>Componente no código</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>13.2.0</td><td>Descrição no Header.</td></tr>
+<tr><td>14.3.0</td><td>Bleed.</td></tr>
+<tr><td>14.18.0</td><td>Versão small e opção sem espaço vertical.</td></tr>
+<tr><td>15.1.0</td><td>Nível do título configurável.</td></tr>
+<tr><td>15.15.0</td><td>Tag (headline) no Header.</td></tr>
+<tr><td>16.0.0</td><td>Fundo Default como padrão; valores, botões e subtítulo antigos removidos.</td></tr>
+<tr><td>16.6.0</td><td>Melhorias de acessibilidade.</td></tr>
+<tr><td>17.5.0</td><td>Token próprio para o pré-título e tamanho do título configurável.</td></tr>
+</tbody>
+</table>
+<h3>Bibliotecas do Figma</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>8.0.0</td><td>Evolução do Header.</td></tr>
+<tr><td>9.3.0</td><td>Slot no Header.</td></tr>
+<tr><td>10.0.0</td><td>Main Section Header sem espaço à esquerda no Desktop.</td></tr>
+<tr><td>14.1.0</td><td>Tag nos Headers.</td></tr>
+<tr><td>16.1.0</td><td>Altura fixa do slot.</td></tr>
+<tr><td>21.1.0</td><td>Novo Header Mobile.</td></tr>
+<tr><td>22.0.0</td><td>Token próprio para o pré-título.</td></tr>
+</tbody>
+</table>
+</section>
+</article>
+</main>
 <nav class="vizinhos" aria-label="Outros componentes"><p><a href="componente-grid-layout.html" rel="prev">← GridLayout</a> · <a href="index.html#componentes">Todos os componentes</a> · <a href="componente-hero.html" rel="next">Hero →</a></p></nav>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
-</body></html>
+</body>
+</html>

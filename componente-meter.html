@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Meter, Medidor, Gauge, Data Visualization · Design System</title>
-<meta name="description" content="Meter (medidor, gauge, data visualization) no Design System: barra, semicírculo ou círculo com valores percentuais. Regras, props e Figma.">
+<meta name="description" content="Meter no Design System: medidor linear, angular ou circular com até vários segmentos, cores por fundo, animação, slot e diferenças entre Figma e código.">
 <link rel="canonical" href="https://agente-ops.vercel.app/componente-meter.html">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;color:#1a1a1a;max-width:1100px;margin:0 auto;padding:24px}
@@ -14,17 +14,24 @@ table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.92em}th,td{bo
 th{background:#f3eef7}code{background:#f2f2f2;padding:0 3px;border-radius:3px;font-size:.92em}
 blockquote{border-left:4px solid #c9b3dc;margin:.6em 0;padding:.2em 1em;background:#faf7fc}
 .cat{color:#666;margin-top:-.6em;font-size:.9em}.nota{color:#555;font-size:.9em}.meta{background:#f6f6f6;padding:10px 14px;border-radius:6px}
-nav ul{columns:3;font-size:.92em}nav li{break-inside:avoid}section.familia{border-top:4px solid #eee;margin-top:2em}
+nav.sumario ol{columns:2;font-size:.92em}nav.sumario li{break-inside:avoid}
+dt{font-weight:600;margin-top:.9em}dd{margin-left:0}
 sub{color:#777}
-.voltar{font-size:.9em}.resumo{font-size:1.08em}.desc{color:#555}</style>
+.voltar{font-size:.9em}.resumo{font-size:1.08em}</style>
 <script type="application/ld+json">
 [
  {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Meter (Data Visualizations)",
-  "description": "Meter (medidor, gauge, data visualization) no Design System: barra, semicírculo ou círculo com valores percentuais. Regras, props e Figma.",
+  "description": "Meter no Design System: medidor linear, angular ou circular com até vários segmentos, cores por fundo, animação, slot e diferenças entre Figma e código.",
+  "keywords": "meter, medidor, gauge, data visualization, visualização de dados, gráfico de consumo, barra segmentada, gráfico circular, donut, semicírculo",
+  "audience": {
+   "@type": "Audience",
+   "audienceType": "Designers de produto"
+  },
   "inLanguage": "pt-BR",
+  "dateModified": "2026-12-02",
   "url": "https://agente-ops.vercel.app/componente-meter.html",
   "isPartOf": {
    "@type": "WebSite",
@@ -49,53 +56,318 @@ sub{color:#777}
     "item": "https://agente-ops.vercel.app/componente-meter.html"
    }
   ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Quais são os tipos de Meter?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Linear (barra), Angular (semicírculo) e Circular (círculo completo). No código o padrão é Angular; no Figma, Linear."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Quantos segmentos o Meter pode ter?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "No Figma, até 8. No código não há limite, mas as cores se repetem a partir do 6º segmento."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "A soma dos valores pode passar de 100%?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. O que faltar para 100% aparece como trilho."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O que faz o Reverse?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Só muda a animação de entrada: o gráfico começa cheio e diminui até o valor. O desenho final é igual."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso mudar as cores dos segmentos?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim, no código, com cores personalizadas. Use tokens e confira o contraste."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Onde coloco o valor em texto?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "No slot. No Angular e no Circular ele fica no centro do arco; no Linear, abaixo da barra."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual a diferença entre Meter e Progress Bar?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O Meter mostra quantidades como partes de um total, com vários segmentos. A Progress Bar mostra o andamento de uma tarefa."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O leitor de tela lê o Meter?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim. Ele anuncia o total e o valor de cada seção. Dá para trocar por um texto próprio."
+    }
+   }
+  ]
  }
 ]
 </script>
 </head>
 <body>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
+<main>
+<article>
 <h1>Meter (Data Visualizations)</h1>
-<p class="resumo">O Meter é um indicador gráfico de proporção que mostra um ou mais valores percentuais como trechos coloridos de uma barra, um semicírculo ou um círculo. Use para visualizar consumo e distribuição, como a franquia de dados usada ou a divisão do consumo por app.</p>
-<p class="cat">Parte 5 · Referência por componente</p><p>Cada página de componente tem: <strong>Resumo</strong>; <strong>Regras que não aparecem no Figma</strong>; <strong>Comportamento no código</strong> (o que acontece de fato na tela); <strong>No Figma</strong> (propriedades e diferenças Desktop × Mobile); e <strong>Dúvidas reais respondidas pelo suporte</strong>. Legenda: 🎨 muda o visual; ♿ acessibilidade; ⚠️ ponto de atenção; ℹ️ informação.</p><section class="familia" id="c-meter">
-<p class="cat">Componentes</p>
-<h3>Resumo</h3>
-<p>Indicador gráfico de proporção: mostra um ou mais valores percentuais como trechos coloridos de uma barra, de um semicírculo ou de um círculo. Cada valor vira um segmento com cor própria, um depois do outro. Usado para visualizar consumo e distribuição (ex.: franquia de dados usada, divisão do consumo por app).</p>
-<h3>Regras que não aparecem no Figma (pontos de atenção no handoff)</h3>
-<h4>Data Visualizations (Meter)</h4><ul>
-<li>⚠️ <strong>Valores:</strong> informe o valor de cada segmento em porcentagem. A soma não pode passar de 100%.
-</li>
-<li>⚠️ <strong>Mais de 5 segmentos:</strong> com a paleta padrão, as cores se repetem a partir do 6º segmento. Se o design usar 6 a 8 segmentos com cores diferentes, informe as cores.
-</li>
-<li>⚠️ <strong>Dev Mode:</strong> o trecho de código que o Figma mostra no Dev Mode é sempre um exemplo fixo (3 segmentos, 50%, 30% e 20%, no tipo padrão), qualquer que seja a variante escolhida. Só o <code>Reverse</code> acompanha a variante.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><p>Nenhuma combinação de variantes do Figma conflita com o código.</p>
-<h3>Comportamento no código (versão 18.0.0)</h3>
-<p class="nota">Tabelas de propriedades sem as props só técnicas. "Padrão" é o valor usado quando nada é informado.</p>
-<h4>Data Visualizations (Meter)</h4><h5>Propriedades</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>type</code></td><td><code>'angular' | 'circular' | 'linear'</code></td><td><code>'angular'</code></td><td>🎨 Formato: <code>'angular'</code> é um semicírculo, <code>'circular'</code> é um círculo completo e <code>'linear'</code> é uma barra horizontal.</td></tr>
-<tr><td><code>width</code></td><td></td><td><code>'100%'</code></td><td>🎨 Largura do meter. A altura acompanha o formato: metade da largura no <code>'angular'</code>, igual à largura no <code>'circular'</code> e 6px no <code>'linear'</code>.</td></tr>
-<tr><td><code>colors</code></td><td></td><td></td><td>🎨 Cor de cada segmento, na ordem de <code>values</code>. Sem ela, usa a paleta do tema (cor de controle ativado, aviso, sucesso, destaque e promo). Se houver mais segmentos que cores, as cores se repetem.</td></tr>
-<tr><td><code>values</code> (obrigatória)</td><td></td><td></td><td>Valores de cada segmento, em porcentagem (0 a 100). Os segmentos são desenhados em sequência, então <strong>a soma não pode passar de 100</strong>.</td></tr>
-<tr><td><code>slot</code></td><td></td><td></td><td>Conteúdo livre exibido junto do gráfico: no centro do semicírculo/círculo, ou abaixo da barra no <code>'linear'</code> (ex.: o total em texto).</td></tr>
-<tr><td><code>reverse</code></td><td>sim/não</td><td><code>false</code></td><td>Inverte a animação de entrada: em vez de os segmentos crescerem a partir do zero, eles diminuem a partir do gráfico cheio.</td></tr>
-</tbody></table>
-<p>ℹ️ <strong>Animação:</strong> os segmentos são animados ao aparecer e quando <code>values</code> muda, um após o outro. A animação não acontece se o sistema do usuário pedir menos animações (<code>prefers-reduced-motion</code>). Mudar <code>type</code>, <code>reverse</code> ou a quantidade de valores reinicia o componente e a animação.</p>
-<p>ℹ️ <strong>Leitor de tela:</strong> o meter tem <code>role="meter"</code>, com o total (soma dos valores) como valor atual, de 0 a 100. A descrição de cada seção é sempre informada, mesmo com <code>aria-label</code>.</p>
-<p>ℹ️ <strong>Cores e fundo:</strong> sobre fundo <code>brand</code>, <code>media</code> ou <code>negative</code>, a primeira cor da paleta padrão e a cor da trilha (a parte não preenchida) mudam para manter o contraste. As pontas dos segmentos ficam arredondadas ou retas conforme o tema.</p>
-<p>ℹ️ O componente não aceita <code>children</code>: o conteúdo extra vai no <code>slot</code>.</p>
-<h3>No Figma: propriedades e diferenças Desktop × Mobile</h3>
-<h4>Data Visualizations (Meter)</h4><p><strong>Figma:</strong> biblioteca Desktop › Meter [D] · biblioteca Mobile › Meter</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><p>Desktop e Mobile têm as mesmas propriedades e valores.</p>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td><code>Type</code></td><td><code>Angular</code> · <code>Circular</code> · <code>Linear</code></td><td><code>type</code></td><td>✅</td><td>Semicírculo, círculo completo ou barra. No código, o padrão é <code>Angular</code>.</td></tr>
-<tr><td><code>Segments</code></td><td><code>1</code> a <code>8</code></td><td>quantidade de itens em <code>values</code></td><td>⚠️</td><td>No código, cada valor da lista vira um segmento, <strong>sem limite</strong>. A paleta padrão do código tem <strong>5 cores</strong>: do 6º segmento em diante, as cores se repetem (o 6º usa a cor do 1º, e assim por diante).</td></tr>
-<tr><td><code>Total value</code></td><td><code>0%</code> · <code>25%</code> · <code>50%</code> · <code>75%</code> · <code>100%</code></td><td>soma dos itens em <code>values</code></td><td>⚠️</td><td>No código, o total é a soma dos valores e pode ser <strong>qualquer porcentagem</strong> até 100%, não só os passos de 25% do Figma.</td></tr>
-<tr><td><code>Reverse</code></td><td>ligado/desligado</td><td><code>reverse</code></td><td>⚠️</td><td>No código, <code>reverse</code> só muda a <strong>animação de entrada</strong> (os segmentos diminuem a partir do gráfico cheio em vez de crescer do zero). O desenho final é o mesmo.</td></tr>
-<tr><td><code>Theme context</code></td><td><code>Default</code> · <code>Alternative</code> · <code>Brand</code> · <code>Negative</code></td><td>sem prop</td><td>⚠️</td><td>No código o meter muda de cor sozinho conforme o <strong>fundo onde está</strong>. O código também tem o fundo <code>Media</code>, que não existe no Figma.</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
+<p class="resumo">O <strong>Meter</strong> mostra uma ou mais quantidades como partes de um total de 100%, em barra (Linear), semicírculo (Angular) ou círculo (Circular). Cada valor vira um segmento colorido, e o centro pode receber um conteúdo (slot).</p>
+<div class="meta">
+<p><strong>No Figma:</strong> <code>Meter [D]</code> na biblioteca Desktop; <code>Meter</code> na biblioteca Mobile.<br>
+<strong>No código (nomes para o handoff):</strong> <code>Meter</code>, com as props <code>type</code>, <code>values</code>, <code>width</code>, <code>colors</code>, <code>reverse</code> e <code>slot</code>.<br>
+<strong>Também chamado de:</strong> medidor, gauge, gráfico de consumo, barra segmentada, gráfico de rosca, donut, semicírculo, visualização de dados.<br>
+<strong>Atualizado em:</strong> 02/12/2026.</p>
+<p>Legenda: 🎨 muda o visual · ♿ acessibilidade · ⚠️ ponto de atenção · ℹ️ informação.</p>
+</div>
+
+<nav class="sumario" aria-label="Nesta página">
+<h2 id="sumario">Nesta página</h2>
+<ol>
+<li><a href="#quando-usar">Quando usar e quando não usar o Meter</a></li>
+<li><a href="#anatomia">Tipos e medidas do Meter</a></li>
+<li><a href="#valores">Valores e segmentos</a></li>
+<li><a href="#comportamento">Animação do Meter</a></li>
+<li><a href="#cores">Cores do Meter</a></li>
+<li><a href="#acessibilidade">Acessibilidade do Meter</a></li>
+<li><a href="#figma">Meter no Figma (Desktop e Mobile)</a></li>
+<li><a href="#divergencias">Diferenças entre Figma e código (pontos de atenção no handoff)</a></li>
+<li><a href="#handoff">Handoff: o que informar para quem desenvolve</a></li>
+<li><a href="#suporte">Dúvidas reais respondidas pelo suporte</a></li>
+<li><a href="#faq">Perguntas frequentes sobre o Meter</a></li>
+<li><a href="#historico">Histórico de mudanças do Meter</a></li>
+</ol>
+</nav>
+
+<section id="quando-usar">
+<h2>Quando usar e quando não usar o Meter</h2>
+<h3>Use o Meter quando</h3>
+<ul>
+<li>Precisa mostrar quanto de um total já foi usado ou atingido (consumo de internet, uso do plano, metas).</li>
+<li>O total é dividido em partes que precisam aparecer juntas (por exemplo, dados usados em apps diferentes).</li>
+<li>O número principal cabe no centro do gráfico (slot), junto com o desenho.</li>
+</ul>
+<h3>Não use o Meter quando</h3>
+<ul>
+<li>Mostra o andamento de uma tarefa ou de etapas: use a <a href="componente-progress-bar.html">Progress Bar</a> ou o <a href="componente-stepper.html">Stepper</a>.</li>
+<li>Algo está carregando sem valor conhecido: use o <a href="componente-loading-bar.html">Loading Bar</a> ou um spinner.</li>
+<li>Os valores não são partes de um mesmo total ou passam de 100%.</li>
+<li>Há muitas categorias: com mais de 5 segmentos as cores se repetem e o gráfico fica difícil de ler.</li>
+</ul>
 </section>
+
+<section id="anatomia">
+<h2>Tipos e medidas do Meter</h2>
+<table>
+<thead><tr><th>Tipo</th><th>Forma</th><th>Altura no código</th><th>Tamanho do componente no Figma</th></tr></thead>
+<tbody>
+<tr><td><strong>Linear</strong></td><td>Barra horizontal.</td><td>6px</td><td>343 × 6px</td></tr>
+<tr><td><strong>Angular</strong> (padrão no código)</td><td>Semicírculo, da esquerda para a direita passando por cima.</td><td>Metade da largura + 3px</td><td>180 × 90px</td></tr>
+<tr><td><strong>Circular</strong></td><td>Círculo completo, começando no topo, no sentido horário.</td><td>Igual à largura</td><td>180 × 180px</td></tr>
+</tbody>
+</table>
+<ul>
+<li>📏 <strong>Espessura</strong> da linha: 6px, com pontas arredondadas.</li>
+<li>📏 <strong>Separação</strong> entre segmentos: 2px.</li>
+<li>📏 <strong>Largura</strong>: no código, ocupa a largura do container se nada for informado; pode ter largura fixa.</li>
+<li>📏 <strong>Trilho</strong>: a parte não preenchida aparece em cor de trilho, até completar 100%.</li>
+<li>📏 <strong>Slot</strong>: conteúdo opcional (por exemplo, o valor em texto). No Angular e no Circular fica centralizado dentro do arco; no Linear fica abaixo da barra.</li>
+</ul>
+</section>
+
+<section id="valores">
+<h2>Valores e segmentos</h2>
+<ul>
+<li>Cada valor da lista vira um <strong>segmento</strong>, na ordem.</li>
+<li>Os valores são porcentagens de 0 a 100, e a soma não pode passar de 100.</li>
+<li>O que falta para 100% fica como trilho.</li>
+<li>No código não há limite de segmentos. As cores padrão são 5: do 6º segmento em diante, elas se repetem (o 6º usa a cor do 1º, o 7º a do 2º, e assim por diante). O Figma segue o mesmo padrão até o 8º segmento.</li>
+</ul>
+</section>
+
+<section id="comportamento">
+<h2>Animação do Meter</h2>
+<ul>
+<li>🖱️ Ao aparecer, os segmentos <strong>crescem a partir do zero</strong> até o valor (1s cada, com 200ms de diferença entre um segmento e o seguinte).</li>
+<li>🖱️ Com <code>reverse</code> ligado, a animação começa com o gráfico <strong>cheio</strong> e os segmentos diminuem até o valor. O desenho final é o mesmo.</li>
+<li>🖱️ Quando os valores mudam, o gráfico anima do valor anterior para o novo.</li>
+<li>♿ Se a pessoa ativou “reduzir movimento” no sistema, o gráfico aparece direto no valor final, sem animação.</li>
+</ul>
+</section>
+
+<section id="cores">
+<h2>Cores do Meter</h2>
+<h3>Cores dos segmentos (padrão do código)</h3>
+<table>
+<thead><tr><th>Segmento</th><th>Token</th><th>Skin padrão (claro / escuro)</th><th>Skin Evolution (claro / escuro)</th></tr></thead>
+<tbody>
+<tr><td>1º (fundos Default e Alternative)</td><td><code>controlActivated</code></td><td>#660099 / #8433AD</td><td>#660099 / #7A2FB3</td></tr>
+<tr><td>1º (fundos Brand, Negative e Media)</td><td><code>controlActivatedBrand</code></td><td>#FFFFFF / #8433AD</td><td>#FFFFFF / #7A2FB3</td></tr>
+<tr><td>2º</td><td><code>warning</code></td><td>#FF9900 / #FF9900</td><td>#FF9900 / #FF9900</td></tr>
+<tr><td>3º</td><td><code>success</code></td><td>#99CC33 / #99CC33</td><td>#99CC33 / #99CC33</td></tr>
+<tr><td>4º</td><td><code>highlight</code></td><td>#EB3D7D / #EB3D7D</td><td>#D64578 / #D64578</td></tr>
+<tr><td>5º</td><td><code>promo</code></td><td>#660099 / #8433AD</td><td>#660099 / #7A2FB3</td></tr>
+</tbody>
+</table>
+<p class="nota">⚠️ Na marca, o 1º e o 5º segmento têm a <strong>mesma cor</strong> nos fundos Default e Alternative (os tokens <code>controlActivated</code> e <code>promo</code> têm o mesmo valor). Com 5 ou mais segmentos, eles ficam iguais. Ver <a href="#dif-cor-repetida">diferença nº 6</a>.</p>
+<p>No código também é possível passar uma lista de <strong>cores personalizadas</strong> (prop <code>colors</code>).</p>
+<h3>Cor do trilho</h3>
+<table>
+<thead><tr><th>Fundo</th><th>Token</th><th>Skin padrão (claro / escuro)</th><th>Skin Evolution (claro / escuro)</th></tr></thead>
+<tbody>
+<tr><td>Default, Alternative e Negative</td><td><code>barTrack</code></td><td>#DDDDDD / #313235</td><td>#DCD8E5 / #2D2A3D</td></tr>
+<tr><td>Brand</td><td><code>barTrackBrand</code></td><td>branco 50% / #313235</td><td>branco 50% / #2D2A3D</td></tr>
+<tr><td>Media</td><td><code>inverse</code> com 50% de opacidade</td><td>#FFFFFF / #EEEEEE</td><td>#FFFFFF / #EAE6F0</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="acessibilidade">
+<h2>Acessibilidade do Meter</h2>
+<ul>
+<li>♿ O leitor de tela anuncia o Meter como medidor, com o total e cada seção. Exemplo: “Indicador de progresso com 3 seções, total 75% de 100%. Seção 1: 50%. Seção 2: 15%. Seção 3: 10%”.</li>
+<li>♿ É possível trocar esse texto por um rótulo próprio (por exemplo, “Internet usada: 7 GB de 10 GB”) ou apontar para um título já visível na tela. Informe no handoff.</li>
+<li>♿ Se o mesmo valor já está escrito na tela, o Meter pode ser escondido do leitor de tela para não repetir a informação.</li>
+<li>⚠️ Não passe informação só pela cor: mostre uma legenda com o nome e o valor de cada segmento.</li>
+<li>⚠️ Confira o contraste de cores personalizadas com o fundo e com o trilho.</li>
+</ul>
+</section>
+
+<section id="figma">
+<h2>Meter no Figma (Desktop e Mobile)</h2>
+<h3>Propriedades no Figma e equivalente no código</h3>
+<table>
+<thead><tr><th>Propriedade no Figma</th><th>Valores</th><th>No código</th><th>Status</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td><code>Type</code></td><td>Linear · Angular · Circular (padrão Linear)</td><td><code>type</code></td><td>⚠️</td><td>No código, o padrão é Angular.</td></tr>
+<tr><td><code>Segments</code></td><td>1 a 8</td><td>quantidade de valores em <code>values</code></td><td>⚠️</td><td>No código, sem limite.</td></tr>
+<tr><td><code>Total value</code></td><td>0% · 25% · 50% · 75% · 100% (padrão 75%)</td><td>soma dos valores em <code>values</code></td><td>⚠️</td><td>No código, qualquer valor até 100%, e cada segmento tem o seu valor.</td></tr>
+<tr><td><code>Reverse</code></td><td>On · Off</td><td><code>reverse</code></td><td>⚠️</td><td>Só muda a animação de entrada. Padrão Off no Desktop e On no Mobile.</td></tr>
+<tr><td><code>Theme context</code></td><td>Default · Alternative · Brand · Negative</td><td>sem propriedade</td><td>⚠️</td><td>No código a cor vem do fundo. Também há Media.</td></tr>
+<tr><td><code>Slot</code> e <code>🔄 Replace slot</code></td><td>On · Off (padrão Off) e troca de conteúdo</td><td><code>slot</code></td><td>✅</td><td></td></tr>
+<tr><td>Largura</td><td>343px (Linear) · 180px (Angular e Circular)</td><td><code>width</code></td><td>⚠️</td><td>No código, padrão é a largura do container.</td></tr>
+<tr><td>—</td><td>—</td><td><code>colors</code></td><td>⚠️</td><td>Cores personalizadas só no código.</td></tr>
+</tbody>
+</table>
+<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver <a href="#divergencias">Diferenças entre Figma e código</a>).</p>
+<h3>Variantes disponíveis no Figma</h3>
+<p>São 480 variantes: 4 Theme contexts × 3 Types × 5 Total values × 8 Segments. Nas variantes com mais de um segmento, os segmentos dividem o total em partes; a divisão exata é fixa e não dá para escolher o valor de cada um.</p>
+<h3>Diferenças entre Desktop e Mobile no Figma</h3>
+<table>
+<thead><tr><th>Tema</th><th>Desktop (<code>Meter [D]</code>)</th><th>Mobile (<code>Meter</code>)</th></tr></thead>
+<tbody>
+<tr><td>Padrão do <code>Reverse</code></td><td>Off</td><td>On</td></tr>
+</tbody>
+</table>
+<p>As outras propriedades, variantes e tamanhos são iguais.</p>
+</section>
+
+<section id="divergencias">
+<h2>Diferenças entre Figma e código (pontos de atenção no handoff)</h2>
+<table>
+<thead><tr><th>#</th><th>Tema</th><th>No Figma</th><th>No código</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr id="dif-type"><td>1</td><td>Tipo padrão</td><td>Linear.</td><td>Angular.</td><td>Sempre informe o tipo.</td></tr>
+<tr id="dif-valores"><td>2</td><td>Valores</td><td><code>Total value</code> em passos de 25%, com divisão fixa entre os segmentos.</td><td>Cada segmento tem seu próprio valor; o total é a soma e pode ser qualquer número até 100.</td><td>Informe o valor de cada segmento (ou de onde ele vem). Para outros valores no Figma, desanexe a instância ou ajuste à mão.</td></tr>
+<tr id="dif-segmentos"><td>3</td><td>Quantidade de segmentos</td><td>1 a 8.</td><td>Sem limite; cores se repetem a cada 5.</td><td>Evite mais de 5 segmentos.</td></tr>
+<tr id="dif-reverse"><td>4</td><td><code>Reverse</code></td><td>Parece uma opção visual. Padrão Off no Desktop e On no Mobile.</td><td>Só muda a animação de entrada (o gráfico começa cheio e diminui). O desenho final é o mesmo.</td><td>Confira se a instância do Mobile veio com <code>Reverse</code> ligado sem querer, e informe a animação desejada.</td></tr>
+<tr id="dif-theme"><td>5</td><td><code>Theme context</code></td><td>Default, Alternative, Brand, Negative.</td><td>Não é propriedade: a cor vem do fundo. Também há Media (trilho branco com 50% de opacidade).</td><td>Indique em que fundo o Meter fica.</td></tr>
+<tr id="dif-cor-repetida"><td>6</td><td>Cores do 1º e do 5º segmento</td><td>Cores da paleta de segmentos.</td><td>Na marca, o 1º e o 5º segmento têm o mesmo roxo nos fundos Default e Alternative.</td><td>Com 5 ou mais segmentos, peça cores personalizadas ou reduza a quantidade.</td></tr>
+<tr id="dif-trilho-negative"><td>7</td><td>Trilho no fundo Negative</td><td>Usa <code>barTrackBrand</code>.</td><td>Usa <code>barTrack</code> (o mesmo do Default).</td><td>Espere um trilho mais sólido no produto. Confira o contraste no fundo escuro.</td></tr>
+<tr id="dif-largura"><td>8</td><td>Largura</td><td>343px (Linear) ou 180px (Angular e Circular).</td><td>A largura do container, se nada for informado.</td><td>Informe a largura se ela for fixa.</td></tr>
+<tr id="dif-altura-angular"><td>9</td><td>Altura do Angular</td><td>Metade da largura (180 × 90px).</td><td>Metade da largura + 3px, por causa da ponta arredondada (180 × 93px).</td><td>Conte 3px a mais abaixo do semicírculo.</td></tr>
+<tr id="dif-cores"><td>10</td><td>Cores personalizadas</td><td>Sem opção.</td><td>Prop <code>colors</code>.</td><td>Use só quando a paleta padrão não serve, e informe os tokens.</td></tr>
+<tr id="dif-animacao"><td>11</td><td>Animação</td><td>Não aparece.</td><td>Segmentos crescem um depois do outro (1s cada, 200ms de intervalo).</td><td>Não é preciso especificar, a não ser que queira o efeito do <code>reverse</code>.</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ Sem diferença: espessura de 6px, separação de 2px entre segmentos, pontas arredondadas, posição do slot e repetição das cores a partir do 6º segmento.</p>
+</section>
+
+<section id="handoff">
+<h2>Handoff: o que informar para quem desenvolve</h2>
+<ul>
+<li>O <strong>tipo</strong> (Linear, Angular ou Circular).</li>
+<li>O <strong>valor de cada segmento</strong> ou de onde ele vem, e a legenda com o nome de cada um.</li>
+<li>A <strong>largura</strong>, se for fixa.</li>
+<li>O <strong>conteúdo do slot</strong>, se houver.</li>
+<li>O <strong>texto para o leitor de tela</strong>, se o anúncio automático não bastar.</li>
+<li>Em que <strong>fundo</strong> ele fica, e se usa cores personalizadas.</li>
+</ul>
+</section>
+
+<section id="suporte">
+<h2>Dúvidas reais respondidas pelo suporte</h2>
+<p>Ainda não há dúvidas registradas sobre o Meter.</p>
+<p class="nota">Outras dúvidas: <a href="suporte-guias-e-duvidas.html">Suporte: guias e dúvidas</a>.</p>
+</section>
+
+<section id="faq">
+<h2>Perguntas frequentes sobre o Meter</h2>
+<dl>
+<dt>Quais são os tipos de Meter?</dt>
+<dd>Linear (barra), Angular (semicírculo) e Circular (círculo completo). No código o padrão é Angular; no Figma, Linear.</dd>
+<dt>Quantos segmentos o Meter pode ter?</dt>
+<dd>No Figma, até 8. No código não há limite, mas as cores se repetem a partir do 6º segmento.</dd>
+<dt>A soma dos valores pode passar de 100%?</dt>
+<dd>Não. O que faltar para 100% aparece como trilho.</dd>
+<dt>O que faz o Reverse?</dt>
+<dd>Só muda a animação de entrada: o gráfico começa cheio e diminui até o valor. O desenho final é igual.</dd>
+<dt>Posso mudar as cores dos segmentos?</dt>
+<dd>Sim, no código, com cores personalizadas. Use tokens e confira o contraste.</dd>
+<dt>Onde coloco o valor em texto?</dt>
+<dd>No slot. No Angular e no Circular ele fica no centro do arco; no Linear, abaixo da barra.</dd>
+<dt>Qual a diferença entre Meter e Progress Bar?</dt>
+<dd>O Meter mostra quantidades como partes de um total, com vários segmentos. A Progress Bar mostra o andamento de uma tarefa.</dd>
+<dt>O leitor de tela lê o Meter?</dt>
+<dd>Sim. Ele anuncia o total e o valor de cada seção. Dá para trocar por um texto próprio.</dd>
+</dl>
+</section>
+
+<section id="historico">
+<h2>Histórico de mudanças do Meter</h2>
+<h3>Componente no código</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>16.6.0</td><td>Criação do Meter.</td></tr>
+<tr><td>16.12.0</td><td>Conteúdo extra no centro do gráfico (hoje chamado slot).</td></tr>
+</tbody>
+</table>
+<h3>Bibliotecas do Figma</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>15.3.0</td><td>Criação do Meter.</td></tr>
+<tr><td>16.3.0</td><td>Slot no Meter.</td></tr>
+</tbody>
+</table>
+</section>
+</article>
+</main>
 <nav class="vizinhos" aria-label="Outros componentes"><p><a href="componente-menu.html" rel="prev">← Menu</a> · <a href="index.html#componentes">Todos os componentes</a> · <a href="componente-modals.html" rel="next">Modal →</a></p></nav>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
-</body></html>
+</body>
+</html>
