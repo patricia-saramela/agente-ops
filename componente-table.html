@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Table, Tabela, Tabelas, Data table · Design System</title>
-<meta name="description" content="Table (tabela, data table) no Design System: cabeçalho, linhas, ações por linha e versão para celular. Regras, props no código e Figma.">
+<meta name="description" content="Table no Design System: tabela de dados com títulos, ações por linha, versão com caixa, rolagem e linhas em cards no celular e diferenças entre Figma e código.">
 <link rel="canonical" href="https://agente-ops.vercel.app/componente-table.html">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;color:#1a1a1a;max-width:1100px;margin:0 auto;padding:24px}
@@ -14,17 +14,24 @@ table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.92em}th,td{bo
 th{background:#f3eef7}code{background:#f2f2f2;padding:0 3px;border-radius:3px;font-size:.92em}
 blockquote{border-left:4px solid #c9b3dc;margin:.6em 0;padding:.2em 1em;background:#faf7fc}
 .cat{color:#666;margin-top:-.6em;font-size:.9em}.nota{color:#555;font-size:.9em}.meta{background:#f6f6f6;padding:10px 14px;border-radius:6px}
-nav ul{columns:3;font-size:.92em}nav li{break-inside:avoid}section.familia{border-top:4px solid #eee;margin-top:2em}
+nav.sumario ol{columns:2;font-size:.92em}nav.sumario li{break-inside:avoid}
+dt{font-weight:600;margin-top:.9em}dd{margin-left:0}
 sub{color:#777}
-.voltar{font-size:.9em}.resumo{font-size:1.08em}.desc{color:#555}</style>
+.voltar{font-size:.9em}.resumo{font-size:1.08em}</style>
 <script type="application/ld+json">
 [
  {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Table",
-  "description": "Table (tabela, data table) no Design System: cabeçalho, linhas, ações por linha e versão para celular. Regras, props no código e Figma.",
+  "description": "Table no Design System: tabela de dados com títulos, ações por linha, versão com caixa, rolagem e linhas em cards no celular e diferenças entre Figma e código.",
+  "keywords": "table, tabela, tabelas, data table, tabela de dados, linhas e colunas, grid de dados, tabela responsiva",
+  "audience": {
+   "@type": "Audience",
+   "audienceType": "Designers de produto"
+  },
   "inLanguage": "pt-BR",
+  "dateModified": "2026-12-02",
   "url": "https://agente-ops.vercel.app/componente-table.html",
   "isPartOf": {
    "@type": "WebSite",
@@ -49,106 +56,330 @@ sub{color:#777}
     "item": "https://agente-ops.vercel.app/componente-table.html"
    }
   ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Dá para fazer conteúdo colapsado com \"ver mais\" (ex.: tabela técnica, conteúdo do fabricante)?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Existe o componente Table, mas ele não colapsa/expande. Alternativa: colocar a Table (ou o conteúdo) dentro do slot de um Accordion, ou usar um GroupedAccordion com AutoCollapsable/SingleOpen. Colapsar a Table seria uma melhoria a analisar."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Como usar a Table com muitas linhas? Há paginação?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Quando as linhas passam da altura definida, a Table ganha scroll. A Table está disponível no código. Para \"carregar mais\", é possível compor Table + Button Layout com Button Link (há exemplo no Playroom). Botão de outline com fundo transparente exigiria construção atômica ou evolução dos botões."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Como a tabela fica no celular?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Rola para o lado (padrão) ou mostra cada linha como um card, com o título da linha em cima."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "A Table tem paginação?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. Com uma altura máxima, ela ganha rolagem; para “carregar mais”, use um Button Link embaixo."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso esconder os títulos das colunas?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim, no desktop, no celular ou nos dois. O leitor de tela continua lendo."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Os títulos das colunas são em maiúsculas?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim, o código converte sozinho, com peso medium."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Quantas colunas a tabela pode ter?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "No código, qualquer quantidade. No Figma, até 8 no Desktop e 4 no Mobile."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso colocar uma Tag numa célula?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim. A célula aceita um elemento no lugar do texto."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "A tabela pode ficar sobre fundo roxo?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não é recomendado: no código, as cores não mudam conforme o fundo."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Dá para tirar o divisor entre as linhas?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não no código: ele aparece sempre, menos depois da última linha."
+    }
+   }
+  ]
  }
 ]
 </script>
 </head>
 <body>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
+<main>
+<article>
 <h1>Table</h1>
-<p class="resumo">A Table é uma tabela de dados com cabeçalho e linhas, como a lista de faturas com data, valor e status. Use para comparar vários registros com os mesmos campos; pode ter ações por linha e, no celular, rolar para o lado ou virar uma lista de cards.</p>
-<p class="cat">Parte 5 · Referência por componente</p><p>Cada página de componente tem: <strong>Resumo</strong>; <strong>Regras que não aparecem no Figma</strong>; <strong>Comportamento no código</strong> (o que acontece de fato na tela); <strong>No Figma</strong> (propriedades e diferenças Desktop × Mobile); e <strong>Dúvidas reais respondidas pelo suporte</strong>. Legenda: 🎨 muda o visual; ♿ acessibilidade; ⚠️ ponto de atenção; ℹ️ informação.</p><section class="familia" id="c-table">
-<p class="cat">Componentes</p>
-<h3>Resumo</h3>
-<p>Tabela de dados com cabeçalho e linhas, como a lista de faturas com data, valor e status. Pode ter ações por linha (ícones à direita), ficar dentro de uma caixa (<code>boxed</code>) e, no celular, rolar para o lado ou virar uma lista de cards.</p>
-<h3>Regras que não aparecem no Figma (pontos de atenção no handoff)</h3>
-<h4>Table</h4><ul>
-<li>⚠️ <strong>Fundo de marca:</strong> não use a Table com <code>Theme context=Brand</code> ou <code>Negative</code> esperando essas cores: no código, a tabela sempre tem as cores do fundo padrão.
-</li>
-<li>⚠️ <strong>Divisórias:</strong> no código, todas as linhas têm divisória, menos a última. Não desenhe linhas sem divisória no meio.
-</li>
-<li>⚠️ <strong>Celular:</strong> diga se a tabela rola para o lado ou se as linhas viram cards (<code>collapse-rows</code>). Nos cards, marque qual coluna é o título da linha (<code>Header row</code>).
-</li>
-<li>⚠️ <strong>Tabela vazia:</strong> desenhe o que aparece quando não há linhas (<code>emptyCase</code>).
-</li>
-<li>⚠️ <strong>Dev Mode:</strong> cada parte tem o próprio trecho de código, sempre com dados de exemplo. Na Table, só <code>boxed</code> (e, no Mobile, <code>collapse-rows</code>) seguem o design; na Table Row, o <code>rowVerticalAlign</code>; nas células, o texto e o <code>columnTextAlign</code>. Monte o <code>heading</code> e o <code>content</code> a partir do design.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><table><thead><tr><th>Combinação</th><th>Figma</th><th>Código</th></tr></thead><tbody>
-<tr><td>Tabela sobre fundo <code>Brand</code> ou <code>Negative</code></td><td>Existe, com cores próprias</td><td>As cores não mudam. ⚠️ Diferente.</td></tr>
-<tr><td>Linha sem divisória no meio da tabela</td><td>Existe (<code>Divider=False</code>)</td><td>Não existe. ⚠️ Diferente.</td></tr>
-<tr><td>Texto centralizado na coluna</td><td>Não existe</td><td>Existe (<code>'center'</code>). ⚠️ Diferente.</td></tr>
-<tr><td>Mais de 8 colunas (Desktop) ou de 4 (Mobile)</td><td>Não existe</td><td>Existe. ⚠️ Diferente.</td></tr>
-<tr><td>Linha virando card no desktop</td><td>Não existe</td><td>Não existe: o <code>collapse-rows</code> só vale no celular. ✅ Igual.</td></tr>
-</tbody></table>
-<h3>Comportamento no código (versão 18.0.0)</h3>
-<p class="nota">Tabelas de propriedades sem as props só técnicas. "Padrão" é o valor usado quando nada é informado.</p>
-<h4>Table</h4><h5>Propriedades</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>boxed</code></td><td>sim/não</td><td></td><td>🎨 Coloca a tabela dentro de uma caixa com fundo e borda. É o único modo em que o cabeçalho fica fixo ao rolar (com <code>maxHeight</code>).</td></tr>
-<tr><td><code>fullWidth</code></td><td>sim/não</td><td><code>true</code></td><td>🎨 Ocupa toda a largura disponível. Com <code>false</code>, a tabela tem só a largura do conteúdo. Ignorado no celular.</td></tr>
-<tr><td><code>columnTextAlign</code></td><td></td><td><code>'left'</code></td><td>🎨 Alinhamento do texto: um valor para todas as colunas ou uma lista, um por coluna (<code>'left'</code>, <code>'center'</code> ou <code>'right'</code>).</td></tr>
-<tr><td><code>rowVerticalAlign</code></td><td><code>'top' | 'middle'</code></td><td><code>'middle'</code></td><td>🎨 Alinhamento vertical das células.</td></tr>
-<tr><td><code>columnWidth</code></td><td></td><td></td><td>🎨 Largura de cada coluna, na ordem (em px ou outra medida CSS).</td></tr>
-<tr><td><code>maxHeight</code></td><td></td><td></td><td>🎨 Altura máxima da tabela; o conteúdo ganha rolagem vertical. Ignorado no celular com <code>responsive="collapse-rows"</code>.</td></tr>
-<tr><td><code>heading</code></td><td></td><td><code>[]</code></td><td>Títulos das colunas. Aparecem em letras maiúsculas, menores e em cor secundária.</td></tr>
-<tr><td><code>content</code></td><td></td><td><code>[]</code></td><td>Linhas da tabela. Cada linha é uma lista de células ou um objeto com <code>cells</code> (as células) e <code>actions</code> (as ações da linha).¹</td></tr>
-<tr><td><code>emptyCase</code></td><td></td><td></td><td>Conteúdo mostrado quando <code>content</code> está vazio. Um texto aparece centralizado, com espaço em cima e embaixo.</td></tr>
-<tr><td><code>responsive</code></td><td><code>'scroll' | 'collapse-rows'</code></td><td></td><td>Como a tabela fica no celular: rolando para o lado (<code>'scroll'</code>, que é o comportamento sem a prop) ou com cada linha virando um card (<code>'collapse-rows'</code>).²</td></tr>
-<tr><td><code>rowHeaderIndex</code></td><td>número</td><td></td><td>Posição (a partir de 0) da coluna que nomeia cada linha. No modo <code>'collapse-rows'</code>, essa célula vira o título do card.²</td></tr>
-<tr><td><code>hideHeaders</code></td><td><code>boolean | 'desktop' | 'mobile'</code></td><td></td><td>Esconde os títulos das colunas em todas as telas (<code>true</code>), só no desktop ou só no celular. O leitor de tela continua lendo.</td></tr>
-<tr><td><code>scrollOverResponsiveLayout</code></td><td>sim/não</td><td></td><td>Dentro de um <code>ResponsiveLayout</code>, deixa a rolagem lateral ocupar também as margens da página.</td></tr>
-</tbody></table>
-<p>¹ ℹ️ <strong>Ações por linha:</strong> em <code>actions</code>, cada ação é um objeto igual ao das ações dos cards (<code>{Icon, onPress, label}</code> para um botão de ícone, ou <code>{checkedProps, uncheckedProps}</code> para um botão que alterna; ver Card actions) ou um elemento próprio. As ações ficam numa coluna à direita, com um título lido só pelo leitor de tela. Os botões de ícone são pequenos e neutros; o botão que alterna fica com a cor de marca quando ligado.</p>
-<p>² ℹ️ <strong>No celular:</strong></p>
-<table><thead><tr><th></th><th><code>'scroll'</code> (padrão)</th><th><code>'collapse-rows'</code></th></tr></thead><tbody>
-<tr><td>Aparência</td><td>A mesma tabela, rolando para o lado</td><td>Cada linha vira um card, um embaixo do outro</td></tr>
-<tr><td>Títulos das colunas</td><td>Aparecem no topo</td><td>Não aparecem no topo; o título da coluna aparece antes do valor, em cada célula</td></tr>
-<tr><td>Título do card</td><td></td><td>A célula da coluna <code>rowHeaderIndex</code>, com texto maior</td></tr>
-<tr><td>Ações</td><td>Na coluna da direita</td><td>No canto superior direito do card</td></tr>
-</tbody></table>
-<p>⚠️ <strong>Título do card no <code>collapse-rows</code>:</strong> sem <code>rowHeaderIndex</code>, os cards não têm título: todas as células aparecem iguais, com o título da coluna antes. Defina <code>rowHeaderIndex</code> (normalmente <code>0</code>).</p>
-<p>⚠️ <strong>Cabeçalho fixo só com <code>boxed</code>:</strong> com <code>maxHeight</code>, o cabeçalho fica fixo durante a rolagem só na tabela <code>boxed</code>. Sem <code>boxed</code>, o cabeçalho rola junto com as linhas.</p>
-<p>ℹ️ <strong>Texto das células:</strong> um texto simples nas células aparece no tamanho padrão de tabela. Também dá para usar qualquer elemento (ex.: uma <code>Tag</code> de status).</p>
-<h3>No Figma: propriedades e diferenças Desktop × Mobile</h3>
-<h4>Table</h4><p><strong>Figma:</strong></p>
+<p class="resumo">A <strong>Table</strong> organiza dados em linhas e colunas, com títulos nas colunas e, se precisar, ações em cada linha. Pode ficar solta na página ou dentro de uma caixa. No celular, a tabela rola para o lado ou mostra cada linha como um card.</p>
+<div class="meta">
+<p><strong>No Figma:</strong> <code>Table [D]</code>, <code>Table Row [D]</code>, <code>HeaderCell [D]</code>, <code>BodyCell [D]</code> e <code>ActionsCell [D]</code> na biblioteca Desktop; <code>Table</code> e as mesmas partes na biblioteca Mobile.<br>
+<strong>No código (nomes para o handoff):</strong> <code>Table</code>, com os títulos em <code>heading</code> e as linhas em <code>content</code>.<br>
+<strong>Também chamado de:</strong> tabela, data table, tabela de dados, grade de dados, tabela responsiva.<br>
+<strong>Atualizado em:</strong> 02/12/2026.</p>
+<p>Legenda: 🎨 muda o visual · ♿ acessibilidade · ⚠️ ponto de atenção · ℹ️ informação.</p>
+</div>
+
+<nav class="sumario" aria-label="Nesta página">
+<h2 id="sumario">Nesta página</h2>
+<ol>
+<li><a href="#quando-usar">Quando usar a Table</a></li>
+<li><a href="#anatomia">Anatomia da Table</a></li>
+<li><a href="#comportamento">Comportamento da Table</a></li>
+<li><a href="#cores">Cores da Table</a></li>
+<li><a href="#acessibilidade">Acessibilidade da Table</a></li>
+<li><a href="#figma">Table no Figma (Desktop e Mobile)</a></li>
+<li><a href="#divergencias">Diferenças entre Figma e código (pontos de atenção no handoff)</a></li>
+<li><a href="#handoff">Handoff: o que informar para quem desenvolve</a></li>
+<li><a href="#suporte">Dúvidas reais respondidas pelo suporte</a></li>
+<li><a href="#faq">Perguntas frequentes sobre a Table</a></li>
+<li><a href="#historico">Histórico de mudanças da Table</a></li>
+</ol>
+</nav>
+
+<section id="quando-usar">
+<h2>Quando usar a Table</h2>
+<h3>Use a Table quando</h3>
 <ul>
-<li>Table: Desktop · Mobile
-</li>
-<li>Table Row: Desktop · Mobile
-</li>
-<li>HeaderCell: Desktop · Mobile
-</li>
-<li>BodyCell: Desktop · Mobile
-</li>
-<li>ActionsCell: Desktop · Mobile
-</li></ul>
-<p>ℹ️ No Figma, a tabela é montada com partes: a <strong>Table</strong> (caixa e cabeçalho), as <strong>Table Row</strong> (cada linha, com as colunas e as ações) e as células <strong>HeaderCell</strong>, <strong>BodyCell</strong> e <strong>ActionsCell</strong>. No código, é um componente só, que recebe os títulos (<code>heading</code>) e as linhas (<code>content</code>) como dados.</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><table><thead><tr><th>Propriedade</th><th>Desktop</th><th>Mobile</th><th>Diferença</th></tr></thead><tbody>
-<tr><td><code>Collapse rows</code></td><td>Não existe</td><td><code>True</code> · <code>False</code> (em todas as partes)</td><td>Muda o design, igual ao código: as linhas viram cards só no celular</td></tr>
-<tr><td><code>Header row</code> (Table e Table Row)</td><td>Só na BodyCell</td><td>Também na Table e na Table Row</td><td>No Mobile, dá para marcar a coluna de título da linha direto na tabela</td></tr>
-<tr><td>Quantidade de colunas (Table Row)</td><td>Até 8 (<code>Column 2</code> a <code>Column 8</code>)</td><td>Até 4 (<code>Column 2</code> a <code>Column 4</code>)</td><td>O Mobile tem menos colunas</td></tr>
-<tr><td>Table Row, HeaderCell, BodyCell e ActionsCell</td><td>Existem</td><td>Sem ligação de código</td><td>No Mobile, só a Table está ligada ao código</td></tr>
-</tbody></table>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td><code>Boxed</code> (Table)</td><td><code>False</code> · <code>True</code></td><td><code>boxed</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Headers</code> (Table)</td><td><code>True</code> · <code>False</code></td><td><code>heading</code> / <code>hideHeaders</code></td><td>✅</td><td>Sem títulos, passe <code>hideHeaders</code> (o leitor de tela continua lendo) ou não passe <code>heading</code>.</td></tr>
-<tr><td>Título da coluna (<code>Header cell content</code>, HeaderCell)</td><td>texto livre</td><td>cada item de <code>heading</code></td><td>✅</td><td>No código, o título aparece em letras maiúsculas.</td></tr>
-<tr><td>Texto da célula (<code>Cell content</code>, BodyCell)</td><td>texto livre</td><td>cada célula de <code>content</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Slot</code> (HeaderCell e BodyCell)</td><td><code>False</code> · <code>True</code></td><td>célula com um elemento</td><td>✅</td><td>No código, a célula aceita qualquer elemento (ex.: uma <code>Tag</code>).</td></tr>
-<tr><td><code>Header row</code> + <code>Header row cell content</code> (BodyCell)</td><td><code>False</code> · <code>True</code> + texto</td><td><code>rowHeaderIndex</code></td><td>✅</td><td>A célula que nomeia a linha. No modo <code>collapse-rows</code>, vira o título do card.</td></tr>
-<tr><td><code>Content align</code> (HeaderCell e BodyCell)</td><td><code>Left</code> · <code>Right</code></td><td><code>columnTextAlign</code></td><td>✅</td><td>O código também tem <code>'center'</code>.</td></tr>
-<tr><td><code>Content alignment</code> (Table Row)</td><td><code>Top</code> · <code>Center</code></td><td><code>rowVerticalAlign</code></td><td>✅</td><td><code>Center</code> = <code>'middle'</code>.</td></tr>
-<tr><td><code>Column 2</code> a <code>Column 8</code> (Table Row)</td><td><code>True</code> · <code>False</code></td><td>quantidade de células</td><td>⚠️</td><td>No código, a tabela pode ter qualquer quantidade de colunas.</td></tr>
-<tr><td><code>Actions</code> (Table Row) + <code>Actions</code> (ActionsCell)</td><td><code>True</code> · <code>False</code> + <code>1</code> · <code>2</code></td><td><code>actions</code> de cada linha</td><td>⚠️</td><td>No código, a linha pode ter qualquer quantidade de ações.</td></tr>
-<tr><td><code>Divider</code> (Table Row)</td><td><code>True</code> · <code>False</code></td><td>sem prop</td><td>⚠️</td><td>No código, há sempre uma linha entre as linhas da tabela (menos depois da última). Não dá para tirar.</td></tr>
-<tr><td><code>Theme context</code> (Table)</td><td><code>Default</code> · <code>Brand</code> · <code>Negative</code></td><td>sem prop</td><td>⚠️</td><td>No código, a tabela <strong>não muda de cor conforme o fundo</strong>: usa sempre as cores do fundo padrão.</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
-<h3>Dúvidas reais respondidas pelo suporte</h3>
-<p><strong>Dúvida:</strong> Dá para fazer conteúdo colapsado com "ver mais" (ex.: tabela técnica, conteúdo do fabricante)? <strong>Resposta:</strong> Existe o componente <strong>Table</strong>, mas ele não colapsa/expande. Alternativa: colocar a Table (ou o conteúdo) <strong>dentro do slot de um Accordion</strong>, ou usar um <strong>GroupedAccordion</strong> com AutoCollapsable/SingleOpen. Colapsar a Table seria uma melhoria a analisar.</p>
-<p><sub>Ref. #740 · 12/2025</sub></p>
-<p><strong>Dúvida:</strong> Como usar a Table com muitas linhas? Há paginação? <strong>Resposta:</strong> Quando as linhas passam da altura definida, a Table ganha <strong>scroll</strong>. A Table está disponível no código. Para "carregar mais", é possível compor <strong>Table + Button Layout com Button Link</strong> (há exemplo no Playroom). Botão de outline com fundo transparente exigiria construção atômica ou evolução dos botões.</p>
-<p><sub>Ref. #1187 · 07/2026</sub></p>
+<li>A pessoa precisa comparar dados entre itens, com as mesmas informações em cada linha (faturas, consumo, especificações técnicas).</li>
+<li>Os dados têm colunas com títulos claros.</li>
+</ul>
+<h3>Não use a Table quando</h3>
+<ul>
+<li>Cada item tem informações diferentes ou precisa de imagem e ação principal: use uma <a href="componente-list.html">lista</a> ou um <a href="componente-card.html">Card</a>.</li>
+<li>É para destacar poucos dados de um item: use o <a href="componente-advanced-data-card.html">Advanced Data Card</a>.</li>
+<li>O conteúdo deve começar fechado: coloque a Table dentro de um <a href="componente-accordion.html">Accordion</a> (a Table sozinha não abre e fecha).</li>
+</ul>
 </section>
+
+<section id="anatomia">
+<h2>Anatomia da Table</h2>
+<ol>
+<li><strong>Cabeçalho</strong>: títulos das colunas em letras maiúsculas, cor <code>textSecondary</code>.</li>
+<li><strong>Linhas</strong>: células com texto ou com um elemento (por exemplo, uma <a href="componente-tag.html">Tag</a>). Uma célula pode ser o título da linha.</li>
+<li><strong>Ações</strong> (opcional): botões de ícone pequenos no fim de cada linha, a 16px um do outro.</li>
+<li><strong>Divisor</strong>: linha de 1px (<code>divider</code>) embaixo do cabeçalho e entre as linhas, menos depois da última.</li>
+<li><strong>Caixa</strong> (opcional, <em>boxed</em>): fundo <code>backgroundContainer</code>, borda de 1px (<code>border</code>), cantos de 24px nas duas skins e 16px de espaço nas laterais.</li>
+</ol>
+<h3>Medidas</h3>
+<table>
+<thead><tr><th>Medida</th><th>Celular e tablet</th><th>Desktop</th></tr></thead>
+<tbody>
+<tr><td>Título da coluna</td><td>12/16, medium, maiúsculas</td><td>14/20, medium, maiúsculas</td></tr>
+<tr><td>Texto da célula</td><td>14/20, regular</td><td>16/24, regular</td></tr>
+<tr><td>Altura mínima da linha</td><td colspan="2">56px</td></tr>
+<tr><td>Espaço interno da célula</td><td colspan="2">16px em cima e embaixo, 12px nas laterais (0 na lateral externa da primeira e da última coluna)</td></tr>
+<tr><td>Caixa (boxed)</td><td>16px nas laterais</td><td>16px nas laterais, 8px em cima e embaixo</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="comportamento">
+<h2>Comportamento da Table</h2>
+<ul>
+<li>📏 Por padrão, a tabela ocupa toda a largura disponível. Pode ficar só do tamanho do conteúdo.</li>
+<li>📏 A largura de cada coluna pode ser definida; sem isso, se ajusta ao conteúdo.</li>
+<li>↕️ <strong>Muitas linhas:</strong> com uma altura máxima, a tabela ganha rolagem vertical. Na versão com caixa, o cabeçalho fica fixo no topo durante a rolagem. Não há paginação pronta: para “carregar mais”, use um Button Link embaixo da tabela.</li>
+<li>📱 <strong>Celular e tablet (abaixo de 1024px), dois modos:</strong>
+<ul>
+<li><strong>Rolagem lateral</strong> (padrão): a tabela mantém as colunas e rola para o lado.</li>
+<li><strong>Linhas em cards</strong>: cada linha vira um bloco, com o título da linha em cima (18/24, em destaque), o título da coluna acima de cada dado e as ações no canto superior direito. Com caixa, cada linha vira um card com borda, cantos de 24px e 24/16px de espaço interno, a 16px um do outro.</li>
+</ul></li>
+<li>📝 <strong>Sem dados:</strong> a tabela pode mostrar uma mensagem de vazio no lugar das linhas.</li>
+<li>📝 Os títulos das colunas podem ficar escondidos no desktop, no celular ou nos dois; o leitor de tela continua lendo.</li>
+<li>📝 Alinhamento do texto por coluna: esquerda (padrão), direita ou centro. Alinhamento vertical da linha: centro (padrão) ou topo.</li>
+</ul>
+</section>
+
+<section id="cores">
+<h2>Cores da Table</h2>
+<table>
+<thead><tr><th>Parte</th><th>Token</th><th>Skin padrão (claro · escuro)</th><th>Skin Evolution (claro · escuro)</th></tr></thead>
+<tbody>
+<tr><td>Título da coluna</td><td><code>textSecondary</code></td><td>#666666 · #DDDDDD</td><td>#665D7A · #DCD8E5</td></tr>
+<tr><td>Texto da célula</td><td><code>textPrimary</code></td><td>#000000 · #EEEEEE</td><td>#0E0C14 · #EAE6F0</td></tr>
+<tr><td>Divisor</td><td><code>divider</code></td><td>#DDDDDD · branco a 5%</td><td>#DCD8E5 · branco a 5%</td></tr>
+<tr><td>Fundo da caixa</td><td><code>backgroundContainer</code></td><td>#FFFFFF · #242424</td><td>#FFFFFF · #252233</td></tr>
+<tr><td>Borda da caixa</td><td><code>border</code></td><td>#DDDDDD · #242424</td><td>#DCD8E5 · #252233</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="acessibilidade">
+<h2>Acessibilidade da Table</h2>
+<ul>
+<li>♿ A tabela é lida como tabela, com os títulos de cada coluna. Mesmo com os títulos escondidos, o leitor de tela os lê.</li>
+<li>♿ A célula marcada como título da linha é lida como título daquela linha.</li>
+<li>♿ A tabela pode receber um nome (por exemplo, “Faturas de 2026”).</li>
+<li>♿ Cada ação precisa de um texto para o leitor de tela (“Baixar fatura de março”). A coluna de ações tem um título escondido.</li>
+<li>⚠️ No modo de linhas em cards, os títulos das colunas que aparecem acima dos dados são escondidos do leitor de tela, que já os lê pela tabela.</li>
+</ul>
+</section>
+
+<section id="figma">
+<h2>Table no Figma (Desktop e Mobile)</h2>
+<p>No Figma, a tabela é montada com partes: a <code>Table</code> (caixa e cabeçalho), as <code>Table Row</code> (cada linha, com as colunas e as ações) e as células <code>HeaderCell</code>, <code>BodyCell</code> e <code>ActionsCell</code>. No código, é um componente só, que recebe os títulos e as linhas como dados.</p>
+<h3>Propriedades no Figma e equivalente no código</h3>
+<table>
+<thead><tr><th>Propriedade no Figma</th><th>Valores</th><th>No código</th><th>Status</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td><code>Boxed</code> (Table)</td><td>False · True</td><td><code>boxed</code></td><td>✅</td><td></td></tr>
+<tr><td><code>Headers</code> (Table)</td><td>True · False</td><td><code>heading</code> / <code>hideHeaders</code></td><td>✅</td><td>Escondidos, continuam sendo lidos.</td></tr>
+<tr><td><code>Collapse rows</code> (Mobile)</td><td>False · True</td><td><code>responsive="collapse-rows"</code></td><td>✅</td><td>Sem ele, a tabela rola para o lado.</td></tr>
+<tr><td>Título da coluna (<code>Header cell content</code>)</td><td>texto livre</td><td>cada item de <code>heading</code></td><td>⚠️</td><td>No código, em maiúsculas e medium.</td></tr>
+<tr><td>Texto da célula (<code>Cell content</code>)</td><td>texto livre</td><td>cada célula de <code>content</code></td><td>✅</td><td></td></tr>
+<tr><td><code>Slot</code> (HeaderCell e BodyCell)</td><td>False · True</td><td>célula com um elemento</td><td>✅</td><td></td></tr>
+<tr><td><code>Header row</code> (BodyCell; também Table e Table Row no Mobile)</td><td>False · True</td><td><code>rowHeaderIndex</code></td><td>✅</td><td>Nas linhas em cards, vira o título do card.</td></tr>
+<tr><td><code>Content align</code> (HeaderCell e BodyCell)</td><td>Left · Right</td><td><code>columnTextAlign</code></td><td>✅</td><td>O código também tem centro.</td></tr>
+<tr><td><code>Content alignment</code> (Table Row)</td><td>Top · Center</td><td><code>rowVerticalAlign</code></td><td>✅</td><td></td></tr>
+<tr><td><code>Column 2</code> a <code>Column 8</code> (Table Row)</td><td>True · False</td><td>quantidade de células</td><td>⚠️</td><td>No código, qualquer quantidade.</td></tr>
+<tr><td><code>Actions</code> (Table Row) + <code>Actions</code> (ActionsCell)</td><td>True · False + 1 · 2</td><td>ações de cada linha</td><td>⚠️</td><td>No código, qualquer quantidade.</td></tr>
+<tr><td><code>Divider</code> (Table Row)</td><td>True · False</td><td>sem propriedade</td><td>⚠️</td><td>No código, sempre entre as linhas, menos depois da última.</td></tr>
+<tr><td><code>Theme context</code> (Table)</td><td>Default · Brand · Negative</td><td>sem propriedade</td><td>⚠️</td><td>No código, a tabela não muda de cor conforme o fundo.</td></tr>
+</tbody>
+</table>
+<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver <a href="#divergencias">Diferenças entre Figma e código</a>).</p>
+<h3>Diferenças entre Desktop e Mobile no Figma</h3>
+<table>
+<thead><tr><th>Tema</th><th>Desktop</th><th>Mobile</th></tr></thead>
+<tbody>
+<tr><td><code>Collapse rows</code></td><td>Não existe</td><td>True · False (em todas as partes)</td></tr>
+<tr><td><code>Header row</code></td><td>Só na BodyCell</td><td>Também na Table e na Table Row</td></tr>
+<tr><td>Quantidade de colunas (Table Row)</td><td>Até 8</td><td>Até 4</td></tr>
+<tr><td>Textos (título · célula)</td><td>14/20 · 16/24</td><td>12/16 · 14/20</td></tr>
+<tr><td>Ligação com o código no Dev Mode</td><td>Todas as partes</td><td>Só a Table</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="divergencias">
+<h2>Diferenças entre Figma e código (pontos de atenção no handoff)</h2>
+<table>
+<thead><tr><th>#</th><th>Tema</th><th>No Figma</th><th>No código</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr id="dif-peso-titulo"><td>1</td><td>Peso do título da coluna</td><td>Regular, digitado em maiúsculas.</td><td>Medium, convertido para maiúsculas.</td><td>Considere medium. Escreva os títulos normalmente no handoff.</td></tr>
+<tr id="dif-margem-lateral"><td>2</td><td>Espaço lateral da primeira e da última coluna</td><td>12px em todas as células.</td><td>0 na lateral externa da primeira e da última coluna; o texto encosta na borda da tabela (ou nos 16px da caixa).</td><td>Considere o alinhamento do código.</td></tr>
+<tr id="dif-divider"><td>3</td><td>Divisor entre linhas</td><td>Liga e desliga em cada linha.</td><td>Sempre presente, menos depois da última linha.</td><td>Sem ação.</td></tr>
+<tr id="dif-theme-context"><td>4</td><td>Cor pelo fundo</td><td><code>Theme context</code> Default, Brand e Negative.</td><td>Sempre as cores do fundo padrão.</td><td>Use a tabela sobre fundo claro ou dentro da caixa.</td></tr>
+<tr id="dif-colunas"><td>5</td><td>Quantidade de colunas e ações</td><td>Até 8 colunas (Desktop) ou 4 (Mobile); 1 ou 2 ações.</td><td>Qualquer quantidade.</td><td>Informe as colunas e ações.</td></tr>
+<tr id="dif-rolagem"><td>6</td><td>Rolagem e cabeçalho fixo</td><td>Não existem.</td><td>Rolagem vertical com altura máxima; rolagem lateral no celular; cabeçalho fixo na versão com caixa.</td><td>Informe a altura máxima, se houver.</td></tr>
+<tr id="dif-vazio"><td>7</td><td>Tabela vazia</td><td>Não existe.</td><td>Mensagem de vazio no lugar das linhas.</td><td>Desenhe e informe a mensagem de vazio.</td></tr>
+<tr id="dif-largura"><td>8</td><td>Largura das colunas e da tabela</td><td>Ajustada à mão.</td><td>Toda a largura por padrão, ou do tamanho do conteúdo; largura por coluna opcional.</td><td>Informe larguras fixas, se precisar.</td></tr>
+<tr id="dif-mobile-dev-mode"><td>9</td><td>Dev Mode no Mobile</td><td>Só a Table ligada ao código.</td><td>Um só componente.</td><td>Sem ação.</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ Sem diferença: tamanhos dos textos, altura mínima de 56px, espaço interno das células, caixa (fundo, borda, cantos de 24px e espaços) e cores nas duas skins.</p>
+</section>
+
+<section id="handoff">
+<h2>Handoff: o que informar para quem desenvolve</h2>
+<ul>
+<li>Os <strong>títulos das colunas</strong> e se aparecem (no desktop, no celular ou nos dois).</li>
+<li>Qual coluna é o <strong>título da linha</strong>, se houver.</li>
+<li>O <strong>alinhamento</strong> de cada coluna (números costumam ir à direita).</li>
+<li>As <strong>ações</strong> de cada linha, com ícone e texto para o leitor de tela.</li>
+<li>O modo no celular: <strong>rolagem lateral</strong> ou <strong>linhas em cards</strong>.</li>
+<li>Se fica dentro da <strong>caixa</strong>, a <strong>altura máxima</strong> e a <strong>mensagem de vazio</strong>.</li>
+</ul>
+</section>
+
+<section id="suporte">
+<h2>Dúvidas reais respondidas pelo suporte</h2>
+<dl>
+<dt>Dá para fazer conteúdo colapsado com "ver mais" (ex.: tabela técnica, conteúdo do fabricante)?</dt>
+<dd>Existe o componente Table, mas ele não colapsa/expande. Alternativa: colocar a Table (ou o conteúdo) dentro do slot de um Accordion, ou usar um GroupedAccordion com AutoCollapsable/SingleOpen. Colapsar a Table seria uma melhoria a analisar.<br><sub>Ref. #740 · 12/2025</sub></dd>
+<dt>Como usar a Table com muitas linhas? Há paginação?</dt>
+<dd>Quando as linhas passam da altura definida, a Table ganha scroll. A Table está disponível no código. Para "carregar mais", é possível compor Table + Button Layout com Button Link (há exemplo no Playroom). Botão de outline com fundo transparente exigiria construção atômica ou evolução dos botões.<br><sub>Ref. #1187 · 07/2026</sub></dd>
+</dl>
+</section>
+
+<section id="faq">
+<h2>Perguntas frequentes sobre a Table</h2>
+<dl>
+<dt>Como a tabela fica no celular?</dt>
+<dd>Rola para o lado (padrão) ou mostra cada linha como um card, com o título da linha em cima.</dd>
+<dt>A Table tem paginação?</dt>
+<dd>Não. Com uma altura máxima, ela ganha rolagem; para “carregar mais”, use um Button Link embaixo.</dd>
+<dt>Posso esconder os títulos das colunas?</dt>
+<dd>Sim, no desktop, no celular ou nos dois. O leitor de tela continua lendo.</dd>
+<dt>Os títulos das colunas são em maiúsculas?</dt>
+<dd>Sim, o código converte sozinho, com peso medium.</dd>
+<dt>Quantas colunas a tabela pode ter?</dt>
+<dd>No código, qualquer quantidade. No Figma, até 8 no Desktop e 4 no Mobile.</dd>
+<dt>Posso colocar uma Tag numa célula?</dt>
+<dd>Sim. A célula aceita um elemento no lugar do texto.</dd>
+<dt>A tabela pode ficar sobre fundo roxo?</dt>
+<dd>Não é recomendado: no código, as cores não mudam conforme o fundo.</dd>
+<dt>Dá para tirar o divisor entre as linhas?</dt>
+<dd>Não no código: ele aparece sempre, menos depois da última linha.</dd>
+</dl>
+</section>
+
+<section id="historico">
+<h2>Histórico de mudanças da Table</h2>
+<h3>Componente no código</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>16.43.0</td><td>Correção dos estilos de texto.</td></tr>
+<tr><td>15.16.0</td><td>Qualquer coluna pode ser o título da linha.</td></tr>
+<tr><td>15.14.0</td><td>Cabeçalho opcional e ações por linha.</td></tr>
+<tr><td>15.11.0</td><td>Criação da Table.</td></tr>
+</tbody>
+</table>
+<h3>Bibliotecas do Figma</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>14.2.0</td><td>Título da linha em qualquer coluna.</td></tr>
+<tr><td>14.1.0</td><td>Variantes para fundos invertidos.</td></tr>
+<tr><td>14.0.0</td><td>Criação da Table.</td></tr>
+</tbody>
+</table>
+</section>
+</article>
+</main>
 <nav class="vizinhos" aria-label="Outros componentes"><p><a href="componente-switch.html" rel="prev">← Switch</a> · <a href="index.html#componentes">Todos os componentes</a> · <a href="componente-tabs.html" rel="next">Tabs →</a></p></nav>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
-</body></html>
+</body>
+</html>

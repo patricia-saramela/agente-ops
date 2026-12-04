@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sidenav, Menu lateral, Sidebar · Design System</title>
-<meta name="description" content="Sidenav (menu lateral, sidebar, Sidenav Bar e Sidenav Layout) no Design System: navegação fixa à esquerda. Regras, props no código e Figma.">
+<meta name="description" content="Sidenav no Design System: menu lateral do desktop, recolhido, boxed, painel duplo, seções e itens, versão de celular e diferenças entre Figma e código.">
 <link rel="canonical" href="https://agente-ops.vercel.app/componente-sidenav.html">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;color:#1a1a1a;max-width:1100px;margin:0 auto;padding:24px}
@@ -14,17 +14,24 @@ table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.92em}th,td{bo
 th{background:#f3eef7}code{background:#f2f2f2;padding:0 3px;border-radius:3px;font-size:.92em}
 blockquote{border-left:4px solid #c9b3dc;margin:.6em 0;padding:.2em 1em;background:#faf7fc}
 .cat{color:#666;margin-top:-.6em;font-size:.9em}.nota{color:#555;font-size:.9em}.meta{background:#f6f6f6;padding:10px 14px;border-radius:6px}
-nav ul{columns:3;font-size:.92em}nav li{break-inside:avoid}section.familia{border-top:4px solid #eee;margin-top:2em}
+nav.sumario ol{columns:2;font-size:.92em}nav.sumario li{break-inside:avoid}
+dt{font-weight:600;margin-top:.9em}dd{margin-left:0}
 sub{color:#777}
-.voltar{font-size:.9em}.resumo{font-size:1.08em}.desc{color:#555}</style>
+.voltar{font-size:.9em}.resumo{font-size:1.08em}</style>
 <script type="application/ld+json">
 [
  {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Sidenav",
-  "description": "Sidenav (menu lateral, sidebar, Sidenav Bar e Sidenav Layout) no Design System: navegação fixa à esquerda. Regras, props no código e Figma.",
+  "description": "Sidenav no Design System: menu lateral do desktop, recolhido, boxed, painel duplo, seções e itens, versão de celular e diferenças entre Figma e código.",
+  "keywords": "sidenav, menu lateral, sidebar, navegação lateral, barra lateral, menu recolhível, rail, double panel",
+  "audience": {
+   "@type": "Audience",
+   "audienceType": "Designers de produto"
+  },
   "inLanguage": "pt-BR",
+  "dateModified": "2026-12-02",
   "url": "https://agente-ops.vercel.app/componente-sidenav.html",
   "isPartOf": {
    "@type": "WebSite",
@@ -49,155 +56,314 @@ sub{color:#777}
     "item": "https://agente-ops.vercel.app/componente-sidenav.html"
    }
   ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Qual a largura do Sidenav?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "240px aberto e 72px recolhido."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Como o Sidenav aparece no celular?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Como uma barra no topo com menu hambúrguer, igual à Navigation bar Main."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Quantos níveis o Sidenav aceita?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Dois: item e subitem."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Um item com subitens pode levar a uma página?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. Ele só abre e fecha a lista de subitens."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso esconder o título da seção?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim, mas ele continua existindo para o leitor de tela. Sempre informe o título."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O que aparece com o menu recolhido?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Só os ícones. O texto aparece numa dica ao passar o mouse, e os subitens abrem num painel flutuante."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual a diferença entre boxed e o normal?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O boxed fica numa caixa com cantos de 16px, a 8px das bordas, sem a linha à direita."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual a diferença entre Sidenav e Navigation bar?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O Sidenav fica na lateral e comporta muitas áreas e subáreas. A Navigation bar fica no topo e tem poucas seções."
+    }
+   }
+  ]
  }
 ]
 </script>
 </head>
 <body>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
+<main>
+<article>
 <h1>Sidenav</h1>
-<p class="resumo">O Sidenav é um menu de navegação lateral, fixo à esquerda da página, com logo, itens em seções e um rodapé; no desktop, pode ser recolhido. Use em sistemas com muitas áreas, como painéis de gestão. O Sidenav Layout posiciona o menu ao lado do conteúdo.</p>
-<p class="cat">Parte 5 · Referência por componente</p><p>Cada página de componente tem: <strong>Resumo</strong>; <strong>Regras que não aparecem no Figma</strong>; <strong>Comportamento no código</strong> (o que acontece de fato na tela); <strong>No Figma</strong> (propriedades e diferenças Desktop × Mobile); e <strong>Dúvidas reais respondidas pelo suporte</strong>. Legenda: 🎨 muda o visual; ♿ acessibilidade; ⚠️ ponto de atenção; ℹ️ informação.</p><section class="familia" id="c-sidenav">
-<p class="cat">Componentes</p>
-<h3>Resumo</h3>
-<h4>SidenavBar</h4>
-<p>Menu de navegação lateral, fixo à esquerda da página, com logo no topo, itens agrupados em seções e uma área no rodapé. No desktop, pode ser recolhido para uma faixa estreita só com os ícones. No celular e no tablet, vira uma barra no topo com um menu hambúrguer. Use em sistemas com muitas áreas, como painéis de gestão. Para posicionar o menu ao lado do conteúdo, use o <code>SidenavLayout</code>.</p>
-<h4>SidenavLayout</h4>
-<p>Estrutura de página com uma coluna à esquerda para o menu lateral (<code>SidenavBar</code>) e o conteúdo à direita. A coluna do menu acompanha a rolagem (fica presa no topo da tela) enquanto o conteúdo rola.</p>
-<h3>Regras que não aparecem no Figma (pontos de atenção no handoff)</h3>
-<h4>SidenavBar</h4><ul>
-<li>⚠️ <strong>Celular e tablet:</strong> o Figma não tem o Sidenav no Mobile. No código, ele vira uma barra no topo com logo, <code>headerSlot</code> à direita e menu hambúrguer. Desenhe essas telas com o estilo do Main Navigation Bar e confira com o desenvolvimento.
-</li>
-<li>⚠️ <strong>Item selecionado:</strong> informe qual item fica selecionado em cada tela. O pai de um subitem selecionado fica destacado sozinho (equivalente ao <code>Active</code>).
-</li>
-<li>⚠️ <strong>Linhas do topo e do rodapé:</strong> no código, elas aparecem sozinhas quando os itens rolam. Não precisa controlá-las no design.
-</li>
-<li>⚠️ <strong>Texto longo:</strong> o texto do item fica em uma linha só; o excedente é cortado com reticências.
-</li>
-<li>⚠️ <strong>Sem Dev Mode:</strong> o Sidenav não tem ligação de código, então o Dev Mode não mostra trecho. Passe a lista de seções e itens (texto, ícone, destino e subitens) no handoff.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><table><thead><tr><th>Combinação</th><th>Figma</th><th>Código</th></tr></thead><tbody>
-<tr><td>Item sem texto (<code>label=False</code>) com o menu aberto</td><td>Existe</td><td>Não existe: o texto é obrigatório. ⚠️ Diferente.</td></tr>
-<tr><td>Item de primeiro nível sem ícone</td><td>Existe (<code>Icon=False</code>)</td><td>Só com o menu aberto (<code>showAssetWhenExpanded={false}</code>). Recolhido, o ícone sempre aparece. ✅ Igual.</td></tr>
-<tr><td>Mais de 2 níveis de itens</td><td>Não existe</td><td>Não existe. ✅ Igual.</td></tr>
-<tr><td>Item com subitens que também navega</td><td>Dá para montar</td><td>Não existe: o item é ou pai ou navegável. ⚠️ Diferente.</td></tr>
-<tr><td><code>Boxed=True</code> com <code>Right divider=True</code></td><td>Não existe</td><td>Não existe. ✅ Igual.</td></tr>
-</tbody></table>
-<h3>Comportamento no código (versão 18.0.0)</h3>
-<p class="nota">Tabelas de propriedades sem as props só técnicas. "Padrão" é o valor usado quando nada é informado.</p>
-<h4>SidenavBar</h4><h5>Propriedades</h5><h6>SidenavBar</h6>
-<table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>variant</code></td><td><code>'default' | 'brand' | 'negative' | 'alternative' | 'media'</code></td><td><code>'default'</code></td><td>🎨 Cor de fundo do menu.</td></tr>
-<tr><td><code>width</code></td><td>número</td><td><code>240</code></td><td>🎨 Largura do menu aberto em px. A segunda coluna (<code>doublePanel</code>) tem a mesma largura. Recolhido, o menu tem 72px.¹</td></tr>
-<tr><td><code>boxed</code></td><td>sim/não</td><td><code>false</code></td><td>🎨 Mostra o menu como uma caixa flutuante, com borda própria. Não aceita <code>divider</code>.¹</td></tr>
-<tr><td><code>divider</code></td><td>sim/não</td><td><code>true</code></td><td>🎨 Linha vertical à direita do menu. Só sem <code>boxed</code>.¹</td></tr>
-<tr><td><code>background</code></td><td></td><td></td><td>🎨 Cor de fundo personalizada (topo, itens, rodapé e segunda coluna). Use uma cor opaca: o topo e o rodapé ficam por cima dos itens ao rolar.¹</td></tr>
-<tr><td><code>entries</code></td><td></td><td></td><td>Conteúdo do menu: seções e itens soltos, em qualquer ordem (ver "Entry").</td></tr>
-<tr><td><code>selectedItemId</code></td><td></td><td></td><td><code>id</code> do item selecionado. <strong>Sem ela, nenhum item aparece selecionado:</strong> o menu não guarda a seleção sozinho.²</td></tr>
-<tr><td><code>onSelectedItemIdChange</code></td><td></td><td></td><td>Chamada com o <code>id</code> do item clicado. Atualize o <code>selectedItemId</code> nela.²</td></tr>
-<tr><td><code>logo</code></td><td></td><td>símbolo da marca do tema (32px)</td><td>Logo do topo. <code>true</code> mostra o padrão, <code>false</code> esconde, um elemento troca o logo, e uma função permite um logo para o menu aberto e outro para o recolhido. No celular, o símbolo tem 40px.</td></tr>
-<tr><td><code>headerSlot</code></td><td></td><td></td><td>Conteúdo abaixo do logo (ex.: seletor de conta). No celular, vai para a direita da barra do topo.</td></tr>
-<tr><td><code>footerSlot</code></td><td></td><td></td><td>Conteúdo do rodapé (ex.: perfil do usuário). No celular, vai para o fim do menu.</td></tr>
-<tr><td><code>fixedFooter</code></td><td>sim/não</td><td><code>false</code></td><td>Deixa o rodapé fixo enquanto os itens rolam. Só com <code>footerSlot</code>.</td></tr>
-<tr><td><code>collapsed</code></td><td>sim/não</td><td></td><td>Recolhido ou aberto, controlado por quem usa o componente.³</td></tr>
-<tr><td><code>defaultCollapsed</code></td><td>sim/não</td><td><code>false</code></td><td>Estado inicial, quando o menu controla o recolher sozinho.³</td></tr>
-<tr><td><code>onCollapse</code></td><td></td><td></td><td>Chamada quando o usuário recolhe ou abre o menu pelo botão. Obrigatória com <code>collapsed</code> (se o botão estiver visível).³</td></tr>
-<tr><td><code>showCollapseButton</code></td><td>sim/não</td><td><code>true</code></td><td>Mostra o botão de recolher. Com <code>false</code>, só o <code>collapsed</code> muda o estado.³</td></tr>
-<tr><td><code>doublePanel</code></td><td>sim/não</td><td><code>false</code></td><td>Abre os subitens de um item numa segunda coluna, à direita do menu, em vez de abaixo dele.</td></tr>
-</tbody></table>
-<h6>Entry: Section</h6>
-<table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>dividerTop</code></td><td>sim/não</td><td></td><td>🎨 Linha acima da seção. A primeira seção do menu não mostra.</td></tr>
-<tr><td><code>dividerBottom</code></td><td>sim/não</td><td></td><td>🎨 Linha abaixo da seção. A última seção do menu não mostra.</td></tr>
-<tr><td><code>title</code> (obrigatória)</td><td></td><td></td><td>Título da seção. Com <code>{text, hidden: true}</code>, o título não aparece, mas o leitor de tela continua lendo. Recolhido, o título fica escondido.</td></tr>
-<tr><td><code>items</code> (obrigatória)</td><td></td><td></td><td>Itens da seção (ver "Item").</td></tr>
-</tbody></table>
-<h6>Item (primeiro nível)</h6>
-<p>Um item solto em <code>entries</code> ou dentro de <code>items</code> de uma seção. Ele é <strong>um de dois tipos</strong>: navega (com <code>href</code>, <code>to</code> ou <code>onPress</code>) <strong>ou</strong> abre subitens (com <code>children</code>), nunca os dois.</p>
-<table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>showAssetWhenExpanded</code></td><td>sim/não</td><td><code>true</code></td><td>🎨 Mostra o ícone com o menu aberto. Recolhido, o ícone sempre aparece.</td></tr>
-<tr><td><code>label</code> (obrigatória)</td><td></td><td></td><td>Texto do item, em uma linha (o excedente é cortado com reticências).</td></tr>
-<tr><td><code>asset</code> (obrigatória)</td><td></td><td></td><td>Ícone do item. É a única parte que aparece com o menu recolhido.</td></tr>
-<tr><td><code>rightSlot</code></td><td></td><td></td><td>Conteúdo à direita do texto (ex.: um <code>Badge</code>).</td></tr>
-<tr><td><code>href</code> / <code>to</code> / <code>onPress</code> (obrigatória)</td><td></td><td></td><td>Navegação do item.</td></tr>
-<tr><td><code>newTab</code></td><td>sim/não</td><td><code>false</code></td><td>Abre o link em nova aba. Só com <code>href</code> ou <code>to</code>.</td></tr>
-<tr><td><code>onNavigate</code></td><td></td><td></td><td>Chamada depois de navegar.</td></tr>
-<tr><td><code>children</code> (obrigatória)</td><td></td><td></td><td>Subitens. O item passa a só abrir e fechar a lista, sem navegar.</td></tr>
-<tr><td><code>defaultOpen</code></td><td>sim/não</td><td><code>false</code></td><td>Subitens já abertos no início. Só com <code>children</code>.</td></tr>
-</tbody></table>
-<h6>SubItem (segundo nível)</h6>
-<p>Sempre navega e não pode ter subitens próprios (o menu tem no máximo 2 níveis). Não aparece com o menu recolhido.</p>
-<table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>label</code> (obrigatória)</td><td></td><td></td><td>Texto do subitem.</td></tr>
-<tr><td><code>href</code> / <code>to</code> / <code>onPress</code> (obrigatória)</td><td></td><td></td><td>Navegação do subitem.</td></tr>
-<tr><td><code>asset</code></td><td></td><td></td><td>Ícone do subitem.</td></tr>
-<tr><td><code>rightSlot</code></td><td></td><td></td><td>Conteúdo à direita do texto.</td></tr>
-<tr><td><code>newTab</code></td><td>sim/não</td><td><code>false</code></td><td>Abre o link em nova aba.</td></tr>
-<tr><td><code>onNavigate</code></td><td></td><td></td><td>Chamada depois de navegar.</td></tr>
-</tbody></table>
-<p>¹ ⚠️ <strong>Celular e tablet:</strong> o menu vira uma barra no topo, com o logo, o <code>headerSlot</code> à direita e um botão de menu hambúrguer que abre os itens. Nesse modo, <code>width</code>, <code>boxed</code>, <code>divider</code>, <code>background</code>, <code>doublePanel</code> e o recolher não têm efeito, e o menu aberto sempre usa o fundo padrão.</p>
-<p>² ⚠️ <strong>Seleção só controlada:</strong> para um item aparecer selecionado, passe <code>selectedItemId</code> e atualize-o no <code>onSelectedItemIdChange</code>. Sem isso, clicar num item não marca nada.</p>
-<p>³ ℹ️ <strong>Recolher:</strong> há três formas, e o TypeScript não aceita misturá-las.</p>
-<table><thead><tr><th>Forma</th><th>Props</th><th>Quem muda o estado</th></tr></thead><tbody>
-<tr><td>Controlado</td><td><code>collapsed</code> + <code>onCollapse</code></td><td>Você, no <code>onCollapse</code></td></tr>
-<tr><td>Não controlado</td><td><code>defaultCollapsed</code> (e <code>onCollapse</code> opcional)</td><td>O próprio menu, pelo botão</td></tr>
-<tr><td>Sem botão</td><td><code>showCollapseButton={false}</code> + <code>collapsed</code></td><td>Só uma mudança de <code>collapsed</code> (ex.: por um botão seu num slot)</td></tr>
-</tbody></table>
-<p>⁴ ℹ️ <strong>Tipos de item:</strong> use <code>href</code>, <code>to</code> ou <code>onPress</code> para um item que navega, ou <code>children</code> para um item que só abre subitens. O TypeScript não aceita os dois juntos. Os <code>id</code> precisam ser únicos em todo o menu; em desenvolvimento, o console avisa sobre <code>id</code> repetidos.</p>
-<p>ℹ️ <strong>Slots por estado:</strong> <code>logo</code>, <code>headerSlot</code> e <code>footerSlot</code> aceitam uma função que recebe <code>collapsed</code> (o estado de destino) e <code>state</code> (<code>'expanded'</code>, <code>'collapsing'</code>, <code>'collapsed'</code> ou <code>'expanding'</code>), para mostrar um conteúdo no menu aberto e outro no recolhido.</p>
-<h5>Diferença entre SidenavBar e SidenavLayout</h5><table><thead><tr><th></th><th><code>SidenavBar</code></th><th><code>SidenavLayout</code></th></tr></thead><tbody>
-<tr><td><strong>O que é</strong></td><td>O menu lateral em si</td><td>A estrutura da página: coluna do menu à esquerda e conteúdo à direita</td></tr>
-<tr><td><strong>Uso</strong></td><td>Dentro da prop <code>sidenav</code> do <code>SidenavLayout</code></td><td>Em volta da página</td></tr>
-<tr><td><strong>Props principais</strong></td><td><code>entries</code>, <code>selectedItemId</code>, <code>collapsed</code>, slots</td><td><code>sidenav</code>, <code>children</code>, <code>mode</code>, <code>topOffset</code></td></tr>
-</tbody></table>
-<p>ℹ️ São <strong>componentes que funcionam juntos</strong> (contêiner e conteúdo): o <code>SidenavLayout</code> posiciona e fixa a coluna, e o <code>SidenavBar</code> desenha o menu dentro dela. Cada um tem seu arquivo.</p>
-<h4>SidenavLayout</h4><h5>Propriedades</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>mode</code></td><td><code>'whole-viewport' | 'centered'</code></td><td><code>'whole-viewport'</code></td><td>🎨 <code>'whole-viewport'</code> ocupa a largura toda da tela; <code>'centered'</code> coloca o menu e o conteúdo dentro da largura máxima do layout, centralizados.</td></tr>
-<tr><td><code>sidenav</code> (obrigatória)</td><td></td><td></td><td>Conteúdo da coluna do menu, normalmente um <code>SidenavBar</code>.</td></tr>
-<tr><td><code>children</code> (obrigatória)</td><td></td><td></td><td>Conteúdo da página, ao lado do menu.</td></tr>
-<tr><td><code>topOffset</code></td><td>número</td><td><code>0</code></td><td>Altura em px de uma barra fixa acima do layout (ex.: um cabeçalho fixo). O menu fica preso logo abaixo dela, em vez de ocupar a altura toda da tela. Não é preciso para um cabeçalho que rola com a página.</td></tr>
-</tbody></table>
-<p>ℹ️ <strong>Celular e tablet:</strong> o <code>SidenavBar</code> vira uma barra no topo com menu hambúrguer, e o conteúdo fica abaixo dela.</p>
-<h5>Diferença entre SidenavBar e SidenavLayout</h5><table><thead><tr><th></th><th><code>SidenavBar</code></th><th><code>SidenavLayout</code></th></tr></thead><tbody>
-<tr><td><strong>O que é</strong></td><td>O menu lateral em si</td><td>A estrutura da página: coluna do menu à esquerda e conteúdo à direita</td></tr>
-<tr><td><strong>Uso</strong></td><td>Dentro da prop <code>sidenav</code> do <code>SidenavLayout</code></td><td>Em volta da página</td></tr>
-<tr><td><strong>Props principais</strong></td><td><code>entries</code>, <code>selectedItemId</code>, <code>collapsed</code>, slots</td><td><code>sidenav</code>, <code>children</code>, <code>mode</code>, <code>topOffset</code></td></tr>
-</tbody></table>
-<p>ℹ️ São <strong>componentes que funcionam juntos</strong> (contêiner e conteúdo): o <code>SidenavLayout</code> posiciona e fixa a coluna, e o <code>SidenavBar</code> desenha o menu dentro dela. Cada um tem seu arquivo.</p>
-<h3>No Figma: propriedades e diferenças Desktop × Mobile</h3>
-<h4>SidenavBar</h4><p><strong>Figma:</strong> biblioteca Desktop › Sidenav [D] · Sidenav Section [D] · Sidenav Item [D]</p>
-<p>ℹ️ No Figma, o <strong>Sidenav [D]</strong> é a moldura do menu: o topo é a instância interna <strong>.sidenav-header</strong> (logo, botão de recolher e slot), o rodapé é a <strong>.Footer</strong>, e as seções entram nos slots <code>Sections</code>, <code>Sections2</code> e <code>Double panel sections</code>, com instâncias de <strong>Sidenav Section [D]</strong> e <strong>Sidenav Item [D]</strong>. O Design System não liga o Sidenav ao código: o Dev Mode não mostra trecho de código.</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><table><thead><tr><th>Propriedade</th><th>Desktop</th><th>Mobile</th><th>Diferença</th></tr></thead><tbody>
-<tr><td>Sidenav</td><td>Existe</td><td>Não existe</td><td>O biblioteca Mobile não tem o componente. No código, em celular e tablet, o menu vira uma barra no topo com menu hambúrguer, no estilo do Main Navigation Bar</td></tr>
-</tbody></table>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td><code>Theme variant</code> (Sidenav)</td><td><code>Default</code> · <code>Brand</code> · <code>Alternative</code> · <code>Negative</code></td><td><code>variant</code></td><td>✅</td><td>O código também tem <code>'media'</code>.</td></tr>
-<tr><td><code>Collapsed</code> (Sidenav)</td><td><code>False</code> · <code>True</code></td><td><code>collapsed</code> / <code>defaultCollapsed</code></td><td>✅</td><td>Recolhido, o menu tem 72px e mostra só os ícones.</td></tr>
-<tr><td><code>Boxed</code> (Sidenav)</td><td><code>False</code> · <code>True</code></td><td><code>boxed</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Right divider</code> (Sidenav)</td><td><code>False</code> · <code>True</code></td><td><code>divider</code></td><td>✅</td><td>No código, a linha vem ligada por padrão e não existe com <code>boxed</code>.</td></tr>
-<tr><td><code>Double panel</code> (Sidenav)</td><td><code>False</code> · <code>True</code></td><td><code>doublePanel</code></td><td>✅</td><td>Os subitens abrem numa segunda coluna, com a mesma largura do menu.</td></tr>
-<tr><td><code>Sections</code>, <code>Sections2</code>, <code>Double panel sections</code> (slots)</td><td>instâncias de seções e itens</td><td><code>entries</code></td><td>✅</td><td>No código, as seções e os itens soltos são dados (<code>entries</code>), não instâncias.</td></tr>
-<tr><td><code>Footer</code> + <code>Footer slot</code> (.Footer)</td><td><code>True</code> · <code>False</code> + conteúdo</td><td><code>footerSlot</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Footer divider</code> (.Footer)</td><td><code>True</code> · <code>False</code></td><td>sem prop</td><td>⚠️</td><td>No código, a linha acima do rodapé aparece sozinha quando os itens rolam por baixo dele.</td></tr>
-<tr><td><code>Logo</code> (.sidenav-header)</td><td><code>True</code> · <code>False</code></td><td><code>logo</code></td><td>✅</td><td><code>logo={false}</code> esconde o logo.</td></tr>
-<tr><td><code>Type</code> (.logotype)</td><td><code>Default</code> · <code>Custom</code></td><td><code>logo</code></td><td>✅</td><td><code>Default</code> é o símbolo da marca do tema; <code>Custom</code> é um elemento próprio passado em <code>logo</code>.</td></tr>
-<tr><td><code>Collapsable</code> (.sidenav-header)</td><td><code>True</code> · <code>False</code></td><td><code>showCollapseButton</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Slot</code> + <code>Header slot</code> (.sidenav-header)</td><td><code>True</code> · <code>False</code> + conteúdo</td><td><code>headerSlot</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Header divider</code> (.sidenav-header)</td><td><code>True</code> · <code>False</code></td><td>sem prop</td><td>⚠️</td><td>No código, a linha abaixo do topo aparece sozinha quando os itens rolam por baixo dele.</td></tr>
-<tr><td><code>Title</code> (Sidenav Section)</td><td><code>True</code> · <code>False</code></td><td><code>title</code> da seção</td><td>✅</td><td>No código, o título é obrigatório. <code>Title=False</code> equivale a <code>{text, hidden: true}</code>: o título não aparece, mas o leitor de tela continua lendo.</td></tr>
-<tr><td><code>Top divider</code> / <code>Bottom divider</code> (Sidenav Section)</td><td><code>True</code> · <code>False</code></td><td><code>dividerTop</code> / <code>dividerBottom</code></td><td>✅</td><td>No código, a primeira seção não mostra a linha de cima e a última não mostra a de baixo.</td></tr>
-<tr><td><code>Floating</code> (Sidenav Section)</td><td><code>False</code> · <code>True</code></td><td>sem prop</td><td>⚠️</td><td>No código é automático: com o menu recolhido, um item com subitens abre os subitens num painel flutuante.</td></tr>
-<tr><td><code>Icon</code> + <code>Choose icon</code> (Sidenav Item)</td><td><code>True</code> · <code>False</code> + ícone</td><td><code>asset</code> + <code>showAssetWhenExpanded</code></td><td>✅</td><td>No código, o ícone é obrigatório nos itens de primeiro nível. <code>Icon=False</code> equivale a <code>showAssetWhenExpanded={false}</code> (com o menu recolhido, o ícone sempre aparece).</td></tr>
-<tr><td><code>label</code> (Sidenav Item)</td><td><code>True</code> · <code>False</code></td><td><code>label</code></td><td>⚠️</td><td>No código, o texto é obrigatório: só some com o menu recolhido.</td></tr>
-<tr><td><code>Slot</code> + <code>Right</code> (Sidenav Item)</td><td><code>True</code> · <code>False</code> + conteúdo</td><td><code>rightSlot</code></td><td>✅</td><td>Ex.: um <code>Badge</code>.</td></tr>
-<tr><td><code>hasChildren</code> (Sidenav Item)</td><td><code>True</code> · <code>False</code></td><td><code>children</code> do item</td><td>✅</td><td>O item com subitens só abre e fecha a lista; não navega.</td></tr>
-<tr><td><code>isChildren</code> (Sidenav Item)</td><td><code>False</code> · <code>True</code></td><td>subitem (segundo nível)</td><td>✅</td><td>O menu tem no máximo 2 níveis.</td></tr>
-<tr><td><code>Type</code> (Sidenav Item)</td><td><code>Default</code> · <code>Active</code> · <code>Selected</code></td><td><code>selectedItemId</code></td><td>⚠️</td><td>No código, o destaque vem do <code>selectedItemId</code>: o item selecionado fica com fundo e marca lateral (<code>Selected</code>); o item pai de um subitem selecionado, com a lista fechada, fica só com o fundo (equivale ao <code>Active</code>).</td></tr>
-<tr><td><code>State</code> (Sidenav Item)</td><td><code>Default</code> · <code>Hover</code> · <code>Pressed</code></td><td>sem prop</td><td>✅</td><td>No código, os estados de interação são automáticos.</td></tr>
-<tr><td><code>Collapsed</code> (Sidenav Item e Section)</td><td><code>False</code> · <code>True</code></td><td><code>collapsed</code> do menu</td><td>✅</td><td>Segue o estado do menu.</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
+<p class="resumo">O <strong>Sidenav</strong> é o menu de navegação principal na lateral esquerda da tela, para produtos com muitas áreas (como painéis e portais). Tem seções, itens com ícone e subitens em até 2 níveis. Pode ser recolhido para uma coluna só de ícones. No celular e no tablet, vira uma barra no topo com menu hambúrguer.</p>
+<div class="meta">
+<p><strong>No Figma:</strong> <code>Sidenav [D]</code>, <code>Sidenav Section [D]</code> e <code>Sidenav Item [D]</code> na biblioteca Desktop. Não existe na biblioteca Mobile.<br>
+<strong>No código (nomes para o handoff):</strong> <code>SidenavBar</code>, com as seções e os itens em <code>entries</code> e o item atual em <code>selectedItemId</code>; <code>SidenavLayout</code> monta o menu ao lado do conteúdo.<br>
+<strong>Também chamado de:</strong> menu lateral, sidebar, barra lateral, navegação lateral, rail.<br>
+<strong>Atualizado em:</strong> 02/12/2026.</p>
+<p>Legenda: 🎨 muda o visual · ♿ acessibilidade · ⚠️ ponto de atenção · ℹ️ informação.</p>
+</div>
+
+<nav class="sumario" aria-label="Nesta página">
+<h2 id="sumario">Nesta página</h2>
+<ol>
+<li><a href="#quando-usar">Quando usar e quando não usar o Sidenav</a></li>
+<li><a href="#anatomia">Anatomia do Sidenav</a></li>
+<li><a href="#comportamento">Comportamento do Sidenav</a></li>
+<li><a href="#cores">Cores do Sidenav</a></li>
+<li><a href="#acessibilidade">Acessibilidade do Sidenav</a></li>
+<li><a href="#figma">Sidenav no Figma (Desktop)</a></li>
+<li><a href="#divergencias">Diferenças entre Figma e código (pontos de atenção no handoff)</a></li>
+<li><a href="#handoff">Handoff: o que informar para quem desenvolve</a></li>
+<li><a href="#suporte">Dúvidas reais respondidas pelo suporte</a></li>
+<li><a href="#faq">Perguntas frequentes sobre o Sidenav</a></li>
+<li><a href="#historico">Histórico de mudanças do Sidenav</a></li>
+</ol>
+</nav>
+
+<section id="quando-usar">
+<h2>Quando usar e quando não usar o Sidenav</h2>
+<h3>Use o Sidenav quando</h3>
+<ul>
+<li>O produto tem muitas áreas e a pessoa troca de área com frequência (painéis, portais de gestão, área logada no desktop).</li>
+<li>As áreas se organizam em grupos (seções) e algumas têm subáreas.</li>
+</ul>
+<h3>Não use o Sidenav quando</h3>
+<ul>
+<li>O site tem poucas seções ou é de conteúdo: use a <a href="componente-navigation-bar.html">Navigation bar</a> (Main) no topo.</li>
+<li>É uma navegação dentro de uma página: use <a href="componente-tabs.html">Tabs</a>.</li>
+<li>São ações, não destinos: use o <a href="componente-menu.html">Menu</a>.</li>
+</ul>
 </section>
+
+<section id="anatomia">
+<h2>Anatomia do Sidenav</h2>
+<ol>
+<li><strong>Topo</strong>: logo (32px), botão de recolher e um espaço livre (slot), como uma busca.</li>
+<li><strong>Corpo</strong>: seções e itens soltos. Rola quando não cabe.</li>
+<li><strong>Seção</strong>: título (opcional na tela) e lista de itens, com linhas divisórias opcionais acima e abaixo.</li>
+<li><strong>Item</strong>: ícone de 20px, texto e um espaço à direita (por exemplo, um <a href="componente-badge.html">Badge</a>). Pode ter subitens, com uma seta.</li>
+<li><strong>Subitem</strong> (segundo nível): só texto, com recuo.</li>
+<li><strong>Rodapé</strong> (opcional): espaço livre embaixo, como o perfil da pessoa.</li>
+<li><strong>Linha à direita</strong> (opcional): separa o menu do conteúdo.</li>
+</ol>
+<h3>Variações</h3>
+<ul>
+<li><strong>Recolhido</strong>: só a coluna de ícones, com 72px de largura. O texto do item aparece numa dica ao passar o mouse; os subitens abrem num painel flutuante.</li>
+<li><strong>Boxed</strong>: o menu fica numa caixa com cantos de 16px, a 8px das bordas da tela, com borda de 1px.</li>
+<li><strong>Painel duplo</strong>: os subitens abrem numa segunda coluna ao lado, com a mesma largura do menu.</li>
+</ul>
+<h3>Medidas</h3>
+<table>
+<thead><tr><th>Medida</th><th>Valor</th></tr></thead>
+<tbody>
+<tr><td>Largura aberto</td><td>240px (pode mudar)</td></tr>
+<tr><td>Largura recolhido</td><td>72px</td></tr>
+<tr><td>Altura do item</td><td>44px (cresce se o texto quebrar linha)</td></tr>
+<tr><td>Ícone do item</td><td>20px, a 8px do texto</td></tr>
+<tr><td>Texto do item</td><td>16/24, regular</td></tr>
+<tr><td>Título da seção</td><td>16/24, medium, cor secundária</td></tr>
+<tr><td>Marca do item selecionado</td><td>Barra de 2 × 20px na esquerda, com fundo <code>backgroundSelected</code></td></tr>
+<tr><td>Recuo do subitem</td><td>24px a partir da coluna de itens</td></tr>
+<tr><td>Espaço entre seções</td><td>16px (8px de cada lado)</td></tr>
+<tr><td>Rodapé</td><td>8px acima e 32px abaixo do conteúdo</td></tr>
+<tr><td>Boxed</td><td>8px das bordas, cantos de 16px</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="comportamento">
+<h2>Comportamento do Sidenav</h2>
+<ul>
+<li>🖱️ O botão no topo recolhe e expande o menu, com animação. O conteúdo da página acompanha a nova largura.</li>
+<li>🖱️ Um item com subitens só abre e fecha a lista: ele não leva a uma página.</li>
+<li>🖱️ Recolhido, um item com subitens abre um painel flutuante; Esc fecha o painel.</li>
+<li>🖱️ O item da página atual fica com fundo e barra lateral. Se o selecionado for um subitem e a lista estiver fechada, o item pai fica só com o fundo.</li>
+<li>🖱️ As linhas abaixo do topo e acima do rodapé aparecem sozinhas quando os itens rolam por baixo deles.</li>
+<li>📝 O menu tem no máximo 2 níveis.</li>
+<li>📝 Quem pediu menos movimento no sistema não vê as animações.</li>
+<li>📱 Abaixo de 1024px (celular e tablet), o Sidenav vira uma barra no topo com logo (40px), o espaço livre do topo e o menu hambúrguer, no mesmo padrão da Navigation bar Main. O menu abre como um painel; os subitens abrem numa segunda tela, com o nome do item pai e o botão de voltar; o rodapé vai para o fim do painel.</li>
+</ul>
+</section>
+
+<section id="cores">
+<h2>Cores do Sidenav</h2>
+<table>
+<thead><tr><th>Elemento</th><th>Default</th><th>Brand</th><th>Alternative</th><th>Negative</th></tr></thead>
+<tbody>
+<tr><td>Fundo</td><td><code>background</code></td><td><code>navigationBarBackground</code></td><td><code>backgroundAlternative</code></td><td><code>backgroundNegative</code> (topo do boxed: <code>backgroundContainerNegative</code>)</td></tr>
+<tr><td>Texto do item</td><td><code>textPrimary</code></td><td><code>textPrimaryBrand</code></td><td><code>textPrimary</code></td><td><code>textPrimaryNegative</code></td></tr>
+<tr><td>Título da seção</td><td><code>textSecondary</code></td><td><code>textSecondaryBrand</code></td><td><code>textSecondary</code></td><td><code>textSecondaryNegative</code></td></tr>
+<tr><td>Barra do selecionado</td><td><code>controlActivated</code></td><td><code>controlActivatedBrand</code></td><td><code>controlActivated</code></td><td><code>controlActivatedNegative</code></td></tr>
+<tr><td>Fundo do selecionado</td><td><code>backgroundSelected</code></td><td><code>backgroundSelectedBrand</code></td><td><code>backgroundSelected</code></td><td><code>backgroundSelectedNegative</code></td></tr>
+<tr><td>Linhas divisórias</td><td><code>divider</code></td><td><code>dividerBrand</code></td><td><code>divider</code></td><td><code>dividerNegative</code></td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ O ícone do item usa a mesma cor do texto. Passar o mouse e pressionar usam <code>backgroundContainerHover</code> e <code>backgroundContainerPressed</code> (ou as versões Brand).</p>
+</section>
+
+<section id="acessibilidade">
+<h2>Acessibilidade do Sidenav</h2>
+<ul>
+<li>♿ O Sidenav é anunciado como “Navegação principal”. Cada seção é uma lista com o título como nome, mesmo quando o título está escondido.</li>
+<li>♿ O item da página atual é anunciado como página atual.</li>
+<li>♿ O botão de recolher é lido como “Recolher navegação” ou “Expandir navegação”.</li>
+<li>♿ Teclado: setas para cima e para baixo passam pelos itens; Home e End vão ao primeiro e ao último; seta para a direita abre um item com subitens; seta para a esquerda fecha ou volta ao item pai; Esc fecha o painel flutuante.</li>
+<li>⚠️ Recolhido, o texto só aparece na dica. Escolha ícones claros e diferentes entre si.</li>
+</ul>
+</section>
+
+<section id="figma">
+<h2>Sidenav no Figma (Desktop)</h2>
+<p>O <code>Sidenav [D]</code> é a moldura do menu: o topo é a instância <code>.sidenav-header</code> (logo, botão de recolher e slot), o rodapé é a <code>.Footer</code>, e as seções entram nos slots <code>Sections</code>, <code>Sections2</code> e <code>Double panel sections</code>, com instâncias de <code>Sidenav Section [D]</code> e <code>Sidenav Item [D]</code>.</p>
+<h3>Propriedades no Figma e equivalente no código</h3>
+<table>
+<thead><tr><th>Propriedade no Figma</th><th>Valores</th><th>No código</th><th>Status</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td><code>Theme variant</code> (Sidenav)</td><td>Default · Brand · Alternative · Negative</td><td><code>variant</code></td><td>✅</td><td></td></tr>
+<tr><td><code>Collapsed</code></td><td>False · True</td><td><code>collapsed</code> / <code>defaultCollapsed</code></td><td>✅</td><td>Recolhido, 72px e só ícones.</td></tr>
+<tr><td><code>Boxed</code></td><td>False · True</td><td><code>boxed</code></td><td>✅</td><td></td></tr>
+<tr><td><code>Right divider</code></td><td>False · True (padrão False)</td><td><code>divider</code></td><td>⚠️</td><td>No código, a linha vem ligada por padrão e não existe com boxed.</td></tr>
+<tr><td><code>Double panel</code></td><td>False · True</td><td><code>doublePanel</code></td><td>✅</td><td></td></tr>
+<tr><td>Slots <code>Sections</code>, <code>Sections2</code>, <code>Double panel sections</code></td><td>instâncias</td><td><code>entries</code></td><td>✅</td><td>No código, seções e itens são dados, não instâncias.</td></tr>
+<tr><td><code>Footer</code> + slot (<code>.Footer</code>)</td><td>True · False + conteúdo</td><td><code>footerSlot</code></td><td>✅</td><td></td></tr>
+<tr><td><code>Header divider</code> e <code>Footer divider</code></td><td>True · False</td><td>sem propriedade</td><td>⚠️</td><td>No código, aparecem sozinhas quando os itens rolam por baixo.</td></tr>
+<tr><td><code>Logo</code> e <code>Type</code> (.logotype)</td><td>True · False · Default · Custom</td><td><code>logo</code></td><td>✅</td><td>Default é o símbolo da marca; Custom é um elemento próprio.</td></tr>
+<tr><td><code>Collapsable</code></td><td>True · False</td><td><code>showCollapseButton</code></td><td>✅</td><td></td></tr>
+<tr><td><code>Slot</code> do topo</td><td>True · False + conteúdo</td><td><code>headerSlot</code></td><td>✅</td><td></td></tr>
+<tr><td><code>Title</code> (Section)</td><td>True · False</td><td>título da seção</td><td>⚠️</td><td>No código, o título é obrigatório; com Title=False, ele fica escondido na tela, mas o leitor de tela lê.</td></tr>
+<tr><td><code>Top divider</code> / <code>Bottom divider</code> (Section)</td><td>True · False</td><td><code>dividerTop</code> / <code>dividerBottom</code></td><td>✅</td><td>No código, a primeira seção não mostra a linha de cima e a última não mostra a de baixo.</td></tr>
+<tr><td><code>Floating</code> (Section)</td><td>False · True</td><td>automático</td><td>⚠️</td><td>Com o menu recolhido, os subitens abrem num painel flutuante sozinhos.</td></tr>
+<tr><td><code>Icon</code> (Item)</td><td>True · False + ícone</td><td>ícone do item + <code>showAssetWhenExpanded</code></td><td>⚠️</td><td>No código, o ícone é obrigatório no primeiro nível. Icon=False só esconde o ícone com o menu aberto.</td></tr>
+<tr><td><code>label</code> (Item)</td><td>True · False</td><td>texto do item</td><td>⚠️</td><td>No código, o texto é obrigatório; só some com o menu recolhido.</td></tr>
+<tr><td><code>Slot</code> + <code>Right</code> (Item)</td><td>True · False + conteúdo</td><td><code>rightSlot</code></td><td>✅</td><td></td></tr>
+<tr><td><code>hasChildren</code> / <code>isChildren</code></td><td>True · False</td><td>subitens</td><td>✅</td><td>Máximo de 2 níveis.</td></tr>
+<tr><td><code>Type</code> (Item)</td><td>Default · Active · Selected</td><td><code>selectedItemId</code></td><td>⚠️</td><td>No código, vem do item selecionado: Selected no item da página; Active no pai de um subitem selecionado com a lista fechada.</td></tr>
+<tr><td><code>State</code> (Item)</td><td>Default · Hover · Pressed</td><td>automático</td><td>✅</td><td></td></tr>
+</tbody>
+</table>
+<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver <a href="#divergencias">Diferenças entre Figma e código</a>).</p>
+<h3>Desktop e Mobile no Figma</h3>
+<p>O Sidenav existe só na biblioteca Desktop. Para celular e tablet, use a Navigation bar Main da biblioteca Mobile, que tem o mesmo padrão da versão de celular do código.</p>
+</section>
+
+<section id="divergencias">
+<h2>Diferenças entre Figma e código (pontos de atenção no handoff)</h2>
+<table>
+<thead><tr><th>#</th><th>Tema</th><th>No Figma</th><th>No código</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr id="dif-fundo-escuro"><td>1</td><td>Fundo no modo escuro (Default)</td><td><code>backgroundContainer</code>.</td><td><code>background</code>: no modo claro é a mesma cor (branco); no modo escuro, o código fica mais escuro que o Figma.</td><td>No modo escuro, use <code>background</code>.</td></tr>
+<tr id="dif-right-divider"><td>2</td><td>Linha à direita</td><td>Desligada por padrão.</td><td>Ligada por padrão; não existe com boxed.</td><td>Informe se a linha deve sumir.</td></tr>
+<tr id="dif-mobile"><td>3</td><td>Celular e tablet</td><td>Não há Sidenav na biblioteca Mobile.</td><td>Abaixo de 1024px, vira barra no topo com menu hambúrguer.</td><td>Desenhe o celular e o tablet com a Navigation bar Main.</td></tr>
+<tr id="dif-obrigatorios"><td>4</td><td>Título da seção, ícone e texto do item</td><td>Podem ser desligados.</td><td>Obrigatórios: o título desligado fica só escondido da tela; o ícone só some com o menu aberto; o texto só some com o menu recolhido.</td><td>Sempre informe o título da seção, o ícone e o texto de cada item.</td></tr>
+<tr id="dif-dividers"><td>5</td><td>Linhas do topo e do rodapé</td><td>Ligadas à mão.</td><td>Aparecem sozinhas quando os itens rolam por baixo.</td><td>Sem ação.</td></tr>
+<tr id="dif-section-dividers"><td>6</td><td>Linhas das seções</td><td>Qualquer seção pode ter linha em cima e embaixo.</td><td>A primeira seção não mostra a linha de cima, e a última não mostra a de baixo.</td><td>Não conte com essas linhas nas pontas.</td></tr>
+<tr id="dif-type"><td>7</td><td><code>Type</code> e <code>Floating</code></td><td>Escolhidos à mão.</td><td>Vêm da página atual e do estado do menu.</td><td>Informe qual item corresponde a cada página.</td></tr>
+<tr id="dif-dev-mode"><td>8</td><td>Código no Dev Mode</td><td>Sem trecho de código.</td><td>Componente <code>SidenavBar</code>.</td><td>No handoff, entregue a lista de seções, itens, ícones e subitens.</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ Sem diferença: larguras (240 e 72px), altura do item (44px), ícone de 20px, textos (16/24), barra e fundo do selecionado, cantos do boxed e cores no modo claro.</p>
+</section>
+
+<section id="handoff">
+<h2>Handoff: o que informar para quem desenvolve</h2>
+<ul>
+<li>As <strong>seções</strong> (título) e os <strong>itens</strong> de cada uma, com ícone, texto, destino e subitens.</li>
+<li>Qual item corresponde a cada página.</li>
+<li>A variação: <strong>recolhido</strong> por padrão ou não, <strong>boxed</strong>, <strong>painel duplo</strong>, fundo (Default, Brand, Alternative, Negative) e linha à direita.</li>
+<li>O conteúdo do topo (logo, slot) e do rodapé.</li>
+<li>Como fica no celular (Navigation bar Main).</li>
+</ul>
+</section>
+
+<section id="suporte">
+<h2>Dúvidas reais respondidas pelo suporte</h2>
+<p>Ainda não há dúvidas registradas sobre o Sidenav. Veja <a href="suporte-guias-e-duvidas.html">Suporte: guias e dúvidas</a>.</p>
+</section>
+
+<section id="faq">
+<h2>Perguntas frequentes sobre o Sidenav</h2>
+<dl>
+<dt>Qual a largura do Sidenav?</dt>
+<dd>240px aberto e 72px recolhido.</dd>
+<dt>Como o Sidenav aparece no celular?</dt>
+<dd>Como uma barra no topo com menu hambúrguer, igual à Navigation bar Main.</dd>
+<dt>Quantos níveis o Sidenav aceita?</dt>
+<dd>Dois: item e subitem.</dd>
+<dt>Um item com subitens pode levar a uma página?</dt>
+<dd>Não. Ele só abre e fecha a lista de subitens.</dd>
+<dt>Posso esconder o título da seção?</dt>
+<dd>Sim, mas ele continua existindo para o leitor de tela. Sempre informe o título.</dd>
+<dt>O que aparece com o menu recolhido?</dt>
+<dd>Só os ícones. O texto aparece numa dica ao passar o mouse, e os subitens abrem num painel flutuante.</dd>
+<dt>Qual a diferença entre boxed e o normal?</dt>
+<dd>O boxed fica numa caixa com cantos de 16px, a 8px das bordas, sem a linha à direita.</dd>
+<dt>Qual a diferença entre Sidenav e Navigation bar?</dt>
+<dd>O Sidenav fica na lateral e comporta muitas áreas e subáreas. A Navigation bar fica no topo e tem poucas seções.</dd>
+</dl>
+</section>
+
+<section id="historico">
+<h2>Histórico de mudanças do Sidenav</h2>
+<h3>Componente no código</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>17.4.0</td><td>Implementação completa da especificação.</td></tr>
+<tr><td>17.7.0</td><td>Correção das linhas divisórias ao rolar.</td></tr>
+</tbody>
+</table>
+<h3>Bibliotecas do Figma</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>22.0.0</td><td>Ícones de recolher e expandir renomeados.</td></tr>
+</tbody>
+</table>
+</section>
+</article>
+</main>
 <nav class="vizinhos" aria-label="Outros componentes"><p><a href="componente-sheet.html" rel="prev">← Sheet</a> · <a href="index.html#componentes">Todos os componentes</a> · <a href="componente-skeletons.html" rel="next">Skeletons →</a></p></nav>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
-</body></html>
+</body>
+</html>

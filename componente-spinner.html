@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spinner, Loader, Carregando, Indicador de carregamento · Design System</title>
-<meta name="description" content="Spinner (loader, indicador de carregamento) no Design System: círculo animado que gira. Quando usar, props e regras no código e no Figma.">
+<meta name="description" content="Spinner no Design System: indicador de carregamento que gira, quando usar, cores por fundo, atraso de 500ms, iOS e diferenças entre Figma e código.">
 <link rel="canonical" href="https://agente-ops.vercel.app/componente-spinner.html">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;color:#1a1a1a;max-width:1100px;margin:0 auto;padding:24px}
@@ -14,17 +14,24 @@ table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.92em}th,td{bo
 th{background:#f3eef7}code{background:#f2f2f2;padding:0 3px;border-radius:3px;font-size:.92em}
 blockquote{border-left:4px solid #c9b3dc;margin:.6em 0;padding:.2em 1em;background:#faf7fc}
 .cat{color:#666;margin-top:-.6em;font-size:.9em}.nota{color:#555;font-size:.9em}.meta{background:#f6f6f6;padding:10px 14px;border-radius:6px}
-nav ul{columns:3;font-size:.92em}nav li{break-inside:avoid}section.familia{border-top:4px solid #eee;margin-top:2em}
+nav.sumario ol{columns:2;font-size:.92em}nav.sumario li{break-inside:avoid}
+dt{font-weight:600;margin-top:.9em}dd{margin-left:0}
 sub{color:#777}
-.voltar{font-size:.9em}.resumo{font-size:1.08em}.desc{color:#555}</style>
+.voltar{font-size:.9em}.resumo{font-size:1.08em}</style>
 <script type="application/ld+json">
 [
  {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Spinner",
-  "description": "Spinner (loader, indicador de carregamento) no Design System: círculo animado que gira. Quando usar, props e regras no código e no Figma.",
+  "description": "Spinner no Design System: indicador de carregamento que gira, quando usar, cores por fundo, atraso de 500ms, iOS e diferenças entre Figma e código.",
+  "keywords": "spinner, loader, carregando, indicador de carregamento, loading, círculo girando, ícone de carregamento",
+  "audience": {
+   "@type": "Audience",
+   "audienceType": "Designers de produto"
+  },
   "inLanguage": "pt-BR",
+  "dateModified": "2026-12-02",
   "url": "https://agente-ops.vercel.app/componente-spinner.html",
   "isPartOf": {
    "@type": "WebSite",
@@ -49,69 +56,269 @@ sub{color:#777}
     "item": "https://agente-ops.vercel.app/componente-spinner.html"
    }
   ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Por que o Spinner demora para aparecer?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Por padrão, ele espera 500ms para não piscar em carregamentos rápidos. Dá para zerar o atraso."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso escolher entre raios e círculo?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. O código escolhe pelo aparelho: raios no iOS, círculo nos outros."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual a cor do Spinner sobre fundo roxo?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "A cor controlBrand, aplicada sozinha pelo código."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual o tamanho do Spinner?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "24 × 24px por padrão."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Spinner ou Skeleton?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "No carregamento inicial do conteúdo, prefira o Skeleton. O Spinner é para esperas curtas disparadas por uma ação."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Spinner ou Loading Bar?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Se a pessoa não disparou o carregamento, use a Loading Bar."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O leitor de tela anuncia o Spinner?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim, como “Carregando”, ou com o texto que for informado."
+    }
+   }
+  ]
  }
 ]
 </script>
 </head>
 <body>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
+<main>
+<article>
 <h1>Spinner</h1>
-<p class="resumo">O Spinner é um indicador de carregamento animado, um círculo que gira (no iOS, raios no estilo do sistema). Use para indicar uma espera curta num ponto específico da tela, como dentro de um botão ou de um card; para a tela inteira, use a Loading Screen.</p>
-<p class="cat">Parte 5 · Referência por componente</p><p>Cada página de componente tem: <strong>Resumo</strong>; <strong>Regras que não aparecem no Figma</strong>; <strong>Comportamento no código</strong> (o que acontece de fato na tela); <strong>No Figma</strong> (propriedades e diferenças Desktop × Mobile); e <strong>Dúvidas reais respondidas pelo suporte</strong>. Legenda: 🎨 muda o visual; ♿ acessibilidade; ⚠️ ponto de atenção; ℹ️ informação.</p><section class="familia" id="c-spinner">
-<p class="cat">Componentes</p>
-<h3>Resumo</h3>
-<p>Indicador de carregamento animado, um círculo que gira (ou, no iOS, raios no estilo do sistema).</p>
-<h3>Regras que não aparecem no Figma (pontos de atenção no handoff)</h3>
-<h4>Spinner</h4><ul>
-<li>⚠️ <strong>Quando usar:</strong> siga as diretrizes de uso do spinner: no carregamento inicial, prefira o Skeleton; em carregamentos que o usuário não disparou, a LoadingBar.
-</li>
-<li>⚠️ <strong>Atraso:</strong> no código, o spinner só aparece depois de 500ms, para não piscar em carregamentos rápidos. Informe se ele deve aparecer na hora.
-</li>
-<li>⚠️ <strong>Desenho:</strong> o desenho depende do aparelho (raios no iOS, círculo nos outros). Não é possível escolher no código.
-</li>
-<li>⚠️ <strong>Dev Mode:</strong> o trecho de código é sempre <code>&lt;Spinner /&gt;</code>, só no Desktop.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><table><thead><tr><th>Combinação</th><th>Figma</th><th>Código</th></tr></thead><tbody>
-<tr><td>Spinner com cor personalizada</td><td>Não existe</td><td>Existe, com <code>color</code>. ⚠️ Diferente.</td></tr>
-<tr><td>Spinner de raios fora do iOS</td><td>Existe (<code>iOS/Spinner</code>)</td><td>Não existe: fora do iOS, o código sempre usa o círculo. ⚠️ Diferente.</td></tr>
-</tbody></table>
-<h3>Comportamento no código (versão 18.0.0)</h3>
-<p class="nota">Tabelas de propriedades sem as props só técnicas. "Padrão" é o valor usado quando nada é informado.</p>
-<h4>Spinner</h4><h5>Quando usar</h5><p><strong>Use o spinner quando:</strong></p>
+<p class="resumo">O <strong>Spinner</strong> é um indicador de carregamento animado: um círculo que gira (em aparelhos iOS, raios no estilo do sistema). Use para uma espera curta num ponto da tela, como dentro de um botão ou de um card. Para a tela inteira, use a Loading Screen.</p>
+<div class="meta">
+<p><strong>No Figma:</strong> <code>Spinner [D]</code> na biblioteca Desktop; <code>iOS/Spinner</code> e <code>Android/Spinner</code> na biblioteca Mobile.<br>
+<strong>No código (nomes para o handoff):</strong> <code>Spinner</code>.<br>
+<strong>Também chamado de:</strong> loader, carregando, indicador de carregamento, loading, rodinha.<br>
+<strong>Atualizado em:</strong> 02/12/2026.</p>
+<p>Legenda: 🎨 muda o visual · ♿ acessibilidade · ⚠️ ponto de atenção · ℹ️ informação.</p>
+</div>
+
+<nav class="sumario" aria-label="Nesta página">
+<h2 id="sumario">Nesta página</h2>
+<ol>
+<li><a href="#quando-usar">Quando usar o Spinner</a></li>
+<li><a href="#anatomia">Anatomia do Spinner</a></li>
+<li><a href="#comportamento">Comportamento do Spinner</a></li>
+<li><a href="#cores">Cores do Spinner</a></li>
+<li><a href="#acessibilidade">Acessibilidade do Spinner</a></li>
+<li><a href="#figma">Spinner no Figma (Desktop e Mobile)</a></li>
+<li><a href="#divergencias">Diferenças entre Figma e código (pontos de atenção no handoff)</a></li>
+<li><a href="#handoff">Handoff: o que informar para quem desenvolve</a></li>
+<li><a href="#suporte">Dúvidas reais respondidas pelo suporte</a></li>
+<li><a href="#faq">Perguntas frequentes sobre o Spinner</a></li>
+<li><a href="#historico">Histórico de mudanças do Spinner</a></li>
+</ol>
+</nav>
+
+<section id="quando-usar">
+<h2>Quando usar o Spinner</h2>
+<h3>Use o Spinner quando</h3>
 <ul>
-<li>O conteúdo que vai carregar é desconhecido (ex.: webviews de terceiros).
-</li>
-<li>Há um carregamento parcial disparado por uma ação do usuário.
-</li></ul>
-<p><strong>Não use o spinner quando:</strong></p>
+<li>O conteúdo que vai carregar é desconhecido (por exemplo, páginas de terceiros abertas dentro do app).</li>
+<li>Há um carregamento parcial disparado por uma ação da pessoa, como dentro de um botão depois do toque.</li>
+</ul>
+<h3>Não use o Spinner quando</h3>
 <ul>
-<li>For o carregamento inicial do conteúdo. Use um Skeleton.
-</li>
-<li>O carregamento não foi disparado por uma ação do usuário. Use a LoadingBar.
-</li></ul>
-<h5>Propriedades</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>size</code></td><td></td><td><code>24</code></td><td>🎨 Tamanho em px (ou outra medida CSS).</td></tr>
-<tr><td><code>color</code></td><td></td><td>cor de controle ativo, ajustada ao fundo</td><td>🎨 Cor do spinner. Sem ela, a cor muda sozinha conforme o fundo (<code>brand</code>, <code>negative</code>, <code>media</code>).</td></tr>
-<tr><td><code>delay</code></td><td></td><td><code>'500ms'</code></td><td>Tempo de espera antes de o spinner aparecer, em formato CSS (ex.: <code>'300ms'</code>, <code>'1s'</code>). Com <code>'0'</code>, <code>'0s'</code> ou <code>'0ms'</code>, aparece na hora.¹</td></tr>
-</tbody></table>
-<p>¹ ℹ️ <strong>Atraso:</strong> o atraso evita que o spinner pisque em carregamentos rápidos: se o conteúdo chegar antes do tempo, o spinner nem aparece. Depois do tempo, ele aparece com um esmaecimento suave.</p>
-<p>⚠️ <strong><code>testid</code> e atraso:</strong> o <code>testid</code> <code>Spinner</code> só existe quando há atraso. Com <code>delay="0"</code>, o spinner não tem <code>testid</code> e não aceita <code>dataAttributes</code>.</p>
-<p>ℹ️ <strong>iOS:</strong> em aparelhos iOS, o spinner usa o desenho de raios do sistema, no lugar do círculo.</p>
-<p>ℹ️ O <code>Spinner</code> não aceita <code>children</code>.</p>
-<h3>No Figma: propriedades e diferenças Desktop × Mobile</h3>
-<h4>Spinner</h4><p><strong>Figma:</strong> biblioteca Desktop › Spinner [D] · biblioteca Mobile › iOS/Spinner · biblioteca Mobile › Android/Spinner</p>
-<p>ℹ️ No Figma, o Spinner só tem o <code>Theme context</code>, com 24 × 24px. No Mobile não há um Spinner web: há o <strong>iOS/Spinner</strong> (raios) e o <strong>Android/Spinner</strong> (círculo).</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><table><thead><tr><th>Propriedade</th><th>Desktop</th><th>Mobile</th><th>Diferença</th></tr></thead><tbody>
-<tr><td>Versões</td><td>Um Spinner (círculo)</td><td><code>iOS/Spinner</code> (raios) e <code>Android/Spinner</code> (círculo)</td><td>Muda o design, igual ao código: em aparelhos iOS, o código usa os raios; nos outros casos, o círculo</td></tr>
-<tr><td>Spinner</td><td>Existe</td><td>Sem ligação de código</td><td>No Mobile, nenhum Spinner está ligado ao código</td></tr>
-</tbody></table>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td>Tamanho (redimensionamento)</td><td>24px</td><td><code>size</code></td><td>✅</td><td>O padrão do código também é 24px.</td></tr>
-<tr><td>Desenho (círculo ou raios)</td><td>conforme o componente</td><td>sem prop</td><td>✅</td><td>No código, o desenho segue o aparelho: raios no iOS, círculo nos outros.</td></tr>
-<tr><td><code>Theme context</code></td><td><code>Default</code> · <code>Brand</code> · <code>Negative</code></td><td>sem prop</td><td>⚠️</td><td>No código, a cor muda sozinha conforme o fundo onde o spinner está.</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
+<li>É o carregamento inicial do conteúdo: use os <a href="componente-skeletons.html">Skeletons</a>.</li>
+<li>O carregamento não foi disparado pela pessoa: use a <a href="componente-loading-bar.html">Loading Bar</a>.</li>
+<li>A tela inteira está carregando: use a <a href="componente-loading-screen.html">Loading Screen</a>.</li>
+<li>Dá para mostrar o quanto falta: use a <a href="componente-progress-bar.html">Progress Bar</a>.</li>
+</ul>
 </section>
+
+<section id="anatomia">
+<h2>Anatomia do Spinner</h2>
+<ul>
+<li><strong>Tamanho:</strong> 24 × 24px.</li>
+<li><strong>Desenho circular</strong> (Android, desktop e web fora do iOS): um arco que gira e cresce/encolhe, num ciclo de 1,4s.</li>
+<li><strong>Desenho de raios</strong> (aparelhos iOS): oito raios que acendem em sequência, num ciclo de 1s.</li>
+</ul>
+</section>
+
+<section id="comportamento">
+<h2>Comportamento do Spinner</h2>
+<ul>
+<li>⏱️ <strong>Atraso:</strong> no código, o Spinner só aparece depois de <strong>500ms</strong>, com um esmaecimento suave. Se o conteúdo chegar antes, ele nem aparece, e a tela não pisca. O atraso pode ser mudado ou zerado para aparecer na hora.</li>
+<li>📱 <strong>Desenho pelo aparelho:</strong> em aparelhos iOS (inclusive no navegador de iPhone e iPad), o código usa os raios; nos outros, o círculo. Não dá para escolher.</li>
+<li>🎨 <strong>Cor pelo fundo:</strong> a cor muda sozinha conforme o fundo onde o Spinner está (ver <a href="#cores">Cores</a>).</li>
+<li>📏 <strong>Tamanho:</strong> o padrão é 24px; o código aceita outro tamanho.</li>
+</ul>
+</section>
+
+<section id="cores">
+<h2>Cores do Spinner</h2>
+<table>
+<thead><tr><th>Fundo (Theme context)</th><th>Token</th><th>Skin padrão (claro · escuro)</th><th>Skin Evolution (claro · escuro)</th></tr></thead>
+<tbody>
+<tr><td>Default e Alternative</td><td><code>controlActivated</code></td><td>#660099 · #8433AD</td><td>#660099 · #7A2FB3</td></tr>
+<tr><td>Brand</td><td><code>controlBrand</code></td><td>#B280CC · #313235</td><td>#B77DDB · #2D2A3D</td></tr>
+<tr><td>Negative e sobre imagem (media)</td><td><code>controlNegative</code></td><td>#B280CC · #313235</td><td>#B77DDB · #2D2A3D</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ As cores do Figma e do código são as mesmas. O código também aceita uma cor personalizada.</p>
+</section>
+
+<section id="acessibilidade">
+<h2>Acessibilidade do Spinner</h2>
+<ul>
+<li>♿ O Spinner é anunciado como indicador de progresso, com o nome “Carregando”. O nome pode ser trocado por um texto mais claro, como “Carregando faturas”.</li>
+<li>♿ O anúncio é educado: o leitor de tela espera terminar o que está lendo.</li>
+<li>♿ Quando há um texto visível ao lado (por exemplo, “Carregando…”), o Spinner pode ficar escondido do leitor de tela, para não ser anunciado duas vezes.</li>
+<li>⚠️ A animação continua mesmo com a opção de reduzir movimento do sistema ligada.</li>
+</ul>
+</section>
+
+<section id="figma">
+<h2>Spinner no Figma (Desktop e Mobile)</h2>
+<p>No Figma, o Spinner só tem a propriedade <code>Theme context</code>, sempre com 24 × 24px. Não há animação.</p>
+<h3>Propriedades no Figma e equivalente no código</h3>
+<table>
+<thead><tr><th>Propriedade no Figma</th><th>Valores</th><th>No código</th><th>Status</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td><code>Theme context</code></td><td>Default · Brand · Negative</td><td>sem propriedade</td><td>⚠️</td><td>No código, a cor segue o fundo sozinha.</td></tr>
+<tr><td>Tamanho</td><td>24px fixo</td><td><code>size</code> (padrão 24)</td><td>⚠️</td><td>No código, o tamanho pode mudar.</td></tr>
+<tr><td>Desenho (círculo ou raios)</td><td>escolhido pelo componente</td><td>sem propriedade</td><td>⚠️</td><td>No código, segue o aparelho.</td></tr>
+<tr><td>—</td><td>—</td><td><code>color</code></td><td>⚠️</td><td>Cor personalizada, só no código.</td></tr>
+<tr><td>—</td><td>—</td><td><code>delay</code> (padrão 500ms)</td><td>⚠️</td><td>Atraso para aparecer, só no código.</td></tr>
+</tbody>
+</table>
+<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver <a href="#divergencias">Diferenças entre Figma e código</a>).</p>
+<h3>Diferenças entre Desktop e Mobile no Figma</h3>
+<table>
+<thead><tr><th>Tema</th><th>Desktop</th><th>Mobile</th></tr></thead>
+<tbody>
+<tr><td>Versões</td><td>Um Spinner (círculo)</td><td><code>iOS/Spinner</code> (raios) e <code>Android/Spinner</code> (círculo)</td></tr>
+<tr><td>Ligação com o código no Dev Mode</td><td>Sim (<code>&lt;Spinner /&gt;</code>)</td><td>Não</td></tr>
+<tr><td>Tamanho, propriedade e cores</td><td colspan="2">Iguais</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="divergencias">
+<h2>Diferenças entre Figma e código (pontos de atenção no handoff)</h2>
+<table>
+<thead><tr><th>#</th><th>Tema</th><th>No Figma</th><th>No código</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr id="dif-atraso"><td>1</td><td>Atraso para aparecer</td><td>Não existe.</td><td>Aparece só depois de 500ms, com esmaecimento.</td><td>Informe se o Spinner deve aparecer na hora ou com outro atraso.</td></tr>
+<tr id="dif-theme-context"><td>2</td><td>Cor pelo fundo</td><td>Escolhida no <code>Theme context</code>.</td><td>Automática, conforme o fundo.</td><td>Sem ação: use o <code>Theme context</code> do fundo real.</td></tr>
+<tr id="dif-desenho"><td>3</td><td>Raios ou círculo</td><td>Desktop só tem o círculo; Mobile tem as duas versões.</td><td>Raios em qualquer aparelho iOS, inclusive no navegador; círculo nos outros.</td><td>Na web, saiba que no iPhone e no iPad o Spinner aparece com raios.</td></tr>
+<tr id="dif-tamanho"><td>4</td><td>Tamanho</td><td>24px fixo.</td><td>24px por padrão; aceita outro.</td><td>Informe o tamanho se não for 24px.</td></tr>
+<tr id="dif-cor"><td>5</td><td>Cor personalizada</td><td>Não existe.</td><td>Existe.</td><td>Evite; se precisar, informe a cor (token).</td></tr>
+<tr id="dif-mobile-dev-mode"><td>6</td><td>Dev Mode no Mobile</td><td><code>iOS/Spinner</code> e <code>Android/Spinner</code> sem ligação com o código.</td><td>Um só componente.</td><td>Sem ação.</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ Sem diferença: cores de cada fundo nas duas skins e tamanho padrão de 24px.</p>
+</section>
+
+<section id="handoff">
+<h2>Handoff: o que informar para quem desenvolve</h2>
+<ul>
+<li>O <strong>atraso</strong>: padrão (500ms), na hora ou outro.</li>
+<li>O <strong>tamanho</strong>, se não for 24px.</li>
+<li>O <strong>texto para o leitor de tela</strong>, se “Carregando” não for claro o bastante.</li>
+<li>Se há texto visível ao lado do Spinner.</li>
+</ul>
+</section>
+
+<section id="suporte">
+<h2>Dúvidas reais respondidas pelo suporte</h2>
+<p>Ainda não há dúvidas registradas sobre o Spinner. Veja <a href="suporte-guias-e-duvidas.html">Suporte: guias e dúvidas</a>.</p>
+</section>
+
+<section id="faq">
+<h2>Perguntas frequentes sobre o Spinner</h2>
+<dl>
+<dt>Por que o Spinner demora para aparecer?</dt>
+<dd>Por padrão, ele espera 500ms para não piscar em carregamentos rápidos. Dá para zerar o atraso.</dd>
+<dt>Posso escolher entre raios e círculo?</dt>
+<dd>Não. O código escolhe pelo aparelho: raios no iOS, círculo nos outros.</dd>
+<dt>Qual a cor do Spinner sobre fundo roxo?</dt>
+<dd>A cor <code>controlBrand</code>, aplicada sozinha pelo código.</dd>
+<dt>Qual o tamanho do Spinner?</dt>
+<dd>24 × 24px por padrão.</dd>
+<dt>Spinner ou Skeleton?</dt>
+<dd>No carregamento inicial do conteúdo, prefira o Skeleton. O Spinner é para esperas curtas disparadas por uma ação.</dd>
+<dt>Spinner ou Loading Bar?</dt>
+<dd>Se a pessoa não disparou o carregamento, use a Loading Bar.</dd>
+<dt>O leitor de tela anuncia o Spinner?</dt>
+<dd>Sim, como “Carregando”, ou com o texto que for informado.</dd>
+</dl>
+</section>
+
+<section id="historico">
+<h2>Histórico de mudanças do Spinner</h2>
+<h3>Componente no código</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>16.45.0</td><td>O Spinner deixa de ser anunciado duas vezes pelo leitor de tela.</td></tr>
+<tr><td>16.33.0</td><td>Melhoria no anúncio para o leitor de tela.</td></tr>
+<tr><td>16.4.0</td><td>Melhorias de acessibilidade.</td></tr>
+<tr><td>15.11.0</td><td>Cor padrão ajustada em fundos invertidos.</td></tr>
+<tr><td>14.17.0</td><td>Remoção de um espaço extra embaixo do Spinner.</td></tr>
+<tr><td>14.12.0</td><td>Spinner dentro do Button Link.</td></tr>
+<tr><td>14.8.0</td><td>Novo visual no iOS.</td></tr>
+<tr><td>12.1.0</td><td>Correção de um pixel piscando.</td></tr>
+</tbody>
+</table>
+<h3>Bibliotecas do Figma</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>14.0.0</td><td>Especificações atualizadas, incluindo cor personalizada.</td></tr>
+<tr><td>13.4.0</td><td>Variante para fundo invertido.</td></tr>
+<tr><td>9.0.0</td><td>Correção do Spinner dentro do Switch.</td></tr>
+<tr><td>6.1.0</td><td>Spinner dentro do Button Link.</td></tr>
+<tr><td>5.4.0</td><td>Documentação do Spinner.</td></tr>
+</tbody>
+</table>
+</section>
+</article>
+</main>
 <nav class="vizinhos" aria-label="Outros componentes"><p><a href="componente-snackbar.html" rel="prev">← Snackbar</a> · <a href="index.html#componentes">Todos os componentes</a> · <a href="componente-square.html" rel="next">Square →</a></p></nav>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
-</body></html>
+</body>
+</html>

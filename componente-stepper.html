@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stepper, Steppers, Etapas, Passos, Indicador de etapas · Design System</title>
-<meta name="description" content="Stepper (etapas, passos, indicador de etapas) no Design System: mostra o andamento de um fluxo em etapas numeradas. Regras, props e Figma.">
+<meta name="description" content="Stepper no Design System: indicador de etapas de um fluxo, etapa atual, concluídas, nomes no desktop, medidas, cores e diferenças entre Figma e código.">
 <link rel="canonical" href="https://agente-ops.vercel.app/componente-stepper.html">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;color:#1a1a1a;max-width:1100px;margin:0 auto;padding:24px}
@@ -14,17 +14,24 @@ table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.92em}th,td{bo
 th{background:#f3eef7}code{background:#f2f2f2;padding:0 3px;border-radius:3px;font-size:.92em}
 blockquote{border-left:4px solid #c9b3dc;margin:.6em 0;padding:.2em 1em;background:#faf7fc}
 .cat{color:#666;margin-top:-.6em;font-size:.9em}.nota{color:#555;font-size:.9em}.meta{background:#f6f6f6;padding:10px 14px;border-radius:6px}
-nav ul{columns:3;font-size:.92em}nav li{break-inside:avoid}section.familia{border-top:4px solid #eee;margin-top:2em}
+nav.sumario ol{columns:2;font-size:.92em}nav.sumario li{break-inside:avoid}
+dt{font-weight:600;margin-top:.9em}dd{margin-left:0}
 sub{color:#777}
-.voltar{font-size:.9em}.resumo{font-size:1.08em}.desc{color:#555}</style>
+.voltar{font-size:.9em}.resumo{font-size:1.08em}</style>
 <script type="application/ld+json">
 [
  {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Stepper",
-  "description": "Stepper (etapas, passos, indicador de etapas) no Design System: mostra o andamento de um fluxo em etapas numeradas. Regras, props e Figma.",
+  "description": "Stepper no Design System: indicador de etapas de um fluxo, etapa atual, concluídas, nomes no desktop, medidas, cores e diferenças entre Figma e código.",
+  "keywords": "stepper, steppers, etapas, passos, indicador de etapas, progresso de etapas, wizard, fluxo em etapas",
+  "audience": {
+   "@type": "Audience",
+   "audienceType": "Designers de produto"
+  },
   "inLanguage": "pt-BR",
+  "dateModified": "2026-12-02",
   "url": "https://agente-ops.vercel.app/componente-stepper.html",
   "isPartOf": {
    "@type": "WebSite",
@@ -49,63 +56,276 @@ sub{color:#777}
     "item": "https://agente-ops.vercel.app/componente-stepper.html"
    }
   ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Por que os nomes das etapas não aparecem no celular?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Por falta de espaço: abaixo de 1024px, o Stepper mostra só os círculos. O leitor de tela continua lendo os nomes."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso ter duas etapas ativas?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. No código, só uma etapa fica ativa."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Quantas etapas o Stepper aceita?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "No código, qualquer quantidade. No Figma, 5 no Desktop e de 2 a 5 no Mobile."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual o tamanho dos círculos?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "24px no celular e no tablet, 32px no desktop."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O Stepper volta etapas?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim. Quando a etapa atual volta, a linha se esvazia com animação."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Dá para clicar numa etapa?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. O Stepper só mostra o progresso; a navegação fica nos botões do fluxo."
+    }
+   }
+  ]
  }
 ]
 </script>
 </head>
 <body>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
+<main>
+<article>
 <h1>Stepper</h1>
-<p class="resumo">O Stepper indica as etapas de um fluxo, como "Dados pessoais → Endereço → Pagamento", com círculos numerados ligados por uma linha. Use em fluxos de várias etapas para mostrar onde o usuário está e quanto falta; as etapas concluídas ganham um check.</p>
-<p class="cat">Parte 5 · Referência por componente</p><p>Cada página de componente tem: <strong>Resumo</strong>; <strong>Regras que não aparecem no Figma</strong>; <strong>Comportamento no código</strong> (o que acontece de fato na tela); <strong>No Figma</strong> (propriedades e diferenças Desktop × Mobile); e <strong>Dúvidas reais respondidas pelo suporte</strong>. Legenda: 🎨 muda o visual; ♿ acessibilidade; ⚠️ ponto de atenção; ℹ️ informação.</p><section class="familia" id="c-stepper">
-<p class="cat">Componentes</p>
-<h3>Resumo</h3>
-<p>Indicador das etapas de um fluxo, como "Dados pessoais → Endereço → Pagamento". Mostra cada etapa como um círculo numerado ligado ao próximo por uma linha: as etapas já concluídas ganham um check, a atual fica destacada e as próximas ficam neutras. No desktop, o nome de cada etapa aparece abaixo do círculo.</p>
-<h3>Regras que não aparecem no Figma (pontos de atenção no handoff)</h3>
-<h4>Stepper</h4><ul>
-<li>⚠️ <strong>Etapa atual:</strong> marque só uma etapa como <code>Active</code>, as anteriores como <code>Completed</code> e as seguintes como <code>Inactive</code>, e preencha só as linhas entre etapas concluídas. O Stepper [D] padrão do Figma não segue essa regra (tem duas etapas ativas).
-</li>
-<li>⚠️ <strong>Posição começa em 0:</strong> no código, a primeira etapa é a posição <code>0</code>. Ao indicar a etapa atual no handoff, diga o nome dela para evitar confusão.
-</li>
-<li>⚠️ <strong>Celular:</strong> os nomes das etapas não aparecem no celular e no tablet. Se o usuário precisar saber em que etapa está, mostre o nome dela em outro lugar da tela (ex.: no título).
-</li>
-<li>⚠️ <strong>Dev Mode:</strong> o trecho de código é sempre um exemplo fixo com 3 etapas e <code>currentIndex={0}</code>. Não reflete o design.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><table><thead><tr><th>Combinação</th><th>Figma</th><th>Código</th></tr></thead><tbody>
-<tr><td>Duas etapas ativas</td><td>Existe: o Stepper [D] padrão vem com as etapas 2 e 3 como <code>Active</code></td><td>Não existe: só uma etapa fica ativa. ⚠️ Diferente.</td></tr>
-<tr><td>Linha preenchida logo depois da etapa atual</td><td>Existe: no Stepper [D] padrão, a linha entre as etapas 2 e 3 está preenchida</td><td>Não existe: a linha só se preenche quando a etapa anterior é concluída. ⚠️ Diferente.</td></tr>
-<tr><td>Mais de 5 etapas</td><td>Não existe</td><td>Existe. ⚠️ Diferente.</td></tr>
-<tr><td>Todas as etapas concluídas</td><td>Dá para montar</td><td>Existe, com <code>currentIndex</code> igual ao total de etapas. ✅ Igual.</td></tr>
-</tbody></table>
-<h3>Comportamento no código (versão 18.0.0)</h3>
-<p class="nota">Tabelas de propriedades sem as props só técnicas. "Padrão" é o valor usado quando nada é informado.</p>
-<h4>Stepper</h4><h5>Propriedades</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>steps</code> (obrigatória)</td><td></td><td></td><td>Nomes das etapas, na ordem.</td></tr>
-<tr><td><code>currentIndex</code> (obrigatória)</td><td>número</td><td></td><td>Posição da etapa atual, <strong>começando em 0</strong> (a primeira etapa é <code>0</code>). As etapas antes dela aparecem concluídas.¹</td></tr>
-</tbody></table>
-<p>¹ ⚠️ <strong><code>currentIndex</code> começa em 0:</strong> com 4 etapas, <code>currentIndex={0}</code> destaca a primeira etapa e <code>currentIndex={3}</code>, a última. Com <code>currentIndex={4}</code> (igual ao total de etapas), todas aparecem concluídas. Valores com decimais são arredondados para cima.</p>
-<p>⚠️ <strong>Celular e tablet:</strong> os nomes das etapas não aparecem; ficam só os círculos e as linhas. O leitor de tela continua lendo os nomes.</p>
-<p>ℹ️ <strong>Animação:</strong> ao avançar, a linha até a próxima etapa se preenche e o check da etapa concluída aparece com animação; ao voltar, a linha se esvazia.</p>
-<p>ℹ️ <strong>Leitor de tela:</strong> cada etapa é lida com o estado antes do nome: "Concluído: Endereço", "Em andamento: Pagamento".</p>
-<p>ℹ️ <strong>Tamanho:</strong> os círculos têm 24px no celular e no tablet e 32px no desktop. No desktop, o nome de cada etapa tem até 200px de largura. O stepper ocupa toda a largura disponível, com as linhas dividindo o espaço entre as etapas.</p>
-<h3>No Figma: propriedades e diferenças Desktop × Mobile</h3>
-<h4>Stepper</h4><p><strong>Figma:</strong> biblioteca Desktop › Stepper [D] · biblioteca Mobile › Stepper</p>
-<p>ℹ️ No Figma, cada etapa é uma instância interna <strong>_resources/steps</strong>, com <code>Type</code> (<code>Inactive</code> · <code>Completed</code> · <code>Active</code>), e cada linha entre etapas é uma <strong>_resources/Stepper Bar</strong>, com <code>Active</code>. O estado de cada uma é escolhido à mão.</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><table><thead><tr><th>Propriedade</th><th>Desktop</th><th>Mobile</th><th>Diferença</th></tr></thead><tbody>
-<tr><td>Quantidade de etapas</td><td>Não existe propriedade: sempre 5 etapas</td><td><code>Steps</code> (<code>2</code> · <code>3</code> · <code>4</code> · <code>5</code>)</td><td>No Desktop, para mudar a quantidade, é preciso mexer nas camadas</td></tr>
-<tr><td>Nome das etapas</td><td>Aparece abaixo de cada círculo</td><td>Não aparece</td><td>Muda o design, igual ao código: no celular, os nomes ficam escondidos</td></tr>
-<tr><td><code>Text alignment</code> (_resources/steps)</td><td><code>Left</code> · <code>Center</code> · <code>Right</code></td><td>Não existe</td><td>Só no Desktop, porque o Mobile não tem nomes</td></tr>
-</tbody></table>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td>Quantidade de etapas</td><td>5 fixas (Desktop) · <code>Steps</code> <code>2</code> a <code>5</code> (Mobile)</td><td>quantidade de itens em <code>steps</code></td><td>⚠️</td><td>No código, pode haver qualquer quantidade de etapas.</td></tr>
-<tr><td>Nome da etapa (camada <code>Label</code>)</td><td>texto livre</td><td>cada item de <code>steps</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Type</code> (em cada etapa)</td><td><code>Inactive</code> · <code>Completed</code> · <code>Active</code></td><td><code>currentIndex</code></td><td>⚠️</td><td>No Figma, cada etapa é marcada à mão. No código, o <code>currentIndex</code> define tudo: a etapa nessa posição fica <code>Active</code>, as anteriores <code>Completed</code> e as seguintes <code>Inactive</code>. Só uma etapa fica ativa.</td></tr>
-<tr><td><code>Active</code> (em cada linha)</td><td><code>True</code> · <code>False</code></td><td><code>currentIndex</code></td><td>⚠️</td><td>No Figma, cada linha é marcada à mão. No código, só as linhas entre etapas concluídas ficam preenchidas.</td></tr>
-<tr><td><code>Text alignment</code> (em cada etapa)</td><td><code>Left</code> · <code>Center</code> · <code>Right</code></td><td>sem prop</td><td>✅</td><td>No código é automático e igual ao Figma: primeira etapa à esquerda, as do meio centralizadas e a última à direita.</td></tr>
-<tr><td>Tamanho dos círculos</td><td>32px (Desktop) · 24px (Mobile)</td><td>sem prop</td><td>✅</td><td>Os mesmos tamanhos do código.</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
+<p class="resumo">O <strong>Stepper</strong> mostra em que etapa a pessoa está num fluxo dividido em passos, como um cadastro ou uma compra. Cada etapa é um círculo ligado ao próximo por uma linha: as concluídas têm um ✓, a atual fica preenchida com o número e as próximas ficam só com o contorno.</p>
+<div class="meta">
+<p><strong>No Figma:</strong> <code>Stepper [D]</code> na biblioteca Desktop e <code>Stepper</code> na biblioteca Mobile.<br>
+<strong>No código (nomes para o handoff):</strong> <code>Stepper</code>, com os nomes das etapas em <code>steps</code> e a etapa atual em <code>currentIndex</code>.<br>
+<strong>Também chamado de:</strong> etapas, passos, indicador de etapas, wizard, progresso por etapas.<br>
+<strong>Atualizado em:</strong> 02/12/2026.</p>
+<p>Legenda: 🎨 muda o visual · ♿ acessibilidade · ⚠️ ponto de atenção · ℹ️ informação.</p>
+</div>
+
+<nav class="sumario" aria-label="Nesta página">
+<h2 id="sumario">Nesta página</h2>
+<ol>
+<li><a href="#quando-usar">Quando usar o Stepper</a></li>
+<li><a href="#anatomia">Anatomia do Stepper</a></li>
+<li><a href="#comportamento">Comportamento do Stepper</a></li>
+<li><a href="#cores">Cores do Stepper</a></li>
+<li><a href="#acessibilidade">Acessibilidade do Stepper</a></li>
+<li><a href="#figma">Stepper no Figma (Desktop e Mobile)</a></li>
+<li><a href="#divergencias">Diferenças entre Figma e código (pontos de atenção no handoff)</a></li>
+<li><a href="#handoff">Handoff: o que informar para quem desenvolve</a></li>
+<li><a href="#suporte">Dúvidas reais respondidas pelo suporte</a></li>
+<li><a href="#faq">Perguntas frequentes sobre o Stepper</a></li>
+<li><a href="#historico">Histórico de mudanças do Stepper</a></li>
+</ol>
+</nav>
+
+<section id="quando-usar">
+<h2>Quando usar o Stepper</h2>
+<h3>Use o Stepper quando</h3>
+<ul>
+<li>Um fluxo tem etapas em sequência e a pessoa precisa saber onde está e quanto falta (cadastro, contratação, compra).</li>
+<li>As etapas são poucas e têm nomes curtos.</li>
+</ul>
+<h3>Não use o Stepper quando</h3>
+<ul>
+<li>O progresso é contínuo, sem etapas com nome: use a <a href="componente-progress-bar.html">Progress Bar</a>.</li>
+<li>A pessoa precisa navegar livremente entre seções: use abas.</li>
+</ul>
 </section>
+
+<section id="anatomia">
+<h2>Anatomia do Stepper</h2>
+<ol>
+<li><strong>Etapa concluída</strong>: círculo com contorno e ✓ na cor de marca.</li>
+<li><strong>Etapa atual</strong>: círculo preenchido na cor de marca, com o número em branco.</li>
+<li><strong>Próxima etapa</strong>: círculo com contorno cinza e o número em cinza.</li>
+<li><strong>Linha entre etapas</strong>: 4px de altura, com pontas arredondadas e 8px de espaço de cada lado. Fica preenchida entre etapas concluídas.</li>
+<li><strong>Nome da etapa</strong> (só no desktop): embaixo do círculo, a 16px. O primeiro nome fica alinhado à esquerda, os do meio centralizados e o último à direita.</li>
+</ol>
+<h3>Medidas</h3>
+<table>
+<thead><tr><th>Medida</th><th>Celular e tablet</th><th>Desktop</th></tr></thead>
+<tbody>
+<tr><td>Círculo</td><td>24px</td><td>32px</td></tr>
+<tr><td>Número</td><td>12/16, medium</td><td>14/20, medium</td></tr>
+<tr><td>Nome da etapa</td><td>não aparece</td><td>16/24, regular, até 200px de largura</td></tr>
+<tr><td>Contorno da próxima etapa</td><td colspan="2">2px no código · 1,5px no Figma</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="comportamento">
+<h2>Comportamento do Stepper</h2>
+<ul>
+<li>🔢 A etapa atual define tudo: as anteriores ficam concluídas e as seguintes ficam como próximas. Só uma etapa fica ativa.</li>
+<li>📱 Em telas menores que 1024px (celular e tablet), os nomes das etapas ficam escondidos e o Stepper fica mais baixo.</li>
+<li>✨ Ao avançar, a linha se preenche (1s) e a etapa recém-concluída ganha o ✓ desenhado com animação. Ao voltar, a linha se esvazia.</li>
+<li>📝 Pode haver qualquer quantidade de etapas, mas, com muitas, os nomes podem se sobrepor no desktop.</li>
+</ul>
+</section>
+
+<section id="cores">
+<h2>Cores do Stepper</h2>
+<table>
+<thead><tr><th>Parte</th><th>Token no código</th><th>Skin padrão (claro · escuro)</th><th>Skin Evolution (claro · escuro)</th></tr></thead>
+<tbody>
+<tr><td>Círculo da etapa atual</td><td><code>completedStep</code></td><td>#660099 · #8433AD</td><td>#660099 · #7A2FB3</td></tr>
+<tr><td>Número da etapa atual</td><td><code>textPrimaryNegative</code></td><td>#FFFFFF · #EEEEEE</td><td>#FFFFFF · #EAE6F0</td></tr>
+<tr><td>✓ da etapa concluída</td><td><code>controlActivated</code></td><td>#660099 · #8433AD</td><td>#660099 · #7A2FB3</td></tr>
+<tr><td>Contorno da próxima etapa</td><td><code>borderHigh</code></td><td>#666666 · #666666</td><td>#665D7A · #665D7A</td></tr>
+<tr><td>Número da próxima etapa e nome</td><td><code>textSecondary</code></td><td>#666666 · #DDDDDD</td><td>#665D7A · #DCD8E5</td></tr>
+<tr><td>Nome das etapas atual e concluídas</td><td><code>textPrimary</code></td><td>#000000 · #EEEEEE</td><td>#0E0C14 · #EAE6F0</td></tr>
+<tr><td>Linha vazia</td><td><code>barTrack</code></td><td>#DDDDDD · #313235</td><td>#DCD8E5 · #2D2A3D</td></tr>
+<tr><td>Linha preenchida</td><td><code>controlActivated</code></td><td>#660099 · #8433AD</td><td>#660099 · #7A2FB3</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ No Figma, alguns tokens têm outro nome (<code>textActivated</code> no círculo atual, <code>brand</code> no ✓), mas os valores são os mesmos nas duas skins.</p>
+</section>
+
+<section id="acessibilidade">
+<h2>Acessibilidade do Stepper</h2>
+<ul>
+<li>♿ O Stepper é uma lista: o leitor de tela anuncia a quantidade de etapas.</li>
+<li>♿ Cada etapa é lida com o estado: “Etapa concluída: Dados pessoais”, “Etapa atual: Endereço”. A etapa atual é marcada como a etapa corrente.</li>
+<li>♿ Mesmo no celular, onde os nomes não aparecem, o leitor de tela lê os nomes.</li>
+<li>♿ O Stepper pode receber um nome ou uma descrição (por exemplo, “Etapas da contratação”).</li>
+</ul>
+</section>
+
+<section id="figma">
+<h2>Stepper no Figma (Desktop e Mobile)</h2>
+<p>No Figma, cada etapa é uma instância interna <code>_resources/steps</code>, com <code>Type</code> (Inactive · Completed · Active), e cada linha é uma <code>_resources/Stepper Bar</code>, com <code>Active</code>. O estado de cada uma é escolhido à mão.</p>
+<h3>Propriedades no Figma e equivalente no código</h3>
+<table>
+<thead><tr><th>Propriedade no Figma</th><th>Valores</th><th>No código</th><th>Status</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td>Quantidade de etapas</td><td>5 fixas (Desktop) · <code>Steps</code> 2 a 5 (Mobile)</td><td>quantidade de itens em <code>steps</code></td><td>⚠️</td><td>No código, qualquer quantidade.</td></tr>
+<tr><td>Nome da etapa (camada <code>Label</code>)</td><td>texto livre</td><td>cada item de <code>steps</code></td><td>✅</td><td></td></tr>
+<tr><td><code>Type</code> (em cada etapa)</td><td>Inactive · Completed · Active</td><td><code>currentIndex</code></td><td>⚠️</td><td>No código, a etapa atual define o estado de todas.</td></tr>
+<tr><td><code>Active</code> (em cada linha)</td><td>True · False</td><td><code>currentIndex</code></td><td>⚠️</td><td>No código, automático.</td></tr>
+<tr><td><code>Text alignment</code> (em cada etapa, Desktop)</td><td>Left · Center · Right</td><td>sem propriedade</td><td>✅</td><td>No código, automático e igual: primeira à esquerda, meio centralizado, última à direita.</td></tr>
+</tbody>
+</table>
+<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver <a href="#divergencias">Diferenças entre Figma e código</a>).</p>
+<h3>Diferenças entre Desktop e Mobile no Figma</h3>
+<table>
+<thead><tr><th>Tema</th><th>Desktop</th><th>Mobile</th></tr></thead>
+<tbody>
+<tr><td>Quantidade de etapas</td><td>Sempre 5; para mudar, é preciso mexer nas camadas</td><td>Propriedade <code>Steps</code> (2 a 5)</td></tr>
+<tr><td>Nome das etapas</td><td>Aparece</td><td>Não aparece (igual ao código no celular)</td></tr>
+<tr><td>Círculo e número</td><td>32px · 14/20</td><td>24px · 12/16</td></tr>
+<tr><td>Linha, cores e contorno</td><td colspan="2">Iguais</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="divergencias">
+<h2>Diferenças entre Figma e código (pontos de atenção no handoff)</h2>
+<table>
+<thead><tr><th>#</th><th>Tema</th><th>No Figma</th><th>No código</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr id="dif-estado"><td>1</td><td>Estado das etapas e linhas</td><td>Escolhido à mão em cada etapa e cada linha; dá para ter duas etapas ativas.</td><td>Automático pela etapa atual; só uma fica ativa.</td><td>No protótipo, marque uma só etapa ativa, as anteriores concluídas e as linhas entre elas preenchidas.</td></tr>
+<tr id="dif-contorno"><td>2</td><td>Contorno da próxima etapa</td><td>1,5px, com fundo <code>background</code>.</td><td>2px, sem fundo (transparente).</td><td>Considere 2px. Sobre fundos coloridos, o fundo do círculo não fica branco.</td></tr>
+<tr id="dif-quantidade"><td>3</td><td>Quantidade de etapas</td><td>Desktop: 5 fixas. Mobile: 2 a 5.</td><td>Qualquer quantidade.</td><td>Informe a lista de etapas.</td></tr>
+<tr id="dif-animacao"><td>4</td><td>Animação</td><td>Não existe.</td><td>A linha se preenche e o ✓ é desenhado ao avançar.</td><td>Sem ação.</td></tr>
+<tr id="dif-breakpoint"><td>5</td><td>Tablet</td><td>Só Desktop (com nomes) e Mobile (sem nomes).</td><td>Sem nomes também no tablet (abaixo de 1024px).</td><td>No tablet, use o layout do Mobile.</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ Sem diferença: tamanhos dos círculos (24 e 32px), textos do número e do nome, espaço de 16px até o nome, linha de 4px com 8px de cada lado, alinhamento dos nomes e cores nas duas skins.</p>
+</section>
+
+<section id="handoff">
+<h2>Handoff: o que informar para quem desenvolve</h2>
+<ul>
+<li>A <strong>lista de etapas</strong>, com o nome curto de cada uma.</li>
+<li>Qual etapa é a <strong>atual</strong> em cada tela do fluxo.</li>
+<li>Se o Stepper precisa de um nome para o leitor de tela (por exemplo, “Etapas da contratação”).</li>
+</ul>
+</section>
+
+<section id="suporte">
+<h2>Dúvidas reais respondidas pelo suporte</h2>
+<p>Ainda não há dúvidas registradas sobre o Stepper. Veja <a href="suporte-guias-e-duvidas.html">Suporte: guias e dúvidas</a>.</p>
+</section>
+
+<section id="faq">
+<h2>Perguntas frequentes sobre o Stepper</h2>
+<dl>
+<dt>Por que os nomes das etapas não aparecem no celular?</dt>
+<dd>Por falta de espaço: abaixo de 1024px, o Stepper mostra só os círculos. O leitor de tela continua lendo os nomes.</dd>
+<dt>Posso ter duas etapas ativas?</dt>
+<dd>Não. No código, só uma etapa fica ativa.</dd>
+<dt>Quantas etapas o Stepper aceita?</dt>
+<dd>No código, qualquer quantidade. No Figma, 5 no Desktop e de 2 a 5 no Mobile.</dd>
+<dt>Qual o tamanho dos círculos?</dt>
+<dd>24px no celular e no tablet, 32px no desktop.</dd>
+<dt>O Stepper volta etapas?</dt>
+<dd>Sim. Quando a etapa atual volta, a linha se esvazia com animação.</dd>
+<dt>Dá para clicar numa etapa?</dt>
+<dd>Não. O Stepper só mostra o progresso; a navegação fica nos botões do fluxo.</dd>
+</dl>
+</section>
+
+<section id="historico">
+<h2>Histórico de mudanças do Stepper</h2>
+<h3>Componente no código</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>17.2.0</td><td>Token próprio para a cor da etapa atual.</td></tr>
+<tr><td>16.42.0</td><td>Novos ícones animados.</td></tr>
+<tr><td>16.31.0</td><td>Melhorias de acessibilidade.</td></tr>
+<tr><td>7.9.1</td><td>Criação do Stepper.</td></tr>
+</tbody>
+</table>
+<h3>Bibliotecas do Figma</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>22.0.0</td><td>Correção de contraste do nome da etapa.</td></tr>
+<tr><td>20.5.0</td><td>Espaço entre o círculo e o nome.</td></tr>
+<tr><td>20.4.0</td><td>Token para o nome da etapa.</td></tr>
+<tr><td>20.3.0</td><td>Tokens próprios do Stepper.</td></tr>
+<tr><td>19.0.0</td><td>Correção de foco no Mobile.</td></tr>
+<tr><td>17.0.0</td><td>Melhorias de acessibilidade.</td></tr>
+<tr><td>13.0.0</td><td>Correção do alinhamento dos textos no Desktop.</td></tr>
+<tr><td>12.0.0</td><td>Linha com o token <code>barTrack</code>.</td></tr>
+<tr><td>8.3.0</td><td>A linha deixa de usar a Progress Bar.</td></tr>
+<tr><td>7.3.0</td><td>Especificações atualizadas.</td></tr>
+<tr><td>5.2.1</td><td>Correção dos nomes da primeira e da última etapa.</td></tr>
+<tr><td>5.2.0</td><td>Correção de tamanho no Desktop.</td></tr>
+</tbody>
+</table>
+</section>
+</article>
+</main>
 <nav class="vizinhos" aria-label="Outros componentes"><p><a href="componente-stacking-group.html" rel="prev">← Stacking Group</a> · <a href="index.html#componentes">Todos os componentes</a> · <a href="componente-switch.html" rel="next">Switch →</a></p></nav>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
-</body></html>
+</body>
+</html>

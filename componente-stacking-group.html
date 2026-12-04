@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stacking Group, Grupo de avatares, Avatar group · Design System</title>
-<meta name="description" content="Stacking Group (grupo de avatares, avatar group, avatares sobrepostos) no Design System: imagens lado a lado com contador +N. Props e regras.">
+<meta name="description" content="Stacking Group no Design System: avatares ou imagens empilhados com contador +N, máximo de itens, tamanhos, cores e diferenças entre Figma e código.">
 <link rel="canonical" href="https://agente-ops.vercel.app/componente-stacking-group.html">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;color:#1a1a1a;max-width:1100px;margin:0 auto;padding:24px}
@@ -14,17 +14,24 @@ table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.92em}th,td{bo
 th{background:#f3eef7}code{background:#f2f2f2;padding:0 3px;border-radius:3px;font-size:.92em}
 blockquote{border-left:4px solid #c9b3dc;margin:.6em 0;padding:.2em 1em;background:#faf7fc}
 .cat{color:#666;margin-top:-.6em;font-size:.9em}.nota{color:#555;font-size:.9em}.meta{background:#f6f6f6;padding:10px 14px;border-radius:6px}
-nav ul{columns:3;font-size:.92em}nav li{break-inside:avoid}section.familia{border-top:4px solid #eee;margin-top:2em}
+nav.sumario ol{columns:2;font-size:.92em}nav.sumario li{break-inside:avoid}
+dt{font-weight:600;margin-top:.9em}dd{margin-left:0}
 sub{color:#777}
-.voltar{font-size:.9em}.resumo{font-size:1.08em}.desc{color:#555}</style>
+.voltar{font-size:.9em}.resumo{font-size:1.08em}</style>
 <script type="application/ld+json">
 [
  {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Stacking Group",
-  "description": "Stacking Group (grupo de avatares, avatar group, avatares sobrepostos) no Design System: imagens lado a lado com contador +N. Props e regras.",
+  "description": "Stacking Group no Design System: avatares ou imagens empilhados com contador +N, máximo de itens, tamanhos, cores e diferenças entre Figma e código.",
+  "keywords": "stacking group, grupo de avatares, avatar group, avatares empilhados, imagens sobrepostas, contador +N, mais itens",
+  "audience": {
+   "@type": "Audience",
+   "audienceType": "Designers de produto"
+  },
   "inLanguage": "pt-BR",
+  "dateModified": "2026-12-02",
   "url": "https://agente-ops.vercel.app/componente-stacking-group.html",
   "isPartOf": {
    "@type": "WebSite",
@@ -49,62 +56,281 @@ sub{color:#777}
     "item": "https://agente-ops.vercel.app/componente-stacking-group.html"
    }
   ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Como mudar o tamanho dos avatares no Stacking Group? No Figma só há 24px ou 64px.",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O Stacking Group pode ter de 24 a 128px. Para 24 a 40px: ative a propriedade de tamanho, selecione a camada \"Change space between value to modify itemSize\" e digite o tamanho no auto layout. Para tamanhos maiores, até 128px, desative essa propriedade. A troca de imagem por logo é manual. Havia também um bug na cor do \"mais itens\" abaixo de 40px."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O máximo de itens conta o “+N”?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim. Com máximo 4, aparecem 3 itens e o contador."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso usar imagens quadradas?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim. O contador fica quadrado, com cantos de 12px."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual a sobreposição entre os itens?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "8px no código (9px no Figma)."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Quais tamanhos existem?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "De 24 a 128px no código. No Figma, 24 e 64px estão prontos; outros tamanhos se ajustam pelo auto layout."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O contador muda de cor sobre fundo roxo?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim, sozinho no código: fundo backgroundContainerBrandOverBrand e texto branco."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Dá para esconder o “+N”?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "No código, ele só aparece quando há mais itens que o máximo. Sem máximo, nunca aparece."
+    }
+   }
+  ]
  }
 ]
 </script>
 </head>
 <body>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
+<main>
+<article>
 <h1>Stacking Group</h1>
-<p class="resumo">O Stacking Group é um grupo de avatares ou imagens pequenas lado a lado, sobrepostos ou separados, que resume os que sobram num contador "+N". Use para mostrar quem participa de algo, como as pessoas de um plano família, sem ocupar muito espaço.</p>
-<p class="cat">Parte 5 · Referência por componente</p><p>Cada página de componente tem: <strong>Resumo</strong>; <strong>Regras que não aparecem no Figma</strong>; <strong>Comportamento no código</strong> (o que acontece de fato na tela); <strong>No Figma</strong> (propriedades e diferenças Desktop × Mobile); e <strong>Dúvidas reais respondidas pelo suporte</strong>. Legenda: 🎨 muda o visual; ♿ acessibilidade; ⚠️ ponto de atenção; ℹ️ informação.</p><section class="familia" id="c-stacking-group">
-<p class="cat">Componentes</p>
-<h3>Resumo</h3>
-<p>Grupo de avatares ou imagens pequenas lado a lado, sobrepostos ou separados, que pode resumir os que sobram num contador "+N". Use para mostrar quem participa de algo (ex.: as pessoas de um plano família) ou um conjunto de itens sem ocupar muito espaço.</p>
-<h3>Regras que não aparecem no Figma (pontos de atenção no handoff)</h3>
-<h4>StackingGroup</h4><ul>
-<li>⚠️ <strong>Quantidade de itens:</strong> informe o total de itens e o limite de posições. No código, o "+N" é calculado sozinho: com <code>maxItems={4}</code> e 6 itens, aparecem 3 itens e "+3".
-</li>
-<li>⚠️ <strong>Tamanho:</strong> se os itens não forem de 64px nem de 24px, informe o tamanho no handoff. O contador precisa ter o mesmo tamanho dos itens.
-</li>
-<li>⚠️ <strong>Dev Mode:</strong> o trecho de código mostra o <code>maxItems</code> do design, mas sempre com itens de exemplo (<code>&lt;div&gt;Item 1&lt;/div&gt;</code>…) e <code>moreItemsStyle={{type: 'circle', size: 40}}</code>, qualquer que seja o tipo ou o tamanho do design.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><table><thead><tr><th>Combinação</th><th>Figma</th><th>Código</th></tr></thead><tbody>
-<tr><td>Mais de 9 posições</td><td>Não existe</td><td>Existe. ⚠️ Diferente.</td></tr>
-<tr><td>Contador "+N" com todos os itens cabendo no limite</td><td>Existe (<code>More items=True</code>)</td><td>Não existe: sem itens sobrando, o contador não aparece. ⚠️ Diferente.</td></tr>
-<tr><td>Itens de outros tamanhos (ex.: 40px)</td><td>Não existe: só 64px ou 24px</td><td>Existe. ⚠️ Diferente.</td></tr>
-<tr><td>Contador sobre fundo <code>Negative</code></td><td>Não existe</td><td>Existe, com as cores do fundo negativo. ⚠️ Diferente.</td></tr>
-</tbody></table>
-<h3>Comportamento no código (versão 18.0.0)</h3>
-<p class="nota">Tabelas de propriedades sem as props só técnicas. "Padrão" é o valor usado quando nada é informado.</p>
-<h4>StackingGroup</h4><h5>Propriedades</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>stacked</code></td><td>sim/não</td><td><code>true</code></td><td>🎨 Com <code>true</code>, os itens se sobrepõem 8px; com <code>false</code>, ficam separados por 8px.</td></tr>
-<tr><td><code>moreItemsStyle</code> (obrigatória)</td><td><code>{type: 'circle' | 'square'; size: number}</code></td><td></td><td>🎨 Formato e tamanho em px do contador "+N". Use o mesmo formato e tamanho dos itens (ex.: <code>circle</code> para <code>Avatar</code>, <code>square</code> para <code>Image</code>). Com <code>square</code>, também arredonda os cantos das imagens do grupo.¹</td></tr>
-<tr><td><code>children</code> (obrigatória)</td><td></td><td></td><td>Os itens do grupo, normalmente <code>Avatar</code> ou <code>Image</code>.</td></tr>
-<tr><td><code>maxItems</code></td><td>número</td><td>sem limite</td><td>Quantidade máxima de posições, <strong>contando o contador "+N"</strong>.²</td></tr>
-</tbody></table>
-<p>¹ ℹ️ <strong>Contador "+N":</strong> fica no fim do grupo, com o fundo de marca claro e o texto na cor de marca (as cores mudam sozinhas sobre fundos <code>brand</code> e <code>negative</code>). Com <code>stacked</code>, ganha uma borda fina, para se destacar do item embaixo dele.</p>
-<p>² ⚠️ <strong><code>maxItems</code> inclui o contador:</strong> com <code>maxItems={4}</code> e 6 itens, o grupo mostra <strong>3 itens e "+3"</strong> (4 posições ao todo). Se os itens couberem no limite, nenhum contador aparece.</p>
-<p>ℹ️ O <code>StackingGroup</code> não aceita <code>dataAttributes</code> nem <code>aria-label</code>. Para o leitor de tela, cada item precisa ter o próprio nome (ex.: o <code>aria-label</code> do <code>Avatar</code>).</p>
-<h3>No Figma: propriedades e diferenças Desktop × Mobile</h3>
-<h4>StackingGroup</h4><p><strong>Figma:</strong> biblioteca Desktop › Stacking Group [D] · biblioteca Mobile › Stacking Group</p>
-<p>ℹ️ No Figma, o Stacking Group só tem <code>Max. Items</code> no painel principal. O tipo dos itens, a sobreposição, o tamanho, o fundo e o contador ficam na instância interna <strong>_resources/types</strong> (camada <code>Asset type</code>), e o contador "+N" é a instância <strong>_resources/more item</strong>.</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><table><thead><tr><th>Propriedade</th><th>Desktop</th><th>Mobile</th><th>Diferença</th></tr></thead><tbody>
-<tr><td>Fundo (_resources/types e _resources/more item)</td><td><code>Brand</code> (<code>True</code> · <code>False</code>)</td><td><code>Variant</code> (<code>Default</code> · <code>Brand</code>)</td><td>Só o nome da propriedade e dos valores</td></tr>
-</tbody></table>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td><code>Max. Items</code></td><td><code>2</code> a <code>9</code></td><td><code>maxItems</code></td><td>✅</td><td>Nos dois, é o total de posições na tela, contando o contador "+N". No código não há limite de 9.</td></tr>
-<tr><td><code>Stacked</code></td><td><code>True</code> · <code>False</code></td><td><code>stacked</code></td><td>✅</td><td>No Figma, os itens se sobrepõem 9px; no código, 8px. Separados, ficam a 8px nos dois.</td></tr>
-<tr><td><code>Type</code></td><td><code>Avatar</code> · <code>Image</code> · <code>Circle</code></td><td><code>children</code> + <code>moreItemsStyle.type</code></td><td>✅</td><td>No código, os itens são os <code>Avatar</code> ou <code>Image</code> passados como filhos. <code>Avatar</code> e <code>Circle</code> = <code>type: 'circle'</code>; <code>Image</code> = <code>type: 'square'</code>.</td></tr>
-<tr><td><code>More items</code></td><td><code>True</code> · <code>False</code></td><td>sem prop</td><td>⚠️</td><td>No código, o contador aparece sozinho quando há mais itens que o <code>maxItems</code>. Não dá para ligar ou desligar.</td></tr>
-<tr><td><code>≤ 40px</code></td><td><code>False</code> (64px) · <code>True</code> (24px)</td><td><code>moreItemsStyle.size</code> + tamanho dos itens</td><td>⚠️</td><td>No Figma, só existem os tamanhos 64px e 24px. No código, o tamanho é livre.</td></tr>
-<tr><td><code>Brand</code></td><td><code>True</code> · <code>False</code></td><td>sem prop</td><td>⚠️</td><td>No código, as cores do contador mudam sozinhas conforme o fundo (<code>brand</code>, <code>negative</code>…).</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
-<h3>Dúvidas reais respondidas pelo suporte</h3>
-<p><strong>Dúvida:</strong> Como mudar o tamanho dos avatares no Stacking Group? No Figma só há 24px ou 64px. <strong>Resposta:</strong> O Stacking Group pode ter de <strong>24 a 128px</strong>. Para 24 a 40px: ative a propriedade de tamanho, selecione a camada "Change space between value to modify itemSize" e digite o tamanho no auto layout. Para tamanhos maiores, até 128px, desative essa propriedade. A troca de imagem por logo é manual. Havia também um bug na cor do "mais itens" abaixo de 40px.</p>
-<p><sub>Ref. #23 · 05/2024</sub></p>
+<p class="resumo">O <strong>Stacking Group</strong> mostra uma fileira de avatares ou imagens, sobrepostos ou lado a lado. Quando há mais itens do que cabem, o último lugar vira um contador “+N” com o número de itens que ficaram de fora.</p>
+<div class="meta">
+<p><strong>No Figma:</strong> <code>Stacking Group [D]</code> na biblioteca Desktop e <code>Stacking Group</code> na biblioteca Mobile.<br>
+<strong>No código (nomes para o handoff):</strong> <code>StackingGroup</code>, com os itens como filhos e o contador em <code>moreItemsStyle</code>.<br>
+<strong>Também chamado de:</strong> grupo de avatares, avatar group, avatares empilhados, pilha de avatares, contador +N.<br>
+<strong>Atualizado em:</strong> 02/12/2026.</p>
+<p>Legenda: 🎨 muda o visual · ♿ acessibilidade · ⚠️ ponto de atenção · ℹ️ informação.</p>
+</div>
+
+<nav class="sumario" aria-label="Nesta página">
+<h2 id="sumario">Nesta página</h2>
+<ol>
+<li><a href="#quando-usar">Quando usar o Stacking Group</a></li>
+<li><a href="#anatomia">Anatomia do Stacking Group</a></li>
+<li><a href="#comportamento">Comportamento do Stacking Group</a></li>
+<li><a href="#cores">Cores do contador “+N”</a></li>
+<li><a href="#acessibilidade">Acessibilidade do Stacking Group</a></li>
+<li><a href="#figma">Stacking Group no Figma (Desktop e Mobile)</a></li>
+<li><a href="#divergencias">Diferenças entre Figma e código (pontos de atenção no handoff)</a></li>
+<li><a href="#handoff">Handoff: o que informar para quem desenvolve</a></li>
+<li><a href="#suporte">Dúvidas reais respondidas pelo suporte</a></li>
+<li><a href="#faq">Perguntas frequentes sobre o Stacking Group</a></li>
+<li><a href="#historico">Histórico de mudanças do Stacking Group</a></li>
+</ol>
+</nav>
+
+<section id="quando-usar">
+<h2>Quando usar o Stacking Group</h2>
+<h3>Use o Stacking Group quando</h3>
+<ul>
+<li>Quiser mostrar um grupo de pessoas, contas ou serviços de forma compacta (por exemplo, quem participa de um plano familiar).</li>
+<li>O número de itens pode ser maior que o espaço disponível, e basta indicar quantos ficaram de fora.</li>
+</ul>
+<h3>Não use o Stacking Group quando</h3>
+<ul>
+<li>É uma pessoa só: use o <a href="componente-avatar.html">Avatar</a>.</li>
+<li>Cada item precisa de nome, ação ou detalhe: use uma lista.</li>
+</ul>
 </section>
+
+<section id="anatomia">
+<h2>Anatomia do Stacking Group</h2>
+<ol>
+<li><strong>Itens</strong>: Avatars ou imagens, todos do mesmo tamanho e formato (círculo ou quadrado).</li>
+<li><strong>Contador “+N”</strong>: ocupa o último lugar quando há mais itens que o máximo. Tem o mesmo tamanho e formato dos itens, fundo <code>brandLow</code>, texto <code>textBrand</code> e borda de 1px (<code>borderLow</code>).</li>
+</ol>
+<h3>Medidas</h3>
+<table>
+<thead><tr><th>Medida</th><th>Valor</th></tr></thead>
+<tbody>
+<tr><td>Tamanho dos itens</td><td>de 24 a 128px (no Figma, 24 ou 64px prontos)</td></tr>
+<tr><td>Sobreposição (empilhado)</td><td>8px no código · 9px no Figma</td></tr>
+<tr><td>Espaço (lado a lado)</td><td>8px</td></tr>
+<tr><td>Cantos do formato quadrado</td><td>12px nas duas skins</td></tr>
+<tr><td>Texto do contador no código</td><td>14px até 40px · 16px até 64px · 18px acima</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="comportamento">
+<h2>Comportamento do Stacking Group</h2>
+<ul>
+<li>🔢 <strong>Máximo de itens:</strong> é o total de lugares na tela, contando o contador. Com máximo 4 e 10 itens, aparecem 3 itens e “+7”.</li>
+<li>🔢 O contador só aparece quando há mais itens que o máximo. Sem máximo, todos os itens aparecem.</li>
+<li>🎨 Empilhados, os itens se sobrepõem e o contador ganha borda de 1px. Lado a lado, o contador fica sem borda.</li>
+<li>🎨 As cores do contador mudam sozinhas conforme o fundo (ver <a href="#cores">Cores</a>).</li>
+</ul>
+</section>
+
+<section id="cores">
+<h2>Cores do contador “+N”</h2>
+<table>
+<thead><tr><th>Fundo</th><th>Parte</th><th>Token no código</th><th>Skin padrão (claro · escuro)</th><th>Skin Evolution (claro · escuro)</th></tr></thead>
+<tbody>
+<tr><td rowspan="2">Default e Alternative</td><td>Fundo</td><td><code>brandLow</code></td><td>#EFE5F4 · #313235</td><td>#EEE7F3 · #2D2A3D</td></tr>
+<tr><td>Texto</td><td><code>textBrand</code></td><td>#660099 · #8433AD</td><td>#660099 · #7A2FB3</td></tr>
+<tr><td rowspan="2">Brand</td><td>Fundo</td><td><code>backgroundContainerBrandOverBrand</code></td><td>#461E5F · #242424</td><td>#7020A6 · #252233</td></tr>
+<tr><td>Texto</td><td><code>textPrimaryBrand</code></td><td>#FFFFFF · #EEEEEE</td><td>#FFFFFF · #EAE6F0</td></tr>
+<tr><td rowspan="2">Negative e sobre imagem</td><td>Fundo</td><td><code>backgroundContainerNegative</code></td><td>#191919 a 40% · #242424</td><td>#16131E a 40% · #252233</td></tr>
+<tr><td>Texto</td><td><code>textPrimaryNegative</code></td><td>#FFFFFF · #EEEEEE</td><td>#FFFFFF · #EAE6F0</td></tr>
+<tr><td>Todos</td><td>Borda (empilhado)</td><td><code>borderLow</code></td><td>#F6F6F6 · #191919</td><td>#F1EFF6 · #16131E</td></tr>
+</tbody>
+</table>
+<p class="nota">⚠️ No Figma, o fundo do contador em Brand usa <code>brandHigh</code> (skin padrão #461E5F · branco a 5%; skin Evolution #380057 · branco a 5%). Ver <a href="#dif-fundo-brand">diferença 3</a>.</p>
+</section>
+
+<section id="acessibilidade">
+<h2>Acessibilidade do Stacking Group</h2>
+<ul>
+<li>♿ Cada Avatar ou imagem precisa de um texto alternativo (nome da pessoa ou do serviço).</li>
+<li>⚠️ O contador “+N” é lido só como “+7”. Se for importante, informe um texto de apoio, como “e mais 7 pessoas”.</li>
+<li>⚠️ Confira o contraste do texto do contador nos tamanhos pequenos (24px).</li>
+</ul>
+</section>
+
+<section id="figma">
+<h2>Stacking Group no Figma (Desktop e Mobile)</h2>
+<p>No Figma, o painel principal só tem <code>Max. Items</code>. O tipo dos itens, a sobreposição, o tamanho, o fundo e o contador ficam na instância interna <code>_resources/types</code> (camada <code>Asset type</code>). O contador é a instância <code>_resources/more item</code>.</p>
+<p>Para mudar o tamanho: até 40px, ligue <code>≤ 40px</code>, selecione a camada “Change space between value to modify itemSize” e digite o tamanho no auto layout; acima disso, até 128px, desligue <code>≤ 40px</code>. A troca de imagem por logo é manual.</p>
+<h3>Propriedades no Figma e equivalente no código</h3>
+<table>
+<thead><tr><th>Propriedade no Figma</th><th>Valores</th><th>No código</th><th>Status</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td><code>Max. Items</code></td><td>2 a 9</td><td><code>maxItems</code></td><td>✅</td><td>No código, não há limite de 9.</td></tr>
+<tr><td><code>Stacked</code></td><td>True · False</td><td><code>stacked</code> (padrão: empilhado)</td><td>⚠️</td><td>Sobreposição de 9px no Figma e 8px no código.</td></tr>
+<tr><td><code>Type</code></td><td>Avatar · Image · Circle</td><td>itens + <code>moreItemsStyle.type</code></td><td>✅</td><td>Avatar e Circle = círculo; Image = quadrado.</td></tr>
+<tr><td><code>More items</code></td><td>True · False</td><td>sem propriedade</td><td>⚠️</td><td>No código, o contador aparece sozinho.</td></tr>
+<tr><td><code>≤ 40px</code></td><td>False (64px) · True (24px)</td><td><code>moreItemsStyle.size</code> + tamanho dos itens</td><td>⚠️</td><td>No código, o tamanho é livre.</td></tr>
+<tr><td><code>Brand</code> (Desktop) · <code>Variant</code> (Mobile)</td><td>True · False · Default · Brand</td><td>sem propriedade</td><td>⚠️</td><td>No código, as cores seguem o fundo.</td></tr>
+</tbody>
+</table>
+<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver <a href="#divergencias">Diferenças entre Figma e código</a>).</p>
+<h3>Diferenças entre Desktop e Mobile no Figma</h3>
+<table>
+<thead><tr><th>Tema</th><th>Desktop</th><th>Mobile</th></tr></thead>
+<tbody>
+<tr><td>Nome da propriedade de fundo do contador</td><td><code>Brand</code> (True · False)</td><td><code>Variant</code> (Default · Brand)</td></tr>
+<tr><td>Texto do contador (64px · 24px)</td><td>18px · 16px</td><td>16px · 14px</td></tr>
+<tr><td>Cores, borda e cantos</td><td colspan="2">Iguais</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="divergencias">
+<h2>Diferenças entre Figma e código (pontos de atenção no handoff)</h2>
+<table>
+<thead><tr><th>#</th><th>Tema</th><th>No Figma</th><th>No código</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr id="dif-sobreposicao"><td>1</td><td>Sobreposição</td><td>9px.</td><td>8px.</td><td>Considere 8px.</td></tr>
+<tr id="dif-texto-desktop"><td>2</td><td>Texto do contador no Desktop</td><td>18px (64px) e 16px (24px).</td><td>16px até 64px e 14px até 40px, em qualquer tela (igual ao Mobile do Figma).</td><td>Considere os tamanhos do código.</td></tr>
+<tr id="dif-fundo-brand"><td>3</td><td>Fundo do contador sobre fundo Brand</td><td><code>brandHigh</code>.</td><td><code>backgroundContainerBrandOverBrand</code>. Na skin padrão, igual no claro e diferente no escuro; na skin Evolution, diferente no claro (#7020A6 no lugar de #380057).</td><td>Considere a cor do código.</td></tr>
+<tr id="dif-negative"><td>4</td><td>Contador sobre fundo Negative ou imagem</td><td>Não existe.</td><td>Fundo escuro translúcido e texto branco.</td><td>Sem ação.</td></tr>
+<tr id="dif-borda"><td>5</td><td>Borda do contador lado a lado</td><td>Sempre com borda de 1px.</td><td>Sem borda quando não está empilhado.</td><td>Sem ação.</td></tr>
+<tr id="dif-more-items"><td>6</td><td>Liga/desliga do contador</td><td><code>More items</code> manual.</td><td>Automático: aparece só quando há mais itens que o máximo.</td><td>Informe o máximo de itens.</td></tr>
+<tr id="dif-tamanho"><td>7</td><td>Tamanho</td><td>24 ou 64px prontos; outros, ajustando o auto layout.</td><td>Livre, de 24 a 128px.</td><td>Informe o tamanho dos itens.</td></tr>
+<tr id="dif-maximo"><td>8</td><td>Máximo de itens</td><td>2 a 9.</td><td>Sem limite.</td><td>Sem ação.</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ Sem diferença: cantos de 12px no formato quadrado (nas duas skins), fundo e texto do contador em fundo Default, cor da borda e regra do máximo de itens contando o contador.</p>
+</section>
+
+<section id="handoff">
+<h2>Handoff: o que informar para quem desenvolve</h2>
+<ul>
+<li>O <strong>máximo de itens</strong> na tela, contando o contador.</li>
+<li>O <strong>tamanho</strong> e o <strong>formato</strong> (círculo ou quadrado) dos itens.</li>
+<li>Se os itens ficam <strong>empilhados</strong> ou lado a lado.</li>
+<li>O texto alternativo de cada item e, se precisar, do contador.</li>
+</ul>
+</section>
+
+<section id="suporte">
+<h2>Dúvidas reais respondidas pelo suporte</h2>
+<dl>
+<dt>Como mudar o tamanho dos avatares no Stacking Group? No Figma só há 24px ou 64px.</dt>
+<dd>O Stacking Group pode ter de 24 a 128px. Para 24 a 40px: ative a propriedade de tamanho, selecione a camada "Change space between value to modify itemSize" e digite o tamanho no auto layout. Para tamanhos maiores, até 128px, desative essa propriedade. A troca de imagem por logo é manual. Havia também um bug na cor do "mais itens" abaixo de 40px.<br><sub>Ref. #23 · 05/2024</sub></dd>
+</dl>
+</section>
+
+<section id="faq">
+<h2>Perguntas frequentes sobre o Stacking Group</h2>
+<dl>
+<dt>O máximo de itens conta o “+N”?</dt>
+<dd>Sim. Com máximo 4, aparecem 3 itens e o contador.</dd>
+<dt>Posso usar imagens quadradas?</dt>
+<dd>Sim. O contador fica quadrado, com cantos de 12px.</dd>
+<dt>Qual a sobreposição entre os itens?</dt>
+<dd>8px no código (9px no Figma).</dd>
+<dt>Quais tamanhos existem?</dt>
+<dd>De 24 a 128px no código. No Figma, 24 e 64px estão prontos; outros tamanhos se ajustam pelo auto layout.</dd>
+<dt>O contador muda de cor sobre fundo roxo?</dt>
+<dd>Sim, sozinho no código: fundo <code>backgroundContainerBrandOverBrand</code> e texto branco.</dd>
+<dt>Dá para esconder o “+N”?</dt>
+<dd>No código, ele só aparece quando há mais itens que o máximo. Sem máximo, nunca aparece.</dd>
+</dl>
+</section>
+
+<section id="historico">
+<h2>Histórico de mudanças do Stacking Group</h2>
+<h3>Componente no código</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>16.7.0</td><td>O texto do contador passa a usar o estilo de texto do Avatar.</td></tr>
+<tr><td>14.11.0</td><td>Criação do Stacking Group.</td></tr>
+</tbody>
+</table>
+<h3>Bibliotecas do Figma</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>19.2.1</td><td>Com 40px ou menos, a imagem fica totalmente redonda.</td></tr>
+<tr><td>13.4.0</td><td>Contador com <code>textBrand</code>.</td></tr>
+<tr><td>13.0.0</td><td>Stacking Group atualizado no Desktop e correções no Mobile.</td></tr>
+<tr><td>12.2.0</td><td>Correção dos recursos internos.</td></tr>
+<tr><td>11.0.0</td><td>Melhorias com tamanho flexível.</td></tr>
+<tr><td>9.3.0</td><td>Melhorias no Figma.</td></tr>
+<tr><td>8.3.0</td><td>Criação do Stacking Group.</td></tr>
+</tbody>
+</table>
+</section>
+</article>
+</main>
 <nav class="vizinhos" aria-label="Outros componentes"><p><a href="componente-stack.html" rel="prev">← Stack</a> · <a href="index.html#componentes">Todos os componentes</a> · <a href="componente-stepper.html" rel="next">Stepper →</a></p></nav>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
-</body></html>
+</body>
+</html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Skeleton, Skeletons, Esqueleto de carregamento · Design System</title>
-<meta name="description" content="Skeleton (skeletons, esqueleto de carregamento, shimmer) no Design System: formas cinzas no lugar do conteúdo enquanto carrega. Tipos e regras.">
+<meta name="description" content="Skeletons no Design System: formas de carregamento (texto, linha, row, retângulo, círculo), medidas, animação, cores e diferenças entre Figma e código.">
 <link rel="canonical" href="https://agente-ops.vercel.app/componente-skeletons.html">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;color:#1a1a1a;max-width:1100px;margin:0 auto;padding:24px}
@@ -14,17 +14,24 @@ table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.92em}th,td{bo
 th{background:#f3eef7}code{background:#f2f2f2;padding:0 3px;border-radius:3px;font-size:.92em}
 blockquote{border-left:4px solid #c9b3dc;margin:.6em 0;padding:.2em 1em;background:#faf7fc}
 .cat{color:#666;margin-top:-.6em;font-size:.9em}.nota{color:#555;font-size:.9em}.meta{background:#f6f6f6;padding:10px 14px;border-radius:6px}
-nav ul{columns:3;font-size:.92em}nav li{break-inside:avoid}section.familia{border-top:4px solid #eee;margin-top:2em}
+nav.sumario ol{columns:2;font-size:.92em}nav.sumario li{break-inside:avoid}
+dt{font-weight:600;margin-top:.9em}dd{margin-left:0}
 sub{color:#777}
-.voltar{font-size:.9em}.resumo{font-size:1.08em}.desc{color:#555}</style>
+.voltar{font-size:.9em}.resumo{font-size:1.08em}</style>
 <script type="application/ld+json">
 [
  {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Skeletons",
-  "description": "Skeleton (skeletons, esqueleto de carregamento, shimmer) no Design System: formas cinzas no lugar do conteúdo enquanto carrega. Tipos e regras.",
+  "description": "Skeletons no Design System: formas de carregamento (texto, linha, row, retângulo, círculo), medidas, animação, cores e diferenças entre Figma e código.",
+  "keywords": "skeleton, skeletons, esqueleto de carregamento, placeholder de carregamento, shimmer, carregamento de conteúdo, loading placeholder",
+  "audience": {
+   "@type": "Audience",
+   "audienceType": "Designers de produto"
+  },
   "inLanguage": "pt-BR",
+  "dateModified": "2026-12-02",
   "url": "https://agente-ops.vercel.app/componente-skeletons.html",
   "isPartOf": {
    "@type": "WebSite",
@@ -49,105 +56,294 @@ sub{color:#777}
     "item": "https://agente-ops.vercel.app/componente-skeletons.html"
    }
   ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Há tempo padrão para exibir o Skeleton (carregamento de 1–2 minutos)?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O Design System não define tempo. Boas práticas: mostrar o skeleton só se o carregamento passar de ~100–200ms (evita flash), mantê-lo só enquanto o conteúdo não chega e, se passar de 8–10 segundos, trocar por Spinner, Progress Bar ou uma tela de Feedback."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Que carregamento usar quando não sei quanta informação vai carregar?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Use o Skeleton com um padrão intermediário e genérico, que depois carrega um empty state ou as informações. (O Loading Screen não é usado para carregar informações de funcionalidades.)"
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual a altura da linha do Skeleton?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "8px."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual o espaço entre as linhas do Skeleton Text?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "16px."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual a largura da última linha do Skeleton Text?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "75% no código. O Figma mostra 85% no Desktop e 78% no Mobile."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso desligar a animação?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não no código: ela é sempre ligada."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Quanto tempo mostrar o Skeleton?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Só enquanto o conteúdo não chega, e só se o carregamento passar de cerca de 200ms. Depois de 8 a 10 segundos, troque por outro tipo de carregamento ou feedback."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O retângulo pode ficar sem cantos arredondados?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim, com noBorderRadius."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual a diferença entre Skeleton e Spinner?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O Skeleton mostra a forma do conteúdo que vai aparecer. O Spinner só indica que algo está acontecendo."
+    }
+   }
+  ]
  }
 ]
 </script>
 </head>
 <body>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
+<main>
+<article>
 <h1>Skeletons</h1>
-<p class="resumo">Os Skeletons são formas cinzas que piscam devagar no lugar do conteúdo enquanto ele carrega, desenhando o formato do que vai aparecer. Use quando o carregamento é curto e o layout da tela já é conhecido; há formas de linha, texto, círculo, item de lista e retângulo.</p>
-<p class="cat">Parte 5 · Referência por componente</p><p>Cada página de componente tem: <strong>Resumo</strong>; <strong>Regras que não aparecem no Figma</strong>; <strong>Comportamento no código</strong> (o que acontece de fato na tela); <strong>No Figma</strong> (propriedades e diferenças Desktop × Mobile); e <strong>Dúvidas reais respondidas pelo suporte</strong>. Legenda: 🎨 muda o visual; ♿ acessibilidade; ⚠️ ponto de atenção; ℹ️ informação.</p><section class="familia" id="c-skeletons">
-<p class="cat">Componentes</p>
-<h3>Resumo</h3>
-<p>Formas cinzas que piscam devagar no lugar do conteúdo enquanto ele carrega, desenhando o formato do que vai aparecer (texto, imagem, linha de lista).</p>
+<p class="resumo">Os <strong>Skeletons</strong> são formas cinza que ocupam o lugar do conteúdo enquanto ele carrega, com uma animação de pulsar. Há cinco formas: <strong>Text</strong> (três linhas), <strong>Line</strong>, <strong>Row</strong> (círculo e linha), <strong>Rectangle</strong> e <strong>Circle</strong>. Combinadas, desenham o esqueleto da tela que vai aparecer.</p>
+<div class="meta">
+<p><strong>No Figma:</strong> <code>Skeleton Text [D]</code>, <code>Skeleton Line [D]</code>, <code>Skeleton Row [D]</code>, <code>Skeleton Rectangle [D]</code> e <code>Skeleton Circle [D]</code> na biblioteca Desktop; os mesmos nomes, sem [D], na biblioteca Mobile.<br>
+<strong>No código (nomes para o handoff):</strong> <code>SkeletonText</code>, <code>SkeletonLine</code>, <code>SkeletonRow</code>, <code>SkeletonRectangle</code> e <code>SkeletonCircle</code>.<br>
+<strong>Também chamado de:</strong> esqueleto de carregamento, placeholder, shimmer, carregamento de conteúdo.<br>
+<strong>Atualizado em:</strong> 02/12/2026.</p>
+<p>Legenda: 🎨 muda o visual · ♿ acessibilidade · ⚠️ ponto de atenção · ℹ️ informação.</p>
+</div>
+
+<nav class="sumario" aria-label="Nesta página">
+<h2 id="sumario">Nesta página</h2>
+<ol>
+<li><a href="#quando-usar">Quando usar e quando não usar os Skeletons</a></li>
+<li><a href="#anatomia">Formas e medidas dos Skeletons</a></li>
+<li><a href="#comportamento">Comportamento dos Skeletons</a></li>
+<li><a href="#cores">Cores dos Skeletons</a></li>
+<li><a href="#acessibilidade">Acessibilidade dos Skeletons</a></li>
+<li><a href="#figma">Skeletons no Figma (Desktop e Mobile)</a></li>
+<li><a href="#divergencias">Diferenças entre Figma e código (pontos de atenção no handoff)</a></li>
+<li><a href="#handoff">Handoff: o que informar para quem desenvolve</a></li>
+<li><a href="#suporte">Dúvidas reais respondidas pelo suporte</a></li>
+<li><a href="#faq">Perguntas frequentes sobre os Skeletons</a></li>
+<li><a href="#historico">Histórico de mudanças dos Skeletons</a></li>
+</ol>
+</nav>
+
+<section id="quando-usar">
+<h2>Quando usar e quando não usar os Skeletons</h2>
+<h3>Use os Skeletons quando</h3>
 <ul>
-<li><strong><code>SkeletonLine</code></strong>: uma linha de 8px de altura, como uma linha de texto.
-</li>
-<li><strong><code>SkeletonText</code></strong>: um parágrafo de três linhas (as duas primeiras na largura toda e a última com 75%), com 16px entre elas.
-</li>
-<li><strong><code>SkeletonCircle</code></strong>: um círculo, como um avatar ou ícone.
-</li>
-<li><strong><code>SkeletonRow</code></strong>: um círculo de 40px seguido de uma linha, como um item de lista.
-</li>
-<li><strong><code>SkeletonRectangle</code></strong>: um retângulo, como uma imagem ou um card.
-</li></ul>
-<h3>Regras que não aparecem no Figma (pontos de atenção no handoff)</h3>
-<h4>Skeletons</h4><ul>
-<li>⚠️ <strong>Altura do retângulo:</strong> informe a altura do Skeleton Rectangle em px. No código, sem <code>height</code>, ele depende da altura do elemento em volta.
-</li>
-<li>⚠️ <strong>Animação:</strong> no código, os skeletons sempre piscam. Não conte com a versão parada do Figma.
-</li>
-<li>⚠️ <strong>Dev Mode:</strong> os trechos de código usam valores fixos. O do Skeleton Circle mostra <code>size={48}</code>, mas o círculo do Figma e o padrão do código têm 40px. O do Skeleton Rectangle mostra sempre <code>height={100}</code>. No Mobile, só o Skeleton Circle tem trecho de código.
-</li>
-<li>⚠️ <strong>Leitor de tela:</strong> informe o texto de carregamento (ex.: "Carregando faturas") para um dos skeletons da tela.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><table><thead><tr><th>Combinação</th><th>Figma</th><th>Código</th></tr></thead><tbody>
-<tr><td>Skeleton parado (sem animação)</td><td>Existe (<code>Animation=Off</code>)</td><td>Não existe. ⚠️ Diferente.</td></tr>
-<tr><td>Rectangle sem altura definida em volta</td><td>Sempre tem altura (156px por padrão)</td><td>Fica com altura zero se não receber <code>height</code> nem tiver altura em volta. ⚠️ Diferente.</td></tr>
-<tr><td>Row com círculo de outro tamanho</td><td>Dá para redimensionar o círculo</td><td>Não existe: o círculo do <code>SkeletonRow</code> tem sempre 40px. ⚠️ Diferente.</td></tr>
-</tbody></table>
-<h3>Comportamento no código (versão 18.0.0)</h3>
-<p class="nota">Tabelas de propriedades sem as props só técnicas. "Padrão" é o valor usado quando nada é informado.</p>
-<h4>SkeletonLine / SkeletonText / SkeletonCircle / SkeletonRow / SkeletonRectangle</h4><h5>Quando usar</h5><p><strong>Use o skeleton quando:</strong></p>
+<li>Uma tela ou bloco está carregando e já se sabe a forma do conteúdo (lista, cards, textos).</li>
+<li>Não se sabe quanta informação vai chegar: use um esqueleto genérico, que depois dá lugar ao conteúdo ou a um estado vazio.</li>
+</ul>
+<h3>Não use os Skeletons quando</h3>
 <ul>
-<li>For o carregamento inicial do conteúdo.
-</li></ul>
-<p><strong>Não use o skeleton quando:</strong></p>
-<ul>
-<li>O conteúdo que vai carregar é desconhecido (ex.: webviews de terceiros). Use um Spinner.
-</li>
-<li>O carregamento é parcial e disparado por uma ação do usuário. Use um Spinner.
-</li>
-<li>O carregamento não foi disparado por uma ação do usuário. Use a LoadingBar.
-</li></ul>
-<h5>Propriedades</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>width</code></td><td></td><td><code>'100%'</code></td><td>🎨 Largura em px ou em qualquer medida CSS (ex.: <code>'50%'</code>). <strong>Só no <code>SkeletonLine</code>, no <code>SkeletonRow</code> e no <code>SkeletonRectangle</code>.</strong> O <code>SkeletonText</code> ocupa sempre a largura toda.</td></tr>
-<tr><td><code>height</code></td><td></td><td><code>'100%'</code></td><td>🎨 Altura em px ou em qualquer medida CSS. <strong>Só no <code>SkeletonRectangle</code>.</strong>¹</td></tr>
-<tr><td><code>size</code></td><td></td><td><code>40</code></td><td>🎨 Diâmetro do círculo. <strong>Só no <code>SkeletonCircle</code>.</strong></td></tr>
-<tr><td><code>noBorderRadius</code></td><td>sim/não</td><td><code>false</code></td><td>🎨 Tira o arredondamento dos cantos. <strong>Só no <code>SkeletonRectangle</code>.</strong></td></tr>
-<tr><td><code>ariaLabel</code></td><td></td><td></td><td>♿ Texto lido pelo leitor de tela (ex.: "Carregando faturas"). Sem ele, o skeleton fica escondido do leitor de tela.²</td></tr>
-</tbody></table>
-<p>¹ ⚠️ <strong>Altura do <code>SkeletonRectangle</code>:</strong> o padrão é <code>'100%'</code> da altura do elemento em volta. Se esse elemento não tiver altura definida, o retângulo fica com altura zero e não aparece. Passe <code>height</code> em px quando não houver uma altura em volta.</p>
-<p>² ℹ️ <strong>Leitor de tela:</strong> com <code>ariaLabel</code>, o skeleton é anunciado como um conteúdo carregando. Numa tela com vários skeletons, dê o <code>ariaLabel</code> a um só (ou a um elemento em volta), para o leitor de tela não repetir o aviso.</p>
-<p>⚠️ <strong>Animação sempre ligada:</strong> os skeletons piscam sem parar (ciclo de 1,5s), mesmo quando o sistema está configurado para reduzir movimento.</p>
-<p>ℹ️ <strong>Cores:</strong> a cor muda sozinha conforme o fundo (<code>default</code>, <code>brand</code>, <code>negative</code>…). Os cantos seguem o arredondamento de contêiner do tema, menos o círculo.</p>
-<h3>No Figma: propriedades e diferenças Desktop × Mobile</h3>
-<h4>Skeletons</h4><p><strong>Figma:</strong></p>
-<ul>
-<li>Skeleton Text: Desktop · Mobile
-</li>
-<li>Skeleton Line: Desktop · Mobile
-</li>
-<li>Skeleton Row: Desktop · Mobile
-</li>
-<li>Skeleton Rectangle: Desktop · Mobile
-</li>
-<li>Skeleton Circle: Desktop · Mobile
-</li></ul>
-<p>ℹ️ Cada forma é uma instância interna <strong>_resources/skeletons-animation</strong>, que tem a propriedade <code>Animation</code> (<code>On</code> · <code>Off</code>). As medidas são as mesmas do código: linha de 8px de altura, texto de três linhas com 16px entre elas, row com círculo de 40px e 16px até a linha, círculo de 40px.</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><table><thead><tr><th>Propriedade</th><th>Desktop</th><th>Mobile</th><th>Diferença</th></tr></thead><tbody>
-<tr><td>Nome do arredondamento (Rectangle)</td><td><code>noBorderRadius</code></td><td><code>No border radius</code></td><td>Só o nome da propriedade</td></tr>
-<tr><td>Nome do fundo (Row)</td><td><code>Theme Context</code></td><td><code>Theme context</code></td><td>Só o nome da propriedade (maiúscula)</td></tr>
-<tr><td>Última linha do Skeleton Text</td><td>85% da largura</td><td>78% da largura</td><td>Muda o design. No código, é 75% nos dois</td></tr>
-<tr><td>Text, Line, Row e Rectangle</td><td>Existem</td><td>Sem ligação de código</td><td>No Mobile, só o Skeleton Circle está ligado ao código</td></tr>
-</tbody></table>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td><code>noBorderRadius</code> (Rectangle)</td><td><code>False</code> · <code>True</code></td><td><code>noBorderRadius</code></td><td>✅</td><td></td></tr>
-<tr><td>Largura (redimensionamento)</td><td>livre</td><td><code>width</code></td><td>✅</td><td>No Line, no Row e no Rectangle. O <code>SkeletonText</code> ocupa sempre a largura toda.</td></tr>
-<tr><td>Altura do Rectangle (redimensionamento)</td><td>livre</td><td><code>height</code></td><td>✅</td><td>No código, o padrão é a altura do elemento em volta (<code>'100%'</code>).</td></tr>
-<tr><td>Tamanho do Circle (redimensionamento)</td><td>40px</td><td><code>size</code></td><td>✅</td><td>O padrão do código também é 40px.</td></tr>
-<tr><td>Última linha do Skeleton Text</td><td>85% (Desktop) · 78% (Mobile)</td><td>sem prop</td><td>⚠️</td><td>No código, a última linha tem sempre 75% da largura.</td></tr>
-<tr><td><code>Animation</code> (_resources/skeletons-animation)</td><td><code>On</code> · <code>Off</code></td><td>sem prop</td><td>⚠️</td><td>No código, a animação está sempre ligada, mesmo quando o sistema pede para reduzir movimento.</td></tr>
-<tr><td><code>Theme context</code></td><td><code>Default</code> · <code>Brand</code> · <code>Negative</code></td><td>sem prop</td><td>⚠️</td><td>No código, a cor muda sozinha conforme o fundo onde o skeleton está.</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
-<h3>Dúvidas reais respondidas pelo suporte</h3>
-<p><strong>Dúvida:</strong> Há tempo padrão para exibir o Skeleton (carregamento de 1–2 minutos)? <strong>Resposta:</strong> O Design System <strong>não define tempo</strong>. Boas práticas: mostrar o skeleton só se o carregamento passar de <strong>~100–200ms</strong> (evita flash), mantê-lo só enquanto o conteúdo não chega e, se passar de <strong>8–10 segundos</strong>, trocar por Spinner, Progress Bar ou uma tela de Feedback.</p>
-<p><sub>Ref. #669 · 11/2025</sub></p>
-<p><strong>Dúvida:</strong> Que carregamento usar quando não sei quanta informação vai carregar? <strong>Resposta:</strong> Use o <strong>Skeleton</strong> com um padrão intermediário e genérico, que depois carrega um empty state ou as informações. (O Loading Screen não é usado para carregar informações de funcionalidades.)</p>
-<p><sub>Ref. #1224 · 08/2026</sub></p>
+<li>O carregamento é muito rápido (menos de cerca de 200ms): o esqueleto só pisca.</li>
+<li>É uma ação da pessoa (enviar, salvar): use o <a href="componente-spinner.html">Spinner</a> ou o carregamento do botão.</li>
+<li>O progresso pode ser medido: use a <a href="componente-progress-bar.html">Progress bar</a>.</li>
+<li>É a abertura de uma jornada inteira: veja o <a href="componente-loading-screen.html">Loading Screen</a>.</li>
+</ul>
 </section>
+
+<section id="anatomia">
+<h2>Formas e medidas dos Skeletons</h2>
+<table>
+<thead><tr><th>Forma</th><th>Como é</th><th>Tamanho</th></tr></thead>
+<tbody>
+<tr><td>Text</td><td>Três linhas, a última mais curta.</td><td>Linhas de 8px, 16px entre elas; ocupa toda a largura; última linha com 75% da largura.</td></tr>
+<tr><td>Line</td><td>Uma linha.</td><td>8px de altura; largura livre (padrão: toda a largura).</td></tr>
+<tr><td>Row</td><td>Círculo e linha lado a lado, como uma linha de lista.</td><td>Círculo de 40px, 16px de espaço, linha de 8px; largura livre.</td></tr>
+<tr><td>Rectangle</td><td>Um bloco, como uma imagem ou card.</td><td>Largura e altura livres (padrão: o tamanho do espaço em volta).</td></tr>
+<tr><td>Circle</td><td>Um círculo, como um avatar.</td><td>40px (pode mudar).</td></tr>
+</tbody>
+</table>
+<p>Linhas e retângulos têm cantos de 24px; o retângulo pode ficar sem cantos arredondados.</p>
+</section>
+
+<section id="comportamento">
+<h2>Comportamento dos Skeletons</h2>
+<ul>
+<li>🖱️ As formas pulsam: a opacidade vai de 100% a 50% e volta, a cada 1,5 segundo, sem parar.</li>
+<li>📝 Mostre o esqueleto só se o carregamento passar de cerca de 100 a 200ms, e só enquanto o conteúdo não chega.</li>
+<li>📝 Se o carregamento passar de 8 a 10 segundos, troque por Spinner, Progress bar ou uma tela de feedback.</li>
+<li>📝 A cor muda sozinha em fundo de marca ou fundo escuro (negativo).</li>
+</ul>
+</section>
+
+<section id="cores">
+<h2>Cores dos Skeletons</h2>
+<table>
+<thead><tr><th>Fundo</th><th>Token</th><th>Skin padrão (claro)</th><th>Skin Evolution (claro)</th></tr></thead>
+<tbody>
+<tr><td>Padrão e Alternative</td><td><code>backgroundSkeleton</code></td><td>#DDDDDD</td><td>#DCD8E5</td></tr>
+<tr><td>Marca</td><td><code>backgroundSkeletonBrand</code></td><td>#461E5F</td><td>#380057</td></tr>
+<tr><td>Negativo</td><td><code>backgroundSkeletonNegative</code></td><td>Preto a 20%</td><td>#0E0C14 a 20%</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="acessibilidade">
+<h2>Acessibilidade dos Skeletons</h2>
+<ul>
+<li>♿ Por padrão, as formas ficam escondidas do leitor de tela. Dê um nome a uma delas (por exemplo, “Carregando faturas”) para que o carregamento seja anunciado.</li>
+<li>♿ Não dê nome a todas as formas: o leitor de tela repetiria o aviso várias vezes.</li>
+<li>⚠️ A animação continua mesmo quando o sistema pede menos movimento.</li>
+</ul>
+</section>
+
+<section id="figma">
+<h2>Skeletons no Figma (Desktop e Mobile)</h2>
+<p>Cada forma é uma instância interna <code>_resources/skeletons-animation</code>, que tem a propriedade <code>Animation</code> (On · Off).</p>
+<h3>Propriedades no Figma e equivalente no código</h3>
+<table>
+<thead><tr><th>Propriedade no Figma</th><th>Valores</th><th>No código</th><th>Status</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td><code>noBorderRadius</code> (Rectangle)</td><td>False · True</td><td><code>noBorderRadius</code></td><td>✅</td><td></td></tr>
+<tr><td>Largura (redimensionamento)</td><td>livre</td><td><code>width</code></td><td>✅</td><td>Em Line, Row e Rectangle. O Text ocupa sempre toda a largura.</td></tr>
+<tr><td>Altura do Rectangle</td><td>livre</td><td><code>height</code></td><td>✅</td><td>No código, o padrão é a altura do espaço em volta.</td></tr>
+<tr><td>Tamanho do Circle</td><td>40px</td><td><code>size</code></td><td>✅</td><td>Padrão de 40px nos dois.</td></tr>
+<tr><td>Última linha do Text</td><td>85% (Desktop) · 78% (Mobile)</td><td>sem propriedade</td><td>⚠️</td><td>No código, sempre 75%.</td></tr>
+<tr><td><code>Animation</code></td><td>On · Off</td><td>sem propriedade</td><td>⚠️</td><td>No código, sempre ligada.</td></tr>
+<tr><td><code>Theme context</code></td><td>Default · Brand · Negative</td><td>sem propriedade</td><td>⚠️</td><td>No código, a cor muda sozinha conforme o fundo.</td></tr>
+</tbody>
+</table>
+<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver <a href="#divergencias">Diferenças entre Figma e código</a>).</p>
+<h3>Diferenças entre Desktop e Mobile no Figma</h3>
+<table>
+<thead><tr><th>Tema</th><th>Desktop</th><th>Mobile</th></tr></thead>
+<tbody>
+<tr><td>Nome do arredondamento (Rectangle)</td><td><code>noBorderRadius</code></td><td><code>No border radius</code></td></tr>
+<tr><td>Nome do fundo (Row)</td><td><code>Theme Context</code></td><td><code>Theme context</code></td></tr>
+<tr><td>Última linha do Text</td><td>85%</td><td>78%</td></tr>
+<tr><td>Código no Dev Mode</td><td>Todas as formas ligadas</td><td>Só o Circle ligado</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="divergencias">
+<h2>Diferenças entre Figma e código (pontos de atenção no handoff)</h2>
+<table>
+<thead><tr><th>#</th><th>Tema</th><th>No Figma</th><th>No código</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr id="dif-ultima-linha"><td>1</td><td>Última linha do Text</td><td>85% da largura (Desktop) e 78% (Mobile).</td><td>75% nos dois.</td><td>Sem ação; o código usa 75%.</td></tr>
+<tr id="dif-animacao"><td>2</td><td>Animação</td><td>Pode ser desligada.</td><td>Sempre ligada, mesmo com o pedido de menos movimento do sistema.</td><td>Use <code>Animation=Off</code> só em imagens estáticas do protótipo.</td></tr>
+<tr id="dif-theme"><td>3</td><td><code>Theme context</code></td><td>Escolhido na propriedade.</td><td>Automático pelo fundo.</td><td>Indique só o fundo.</td></tr>
+<tr id="dif-dev-mode-mobile"><td>4</td><td>Código no Dev Mode (Mobile)</td><td>Só o Skeleton Circle tem trecho de código.</td><td>As cinco formas existem.</td><td>No handoff, cite cada forma pelo nome.</td></tr>
+<tr id="dif-circle-dev-mode"><td>5</td><td>Trecho do Circle no Dev Mode</td><td>Mostra tamanho de 48px.</td><td>O padrão é 40px, igual ao desenho.</td><td>Informe o tamanho só se for diferente de 40px.</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ Sem diferença: altura das linhas (8px), espaço entre as linhas do Text (16px), Row com círculo de 40px e 16px até a linha, Circle de 40px, cantos de 24px e cores.</p>
+</section>
+
+<section id="handoff">
+<h2>Handoff: o que informar para quem desenvolve</h2>
+<ul>
+<li>Quais formas compõem o esqueleto de cada bloco e a ordem delas.</li>
+<li>Larguras e alturas que não sejam o padrão.</li>
+<li>O texto do aviso de carregamento para o leitor de tela.</li>
+<li>O que aparece depois: o conteúdo, um estado vazio ou um erro.</li>
+</ul>
+</section>
+
+<section id="suporte">
+<h2>Dúvidas reais respondidas pelo suporte</h2>
+<dl>
+<dt>Há tempo padrão para exibir o Skeleton (carregamento de 1–2 minutos)?</dt>
+<dd>O Design System não define tempo. Boas práticas: mostrar o skeleton só se o carregamento passar de ~100–200ms (evita flash), mantê-lo só enquanto o conteúdo não chega e, se passar de 8–10 segundos, trocar por Spinner, Progress Bar ou uma tela de Feedback.<br><sub>Ref. #669 · 11/2025</sub></dd>
+<dt>Que carregamento usar quando não sei quanta informação vai carregar?</dt>
+<dd>Use o Skeleton com um padrão intermediário e genérico, que depois carrega um empty state ou as informações. (O Loading Screen não é usado para carregar informações de funcionalidades.)<br><sub>Ref. #1224 · 08/2026</sub></dd>
+</dl>
+<p class="nota">Outras dúvidas: <a href="suporte-guias-e-duvidas.html">Suporte: guias e dúvidas</a>.</p>
+</section>
+
+<section id="faq">
+<h2>Perguntas frequentes sobre os Skeletons</h2>
+<dl>
+<dt>Qual a altura da linha do Skeleton?</dt>
+<dd>8px.</dd>
+<dt>Qual o espaço entre as linhas do Skeleton Text?</dt>
+<dd>16px.</dd>
+<dt>Qual a largura da última linha do Skeleton Text?</dt>
+<dd>75% no código. O Figma mostra 85% no Desktop e 78% no Mobile.</dd>
+<dt>Posso desligar a animação?</dt>
+<dd>Não no código: ela é sempre ligada.</dd>
+<dt>Quanto tempo mostrar o Skeleton?</dt>
+<dd>Só enquanto o conteúdo não chega, e só se o carregamento passar de cerca de 200ms. Depois de 8 a 10 segundos, troque por outro tipo de carregamento ou feedback.</dd>
+<dt>O retângulo pode ficar sem cantos arredondados?</dt>
+<dd>Sim, com <code>noBorderRadius</code>.</dd>
+<dt>Qual a diferença entre Skeleton e Spinner?</dt>
+<dd>O Skeleton mostra a forma do conteúdo que vai aparecer. O Spinner só indica que algo está acontecendo.</dd>
+</dl>
+</section>
+
+<section id="historico">
+<h2>Histórico de mudanças dos Skeletons</h2>
+<h3>Componente no código</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>12.2.0</td><td>Criação dos Skeletons.</td></tr>
+<tr><td>12.13.0</td><td>Melhoria no tamanho do contêiner.</td></tr>
+<tr><td>13.0.2</td><td>Correção dos tamanhos.</td></tr>
+<tr><td>13.2.0</td><td>Retângulo sem cantos arredondados (<code>noBorderRadius</code>).</td></tr>
+</tbody>
+</table>
+<h3>Bibliotecas do Figma</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>5.2.0 · 5.3.0</td><td>Especificações e Skeletons nas bibliotecas.</td></tr>
+<tr><td>6.0.0</td><td>Componente Skeletons e nova cor de fundo.</td></tr>
+<tr><td>7.3.0</td><td>Formas separadas e opção sem cantos arredondados.</td></tr>
+<tr><td>8.2.0</td><td>Correção das cores no modo escuro.</td></tr>
+<tr><td>9.1.0</td><td>Círculo passa a acompanhar o tamanho do espaço.</td></tr>
+<tr><td>14.3.0</td><td>Nova cor de fundo do Skeleton.</td></tr>
+</tbody>
+</table>
+</section>
+</article>
+</main>
 <nav class="vizinhos" aria-label="Outros componentes"><p><a href="componente-sidenav.html" rel="prev">← Sidenav</a> · <a href="index.html#componentes">Todos os componentes</a> · <a href="componente-skip-link.html" rel="next">Skip Link →</a></p></nav>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
-</body></html>
+</body>
+</html>

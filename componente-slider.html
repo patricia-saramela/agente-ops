@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Slider, Sliders, Controle deslizante, Range · Design System</title>
-<meta name="description" content="Slider (controle deslizante, range) no Design System: arrastar para escolher um valor num intervalo. Regras, props no código e diferenças no Figma.">
+<meta name="description" content="Slider no Design System: controle deslizante para escolher um valor, passos, lista de valores, balão, visual iOS e diferenças entre Figma e código.">
 <link rel="canonical" href="https://agente-ops.vercel.app/componente-slider.html">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;color:#1a1a1a;max-width:1100px;margin:0 auto;padding:24px}
@@ -14,17 +14,24 @@ table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.92em}th,td{bo
 th{background:#f3eef7}code{background:#f2f2f2;padding:0 3px;border-radius:3px;font-size:.92em}
 blockquote{border-left:4px solid #c9b3dc;margin:.6em 0;padding:.2em 1em;background:#faf7fc}
 .cat{color:#666;margin-top:-.6em;font-size:.9em}.nota{color:#555;font-size:.9em}.meta{background:#f6f6f6;padding:10px 14px;border-radius:6px}
-nav ul{columns:3;font-size:.92em}nav li{break-inside:avoid}section.familia{border-top:4px solid #eee;margin-top:2em}
+nav.sumario ol{columns:2;font-size:.92em}nav.sumario li{break-inside:avoid}
+dt{font-weight:600;margin-top:.9em}dd{margin-left:0}
 sub{color:#777}
-.voltar{font-size:.9em}.resumo{font-size:1.08em}.desc{color:#555}</style>
+.voltar{font-size:.9em}.resumo{font-size:1.08em}</style>
 <script type="application/ld+json">
 [
  {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Slider",
-  "description": "Slider (controle deslizante, range) no Design System: arrastar para escolher um valor num intervalo. Regras, props no código e diferenças no Figma.",
+  "description": "Slider no Design System: controle deslizante para escolher um valor, passos, lista de valores, balão, visual iOS e diferenças entre Figma e código.",
+  "keywords": "slider, controle deslizante, range, barra deslizante, seletor de valor, régua de valores, input range",
+  "audience": {
+   "@type": "Audience",
+   "audienceType": "Designers de produto"
+  },
   "inLanguage": "pt-BR",
+  "dateModified": "2026-12-02",
   "url": "https://agente-ops.vercel.app/componente-slider.html",
   "isPartOf": {
    "@type": "WebSite",
@@ -49,69 +56,291 @@ sub{color:#777}
     "item": "https://agente-ops.vercel.app/componente-slider.html"
    }
   ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "O Slider (ex.: distribuição de internet) ainda pode ser usado?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim, está na biblioteca do Design System. A aplicação no conceito deve ser validada com Pesquisa e Evolução; dúvidas de acessibilidade vão para o canal do time de Acessibilidade."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual o tamanho do controle do Slider?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "20px. No iOS, 28px."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual a altura da barra?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "4px."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O Slider aceita valores que não são de 1 em 1?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim: dá para mudar o passo ou usar uma lista de valores."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Quando o balão com o valor aparece?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Ao arrastar, ao passar o mouse e ao focar pelo teclado."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O Slider tem dois controles (intervalo de/até)?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. Ele tem um controle só."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Preciso desenhar o Slider do iOS?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. O código aplica sozinho o controle do iOS."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual a diferença entre Slider e Meter?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O Slider é para escolher um valor. O Meter só mostra uma medida."
+    }
+   }
+  ]
  }
 ]
 </script>
 </head>
 <body>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
+<main>
+<article>
 <h1>Slider</h1>
-<p class="resumo">O Slider é uma barra com um controle que o usuário arrasta para escolher um valor dentro de um intervalo. Use quando o valor exato importa menos que a faixa, como o valor de uma recarga ou a quantidade de GB de um plano; também funciona pelo teclado.</p>
-<p class="cat">Parte 5 · Referência por componente</p><p>Cada página de componente tem: <strong>Resumo</strong>; <strong>Regras que não aparecem no Figma</strong>; <strong>Comportamento no código</strong> (o que acontece de fato na tela); <strong>No Figma</strong> (propriedades e diferenças Desktop × Mobile); e <strong>Dúvidas reais respondidas pelo suporte</strong>. Legenda: 🎨 muda o visual; ♿ acessibilidade; ⚠️ ponto de atenção; ℹ️ informação.</p><section class="familia" id="c-slider">
-<p class="cat">Componentes</p>
-<h3>Resumo</h3>
-<p>Barra com um controle que o usuário arrasta para escolher um valor dentro de um intervalo, como o valor de uma recarga ou a quantidade de GB de um plano. Funciona também pelo teclado e pode mostrar o valor num balão enquanto o usuário mexe.</p>
-<h3>Regras que não aparecem no Figma (pontos de atenção no handoff)</h3>
-<h4>Slider</h4><ul>
-<li>⚠️ <strong>Valores:</strong> informe o menor e o maior valor e o passo (ou a lista de valores permitidos) e o valor inicial. O passo precisa ser um número inteiro.
-</li>
-<li>⚠️ <strong>Nome do slider:</strong> o código não tem rótulo visível próprio. Desenhe um texto que descreva o slider (ex.: "Valor da recarga") para ser ligado a ele.
-</li>
-<li>⚠️ <strong>iOS:</strong> em aparelhos iOS, o código usa sozinho o controle do sistema (28px), equivalente ao <code>iOS/Native slider</code>. Não há visual específico de Android.
-</li>
-<li>⚠️ <strong>Dev Mode:</strong> o trecho de código mostra só <code>name</code>, <code>tooltip</code> e <code>disabled</code>. Não mostra o intervalo, o passo nem o valor.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><table><thead><tr><th>Combinação</th><th>Figma</th><th>Código</th></tr></thead><tbody>
-<tr><td>Balão com o controle parado</td><td>Não existe: o balão só aparece em <code>Pressed</code></td><td>Existe: ao passar o mouse ou focar pelo teclado. ⚠️ Diferente.</td></tr>
-<tr><td>Valor com casas decimais (ex.: 2,5)</td><td>Dá para escrever no balão</td><td>Não existe com <code>step</code>: o passo só aceita inteiros. Use <code>values</code> para uma lista de valores. ⚠️ Diferente.</td></tr>
-<tr><td>Marcas na barra para cada valor</td><td>Não existe</td><td>Não existe. ✅ Igual.</td></tr>
-</tbody></table>
-<h3>Comportamento no código (versão 18.0.0)</h3>
-<p class="nota">Tabelas de propriedades sem as props só técnicas. "Padrão" é o valor usado quando nada é informado.</p>
-<h4>Slider</h4><h5>Propriedades</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>min</code></td><td>número</td><td><code>0</code></td><td>Menor valor. Não usar junto com <code>values</code>.¹</td></tr>
-<tr><td><code>max</code></td><td>número</td><td><code>100</code></td><td>Maior valor. Não usar junto com <code>values</code>.¹</td></tr>
-<tr><td><code>step</code></td><td>número</td><td><code>1</code></td><td>Intervalo entre um valor e o próximo. <strong>Só aceita números inteiros:</strong> valores com decimais são cortados (ex.: <code>2.5</code> vira <code>2</code>, e <code>0.5</code> vira <code>1</code>). Não usar junto com <code>values</code>.¹</td></tr>
-<tr><td><code>values</code></td><td></td><td></td><td>Lista de valores permitidos, na ordem em que aparecem na barra (ex.: <code>[10, 15, 20, 30, 50]</code>). O slider passa de um item para o outro, com a mesma distância entre eles, mesmo que os números não sejam igualmente espaçados. Substitui <code>min</code>, <code>max</code> e <code>step</code>.¹</td></tr>
-<tr><td><code>value</code></td><td>número</td><td></td><td>Valor escolhido, controlado por quem usa o componente (atualize-o no <code>onChangeValue</code>).²</td></tr>
-<tr><td><code>defaultValue</code></td><td>número</td><td></td><td>Valor inicial, quando o slider controla o valor sozinho.²</td></tr>
-<tr><td><code>onChangeValue</code></td><td></td><td></td><td>Chamada com o novo valor sempre que ele muda (inclusive durante o arraste). Com <code>values</code>, recebe o valor da lista, não a posição.</td></tr>
-<tr><td><code>tooltip</code></td><td>sim/não</td><td></td><td>Mostra o valor num balão acima do controle enquanto o usuário arrasta, passa o mouse ou foca pelo teclado.</td></tr>
-<tr><td><code>disabled</code></td><td>sim/não</td><td></td><td>Desabilita o slider. Dentro de um <code>Form</code>, ele também fica desabilitado enquanto o formulário é enviado.</td></tr>
-</tbody></table>
-<p>¹ ℹ️ <strong>Intervalo ou lista:</strong> use <code>min</code>, <code>max</code> e <code>step</code> para um intervalo contínuo (ex.: de 0 a 100, de 5 em 5) <strong>ou</strong> <code>values</code> para uma lista de valores escolhidos. O TypeScript não aceita os dois juntos.</p>
-<p>² ℹ️ <strong>Valor controlado ou não:</strong> com <code>value</code>, quem usa o componente guarda o valor e precisa atualizá-lo no <code>onChangeValue</code>; sem ele, o slider começa no <code>defaultValue</code> (ou no menor valor) e muda sozinho. Valores fora do intervalo ou que não caem num passo são ajustados para o mais próximo; com <code>values</code>, para o item da lista mais próximo. Dentro de um <code>Form</code>, o valor fica guardado no formulário pelo <code>name</code>.</p>
-<p>ℹ️ <strong>Teclado:</strong> as setas mudam o valor de um passo (ou de um item da lista).</p>
-<p>ℹ️ <strong>Aparência:</strong> o controle tem 20px; no iOS, segue o padrão do sistema, com 28px. Em telas de toque, a área de toque do controle tem 48px. As cores mudam sozinhas conforme o fundo (<code>brand</code>, <code>negative</code>…).</p>
-<p>⚠️ <strong>Nome para o leitor de tela:</strong> o slider não tem rótulo visível próprio. Passe <code>aria-label</code> ou <code>aria-labelledby</code> (por exemplo, ligado a um texto acima dele).</p>
-<h3>No Figma: propriedades e diferenças Desktop × Mobile</h3>
-<h4>Slider</h4><p><strong>Figma:</strong> biblioteca Desktop › Slider [D] · biblioteca Mobile › Web/Slider</p>
-<p>ℹ️ No Figma, o balão com o valor é a instância interna <strong>_resources/TooltipSlider</strong>, e a posição do controle na barra é fixa em cada variante.</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><table><thead><tr><th>Propriedade</th><th>Desktop</th><th>Mobile</th><th>Diferença</th></tr></thead><tbody>
-<tr><td>Nome do componente</td><td><code>Slider [D]</code></td><td><code>Web/Slider</code></td><td>Só o nome do componente</td></tr>
-<tr><td>Versões de sistema</td><td>Não existem</td><td><code>iOS/Native slider</code>, <code>iOS26/Native slider</code> e <code>Android/Native slider</code></td><td>Só no Mobile. No código, o controle de iOS (28px) é aplicado sozinho em aparelhos iOS; não há visual de Android</td></tr>
-</tbody></table>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td><code>State</code></td><td><code>Activated</code> · <code>Pressed</code> · <code>Disabled</code></td><td><code>disabled</code></td><td>✅</td><td><code>Disabled</code> = <code>disabled</code>. <code>Activated</code> e <code>Pressed</code> são estados de interação: no código, <code>Pressed</code> aparece sozinho enquanto o usuário arrasta.</td></tr>
-<tr><td><code>Tooltip</code></td><td><code>True</code> · <code>False</code></td><td><code>tooltip</code></td><td>✅</td><td>No Figma, o balão só aparece com <code>State=Pressed</code>. No código, aparece ao arrastar, ao passar o mouse e ao focar pelo teclado.</td></tr>
-<tr><td>Valor do balão (camada <code>Description</code>)</td><td>texto livre</td><td>valor atual</td><td>✅</td><td>No código, o balão mostra o valor escolhido (com <code>values</code>, o valor da lista).</td></tr>
-<tr><td><code>Theme context</code></td><td><code>Default</code> · <code>Brand</code> · <code>Negative</code></td><td>sem prop</td><td>⚠️</td><td>No código, as cores mudam sozinhas conforme o fundo onde o slider está.</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
-<h3>Dúvidas reais respondidas pelo suporte</h3>
-<p><strong>Dúvida:</strong> O Slider (ex.: distribuição de internet) ainda pode ser usado? <strong>Resposta:</strong> Sim, está na biblioteca do Design System. A aplicação no conceito deve ser validada com Pesquisa e Evolução; dúvidas de acessibilidade vão para o canal do time de Acessibilidade.</p>
-<p><sub>Ref. #383 · 06/2025</sub></p>
+<p class="resumo">O <strong>Slider</strong> deixa a pessoa escolher um valor arrastando um controle numa barra. Funciona com um intervalo (de 0 a 100, de 1 em 1, por padrão) ou com uma lista de valores definida. Pode mostrar um balão com o valor enquanto a pessoa arrasta.</p>
+<div class="meta">
+<p><strong>No Figma:</strong> <code>Slider [D]</code> na biblioteca Desktop; <code>Web/Slider</code>, <code>iOS/Native slider</code>, <code>iOS26/Native slider</code> e <code>Android/Native slider</code> na biblioteca Mobile.<br>
+<strong>No código (nomes para o handoff):</strong> <code>Slider</code>, com <code>min</code>, <code>max</code> e <code>step</code>, ou uma lista em <code>values</code>.<br>
+<strong>Também chamado de:</strong> controle deslizante, range, barra deslizante, seletor de valor.<br>
+<strong>Atualizado em:</strong> 02/12/2026.</p>
+<p>Legenda: 🎨 muda o visual · ♿ acessibilidade · ⚠️ ponto de atenção · ℹ️ informação.</p>
+</div>
+
+<nav class="sumario" aria-label="Nesta página">
+<h2 id="sumario">Nesta página</h2>
+<ol>
+<li><a href="#quando-usar">Quando usar e quando não usar o Slider</a></li>
+<li><a href="#anatomia">Anatomia do Slider</a></li>
+<li><a href="#comportamento">Comportamento do Slider</a></li>
+<li><a href="#cores">Cores do Slider</a></li>
+<li><a href="#acessibilidade">Acessibilidade do Slider</a></li>
+<li><a href="#figma">Slider no Figma (Desktop e Mobile)</a></li>
+<li><a href="#divergencias">Diferenças entre Figma e código (pontos de atenção no handoff)</a></li>
+<li><a href="#handoff">Handoff: o que informar para quem desenvolve</a></li>
+<li><a href="#suporte">Dúvidas reais respondidas pelo suporte</a></li>
+<li><a href="#faq">Perguntas frequentes sobre o Slider</a></li>
+<li><a href="#historico">Histórico de mudanças do Slider</a></li>
+</ol>
+</nav>
+
+<section id="quando-usar">
+<h2>Quando usar e quando não usar o Slider</h2>
+<h3>Use o Slider quando</h3>
+<ul>
+<li>A pessoa escolhe um valor num intervalo e o valor exato importa menos que a ideia de “mais” ou “menos” (por exemplo, distribuir a franquia de internet).</li>
+<li>Ver o valor mudar enquanto arrasta ajuda a decidir.</li>
+</ul>
+<h3>Não use o Slider quando</h3>
+<ul>
+<li>O valor precisa ser exato ou é grande (CPF, valor em reais): use um campo, como o <a href="componente-text-field.html">Text Field</a>.</li>
+<li>São poucas opções com nome: use <a href="componente-radio-button.html">Radio Button</a> ou <a href="componente-chip.html">Chips</a>.</li>
+<li>É para mostrar um valor, sem escolha: use o <a href="componente-meter.html">Meter</a> ou a <a href="componente-progress-bar.html">Progress bar</a>.</li>
+</ul>
 </section>
+
+<section id="anatomia">
+<h2>Anatomia do Slider</h2>
+<ol>
+<li><strong>Trilho</strong>: barra de 4px, totalmente arredondada, cor <code>barTrack</code>.</li>
+<li><strong>Parte preenchida</strong>: do início até o controle, cor <code>controlActivated</code>.</li>
+<li><strong>Controle</strong>: círculo de 20px, cor <code>controlActivated</code>. No iOS, círculo branco de 28px com sombra.</li>
+<li><strong>Balão com o valor</strong> (opcional): aparece acima do controle.</li>
+</ol>
+<h3>Medidas</h3>
+<table>
+<thead><tr><th>Medida</th><th>Valor</th></tr></thead>
+<tbody>
+<tr><td>Altura do trilho</td><td>4px</td></tr>
+<tr><td>Controle</td><td>20px (28px no iOS)</td></tr>
+<tr><td>Área de toque no celular</td><td>48px</td></tr>
+<tr><td>Halo ao passar o mouse</td><td>5px em volta do controle, cor da marca a 20%</td></tr>
+<tr><td>Halo ao arrastar</td><td>8px em volta do controle, cor da marca a 20%</td></tr>
+<tr><td>Largura</td><td>Toda a largura disponível</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="comportamento">
+<h2>Comportamento do Slider</h2>
+<ul>
+<li>🖱️ A pessoa arrasta o controle ou toca num ponto da barra.</li>
+<li>🖱️ Ao passar o mouse, aparece um halo leve; ao arrastar, o halo cresce.</li>
+<li>🖱️ O balão com o valor aparece ao arrastar, ao passar o mouse e ao focar pelo teclado.</li>
+<li>⌨️ Pelo teclado, as setas mudam o valor de passo em passo.</li>
+<li>📝 Por padrão, vai de 0 a 100, de 1 em 1. O intervalo e o passo podem mudar; o valor sempre cai num passo.</li>
+<li>📝 Também aceita uma lista de valores (por exemplo, 1, 2, 5, 10 e 20 GB); o balão mostra o valor da lista.</li>
+<li>📝 Desabilitado, fica com 50% de opacidade e não responde.</li>
+<li>📱 Em aparelhos iOS, o código aplica sozinho o controle do iOS (28px, branco, com sombra). Não há visual próprio de Android.</li>
+<li>📝 As cores mudam sozinhas em fundo de marca ou fundo escuro (negativo).</li>
+</ul>
+</section>
+
+<section id="cores">
+<h2>Cores do Slider</h2>
+<table>
+<thead><tr><th>Elemento</th><th>Fundo padrão</th><th>Fundo de marca</th><th>Fundo negativo</th></tr></thead>
+<tbody>
+<tr><td>Trilho</td><td><code>barTrack</code></td><td><code>barTrackBrand</code></td><td><code>barTrackNegative</code></td></tr>
+<tr><td>Parte preenchida e controle</td><td><code>controlActivated</code></td><td><code>controlActivatedBrand</code></td><td><code>controlActivatedNegative</code></td></tr>
+<tr><td>Controle no iOS</td><td colspan="3"><code>iosControlKnob</code></td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="acessibilidade">
+<h2>Acessibilidade do Slider</h2>
+<ul>
+<li>♿ O Slider é lido como controle deslizante, com o valor atual.</li>
+<li>♿ Dê um nome ao Slider com um rótulo visível (por exemplo, “Internet para o chip 2”).</li>
+<li>⚠️ Mostre o valor escolhido também num texto fora do balão: o balão some quando a pessoa solta o controle.</li>
+<li>⚠️ Ofereça outro jeito de informar o valor (um campo) quando a precisão for importante.</li>
+</ul>
+</section>
+
+<section id="figma">
+<h2>Slider no Figma (Desktop e Mobile)</h2>
+<p>O balão com o valor é a instância interna <code>_resources/TooltipSlider</code>. A posição do controle muda com o espaçamento da camada interna (a dica está no próprio componente).</p>
+<h3>Propriedades no Figma e equivalente no código</h3>
+<table>
+<thead><tr><th>Propriedade no Figma</th><th>Valores</th><th>No código</th><th>Status</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td><code>State</code></td><td>Activated · Pressed · Disabled</td><td><code>disabled</code></td><td>✅</td><td>Disabled = <code>disabled</code>. Activated e Pressed são estados de interação: Pressed aparece sozinho ao arrastar.</td></tr>
+<tr><td><code>Tooltip</code></td><td>True · False</td><td><code>tooltip</code></td><td>⚠️</td><td>No Figma, o balão só aparece com <code>State=Pressed</code>. No código, ao arrastar, passar o mouse e focar.</td></tr>
+<tr><td>Valor do balão (camada <code>Description</code>)</td><td>texto livre</td><td>valor atual</td><td>✅</td><td></td></tr>
+<tr><td><code>Theme context</code></td><td>Default · Brand · Negative</td><td>sem propriedade</td><td>⚠️</td><td>No código, as cores mudam sozinhas conforme o fundo.</td></tr>
+<tr><td>—</td><td>—</td><td><code>min</code> · <code>max</code> · <code>step</code> · <code>values</code></td><td>⚠️</td><td>Intervalo, passo e lista de valores, só no código.</td></tr>
+</tbody>
+</table>
+<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver <a href="#divergencias">Diferenças entre Figma e código</a>).</p>
+<h3>Diferenças entre Desktop e Mobile no Figma</h3>
+<table>
+<thead><tr><th>Tema</th><th>Desktop</th><th>Mobile</th></tr></thead>
+<tbody>
+<tr><td>Nome do componente</td><td><code>Slider [D]</code></td><td><code>Web/Slider</code></td></tr>
+<tr><td>Versões de sistema</td><td>Não existem</td><td><code>iOS/Native slider</code>, <code>iOS26/Native slider</code> e <code>Android/Native slider</code></td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="divergencias">
+<h2>Diferenças entre Figma e código (pontos de atenção no handoff)</h2>
+<table>
+<thead><tr><th>#</th><th>Tema</th><th>No Figma</th><th>No código</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr id="dif-sombra"><td>1</td><td>Sombra do controle</td><td>Controle com sombra leve (duas camadas, 19% e 4%).</td><td>Sem sombra (só o controle do iOS tem).</td><td>Sem ação no desenho.</td></tr>
+<tr id="dif-halo"><td>2</td><td>Halo ao arrastar</td><td>Círculo de 40px na cor da marca a 15%.</td><td>8px em volta do controle (36px no total), a 20%.</td><td>Use a medida do código.</td></tr>
+<tr id="dif-hover"><td>3</td><td>Halo ao passar o mouse</td><td>Não existe.</td><td>5px em volta do controle, a 20%.</td><td>Sem ação.</td></tr>
+<tr id="dif-tooltip"><td>4</td><td>Quando o balão aparece</td><td>Só no estado Pressed.</td><td>Ao arrastar, passar o mouse e focar pelo teclado.</td><td>Sem ação.</td></tr>
+<tr id="dif-intervalo"><td>5</td><td>Intervalo, passo e lista de valores</td><td>Não existem: a posição do controle é ajustada à mão.</td><td>0 a 100, de 1 em 1, por padrão; ou uma lista de valores.</td><td>Informe o mínimo, o máximo e o passo, ou a lista de valores.</td></tr>
+<tr id="dif-ios-android"><td>6</td><td>Visual de sistema</td><td>Mobile tem versões iOS, iOS26 e Android.</td><td>O controle do iOS é aplicado sozinho; não há visual de Android.</td><td>Desenhe com o Web/Slider.</td></tr>
+<tr id="dif-theme"><td>7</td><td><code>Theme context</code></td><td>Escolhido na propriedade.</td><td>Automático pelo fundo.</td><td>Indique só o fundo.</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ Sem diferença: trilho de 4px arredondado, controle de 20px, cores e opacidade de 50% no desabilitado.</p>
+</section>
+
+<section id="handoff">
+<h2>Handoff: o que informar para quem desenvolve</h2>
+<ul>
+<li>O <strong>mínimo</strong>, o <strong>máximo</strong> e o <strong>passo</strong>, ou a <strong>lista de valores</strong>.</li>
+<li>O valor inicial.</li>
+<li>Se o balão com o valor aparece e como o valor é escrito (por exemplo, “10 GB”).</li>
+<li>O rótulo e onde o valor escolhido aparece em texto.</li>
+</ul>
+</section>
+
+<section id="suporte">
+<h2>Dúvidas reais respondidas pelo suporte</h2>
+<dl>
+<dt>O Slider (ex.: distribuição de internet) ainda pode ser usado?</dt>
+<dd>Sim, está na biblioteca do Design System. A aplicação no conceito deve ser validada com Pesquisa e Evolução; dúvidas de acessibilidade vão para o canal do time de Acessibilidade.<br><sub>Ref. #383 · 06/2025</sub></dd>
+</dl>
+<p class="nota">Outras dúvidas: <a href="suporte-guias-e-duvidas.html">Suporte: guias e dúvidas</a>.</p>
+</section>
+
+<section id="faq">
+<h2>Perguntas frequentes sobre o Slider</h2>
+<dl>
+<dt>Qual o tamanho do controle do Slider?</dt>
+<dd>20px. No iOS, 28px.</dd>
+<dt>Qual a altura da barra?</dt>
+<dd>4px.</dd>
+<dt>O Slider aceita valores que não são de 1 em 1?</dt>
+<dd>Sim: dá para mudar o passo ou usar uma lista de valores.</dd>
+<dt>Quando o balão com o valor aparece?</dt>
+<dd>Ao arrastar, ao passar o mouse e ao focar pelo teclado.</dd>
+<dt>O Slider tem dois controles (intervalo de/até)?</dt>
+<dd>Não. Ele tem um controle só.</dd>
+<dt>Preciso desenhar o Slider do iOS?</dt>
+<dd>Não. O código aplica sozinho o controle do iOS.</dd>
+<dt>Qual a diferença entre Slider e Meter?</dt>
+<dd>O Slider é para escolher um valor. O Meter só mostra uma medida.</dd>
+</dl>
+</section>
+
+<section id="historico">
+<h2>Histórico de mudanças do Slider</h2>
+<h3>Componente no código</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>14.25.0</td><td>Criação do Slider.</td></tr>
+<tr><td>14.35.0</td><td>Slider reescrito do zero.</td></tr>
+<tr><td>16.4.0</td><td>Cores para fundo negativo.</td></tr>
+</tbody>
+</table>
+<h3>Bibliotecas do Figma</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>12.0.0</td><td>Trilho com o token <code>barTrack</code>.</td></tr>
+<tr><td>12.2.0</td><td>Criação do Slider.</td></tr>
+<tr><td>15.2.0</td><td>Versão para fundo negativo.</td></tr>
+<tr><td>21.0.0</td><td>Atualização do visual iOS (iOS 26).</td></tr>
+</tbody>
+</table>
+</section>
+</article>
+</main>
 <nav class="vizinhos" aria-label="Outros componentes"><p><a href="componente-skip-link.html" rel="prev">← Skip Link</a> · <a href="index.html#componentes">Todos os componentes</a> · <a href="componente-snackbar.html" rel="next">Snackbar →</a></p></nav>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
-</body></html>
+</body>
+</html>
