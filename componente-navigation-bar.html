@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Navigation Bar, Navbar, Barra de navegação · Design System</title>
-<meta name="description" content="Navigation bar (navbar, barra de navegação: Main, Funnel e Navigation Bar) no Design System. Quando usar cada uma, props e regras no código e no Figma.">
+<meta name="description" content="Barras de navegação no Design System: Main, Funnel e Navigation Bar, alturas, margens, menu, fundos, borda, versão nativa e diferenças entre Figma e código.">
 <link rel="canonical" href="https://agente-ops.vercel.app/componente-navigation-bar.html">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;color:#1a1a1a;max-width:1100px;margin:0 auto;padding:24px}
@@ -14,17 +14,24 @@ table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.92em}th,td{bo
 th{background:#f3eef7}code{background:#f2f2f2;padding:0 3px;border-radius:3px;font-size:.92em}
 blockquote{border-left:4px solid #c9b3dc;margin:.6em 0;padding:.2em 1em;background:#faf7fc}
 .cat{color:#666;margin-top:-.6em;font-size:.9em}.nota{color:#555;font-size:.9em}.meta{background:#f6f6f6;padding:10px 14px;border-radius:6px}
-nav ul{columns:3;font-size:.92em}nav li{break-inside:avoid}section.familia{border-top:4px solid #eee;margin-top:2em}
+nav.sumario ol{columns:2;font-size:.92em}nav.sumario li{break-inside:avoid}
+dt{font-weight:600;margin-top:.9em}dd{margin-left:0}
 sub{color:#777}
-.voltar{font-size:.9em}.resumo{font-size:1.08em}.desc{color:#555}</style>
+.voltar{font-size:.9em}.resumo{font-size:1.08em}</style>
 <script type="application/ld+json">
 [
  {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Navigation bar (Main, Funnel, Navigation Bar)",
-  "description": "Navigation bar (navbar, barra de navegação: Main, Funnel e Navigation Bar) no Design System. Quando usar cada uma, props e regras no código e no Figma.",
+  "description": "Barras de navegação no Design System: Main, Funnel e Navigation Bar, alturas, margens, menu, fundos, borda, versão nativa e diferenças entre Figma e código.",
+  "keywords": "navigation bar, navbar, barra de navegação, main navigation bar, funnel navigation bar, menu hambúrguer, barra superior, header do site, top bar, app bar",
+  "audience": {
+   "@type": "Audience",
+   "audienceType": "Designers de produto"
+  },
   "inLanguage": "pt-BR",
+  "dateModified": "2026-12-02",
   "url": "https://agente-ops.vercel.app/componente-navigation-bar.html",
   "isPartOf": {
    "@type": "WebSite",
@@ -49,265 +56,416 @@ sub{color:#777}
     "item": "https://agente-ops.vercel.app/componente-navigation-bar.html"
    }
   ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Há regra de quando exibir a Tab Bar no app (ex.: some a partir do 3º nível)?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "A regra está no arquivo Master B2C, na página “Navegação e comportamentos” (Guias e Referências de uso)."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "No header do e-commerce, o Funnel Navigation desalinha logo e progress bar. Troco pelo Main Navigation?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Continue com o Funnel Navigation, que é o indicado para fluxos de funil. O desalinhamento foi reportado ao time global para correção, e a correção chega pela atualização."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "No header (Android), o título grande fica cortado com reticências. Qual a aplicação correta?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "No caso, era uma Nav Bar, não o componente Header. Consulte o guia de fundamentos (navegação e comportamentos, com diferenças entre Android e iOS) e os templates de Nav Bar da biblioteca Modules. A opção close da Nav Bar continua válida."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O Funnel Navigation Bar mobile não tem no Figma a propriedade para esconder os ícones da direita (que existe no código e no desktop).",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Correção pedida ao time global. Enquanto isso, ajustar manualmente o alinhamento à esquerda é aceitável até a correção. Uso: o Funnel é para fluxos de transição/funil (ex.: web ou fluxo aberto a partir do app); num fluxo totalmente dentro do app, a Navigation Bar comum resolve."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Fizemos alterações no Carousel e no Main Navigation para o conceito. Como encaminhar?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Separe as solicitações por componente e por funcionalidade, explicando meta, objetivo e impacto, e abra-as pelo formulário de melhorias/novos componentes."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "No Main Navigation Bar em 1024px, as categorias não cabem. Vira menu hambúrguer?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "No código, as palavras quebram de linha para caber. A recomendação é evitar títulos longos no menu. É possível forçar o menu hambúrguer em 1024px no código."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O Main Navigation em telas de 1920px fica com padding de 252px; precisamos de 120px.",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não ajuste manualmente: a correção vem com o novo breakpoint Extra Large Desktop no Responsive Layout (pedido ao time global), que deixará o padding correto."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "A Nav Bar customizada tem 20px de padding inferior. Pode, se sempre usamos múltiplos de 8?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O Design System não tem regra rígida de múltiplos de 4/8, embora os siga na maioria dos casos. Os 20px foram escolhidos pelo efeito de gradiente translúcido com blur e por casos extremos (ex.: título longo). No caso relatado, combinou-se 20px da nav até o primeiro item, totalizando 40px."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Como fazer o header com seletor de perfil (segmented control) sem o componente pronto no Figma?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O componente entra pelo topSlot do Main Navigation Bar (já existe no código, ainda não no Figma). No Figma, crie um frame com 16px de padding lateral e coloque o componente nele. No handoff, oriente o dev a ativar o topSlot."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual a altura da barra de navegação?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "56px no celular e no tablet, 80px no desktop e 160px na Main Navigation Bar Large."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual a diferença entre Main, Funnel e Navigation Bar?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "A Main tem logo e seções do site; a Funnel tem só logo e ações, para fluxos de funil; a Navigation Bar tem voltar e título, para telas internas."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Quando aparece o menu hambúrguer?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "No celular e no tablet, quando a Main tem 2 ou mais seções."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso tirar a linha de baixo da barra?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim, no código. Em fundos Brand e Negative, no modo claro, ela já não aparece."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso colocar ícone nas seções da Main?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. No código as seções só têm texto."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O título da Navigation Bar quebra em duas linhas?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. Fica em uma linha e é cortado com reticências."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual o tamanho do logo na barra?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "40px de altura no celular e no tablet, 48px no desktop."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O que é o top slot?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Uma faixa opcional acima da Main Navigation Bar, para conteúdos como seletor de perfil."
+    }
+   }
+  ]
  }
 ]
 </script>
 </head>
 <body>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
+<main>
+<article>
 <h1>Navigation bar (Main, Funnel, Navigation Bar)</h1>
-<p class="resumo">As barras de navegação ficam no topo da página. Use a Main Navigation Bar como navegação principal do site, com logo e seções; a Navigation Bar simples, com voltar e título, em telas internas; e a Funnel Navigation Bar, só com logo, em fluxos como compra ou cadastro, para o usuário não se distrair.</p>
-<p class="cat">Parte 5 · Referência por componente</p><p>Cada página de componente tem: <strong>Resumo</strong>; <strong>Regras que não aparecem no Figma</strong>; <strong>Comportamento no código</strong> (o que acontece de fato na tela); <strong>No Figma</strong> (propriedades e diferenças Desktop × Mobile); e <strong>Dúvidas reais respondidas pelo suporte</strong>. Legenda: 🎨 muda o visual; ♿ acessibilidade; ⚠️ ponto de atenção; ℹ️ informação.</p><section class="familia" id="c-navigation-bar">
-<p class="cat">Componentes</p>
-<h3>Resumo</h3>
-<h4>NavigationBar</h4>
-<p>Barra simples no topo da página, com botão de voltar, título e ações à direita. Use em telas internas, como o detalhe de um pedido. No Figma, é o <strong>Navigation Bar</strong>.</p>
-<h4>FunnelNavigationBar</h4>
-<p>Barra de navegação simplificada, no topo da página, só com o logo e ações à direita. Use em fluxos em que o usuário não deve se distrair com o resto do site, como uma compra ou um cadastro. No Figma, é o <strong>Funnel Navigation Bar</strong>.</p>
-<h4>MainNavigationBar</h4>
-<p>Barra de navegação principal do site, no topo da página: logo, seções do site e ações à direita (ex.: busca, conta). No desktop, as seções aparecem na barra e podem abrir menus; no celular e no tablet, ficam num menu hambúrguer. No Figma, é o <strong>Main Navigation Bar</strong>.</p>
-<h3>Regras que não aparecem no Figma (pontos de atenção no handoff)</h3>
-<h4>FunnelNavigationBar</h4><ul>
-<li>⚠️ <strong>Dev Mode errado no Mobile:</strong> o Web/Funnel Navigation Bar está ligado ao código do <code>NavigationBar</code>, então o Dev Mode mostra <code>&lt;NavigationBar title="Title" /&gt;</code>. O componente certo é o <code>FunnelNavigationBar</code>. No Desktop, o Funnel Navigation Bar não tem trecho de código.
-</li>
-<li>⚠️ <strong>Largura do conteúdo:</strong> no desktop, o código coloca o logo e as ações numa faixa central de 10 das 12 colunas, mais estreita que nas outras barras. Confira se o design segue essa largura.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><table><thead><tr><th>Combinação</th><th>Figma</th><th>Código</th></tr></thead><tbody>
-<tr><td><code>Theme variant=Brand</code> com linha embaixo</td><td>Existe</td><td>A linha nunca aparece. ⚠️ Diferente.</td></tr>
-</tbody></table>
-<h4>MainNavigationBar</h4><ul>
-<li>⚠️ <strong>Sem ligação de código:</strong> o Dev Mode não mostra trecho de código para o Main Navigation Bar, nem no Desktop nem no Mobile.
-</li>
-<li>⚠️ <strong>Seções:</strong> informe quais seções têm menu, se o menu é por colunas (título + links) ou um conteúdo livre, e se a própria seção também leva a uma página.
-</li>
-<li>⚠️ <strong>Ícone nas abas:</strong> o código não aceita ícone nas seções. Evite usar o <code>Icon</code> da aba.
-</li>
-<li>⚠️ <strong>Celular com uma seção:</strong> no código, o menu hambúrguer não aparece com uma seção só.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><table><thead><tr><th>Combinação</th><th>Figma</th><th>Código</th></tr></thead><tbody>
-<tr><td>Menu hambúrguer com uma seção só</td><td>O Mobile sempre mostra o ícone de menu</td><td>O botão de menu só aparece com mais de uma seção. ⚠️ Diferente.</td></tr>
-<tr><td>Seção com ícone</td><td>Existe (<code>Icon</code>)</td><td>Não existe. ⚠️ Diferente.</td></tr>
-<tr><td><code>Theme variant=Brand</code> com linha embaixo</td><td>Existe</td><td>A linha nunca aparece. ⚠️ Diferente.</td></tr>
-</tbody></table>
-<h4>NavigationBar</h4><ul>
-<li>⚠️ <strong>Dev Mode no Mobile:</strong> o Web/Navigation Bar não tem trecho de código, porque a ligação do Mobile aponta para o Web/Funnel Navigation Bar. No Desktop, o trecho mostra <code>title</code>, <code>onBack</code> e <code>wide</code> conforme o design, mas não as ações da direita.
-</li>
-<li>⚠️ <strong>Título longo:</strong> o código não quebra o título em duas linhas. Evite títulos longos.
-</li>
-<li>⚠️ <strong>Barra não fixa:</strong> se a barra não for fixa no topo, informe as margens laterais desejadas: o código tira as margens nesse caso.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><table><thead><tr><th>Combinação</th><th>Figma</th><th>Código</th></tr></thead><tbody>
-<tr><td><code>Theme variant=Brand</code> com linha embaixo</td><td>Existe</td><td>A linha nunca aparece. ⚠️ Diferente.</td></tr>
-<tr><td>Barra sem título</td><td>Dá para apagar o texto</td><td>Existe: <code>title</code> é opcional. ✅ Igual.</td></tr>
-</tbody></table>
-<h3>Comportamento no código (versão 18.0.0)</h3>
-<p class="nota">Tabelas de propriedades sem as props só técnicas. "Padrão" é o valor usado quando nada é informado.</p>
-<h4>NavigationBar</h4><h5>Propriedades</h5><h6>NavigationBar</h6>
-<table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>variant</code></td><td><code>'default' | 'brand' | 'negative' | 'alternative' | 'media'</code></td><td><code>'default'</code></td><td>🎨 Cor de fundo da barra.¹</td></tr>
-<tr><td><code>withBorder</code></td><td>sim/não</td><td><code>true</code></td><td>🎨 Linha embaixo da barra. Nunca aparece com <code>variant</code> <code>'brand'</code> ou <code>'negative'</code> (fora do tema escuro).</td></tr>
-<tr><td><code>wide</code></td><td></td><td><code>false</code></td><td>🎨 A barra ocupa a largura toda da tela, com margens laterais de 16px (celular) e 24px (tablet e desktop), em vez de seguir a largura do layout. Com <code>{paddingX}</code>, as margens são as indicadas.²</td></tr>
-<tr><td><code>title</code></td><td></td><td></td><td>Título, em uma linha (o excedente é cortado com reticências).</td></tr>
-<tr><td><code>onBack</code></td><td></td><td></td><td>Função do botão voltar (‹). <strong>Sem ela, o botão não aparece.</strong></td></tr>
-<tr><td><code>right</code></td><td></td><td></td><td>Conteúdo à direita, normalmente um <code>NavigationBarActionGroup</code>.</td></tr>
-<tr><td><code>topFixed</code></td><td>sim/não</td><td><code>true</code></td><td>Barra fixa no topo durante a rolagem. Reserva o espaço dela no início da página.²</td></tr>
-<tr><td><code>titleAs</code></td><td></td><td></td><td>♿ Nível de título do HTML (<code>h1</code> a <code>h6</code>) usado no título. Não muda a aparência.</td></tr>
-</tbody></table>
-<p>¹ ℹ️ <strong>Fundo:</strong> <code>'default'</code> usa o fundo padrão; <code>'brand'</code> e <code>'media'</code>, a cor de navegação da marca; <code>'negative'</code>, o fundo negativo; <code>'alternative'</code>, o fundo alternativo. O conteúdo da barra (título, voltar e ações) ajusta a cor sozinho.</p>
-<p>² ⚠️ <strong>Barra não fixa (<code>topFixed={false}</code>):</strong> a barra perde as margens laterais do layout e o conteúdo encosta nas bordas. Só um <code>wide</code> com <code>{paddingX}</code> devolve margens; <code>wide={true}</code> não tem efeito nesse caso.</p>
-<p>ℹ️ <strong>Altura:</strong> 56px no celular e 80px no desktop.</p>
-<p>ℹ️ O <code>NavigationBar</code> não aceita <code>children</code>. A prop <code>variant="inverse"</code> está depreciada e não foi documentada; use <code>'brand'</code>.</p>
-<h5>Ações à direita</h5><p><code>NavigationBarActionGroup</code> e <code>NavigationBarAction</code> montam as ações da prop <code>right</code> (ex.: compartilhar, editar).</p>
-<h6>NavigationBarActionGroup</h6>
-<table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>children</code> (obrigatória)</td><td></td><td></td><td>As ações, lado a lado, com 24px entre elas.</td></tr>
-</tbody></table>
-<h6>NavigationBarAction</h6>
-<table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>children</code></td><td></td><td></td><td>Conteúdo da ação: ícone, texto ou os dois (16px entre eles). Textos ficam no tamanho padrão e na cor da barra.</td></tr>
-<tr><td><code>onPress</code></td><td></td><td></td><td>Função executada no clique.</td></tr>
-<tr><td><code>href</code></td><td></td><td></td><td>Link para uma URL.</td></tr>
-<tr><td><code>to</code></td><td></td><td></td><td>Navegação interna.</td></tr>
-<tr><td><code>newTab</code></td><td>sim/não</td><td></td><td>Abre o link em nova aba.</td></tr>
-</tbody></table>
-<p>³ ⚠️ <strong><code>dataAttributes</code>:</strong> o <code>NavigationBarAction</code> aceita as props do <code>Touchable</code> (as principais estão acima), mas sempre substitui o <code>dataAttributes</code> pelo <code>testid</code> <code>NavigationBarAction</code>. Para localizar uma ação em testes, use um elemento em volta dela.</p>
-<h5>Diferença entre MainNavigationBar, FunnelNavigationBar e NavigationBar</h5><table><thead><tr><th></th><th><code>MainNavigationBar</code></th><th><code>FunnelNavigationBar</code></th><th><code>NavigationBar</code></th></tr></thead><tbody>
-<tr><td><strong>Para que serve</strong></td><td>Navegação principal do site</td><td>Fluxos em que o usuário não deve se distrair (ex.: compra)</td><td>Telas internas, com título e voltar</td></tr>
-<tr><td><strong>Esquerda</strong></td><td>Logo (e menu hambúrguer no celular)</td><td>Logo</td><td>Botão voltar (com <code>onBack</code>) e título</td></tr>
-<tr><td><strong>Seções e menus</strong></td><td>Sim</td><td>Não</td><td>Não</td></tr>
-<tr><td><strong>Direita</strong></td><td><code>right</code></td><td><code>right</code></td><td><code>right</code></td></tr>
-<tr><td><strong>Props exclusivas</strong></td><td><code>sections</code>, <code>selectedIndex</code>, <code>large</code>, <code>desktopLargeMenu</code>, <code>topSlot</code>, <code>topSlotBackgroundColor</code>, <code>burgerMenuSlot</code></td><td></td><td><code>onBack</code>, <code>title</code>, <code>titleAs</code></td></tr>
-</tbody></table>
-<p>ℹ️ São <strong>componentes irmãos</strong>: os três usam a mesma barra (fundo, borda, fixação no topo e margens), mas têm conteúdo e props diferentes. Cada um tem seu arquivo.</p>
-<h4>FunnelNavigationBar</h4><h5>Propriedades</h5><h6>FunnelNavigationBar</h6>
-<table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>variant</code></td><td><code>'default' | 'brand' | 'negative' | 'alternative' | 'media'</code></td><td><code>'default'</code></td><td>🎨 Cor de fundo da barra.¹</td></tr>
-<tr><td><code>withBorder</code></td><td>sim/não</td><td><code>true</code></td><td>🎨 Linha embaixo da barra. Nunca aparece com <code>variant</code> <code>'brand'</code> ou <code>'negative'</code> (fora do tema escuro).</td></tr>
-<tr><td><code>wide</code></td><td></td><td><code>false</code></td><td>🎨 A barra ocupa a largura toda da tela, com margens laterais de 16px (celular) e 24px (tablet e desktop), em vez de seguir a largura do layout. Com <code>{paddingX}</code>, as margens são as indicadas.</td></tr>
-<tr><td><code>logo</code></td><td></td><td><code>&lt;Logo&gt;</code> da marca do tema (40px no celular, 48px no desktop)</td><td>Logo à esquerda.</td></tr>
-<tr><td><code>right</code></td><td></td><td></td><td>Conteúdo à direita, normalmente um <code>NavigationBarActionGroup</code>.</td></tr>
-<tr><td><code>topFixed</code></td><td>sim/não</td><td><code>true</code></td><td>Barra fixa no topo durante a rolagem. Reserva o espaço dela no início da página.</td></tr>
-</tbody></table>
-<p>¹ ℹ️ <strong>Fundo:</strong> <code>'default'</code> usa o fundo padrão; <code>'brand'</code> e <code>'media'</code>, a cor de navegação da marca; <code>'negative'</code>, o fundo negativo; <code>'alternative'</code>, o fundo alternativo. O conteúdo da barra (logo, textos e ações) ajusta a cor sozinho.</p>
-<p>ℹ️ <strong>Largura do conteúdo:</strong> no desktop, o logo e as ações ficam numa faixa central de 10 das 12 colunas do layout, mais estreita que nas outras barras.</p>
-<p>ℹ️ <strong>Altura:</strong> 56px no celular e 80px no desktop.</p>
-<p>ℹ️ O <code>FunnelNavigationBar</code> não aceita <code>children</code>. A prop <code>variant="inverse"</code> está depreciada e não foi documentada; use <code>'brand'</code>.</p>
-<h5>Ações à direita</h5><p><code>NavigationBarActionGroup</code> e <code>NavigationBarAction</code> montam as ações da prop <code>right</code> (ex.: ajuda, sair).</p>
-<h6>NavigationBarActionGroup</h6>
-<table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>children</code> (obrigatória)</td><td></td><td></td><td>As ações, lado a lado, com 24px entre elas.</td></tr>
-</tbody></table>
-<h6>NavigationBarAction</h6>
-<table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>children</code></td><td></td><td></td><td>Conteúdo da ação: ícone, texto ou os dois (16px entre eles). Textos ficam no tamanho padrão e na cor da barra.</td></tr>
-<tr><td><code>onPress</code></td><td></td><td></td><td>Função executada no clique.</td></tr>
-<tr><td><code>href</code></td><td></td><td></td><td>Link para uma URL.</td></tr>
-<tr><td><code>to</code></td><td></td><td></td><td>Navegação interna.</td></tr>
-<tr><td><code>newTab</code></td><td>sim/não</td><td></td><td>Abre o link em nova aba.</td></tr>
-</tbody></table>
-<p>² ⚠️ <strong><code>dataAttributes</code>:</strong> o <code>NavigationBarAction</code> aceita as props do <code>Touchable</code> (as principais estão acima), mas sempre substitui o <code>dataAttributes</code> pelo <code>testid</code> <code>NavigationBarAction</code>. Para localizar uma ação em testes, use um elemento em volta dela.</p>
-<h5>Diferença entre MainNavigationBar, FunnelNavigationBar e NavigationBar</h5><table><thead><tr><th></th><th><code>MainNavigationBar</code></th><th><code>FunnelNavigationBar</code></th><th><code>NavigationBar</code></th></tr></thead><tbody>
-<tr><td><strong>Para que serve</strong></td><td>Navegação principal do site</td><td>Fluxos em que o usuário não deve se distrair (ex.: compra)</td><td>Telas internas, com título e voltar</td></tr>
-<tr><td><strong>Esquerda</strong></td><td>Logo (e menu hambúrguer no celular)</td><td>Logo</td><td>Botão voltar (com <code>onBack</code>) e título</td></tr>
-<tr><td><strong>Seções e menus</strong></td><td>Sim</td><td>Não</td><td>Não</td></tr>
-<tr><td><strong>Direita</strong></td><td><code>right</code></td><td><code>right</code></td><td><code>right</code></td></tr>
-<tr><td><strong>Props exclusivas</strong></td><td><code>sections</code>, <code>selectedIndex</code>, <code>large</code>, <code>desktopLargeMenu</code>, <code>topSlot</code>, <code>topSlotBackgroundColor</code>, <code>burgerMenuSlot</code></td><td></td><td><code>onBack</code>, <code>title</code>, <code>titleAs</code></td></tr>
-</tbody></table>
-<p>ℹ️ São <strong>componentes irmãos</strong>: os três usam a mesma barra (fundo, borda, fixação no topo e margens), mas têm conteúdo e props diferentes. Cada um tem seu arquivo.</p>
-<h4>MainNavigationBar</h4><h5>Propriedades</h5><h6>MainNavigationBar</h6>
-<table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>variant</code></td><td><code>'default' | 'brand' | 'negative' | 'alternative' | 'media'</code></td><td><code>'default'</code></td><td>🎨 Cor de fundo da barra.¹</td></tr>
-<tr><td><code>withBorder</code></td><td>sim/não</td><td><code>true</code></td><td>🎨 Linha embaixo da barra. Nunca aparece com <code>variant</code> <code>'brand'</code> ou <code>'negative'</code> (fora do tema escuro).</td></tr>
-<tr><td><code>large</code></td><td>sim/não</td><td><code>false</code></td><td>🎨 No desktop, as seções vão para uma segunda linha, abaixo do logo (a barra passa de 80px para 160px). Só tem efeito com <code>sections</code>.</td></tr>
-<tr><td><code>desktopLargeMenu</code></td><td>sim/não</td><td><code>false</code></td><td>🎨 No desktop, os menus das seções abrem na largura toda da tela, no lugar de uma caixa de 184px abaixo da seção.</td></tr>
-<tr><td><code>wide</code></td><td></td><td><code>false</code></td><td>🎨 A barra ocupa a largura toda da tela, com margens laterais de 16px (celular) e 24px (tablet e desktop), em vez de seguir a largura do layout. Com <code>{paddingX}</code>, as margens são as indicadas.</td></tr>
-<tr><td><code>topSlotBackgroundColor</code></td><td></td><td></td><td>🎨 Cor de fundo do <code>topSlot</code>.</td></tr>
-<tr><td><code>sections</code></td><td></td><td><code>[]</code></td><td>Seções do site (ver "Section").²</td></tr>
-<tr><td><code>selectedIndex</code></td><td>número</td><td></td><td>Índice da seção atual, destacada na barra.</td></tr>
-<tr><td><code>logo</code></td><td></td><td><code>&lt;Logo&gt;</code> da marca do tema (40px no celular, 48px no desktop)</td><td>Logo à esquerda.</td></tr>
-<tr><td><code>right</code></td><td></td><td></td><td>Conteúdo à direita, normalmente um <code>NavigationBarActionGroup</code>.</td></tr>
-<tr><td><code>topSlot</code></td><td></td><td></td><td>Faixa acima da barra (ex.: aviso ou seletor de perfil).</td></tr>
-<tr><td><code>burgerMenuSlot</code></td><td></td><td></td><td>Conteúdo extra no menu hambúrguer, abaixo das seções (celular e tablet).</td></tr>
-<tr><td><code>topFixed</code></td><td>sim/não</td><td><code>true</code></td><td>Barra fixa no topo durante a rolagem. Reserva o espaço dela no início da página.</td></tr>
-</tbody></table>
-<h6>Section</h6>
-<table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>title</code> (obrigatória)</td><td></td><td></td><td>Nome da seção.</td></tr>
-<tr><td><code>menu</code></td><td></td><td></td><td>Menu da seção. <code>columns</code> são colunas com título e links (<code>items</code>: <code>{title, href | to | onPress}</code>); <code>content</code> é um conteúdo livre (pode ser uma função que recebe <code>closeMenu</code>).</td></tr>
-<tr><td><code>href</code></td><td></td><td></td><td>Link da seção para uma URL.</td></tr>
-<tr><td><code>to</code></td><td></td><td></td><td>Navegação interna.</td></tr>
-<tr><td><code>onPress</code></td><td></td><td></td><td>Função executada no clique da seção.</td></tr>
-</tbody></table>
-<p>¹ ℹ️ <strong>Fundo:</strong> <code>'default'</code> usa o fundo padrão; <code>'brand'</code> e <code>'media'</code>, a cor de navegação da marca; <code>'negative'</code>, o fundo negativo; <code>'alternative'</code>, o fundo alternativo. O conteúdo da barra (logo, textos e ações) ajusta a cor sozinho.</p>
-<p>² ℹ️ <strong>Seções e menus:</strong></p>
-<table><thead><tr><th></th><th>Desktop</th><th>Celular e tablet</th></tr></thead><tbody>
-<tr><td>Onde ficam</td><td>Na barra, ao lado do logo (ou na segunda linha, com <code>large</code>)</td><td>No menu hambúrguer, que só aparece com <strong>mais de uma</strong> seção</td></tr>
-<tr><td>Como o menu abre</td><td>Passando o mouse sobre a seção (depois de 120ms), clicando nela ou com a seta ↓ do teclado; Esc ou ↑ fecha</td><td>Tocando na seção, que abre uma segunda tela com botão de voltar</td></tr>
-<tr><td>Seção com link e menu</td><td>O clique navega; o menu abre com o mouse ou por uma seta que aparece ao focar pelo teclado</td><td>O toque abre o menu; ao lado do título da seção aparece um link "Ver tudo"</td></tr>
-</tbody></table>
-<p>ℹ️ <strong>Altura:</strong> 56px no celular e 80px no desktop (160px com <code>large</code>). Clicar num link do menu fecha o menu.</p>
-<p>ℹ️ O <code>MainNavigationBar</code> não aceita <code>children</code>. A prop <code>variant="inverse"</code> está depreciada e não foi documentada; use <code>'brand'</code>.</p>
-<h5>Ações à direita</h5><p><code>NavigationBarActionGroup</code> e <code>NavigationBarAction</code> montam as ações da prop <code>right</code> (ex.: busca, carrinho, conta).</p>
-<h6>NavigationBarActionGroup</h6>
-<table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>children</code> (obrigatória)</td><td></td><td></td><td>As ações, lado a lado, com 24px entre elas.</td></tr>
-</tbody></table>
-<h6>NavigationBarAction</h6>
-<table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>children</code></td><td></td><td></td><td>Conteúdo da ação: ícone, texto ou os dois (16px entre eles). Textos ficam no tamanho padrão e na cor da barra.</td></tr>
-<tr><td><code>onPress</code></td><td></td><td></td><td>Função executada no clique.</td></tr>
-<tr><td><code>href</code></td><td></td><td></td><td>Link para uma URL.</td></tr>
-<tr><td><code>to</code></td><td></td><td></td><td>Navegação interna.</td></tr>
-<tr><td><code>newTab</code></td><td>sim/não</td><td></td><td>Abre o link em nova aba.</td></tr>
-</tbody></table>
-<p>³ ⚠️ <strong><code>dataAttributes</code>:</strong> o <code>NavigationBarAction</code> aceita as props do <code>Touchable</code> (as principais estão acima), mas sempre substitui o <code>dataAttributes</code> pelo <code>testid</code> <code>NavigationBarAction</code>. Para localizar uma ação em testes, use um elemento em volta dela.</p>
-<h5>Diferença entre MainNavigationBar, FunnelNavigationBar e NavigationBar</h5><table><thead><tr><th></th><th><code>MainNavigationBar</code></th><th><code>FunnelNavigationBar</code></th><th><code>NavigationBar</code></th></tr></thead><tbody>
-<tr><td><strong>Para que serve</strong></td><td>Navegação principal do site</td><td>Fluxos em que o usuário não deve se distrair (ex.: compra)</td><td>Telas internas, com título e voltar</td></tr>
-<tr><td><strong>Esquerda</strong></td><td>Logo (e menu hambúrguer no celular)</td><td>Logo</td><td>Botão voltar (com <code>onBack</code>) e título</td></tr>
-<tr><td><strong>Seções e menus</strong></td><td>Sim</td><td>Não</td><td>Não</td></tr>
-<tr><td><strong>Direita</strong></td><td><code>right</code></td><td><code>right</code></td><td><code>right</code></td></tr>
-<tr><td><strong>Props exclusivas</strong></td><td><code>sections</code>, <code>selectedIndex</code>, <code>large</code>, <code>desktopLargeMenu</code>, <code>topSlot</code>, <code>topSlotBackgroundColor</code>, <code>burgerMenuSlot</code></td><td></td><td><code>onBack</code>, <code>title</code>, <code>titleAs</code></td></tr>
-</tbody></table>
-<p>ℹ️ São <strong>componentes irmãos</strong>: os três usam a mesma barra (fundo, borda, fixação no topo e margens), mas têm conteúdo e props diferentes. Cada um tem seu arquivo.</p>
-<h3>No Figma: propriedades e diferenças Desktop × Mobile</h3>
-<h4>FunnelNavigationBar</h4><p><strong>Figma:</strong> biblioteca Desktop › Funnel Navigation Bar [D] · biblioteca Mobile › Web/Funnel Navigation Bar</p>
-<p>ℹ️ As ações à direita são instâncias de <code>_resources/item</code> no Desktop e camadas fixas no Mobile, ligadas por <code>Item 1</code> a <code>Item 3</code> nos dois.</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><table><thead><tr><th>Propriedade</th><th>Desktop</th><th>Mobile</th><th>Diferença</th></tr></thead><tbody>
-<tr><td><code>Wide</code></td><td><code>true</code> · <code>false</code></td><td>Não existe</td><td>No código, <code>wide</code> também vale no celular (margens de 16px)</td></tr>
-<tr><td><code>Slot</code></td><td>Booleano (<code>True</code> · <code>False</code>) + <code>🔄 Replace Slot</code></td><td>Variante (<code>Yes</code> · <code>No</code>)</td><td>Só o nome dos valores, e no Mobile não há como trocar o conteúdo pelo painel</td></tr>
-</tbody></table>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td><code>Theme variant</code></td><td><code>Default</code> · <code>Brand</code> · <code>Negative</code> · <code>Alternative</code></td><td><code>variant</code></td><td>✅</td><td>O código também tem <code>'media'</code>, com as mesmas cores do <code>'brand'</code>.</td></tr>
-<tr><td><code>Wide</code></td><td><code>true</code> · <code>false</code></td><td><code>wide</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Item 1</code> a <code>Item 3</code></td><td><code>True</code> · <code>False</code></td><td><code>right</code> com <code>NavigationBarAction</code></td><td>✅</td><td>Cada item vira um <code>NavigationBarAction</code> dentro de um <code>NavigationBarActionGroup</code>.</td></tr>
-<tr><td><code>Slot</code> + <code>🔄 Replace Slot</code></td><td><code>True</code> · <code>False</code> + instância</td><td><code>right</code></td><td>✅</td><td>Conteúdo livre à direita.</td></tr>
-<tr><td>Linha embaixo da barra (<code>Divider</code>)</td><td>sempre visível</td><td><code>withBorder</code></td><td>⚠️</td><td>No Figma não dá para tirar a linha. No código, <code>withBorder={false}</code> tira, e com fundo <code>Brand</code> ou <code>Negative</code> ela nunca aparece.</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
-<h4>MainNavigationBar</h4><p><strong>Figma:</strong> biblioteca Desktop › Main Navigation Bar [D] · biblioteca Mobile › Web/Main Navigation Bar</p>
-<p>ℹ️ No Desktop, as seções são as abas <strong>Tab 1</strong> a <strong>Tab 9</strong> (instâncias de <code>_resources/NavigationTab</code>; 5 visíveis por padrão) e as ações à direita são instâncias de <code>_resources/item</code>. No Mobile, as ações à direita são fixas no componente. O Design System não liga o Main Navigation Bar ao código em nenhum dos dois.</p>
-<p>ℹ️ No Mobile, a página também tem barras nativas (<strong>iOS/Navigation Bar</strong>, <strong>Android/Navigation Bar</strong> e outras), que não existem no código do Design System e não entram nesta comparação.</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><table><thead><tr><th>Propriedade</th><th>Desktop</th><th>Mobile</th><th>Diferença</th></tr></thead><tbody>
-<tr><td><code>Large Navigation Bar</code></td><td><code>False</code> · <code>True</code></td><td>Não existe</td><td>Igual ao código: a barra grande só existe no desktop</td></tr>
-<tr><td><code>Large Menu</code></td><td><code>True</code> · <code>False</code></td><td>Não existe</td><td>Igual ao código: o menu largo só existe no desktop</td></tr>
-<tr><td><code>Wide</code></td><td><code>true</code> · <code>false</code></td><td>Não existe</td><td>No código, <code>wide</code> também vale no celular (margens de 16px)</td></tr>
-<tr><td><code>Menu</code></td><td>Não existe</td><td><code>True</code> · <code>False</code></td><td>O Mobile mostra o menu hambúrguer aberto ou fechado</td></tr>
-<tr><td>Ações à direita</td><td><code>Item 1</code>, <code>Item 2</code> e <code>Avatar</code> (liga/desliga)</td><td>Fixas no componente</td><td>No Mobile não dá para ligar ou desligar as ações pelo painel</td></tr>
-<tr><td>Slot à direita</td><td><code>NavBar Slot</code> + <code>🔄 Replace Slot</code></td><td><code>Slot →</code></td><td>Só o nome das propriedades</td></tr>
-</tbody></table>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td><code>Theme variant</code></td><td><code>Default</code> · <code>Brand</code> · <code>Negative</code> · <code>Alternative</code></td><td><code>variant</code></td><td>✅</td><td>O código também tem <code>'media'</code>, com as mesmas cores do <code>'brand'</code>.</td></tr>
-<tr><td><code>Large Navigation Bar</code></td><td><code>False</code> · <code>True</code></td><td><code>large</code></td><td>✅</td><td>Seções numa segunda linha, no desktop.</td></tr>
-<tr><td><code>Wide</code></td><td><code>true</code> · <code>false</code></td><td><code>wide</code></td><td>✅</td><td></td></tr>
-<tr><td>Abas (<code>Tab 1</code> a <code>Tab 9</code>)</td><td>visível ou escondida</td><td><code>sections</code></td><td>✅</td><td>Cada aba é uma seção. No código não há limite de seções.</td></tr>
-<tr><td><code>Checked</code> (aba)</td><td><code>On</code> · <code>Off</code></td><td><code>selectedIndex</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Menu</code> (aba)</td><td><code>True</code> · <code>False</code></td><td><code>menu</code> da seção</td><td>✅</td><td>Mostra o menu aberto, uma caixa de 184px abaixo da aba, igual ao código.</td></tr>
-<tr><td><code>Icon</code> (aba)</td><td><code>True</code> · <code>False</code></td><td>sem prop</td><td>⚠️</td><td>No código, a seção só tem texto: não aceita ícone.</td></tr>
-<tr><td><code>Large Menu</code></td><td><code>True</code> · <code>False</code></td><td><code>desktopLargeMenu</code></td><td>✅</td><td>Menu aberto na largura toda.</td></tr>
-<tr><td><code>Item 1</code>, <code>Item 2</code>, <code>Avatar</code></td><td><code>True</code> · <code>False</code></td><td><code>right</code> com <code>NavigationBarAction</code></td><td>✅</td><td>Cada item vira um <code>NavigationBarAction</code> dentro de um <code>NavigationBarActionGroup</code>.</td></tr>
-<tr><td><code>Asset</code>, <code>Label</code>, <code>Choose icon</code>, <code>Asset position</code>, <code>Avatar</code> (<code>_resources/item</code>)</td><td>liga/desliga + ícone + <code>Left</code> · <code>Right</code></td><td><code>children</code> do <code>NavigationBarAction</code></td><td>✅</td><td>Ícone e texto são filhos da ação; a posição do ícone segue a ordem em que são escritos.</td></tr>
-<tr><td><code>NavBar Slot</code> + <code>🔄 Replace Slot</code></td><td><code>True</code> · <code>False</code> + instância</td><td><code>right</code></td><td>✅</td><td>Conteúdo livre à direita.</td></tr>
-<tr><td><code>Show top slot</code> + <code>Top slot</code></td><td><code>True</code> · <code>False</code> + conteúdo</td><td><code>topSlot</code></td><td>✅</td><td>Faixa acima da barra.</td></tr>
-<tr><td>Linha embaixo da barra (<code>Divider</code>)</td><td>sempre visível</td><td><code>withBorder</code></td><td>⚠️</td><td>No Figma não dá para tirar a linha. No código, <code>withBorder={false}</code> tira, e com fundo <code>Brand</code> ou <code>Negative</code> ela nunca aparece.</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
-<h4>NavigationBar</h4><p><strong>Figma:</strong> biblioteca Desktop › Navigation Bar [D] · biblioteca Mobile › Web/Navigation Bar</p>
-<p>ℹ️ As ações à direita são instâncias de <code>_resources/item</code> no Desktop e camadas fixas no Mobile, ligadas por <code>Item 1</code> a <code>Item 3</code> nos dois. No Mobile, a página também tem barras nativas (<strong>iOS/Navigation Bar</strong>, <strong>Android/Navigation Bar</strong> e outras), que não existem no código do Design System e não entram nesta comparação.</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><table><thead><tr><th>Propriedade</th><th>Desktop</th><th>Mobile</th><th>Diferença</th></tr></thead><tbody>
-<tr><td>Valor de fundo de marca no <code>Theme variant</code></td><td><code>Brand</code></td><td><code>Inverse</code></td><td>Só o nome do valor (<code>Inverse</code> é o nome antigo de <code>Brand</code>)</td></tr>
-<tr><td><code>Back</code></td><td>Booleano (<code>True</code> · <code>False</code>)</td><td>Variante (<code>Yes</code> · <code>No</code>)</td><td>Só o nome dos valores</td></tr>
-<tr><td><code>Slot</code></td><td>Booleano (<code>True</code> · <code>False</code>) + <code>🔄 Replace Slot</code></td><td>Variante (<code>Yes</code> · <code>No</code>)</td><td>Só o nome dos valores, e no Mobile não há como trocar o conteúdo pelo painel</td></tr>
-<tr><td><code>Wide</code></td><td><code>true</code> · <code>false</code></td><td>Não existe</td><td>No código, <code>wide</code> também vale no celular (margens de 16px)</td></tr>
-<tr><td>Navigation Bar</td><td>Existe</td><td>Sem ligação de código</td><td>A ligação do Mobile aponta para o Web/Funnel Navigation Bar</td></tr>
-</tbody></table>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td><code>Theme variant</code></td><td><code>Default</code> · <code>Brand</code> · <code>Negative</code> · <code>Alternative</code></td><td><code>variant</code></td><td>✅</td><td>O código também tem <code>'media'</code>, com as mesmas cores do <code>'brand'</code>.</td></tr>
-<tr><td><code>Back</code></td><td><code>True</code> · <code>False</code></td><td><code>onBack</code></td><td>✅</td><td>O botão voltar aparece quando há <code>onBack</code>.</td></tr>
-<tr><td>Título (camada <code>Title</code>)</td><td>texto livre</td><td><code>title</code></td><td>✅</td><td>No código, o título fica em uma linha só; o excedente é cortado com reticências.</td></tr>
-<tr><td><code>Wide</code></td><td><code>true</code> · <code>false</code></td><td><code>wide</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Item 1</code> a <code>Item 3</code></td><td><code>True</code> · <code>False</code></td><td><code>right</code> com <code>NavigationBarAction</code></td><td>✅</td><td>Cada item vira um <code>NavigationBarAction</code> dentro de um <code>NavigationBarActionGroup</code>.</td></tr>
-<tr><td><code>Slot</code> + <code>🔄 Replace Slot</code></td><td><code>True</code> · <code>False</code> + instância</td><td><code>right</code></td><td>✅</td><td>Conteúdo livre à direita.</td></tr>
-<tr><td>Linha embaixo da barra (<code>Divider</code>)</td><td>sempre visível</td><td><code>withBorder</code></td><td>⚠️</td><td>No Figma não dá para tirar a linha. No código, <code>withBorder={false}</code> tira, e com fundo <code>Brand</code> ou <code>Negative</code> ela nunca aparece.</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
-<h3>Dúvidas reais respondidas pelo suporte</h3>
-<p><strong>Dúvida:</strong> Há regra de quando exibir a Tab Bar no app (ex.: some a partir do 3º nível)? <strong>Resposta:</strong> A regra está no arquivo <strong>Master B2C</strong>, na página "Navegação e comportamentos" (Guias e Referências de uso).</p>
-<p><sub>Ref. #78 · 12/2024</sub></p>
-<p><strong>Dúvida:</strong> No header do e-commerce, o Funnel Navigation desalinha logo e progress bar. Troco pelo Main Navigation? <strong>Resposta:</strong> Continue com o <strong>Funnel Navigation</strong>, que é o indicado para fluxos de funil. O desalinhamento foi reportado ao time global para correção, e a correção chega pela atualização.</p>
-<p><sub>Ref. #218 · 03/2025</sub></p>
-<p><strong>Dúvida:</strong> No header (Android), o título grande fica cortado com reticências. Qual a aplicação correta? <strong>Resposta:</strong> No caso, era uma <strong>Nav Bar</strong>, não o componente Header. Consulte o guia de fundamentos (navegação e comportamentos, com diferenças entre Android e iOS) e os templates de Nav Bar da biblioteca <strong>Modules</strong>. A opção <strong>close</strong> da Nav Bar continua válida.</p>
-<p><sub>Ref. #252 · 04/2025</sub></p>
-<p><strong>Dúvida:</strong> O Funnel Navigation Bar mobile não tem no Figma a propriedade para esconder os ícones da direita (que existe no código e no desktop). <strong>Resposta:</strong> Correção pedida ao time global. Enquanto isso, ajustar manualmente o alinhamento à esquerda é aceitável até a correção. Uso: o <strong>Funnel</strong> é para fluxos de <strong>transição/funil</strong> (ex.: web ou fluxo aberto a partir do app); num fluxo totalmente dentro do app, a <strong>Navigation Bar</strong> comum resolve.</p>
-<p><sub>Ref. #346 · 06/2025</sub></p>
-<p><strong>Dúvida:</strong> No Main Navigation Bar em 1024px, as categorias não cabem. Vira menu hambúrguer? <strong>Resposta:</strong> No código, as palavras <strong>quebram de linha</strong> para caber. A recomendação é evitar títulos longos no menu. É possível forçar o menu hambúrguer em 1024px no código.</p>
-<p><sub>Ref. #774 · 01/2026</sub></p>
-<p><strong>Dúvida:</strong> O Main Navigation em telas de 1920px fica com padding de 252px; precisamos de 120px. <strong>Resposta:</strong> Não ajuste manualmente: a correção vem com o novo breakpoint <strong>Extra Large Desktop</strong> no Responsive Layout (pedido ao time global), que deixará o padding correto.</p>
-<p><sub>Ref. #779 · 01/2026 · ⚠️ limitação atual</sub></p>
-<p><strong>Dúvida:</strong> A Nav Bar customizada tem 20px de padding inferior. Pode, se sempre usamos múltiplos de 8? <strong>Resposta:</strong> O Design System <strong>não tem regra rígida</strong> de múltiplos de 4/8, embora os siga na maioria dos casos. Os 20px foram escolhidos pelo efeito de gradiente translúcido com blur e por casos extremos (ex.: título longo). No caso relatado, combinou-se 20px da nav até o primeiro item, totalizando 40px.</p>
-<p><sub>Ref. #1306 · 09/2026</sub></p>
-<p><strong>Dúvida:</strong> Como fazer o header com seletor de perfil (segmented control) sem o componente pronto no Figma? <strong>Resposta:</strong> O componente entra pelo <strong>topSlot</strong> do <strong>Main Navigation Bar</strong> (já existe no código, ainda não no Figma). No Figma, crie um frame com <strong>16px de padding lateral</strong> e coloque o componente nele. No handoff, oriente o dev a ativar o topSlot.</p>
-<p><sub>Ref. #1326 · 10/2026</sub></p>
+<p class="resumo">As <strong>barras de navegação</strong> ficam fixas no topo da tela. São três: <strong>Main Navigation Bar</strong> (logo, seções do site e ações, com menu hambúrguer no celular), <strong>Funnel Navigation Bar</strong> (logo e ações, para fluxos de funil) e <strong>Navigation Bar</strong> (voltar, título e ações, para telas internas).</p>
+<div class="meta">
+<p><strong>No Figma:</strong> <code>Main Navigation Bar [D]</code>, <code>Funnel Navigation Bar [D]</code> e <code>Navigation Bar [D]</code> na biblioteca Desktop; <code>Web/Main Navigation Bar</code>, <code>Web/Funnel Navigation Bar</code>, <code>Web/Navigation Bar</code> e as barras nativas (iOS, iOS26 e Android) na biblioteca Mobile.<br>
+<strong>No código (nomes para o handoff):</strong> <code>MainNavigationBar</code>, <code>FunnelNavigationBar</code> e <code>NavigationBar</code>; as ações da direita usam <code>NavigationBarActionGroup</code> com <code>NavigationBarAction</code>.<br>
+<strong>Também chamado de:</strong> navbar, barra de navegação, barra superior, top bar, app bar, menu hambúrguer, cabeçalho do site.<br>
+<strong>Atualizado em:</strong> 02/12/2026.</p>
+<p>Legenda: 🎨 muda o visual · ♿ acessibilidade · ⚠️ ponto de atenção · ℹ️ informação.</p>
+</div>
+
+<nav class="sumario" aria-label="Nesta página">
+<h2 id="sumario">Nesta página</h2>
+<ol>
+<li><a href="#quando-usar">Quando usar cada barra de navegação</a></li>
+<li><a href="#anatomia">Anatomia e medidas das barras</a></li>
+<li><a href="#main">Main Navigation Bar: seções e menus</a></li>
+<li><a href="#cores">Fundos e borda das barras</a></li>
+<li><a href="#acessibilidade">Acessibilidade das barras</a></li>
+<li><a href="#figma">Barras de navegação no Figma (Desktop e Mobile)</a></li>
+<li><a href="#divergencias">Diferenças entre Figma e código (pontos de atenção no handoff)</a></li>
+<li><a href="#handoff">Handoff: o que informar para quem desenvolve</a></li>
+<li><a href="#suporte">Dúvidas reais respondidas pelo suporte</a></li>
+<li><a href="#faq">Perguntas frequentes sobre as barras de navegação</a></li>
+<li><a href="#historico">Histórico de mudanças das barras de navegação</a></li>
+</ol>
+</nav>
+
+<section id="quando-usar">
+<h2>Quando usar cada barra de navegação</h2>
+<table>
+<thead><tr><th>Barra</th><th>Use quando</th><th>O que tem</th></tr></thead>
+<tbody>
+<tr><td><strong>Main Navigation Bar</strong></td><td>Páginas principais de um site ou área logada, com seções de navegação.</td><td>Logo, seções (com menus), ações e slot à direita, faixa opcional acima (top slot). No celular e no tablet, as seções vão para o menu hambúrguer.</td></tr>
+<tr><td><strong>Funnel Navigation Bar</strong></td><td>Fluxos de funil ou transição (compra, contratação, cadastro), em que a pessoa não deve se distrair.</td><td>Logo e ações à direita.</td></tr>
+<tr><td><strong>Navigation Bar</strong></td><td>Telas internas, de segundo nível ou de detalhe.</td><td>Botão voltar, título e ações à direita.</td></tr>
+</tbody>
+</table>
+<h3>Não use uma barra de navegação do Design System quando</h3>
+<ul>
+<li>A tela é de app nativo: use as barras nativas da biblioteca Mobile (iOS, iOS26 e Android).</li>
+<li>Precisa de navegação lateral fixa no desktop: use o <a href="componente-sidenav.html">Sidenav</a>.</li>
+<li>Precisa de título grande de página: use o <a href="componente-header.html">Header</a> abaixo da barra.</li>
+</ul>
 </section>
+
+<section id="anatomia">
+<h2>Anatomia e medidas das barras</h2>
+<table>
+<thead><tr><th>Medida</th><th>Mobile e tablet (abaixo de 1024px)</th><th>Desktop (1024px ou mais)</th></tr></thead>
+<tbody>
+<tr><td>Altura (com a borda)</td><td>56px</td><td>80px (160px na Main Navigation Bar Large, com as seções numa segunda linha)</td></tr>
+<tr><td>Margens laterais</td><td>16px no celular, 32px no tablet</td><td>48px; 64px a partir de 1512px; em telas de 1832px ou mais, o conteúdo fica limitado a 1704px no centro</td></tr>
+<tr><td>Margens com <code>Wide</code></td><td>16px no celular, 24px no tablet</td><td>24px (a barra ocupa a largura toda)</td></tr>
+<tr><td>Logo (Main e Funnel)</td><td>40px de altura</td><td>48px de altura</td></tr>
+<tr><td>Botão voltar até o título (Navigation Bar)</td><td colspan="2">24px</td></tr>
+<tr><td>Título (Navigation Bar)</td><td>16/24, uma linha, cortado com reticências</td><td>18/24, uma linha</td></tr>
+<tr><td>Ações à direita</td><td colspan="2">Ícones de 24px, 24px entre uma ação e outra; texto da ação 14/20 no celular e 16/24 no desktop</td></tr>
+<tr><td>Seções (Main, desktop)</td><td>—</td><td>48px depois do logo, 32px entre seções; a selecionada tem um traço de 2px embaixo</td></tr>
+<tr><td>Menu hambúrguer (Main, mobile)</td><td>Ícone de 24px, 24px até o logo</td><td>—</td></tr>
+</tbody>
+</table>
+<p>As barras ficam <strong>fixas no topo</strong> por padrão, e o conteúdo da página começa abaixo delas. Também podem rolar junto com a página.</p>
+</section>
+
+<section id="main">
+<h2>Main Navigation Bar: seções e menus</h2>
+<ul>
+<li>🖥️ <strong>Desktop</strong>: as seções ficam ao lado do logo (ou numa segunda linha, na versão <strong>Large</strong>). Cada seção pode ter um <strong>menu</strong> que abre ao passar o mouse ou ao clicar:
+<ul>
+<li>menu pequeno: caixa de 184px de largura abaixo da seção, com 40px de espaço em cima e embaixo e 24px nas laterais;</li>
+<li>menu largo (<code>Large Menu</code>): ocupa a largura toda abaixo da barra, com colunas de links.</li>
+</ul></li>
+<li>📱 <strong>Celular e tablet</strong>: as seções vão para o <strong>menu hambúrguer</strong>, que abre um painel ocupando a tela abaixo da barra. O ícone só aparece se houver <strong>2 ou mais seções</strong>; sem seções, o logo fica encostado à esquerda.</li>
+<li>📝 Os nomes das seções quebram de linha quando não cabem em 1024px; evite nomes longos.</li>
+<li>🧩 <strong>Top slot</strong>: faixa opcional acima da barra (por exemplo, seletor de perfil), com fundo que pode ser personalizado.</li>
+<li>🧩 O painel do menu hambúrguer também aceita um conteúdo extra (slot).</li>
+</ul>
+</section>
+
+<section id="cores">
+<h2>Fundos e borda das barras</h2>
+<table>
+<thead><tr><th>Fundo</th><th>Token</th><th>Skin padrão (claro / escuro)</th><th>Skin Evolution (claro / escuro)</th></tr></thead>
+<tbody>
+<tr><td>Default</td><td><code>background</code></td><td>#FFFFFF / #191919</td><td>#FFFFFF / #16131E</td></tr>
+<tr><td>Alternative</td><td><code>backgroundAlternative</code></td><td>#F6F6F6 / #191919</td><td>#F1EFF6 / #16131E</td></tr>
+<tr><td>Brand e Media</td><td><code>navigationBarBackground</code></td><td>#660099 / #191919</td><td>#660099 / #16131E</td></tr>
+<tr><td>Negative</td><td><code>backgroundNegative</code></td><td colspan="2">fundo escuro</td></tr>
+</tbody>
+</table>
+<ul>
+<li>A barra tem uma <strong>linha de 1px embaixo</strong> (<code>divider</code>), que ocupa a largura toda da tela.</li>
+<li>Nos fundos Brand e Negative, no modo claro, a linha <strong>não aparece</strong>.</li>
+<li>A linha pode ser desligada no código. Com o menu hambúrguer aberto, ela some no celular.</li>
+<li>O traço da seção selecionada usa <code>controlActivated</code> (no fundo Brand, <code>inverse</code>).</li>
+</ul>
+</section>
+
+<section id="acessibilidade">
+<h2>Acessibilidade das barras</h2>
+<ul>
+<li>♿ O botão voltar é anunciado como “Voltar”; o botão do menu hambúrguer, como “Abrir menu” ou “Fechar menu”, e informa se está aberto.</li>
+<li>♿ Com o menu hambúrguer aberto, o foco fica preso no menu.</li>
+<li>⌨️ Os menus do desktop abrem e são navegados pelo teclado.</li>
+<li>♿ Ações só com ícone precisam de um nome para o leitor de tela (por exemplo, “Carrinho”, “Notificações”).</li>
+<li>♿ O título da Navigation Bar pode ter o nível de título definido no código.</li>
+<li>⚠️ O título da Navigation Bar é cortado em uma linha: o leitor de tela lê o texto inteiro, mas a pessoa que enxerga, não.</li>
+</ul>
+</section>
+
+<section id="figma">
+<h2>Barras de navegação no Figma (Desktop e Mobile)</h2>
+<h3>Propriedades no Figma e equivalente no código</h3>
+<table>
+<thead><tr><th>Propriedade no Figma</th><th>Barras</th><th>Valores</th><th>No código</th><th>Status</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td><code>Theme variant</code></td><td>todas</td><td>Default · Brand · Alternative · Negative (no Mobile da Navigation Bar, Brand se chama Inverse)</td><td><code>variant</code></td><td>✅</td><td>O código também tem Media (mesmas cores do Brand).</td></tr>
+<tr><td><code>Wide</code></td><td>todas, só Desktop</td><td>true · false</td><td><code>wide</code></td><td>⚠️</td><td>No código também vale no celular e no tablet.</td></tr>
+<tr><td><code>Large Navigation Bar</code></td><td>Main, só Desktop</td><td>False · True</td><td><code>large</code></td><td>✅</td><td>Seções numa segunda linha, só no desktop.</td></tr>
+<tr><td><code>Large Menu</code></td><td>Main, só Desktop</td><td>On · Off</td><td><code>desktopLargeMenu</code></td><td>✅</td><td></td></tr>
+<tr><td>Abas (seções) com <code>Checked</code>, <code>Menu</code> e <code>Icon</code></td><td>Main, Desktop</td><td>On · Off</td><td><code>sections</code> e <code>selectedIndex</code></td><td>⚠️</td><td>No código, a seção só tem texto: não aceita ícone. Não há limite de seções.</td></tr>
+<tr><td><code>Menu</code></td><td>Main, só Mobile</td><td>False · True</td><td>estado do menu hambúrguer</td><td>✅</td><td>Mostra o menu aberto.</td></tr>
+<tr><td><code>Item 1</code>, <code>Item 2</code>, <code>Item 3</code>, <code>Avatar</code></td><td>todas</td><td>On · Off</td><td>ações em <code>right</code></td><td>⚠️</td><td>Na Main Mobile, as ações são fixas no componente, sem liga e desliga.</td></tr>
+<tr><td><code>Slot</code> / <code>NavBar Slot</code> + <code>🔄 Replace Slot</code></td><td>todas</td><td>On · Off (no Mobile, No · Yes)</td><td>conteúdo em <code>right</code></td><td>✅</td><td>No Mobile não há troca de conteúdo pelo painel.</td></tr>
+<tr><td><code>Show top slot</code> + <code>Top slot</code></td><td>Main</td><td>On · Off + conteúdo</td><td><code>topSlot</code></td><td>✅</td><td></td></tr>
+<tr><td><code>Back</code></td><td>Navigation Bar</td><td>On · Off (no Mobile, No · Yes)</td><td>ação de voltar</td><td>✅</td><td>O botão aparece quando a ação de voltar é configurada.</td></tr>
+<tr><td>Linha embaixo (<code>Divider</code>)</td><td>todas</td><td>sempre visível</td><td><code>withBorder</code></td><td>⚠️</td><td>No código pode ser desligada e some sozinha em Brand e Negative no modo claro.</td></tr>
+</tbody>
+</table>
+<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver <a href="#divergencias">Diferenças entre Figma e código</a>).</p>
+<h3>Diferenças entre Desktop e Mobile no Figma</h3>
+<table>
+<thead><tr><th>Tema</th><th>Desktop</th><th>Mobile</th></tr></thead>
+<tbody>
+<tr><td>Nomes</td><td>Com sufixo <code>[D]</code></td><td>Com prefixo <code>Web/</code></td></tr>
+<tr><td><code>Wide</code>, <code>Large Navigation Bar</code>, <code>Large Menu</code></td><td>Existem</td><td>Não existem</td></tr>
+<tr><td><code>Menu</code> (hambúrguer aberto)</td><td>Não existe</td><td>Existe na Main</td></tr>
+<tr><td>Ações da Main</td><td>Liga e desliga</td><td>Fixas</td></tr>
+<tr><td>Valores booleanos</td><td>True · False</td><td>No · Yes na Navigation Bar e na Funnel</td></tr>
+<tr><td>Barras nativas</td><td>Não existem</td><td><code>iOS/Navigation Bar</code>, <code>iOS26/Navigation Bar</code>, <code>Android/Navigation Bar</code> (com e sem status bar)</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="divergencias">
+<h2>Diferenças entre Figma e código (pontos de atenção no handoff)</h2>
+<table>
+<thead><tr><th>#</th><th>Tema</th><th>No Figma</th><th>No código</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr id="dif-logo-funnel"><td>1</td><td>Logo da Funnel Navigation Bar no Mobile</td><td>24px.</td><td>40px no celular e no tablet (48px no desktop, igual ao Figma Desktop).</td><td>Desenhe o logo da Funnel com 40px no celular.</td></tr>
+<tr id="dif-back-title"><td>2</td><td>Espaço entre voltar e título (Navigation Bar)</td><td>16px.</td><td>24px.</td><td>Considere 24px entre a seta e o título.</td></tr>
+<tr id="dif-logo-secoes"><td>3</td><td>Espaço entre logo e seções (Main, desktop)</td><td>56px.</td><td>48px.</td><td>Considere 48px.</td></tr>
+<tr id="dif-label-acao"><td>4</td><td>Texto das ações com rótulo no Mobile</td><td>16/24.</td><td>14/20 no celular (16/24 no desktop).</td><td>Use 14/20 nos rótulos das ações no celular.</td></tr>
+<tr id="dif-borda-largura"><td>5</td><td>Largura da linha de baixo (Navigation Bar e Funnel Desktop)</td><td>Só dentro das margens (1384px numa tela de 1512px).</td><td>Largura toda da tela.</td><td>Desenhe a linha de borda a borda.</td></tr>
+<tr id="dif-borda"><td>6</td><td>Linha de baixo</td><td>Sempre visível.</td><td>Pode ser desligada; some em Brand e Negative no modo claro e com o menu hambúrguer aberto.</td><td>Informe se a linha deve aparecer.</td></tr>
+<tr id="dif-altura"><td>7</td><td>Altura da Main</td><td>81px no Desktop (161px na Large) e 57px no Mobile: a linha fica fora da barra.</td><td>80px, 160px e 56px, com a linha incluída.</td><td>Considere 80px, 160px e 56px.</td></tr>
+<tr id="dif-wide"><td>8</td><td><code>Wide</code></td><td>Só no Desktop.</td><td>Vale em todos os tamanhos (16px no celular, 24px no tablet e no desktop).</td><td>Informe se a barra é wide também no celular.</td></tr>
+<tr id="dif-icone-secao"><td>9</td><td>Ícone nas seções (Main)</td><td>Propriedade <code>Icon</code> na aba.</td><td>Seções só com texto.</td><td>Não use ícone nas seções.</td></tr>
+<tr id="dif-burger"><td>10</td><td>Menu hambúrguer</td><td>Sempre desenhado no Mobile.</td><td>Só aparece com 2 ou mais seções.</td><td>Com uma ou nenhuma seção, desenhe sem o ícone.</td></tr>
+<tr id="dif-acoes-main-mobile"><td>11</td><td>Ações da Main no Mobile</td><td>Fixas, sem liga e desliga.</td><td>Configuráveis.</td><td>Desligue as ações à mão (desanexando) e informe quais aparecem.</td></tr>
+<tr id="dif-tablet"><td>12</td><td>Tablet</td><td>Sem versão de tablet.</td><td>Até 1023px vale o layout do celular (56px, menu hambúrguer), com margens de 32px.</td><td>Use o Mobile como referência para tablet.</td></tr>
+<tr id="dif-media"><td>13</td><td>Fundo Media</td><td>Não existe.</td><td>Existe, com as cores do Brand.</td><td>Use Brand no Figma.</td></tr>
+<tr id="dif-dev-mode"><td>14</td><td>Código no Dev Mode (Mobile)</td><td>A <code>Web/Funnel Navigation Bar</code> mostra o trecho de código da Navigation Bar; a <code>Web/Navigation Bar</code> e a Main não têm trecho de código.</td><td>—</td><td>No handoff, diga o nome da barra em vez de confiar no trecho do Dev Mode.</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ Sem diferença: alturas da Navigation Bar e da Funnel, margens no desktop (64px em 1512px), logo de 40px na Main Mobile e de 48px no Desktop, 24px entre ações, 24px entre o ícone do hambúrguer e o logo, 32px entre seções, título 16/24 no celular e 18/24 no desktop.</p>
+</section>
+
+<section id="handoff">
+<h2>Handoff: o que informar para quem desenvolve</h2>
+<ul>
+<li>Qual barra (<strong>Main, Funnel ou Navigation Bar</strong>) e o <strong>fundo</strong>.</li>
+<li>Na Main: as <strong>seções</strong>, a selecionada, os menus (pequeno ou largo) e se é <strong>Large</strong>.</li>
+<li>As <strong>ações da direita</strong>, com o nome de cada ícone para o leitor de tela.</li>
+<li>Se é <strong>wide</strong>, se a barra fica <strong>fixa</strong> e se a <strong>linha de baixo</strong> aparece.</li>
+<li>O conteúdo do <strong>top slot</strong> e do slot do menu hambúrguer, se houver.</li>
+<li>Se a tela é de <strong>app nativo</strong>: nesse caso, use as barras nativas.</li>
+</ul>
+</section>
+
+<section id="suporte">
+<h2>Dúvidas reais respondidas pelo suporte</h2>
+<dl>
+<dt>Há regra de quando exibir a Tab Bar no app (ex.: some a partir do 3º nível)?</dt>
+<dd>A regra está no arquivo Master B2C, na página “Navegação e comportamentos” (Guias e Referências de uso).<br><sub>Ref. #78 · 12/2024</sub></dd>
+<dt>No header do e-commerce, o Funnel Navigation desalinha logo e progress bar. Troco pelo Main Navigation?</dt>
+<dd>Continue com o Funnel Navigation, que é o indicado para fluxos de funil. O desalinhamento foi reportado ao time global para correção, e a correção chega pela atualização.<br><sub>Ref. #218 · 03/2025</sub></dd>
+<dt>No header (Android), o título grande fica cortado com reticências. Qual a aplicação correta?</dt>
+<dd>No caso, era uma Nav Bar, não o componente Header. Consulte o guia de fundamentos (navegação e comportamentos, com diferenças entre Android e iOS) e os templates de Nav Bar da biblioteca Modules. A opção close da Nav Bar continua válida.<br><sub>Ref. #252 · 04/2025</sub></dd>
+<dt>O Funnel Navigation Bar mobile não tem no Figma a propriedade para esconder os ícones da direita (que existe no código e no desktop).</dt>
+<dd>Correção pedida ao time global. Enquanto isso, ajustar manualmente o alinhamento à esquerda é aceitável até a correção. Uso: o Funnel é para fluxos de transição/funil (ex.: web ou fluxo aberto a partir do app); num fluxo totalmente dentro do app, a Navigation Bar comum resolve.<br><sub>Ref. #346 · 06/2025</sub></dd>
+<dt>Fizemos alterações no Carousel e no Main Navigation para o conceito. Como encaminhar?</dt>
+<dd>Separe as solicitações por componente e por funcionalidade, explicando meta, objetivo e impacto, e abra-as pelo formulário de melhorias/novos componentes.<br><sub>Ref. #509 · 09/2025</sub></dd>
+<dt>No Main Navigation Bar em 1024px, as categorias não cabem. Vira menu hambúrguer?</dt>
+<dd>No código, as palavras quebram de linha para caber. A recomendação é evitar títulos longos no menu. É possível forçar o menu hambúrguer em 1024px no código.<br><sub>Ref. #774 · 01/2026</sub></dd>
+<dt>O Main Navigation em telas de 1920px fica com padding de 252px; precisamos de 120px.</dt>
+<dd>Não ajuste manualmente: a correção vem com o novo breakpoint Extra Large Desktop no Responsive Layout (pedido ao time global), que deixará o padding correto.<br><sub>Ref. #779 · 01/2026 · ⚠️ limitação atual</sub></dd>
+<dt>A Nav Bar customizada tem 20px de padding inferior. Pode, se sempre usamos múltiplos de 8?</dt>
+<dd>O Design System não tem regra rígida de múltiplos de 4/8, embora os siga na maioria dos casos. Os 20px foram escolhidos pelo efeito de gradiente translúcido com blur e por casos extremos (ex.: título longo). No caso relatado, combinou-se 20px da nav até o primeiro item, totalizando 40px.<br><sub>Ref. #1306 · 09/2026</sub></dd>
+<dt>Como fazer o header com seletor de perfil (segmented control) sem o componente pronto no Figma?</dt>
+<dd>O componente entra pelo topSlot do Main Navigation Bar (já existe no código, ainda não no Figma). No Figma, crie um frame com 16px de padding lateral e coloque o componente nele. No handoff, oriente o dev a ativar o topSlot.<br><sub>Ref. #1326 · 10/2026</sub></dd>
+</dl>
+<p class="nota">Outras dúvidas: <a href="suporte-guias-e-duvidas.html">Suporte: guias e dúvidas</a>.</p>
+</section>
+
+<section id="faq">
+<h2>Perguntas frequentes sobre as barras de navegação</h2>
+<dl>
+<dt>Qual a altura da barra de navegação?</dt>
+<dd>56px no celular e no tablet, 80px no desktop e 160px na Main Navigation Bar Large.</dd>
+<dt>Qual a diferença entre Main, Funnel e Navigation Bar?</dt>
+<dd>A Main tem logo e seções do site; a Funnel tem só logo e ações, para fluxos de funil; a Navigation Bar tem voltar e título, para telas internas.</dd>
+<dt>Quando aparece o menu hambúrguer?</dt>
+<dd>No celular e no tablet, quando a Main tem 2 ou mais seções.</dd>
+<dt>Posso tirar a linha de baixo da barra?</dt>
+<dd>Sim, no código. Em fundos Brand e Negative, no modo claro, ela já não aparece.</dd>
+<dt>Posso colocar ícone nas seções da Main?</dt>
+<dd>Não. No código as seções só têm texto.</dd>
+<dt>O título da Navigation Bar quebra em duas linhas?</dt>
+<dd>Não. Fica em uma linha e é cortado com reticências.</dd>
+<dt>Qual o tamanho do logo na barra?</dt>
+<dd>40px de altura no celular e no tablet, 48px no desktop.</dd>
+<dt>O que é o top slot?</dt>
+<dd>Uma faixa opcional acima da Main Navigation Bar, para conteúdos como seletor de perfil.</dd>
+</dl>
+</section>
+
+<section id="historico">
+<h2>Histórico de mudanças das barras de navegação</h2>
+<h3>Componente no código</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>10.0.0</td><td>Novos componentes de barra de navegação.</td></tr>
+<tr><td>10.3.0</td><td>Linha de baixo opcional.</td></tr>
+<tr><td>14.1.0</td><td>Menu hambúrguer só com 2 ou mais seções.</td></tr>
+<tr><td>15.11.0</td><td>Sem espaço reservado ao logo no celular quando não há seções.</td></tr>
+<tr><td>15.19.0</td><td>Fundo Alternative.</td></tr>
+<tr><td>16.0.0</td><td>Fundo definido por variante (fim da opção antiga de inverso).</td></tr>
+<tr><td>16.5.0</td><td>Menus nas seções da Main.</td></tr>
+<tr><td>16.34.0</td><td>Modo wide.</td></tr>
+<tr><td>16.54.0</td><td>Top slot na Main.</td></tr>
+</tbody>
+</table>
+<h3>Bibliotecas do Figma</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>8.0.0</td><td>Refatoração das barras de navegação.</td></tr>
+<tr><td>15.0.0</td><td>Variantes de fundo (brand, branco, alternative).</td></tr>
+<tr><td>16.0.0</td><td>Menu nas barras de navegação.</td></tr>
+<tr><td>18.0.0</td><td>Ações da direita da Main Desktop vindas do recurso; ajustes na Funnel.</td></tr>
+<tr><td>19.0.0</td><td>Ajustes para telas desktop largas.</td></tr>
+<tr><td>22.0.0</td><td>Evolução da Main Navigation Bar.</td></tr>
+</tbody>
+</table>
+</section>
+</article>
+</main>
 <nav class="vizinhos" aria-label="Outros componentes"><p><a href="componente-mosaic.html" rel="prev">← Mosaic</a> · <a href="index.html#componentes">Todos os componentes</a> · <a href="componente-negative-box.html" rel="next">NegativeBox →</a></p></nav>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
-</body></html>
+</body>
+</html>

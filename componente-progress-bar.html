@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Progress Bar, Barra de progresso, Stepped · Design System</title>
-<meta name="description" content="Progress bar (barra de progresso, Progress Bar Stepped) no Design System: mostra quanto foi concluído ou a etapa atual. Regras, props e Figma.">
+<meta name="description" content="Progress Bar no Design System: barra contínua e por etapas (Stepped), medidas, cores por fundo, animação, acessibilidade e diferenças entre Figma e código.">
 <link rel="canonical" href="https://agente-ops.vercel.app/componente-progress-bar.html">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;color:#1a1a1a;max-width:1100px;margin:0 auto;padding:24px}
@@ -14,17 +14,24 @@ table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.92em}th,td{bo
 th{background:#f3eef7}code{background:#f2f2f2;padding:0 3px;border-radius:3px;font-size:.92em}
 blockquote{border-left:4px solid #c9b3dc;margin:.6em 0;padding:.2em 1em;background:#faf7fc}
 .cat{color:#666;margin-top:-.6em;font-size:.9em}.nota{color:#555;font-size:.9em}.meta{background:#f6f6f6;padding:10px 14px;border-radius:6px}
-nav ul{columns:3;font-size:.92em}nav li{break-inside:avoid}section.familia{border-top:4px solid #eee;margin-top:2em}
+nav.sumario ol{columns:2;font-size:.92em}nav.sumario li{break-inside:avoid}
+dt{font-weight:600;margin-top:.9em}dd{margin-left:0}
 sub{color:#777}
-.voltar{font-size:.9em}.resumo{font-size:1.08em}.desc{color:#555}</style>
+.voltar{font-size:.9em}.resumo{font-size:1.08em}</style>
 <script type="application/ld+json">
 [
  {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Progress bar (Progress Bar, Stepped)",
-  "description": "Progress bar (barra de progresso, Progress Bar Stepped) no Design System: mostra quanto foi concluído ou a etapa atual. Regras, props e Figma.",
+  "description": "Progress Bar no Design System: barra contínua e por etapas (Stepped), medidas, cores por fundo, animação, acessibilidade e diferenças entre Figma e código.",
+  "keywords": "progress bar, barra de progresso, progress bar stepped, barra por etapas, progresso, porcentagem concluída, etapas do fluxo",
+  "audience": {
+   "@type": "Audience",
+   "audienceType": "Designers de produto"
+  },
   "inLanguage": "pt-BR",
+  "dateModified": "2026-12-02",
   "url": "https://agente-ops.vercel.app/componente-progress-bar.html",
   "isPartOf": {
    "@type": "WebSite",
@@ -49,105 +56,336 @@ sub{color:#777}
     "item": "https://agente-ops.vercel.app/componente-progress-bar.html"
    }
   ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Como representar erro no Progress Bar?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Para estado de erro, use o Empty State Card, conforme a recomendação do arquivo Master."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual a altura da Progress Bar?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "4px, no mobile e no desktop."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "A Progress Bar tem texto ou porcentagem?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. Se o valor for importante, escreva o progresso num texto perto da barra."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual a diferença entre Progress Bar Stepped e Stepper?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "A Stepped só mostra quantas etapas foram feitas, sem nomes. O Stepper mostra o nome de cada etapa."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual a diferença entre Progress Bar e Meter?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "A Progress Bar mostra o avanço de uma tarefa. O Meter mostra uma medida, como consumo ou limite."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Quantas etapas a Stepped aceita?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "No Figma, de 2 a 6. No código, qualquer quantidade."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso usar valores quebrados, como 62%?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim, no código. O Figma só tem valores de 10 em 10%."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O que o Reverse faz?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Faz a animação de entrada começar com a barra cheia e diminuir até o valor. Parada, a barra fica igual."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Como representar erro na Progress Bar?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "A barra não tem estado de erro. Use o Empty State Card."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso mudar a cor da barra?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim, no código a cor do progresso pode ser trocada. O trilho segue o fundo."
+    }
+   }
+  ]
  }
 ]
 </script>
 </head>
 <body>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
+<main>
+<article>
 <h1>Progress bar (Progress Bar, Stepped)</h1>
-<p class="resumo">A Progress Bar é uma barra fina que mostra quanto de algo já foi concluído, como o consumo do pacote de dados. A Progress Bar Stepped é dividida em segmentos, um por etapa, e mostra em que ponto de um fluxo o usuário está, como "etapa 2 de 4".</p>
-<p class="cat">Parte 5 · Referência por componente</p><p>Cada página de componente tem: <strong>Resumo</strong>; <strong>Regras que não aparecem no Figma</strong>; <strong>Comportamento no código</strong> (o que acontece de fato na tela); <strong>No Figma</strong> (propriedades e diferenças Desktop × Mobile); e <strong>Dúvidas reais respondidas pelo suporte</strong>. Legenda: 🎨 muda o visual; ♿ acessibilidade; ⚠️ ponto de atenção; ℹ️ informação.</p><section class="familia" id="c-progress-bar">
-<p class="cat">Componentes</p>
-<h3>Resumo</h3>
-<h4>ProgressBar</h4>
-<p>Barra fina (4px) que mostra quanto de algo já foi concluído, em porcentagem, como o consumo do pacote de dados ou o andamento de um envio. Ocupa toda a largura do elemento em que está.</p>
-<h4>ProgressBarStepped</h4>
-<p>Barra fina (4px) dividida em segmentos, um por etapa, que mostra em que ponto de um fluxo o usuário está, como "etapa 2 de 4" de um cadastro. Os segmentos das etapas concluídas ficam preenchidos. Ocupa toda a largura do elemento em que está.</p>
-<h3>Regras que não aparecem no Figma (pontos de atenção no handoff)</h3>
-<h4>ProgressBarStepped</h4><ul>
-<li>⚠️ <strong>Etapa atual:</strong> <code>Current step</code> conta as etapas preenchidas. Se a etapa em que o usuário está deve aparecer preenchida, use o número dela (ex.: na etapa 2, <code>Current step=2</code>). Se só as concluídas devem ficar preenchidas, use o número anterior.
-</li>
-<li>⚠️ <strong>Nome para o leitor de tela:</strong> informe o texto que descreve a barra (ex.: "Cadastro"). Sem ele, o código não dá nome à barra.
-</li>
-<li>⚠️ <strong>Dev Mode:</strong> no Mobile, o Progress Bar Stepped não tem trecho de código. No Desktop, o trecho mostra <code>steps</code> e <code>currentStep</code> conforme o design.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><table><thead><tr><th>Combinação</th><th>Figma</th><th>Código</th></tr></thead><tbody>
-<tr><td>Nenhum segmento preenchido</td><td>Não existe</td><td>Existe (<code>currentStep={0}</code>, o padrão). ⚠️ Diferente.</td></tr>
-<tr><td>Mais de 6 etapas</td><td>Não existe</td><td>Existe. ⚠️ Diferente.</td></tr>
-<tr><td>Segmentos com cor personalizada</td><td>Não existe</td><td>Existe, com <code>color</code>. ⚠️ Diferente.</td></tr>
-</tbody></table>
-<h4>ProgressBar</h4><ul>
-<li>⚠️ <strong>Valor exato:</strong> o Figma só tem valores de 10 em 10. Informe o valor real ou como ele é calculado (ex.: GB usados ÷ GB do plano).
-</li>
-<li>⚠️ <strong>Largura:</strong> no Figma, a barra tem 600px. No código, ocupa toda a largura do elemento em que está.
-</li>
-<li>⚠️ <strong>Nome para o leitor de tela:</strong> informe o texto que descreve a barra (ex.: "Consumo de internet"). Sem ele, o código usa "Carregando".
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><table><thead><tr><th>Combinação</th><th>Figma</th><th>Código</th></tr></thead><tbody>
-<tr><td>Valor fora dos múltiplos de 10 (ex.: 62%)</td><td>Não existe</td><td>Existe. ⚠️ Diferente.</td></tr>
-<tr><td>Barra com cor personalizada</td><td>Não existe</td><td>Existe, com <code>color</code>. ⚠️ Diferente.</td></tr>
-</tbody></table>
-<h3>Comportamento no código (versão 18.0.0)</h3>
-<p class="nota">Tabelas de propriedades sem as props só técnicas. "Padrão" é o valor usado quando nada é informado.</p>
-<h4>ProgressBar</h4><h5>Propriedades</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>color</code></td><td></td><td></td><td>🎨 Cor da parte preenchida. Sem ela, usa a cor de controle ativo, ajustada ao fundo (<code>ThemeVariant</code>).</td></tr>
-<tr><td><code>reverse</code></td><td>sim/não</td><td><code>false</code></td><td>🎨 Muda a animação de entrada: a barra começa cheia e diminui até o valor, em vez de crescer a partir do zero.</td></tr>
-<tr><td><code>progressPercent</code> (obrigatória)</td><td>número</td><td></td><td>Porcentagem preenchida, de 0 a 100. Valores fora disso são ajustados para 0 ou 100.</td></tr>
-</tbody></table>
-<p>ℹ️ <strong>Leitor de tela:</strong> a barra é lida como uma barra de progresso, com o valor no formato "40.0% concluído".</p>
-<p>ℹ️ <strong>Animação:</strong> a barra anima ao aparecer e quando o valor muda (1s). Com a opção de reduzir movimento do sistema, não há animação.</p>
-<p>ℹ️ <strong>Cores do fundo:</strong> a parte vazia (trilho) e a parte preenchida mudam sozinhas conforme o fundo (<code>default</code>, <code>brand</code>, <code>negative</code>…).</p>
-<p>ℹ️ O <code>ProgressBar</code> não aceita <code>children</code>.</p>
-<h5>Diferença entre ProgressBar e ProgressBarStepped</h5><table><thead><tr><th></th><th><code>ProgressBar</code></th><th><code>ProgressBarStepped</code></th></tr></thead><tbody>
-<tr><td><strong>Aparência</strong></td><td>Uma barra contínua</td><td>Uma barra dividida em segmentos, com 8px entre eles</td></tr>
-<tr><td><strong>Valor</strong></td><td>Porcentagem (<code>progressPercent</code>, de 0 a 100)</td><td>Etapas concluídas (<code>currentStep</code>) de um total (<code>steps</code>)</td></tr>
-<tr><td><strong>Uso típico</strong></td><td>Consumo, download, envio</td><td>Fluxos com etapas, como um cadastro</td></tr>
-<tr><td><strong>Props exclusivas</strong></td><td><code>progressPercent</code>, <code>reverse</code></td><td><code>steps</code>, <code>currentStep</code></td></tr>
-<tr><td><strong><code>aria-label</code> padrão</strong></td><td>"Carregando"</td><td>Nenhum</td></tr>
-</tbody></table>
-<p>ℹ️ São <strong>componentes irmãos</strong>: os dois mostram progresso com a mesma barra de 4px e as mesmas cores, mas um usa porcentagem e o outro, etapas. Cada um tem seu arquivo.</p>
-<h4>ProgressBarStepped</h4><h5>Propriedades</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>color</code></td><td></td><td></td><td>🎨 Cor dos segmentos preenchidos. Sem ela, usa a cor de controle ativo, ajustada ao fundo (<code>ThemeVariant</code>).</td></tr>
-<tr><td><code>steps</code> (obrigatória)</td><td>número</td><td></td><td>Quantidade de etapas (segmentos).</td></tr>
-<tr><td><code>currentStep</code></td><td>número</td><td><code>0</code></td><td>Quantas etapas estão concluídas (preenchidas). Com <code>0</code>, nenhum segmento fica preenchido; com o valor de <code>steps</code>, todos. Valores com decimais são arredondados para cima.¹</td></tr>
-</tbody></table>
-<p>¹ ⚠️ <strong><code>currentStep</code> conta etapas concluídas:</strong> com <code>steps={4}</code> e <code>currentStep={2}</code>, os <strong>dois primeiros</strong> segmentos ficam preenchidos. O leitor de tela lê "Etapa 2 de 4". Para destacar a etapa em que o usuário está agora, some 1.</p>
-<p>ℹ️ <strong>Animação:</strong> ao avançar, o segmento da etapa recém-concluída se preenche (1s); ao voltar, o segmento se esvazia. Com a opção de reduzir movimento do sistema, não há animação.</p>
-<p>ℹ️ <strong>Leitor de tela:</strong> sem <code>aria-label</code> nem <code>aria-labelledby</code>, a barra não tem nome; só a etapa é lida. Dê um nome a ela (ex.: "Cadastro").</p>
-<p>ℹ️ <strong>Cores do fundo:</strong> o trilho e os segmentos preenchidos mudam sozinhos conforme o fundo (<code>default</code>, <code>brand</code>, <code>negative</code>…).</p>
-<h5>Diferença entre ProgressBar e ProgressBarStepped</h5><table><thead><tr><th></th><th><code>ProgressBar</code></th><th><code>ProgressBarStepped</code></th></tr></thead><tbody>
-<tr><td><strong>Aparência</strong></td><td>Uma barra contínua</td><td>Uma barra dividida em segmentos, com 8px entre eles</td></tr>
-<tr><td><strong>Valor</strong></td><td>Porcentagem (<code>progressPercent</code>, de 0 a 100)</td><td>Etapas concluídas (<code>currentStep</code>) de um total (<code>steps</code>)</td></tr>
-<tr><td><strong>Uso típico</strong></td><td>Consumo, download, envio</td><td>Fluxos com etapas, como um cadastro</td></tr>
-<tr><td><strong>Props exclusivas</strong></td><td><code>progressPercent</code>, <code>reverse</code></td><td><code>steps</code>, <code>currentStep</code></td></tr>
-<tr><td><strong><code>aria-label</code> padrão</strong></td><td>"Carregando"</td><td>Nenhum</td></tr>
-</tbody></table>
-<p>ℹ️ São <strong>componentes irmãos</strong>: os dois mostram progresso com a mesma barra de 4px e as mesmas cores, mas um usa porcentagem e o outro, etapas. Cada um tem seu arquivo.</p>
-<h3>No Figma: propriedades e diferenças Desktop × Mobile</h3>
-<h4>ProgressBarStepped</h4><p><strong>Figma:</strong> biblioteca Desktop › Progress Bar Stepped [D] · biblioteca Mobile › Progress Bar Stepped</p>
-<p>ℹ️ Cada segmento é uma instância de <strong>_resources/step</strong>, preenchida (<code>Active=True</code>) ou vazia.</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><table><thead><tr><th>Propriedade</th><th>Desktop</th><th>Mobile</th><th>Diferença</th></tr></thead><tbody>
-<tr><td>Progress Bar Stepped</td><td>Existe</td><td>Sem ligação de código</td><td>O Design System só liga ao código o Progress Bar Stepped do Desktop</td></tr>
-</tbody></table>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td><code>Steps</code></td><td><code>2</code> a <code>6</code></td><td><code>steps</code></td><td>⚠️</td><td>No código não há limite: a barra pode ter mais de 6 segmentos.</td></tr>
-<tr><td><code>Current step</code></td><td><code>1</code> a <code>6</code></td><td><code>currentStep</code></td><td>✅</td><td>Nos dois, o valor é a quantidade de segmentos preenchidos (com <code>3</code>, os três primeiros). O código também aceita <code>0</code>, com todos vazios.</td></tr>
-<tr><td><code>Theme context</code></td><td><code>Default</code> · <code>Brand</code> · <code>Negative</code></td><td>sem prop</td><td>⚠️</td><td>No código, as cores do trilho e dos segmentos mudam sozinhas conforme o fundo onde a barra está.</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
-<h4>ProgressBar</h4><p><strong>Figma:</strong> biblioteca Desktop › Progress Bar [D] · biblioteca Mobile › Progress Bar</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><p>Desktop e Mobile têm as mesmas propriedades e valores.</p>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td><code>Progress</code></td><td><code>0%</code> a <code>100%</code>, de 10 em 10</td><td><code>progressPercent</code></td><td>✅</td><td>No código, aceita qualquer valor de 0 a 100 (ex.: <code>62</code>).</td></tr>
-<tr><td><code>Reverse</code></td><td><code>True</code> · <code>False</code></td><td><code>reverse</code></td><td>✅</td><td>Só muda a animação de entrada (a barra começa cheia e diminui). No Figma, liga uma marcação escondida de animação; o visual parado é o mesmo.</td></tr>
-<tr><td><code>Theme context</code></td><td><code>Default</code> · <code>Brand</code> · <code>Negative</code></td><td>sem prop</td><td>⚠️</td><td>No código, as cores do trilho e da barra mudam sozinhas conforme o fundo onde a barra está.</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
-<h3>Dúvidas reais respondidas pelo suporte</h3>
-<p><strong>Dúvida:</strong> Como representar erro no Progress Bar? <strong>Resposta:</strong> Para estado de erro, use o <strong>Empty State Card</strong>, conforme a recomendação do arquivo Master.</p>
-<p><sub>Ref. #39 · 10/2024</sub></p>
+<p class="resumo">A <strong>Progress Bar</strong> mostra quanto de uma tarefa ou fluxo já foi feito. A versão contínua vai de 0 a 100%; a <strong>Progress Bar Stepped</strong> é dividida em segmentos, um por etapa, preenchidos conforme a pessoa avança. As duas têm 4px de altura e ocupam toda a largura disponível.</p>
+<div class="meta">
+<p><strong>No Figma:</strong> <code>Progress Bar [D]</code> e <code>Progress Bar Stepped [D]</code> na biblioteca Desktop; <code>Progress Bar</code> e <code>Progress Bar Stepped</code> na biblioteca Mobile.<br>
+<strong>No código (nomes para o handoff):</strong> <code>ProgressBar</code> (com <code>progressPercent</code>) e <code>ProgressBarStepped</code> (com <code>steps</code> e <code>currentStep</code>).<br>
+<strong>Também chamado de:</strong> barra de progresso, barra por etapas, indicador de progresso, progresso do fluxo.<br>
+<strong>Atualizado em:</strong> 02/12/2026.</p>
+<p>Legenda: 🎨 muda o visual · ♿ acessibilidade · ⚠️ ponto de atenção · ℹ️ informação.</p>
+</div>
+
+<nav class="sumario" aria-label="Nesta página">
+<h2 id="sumario">Nesta página</h2>
+<ol>
+<li><a href="#quando-usar">Quando usar e quando não usar a Progress Bar</a></li>
+<li><a href="#anatomia">Anatomia da Progress Bar</a></li>
+<li><a href="#comportamento">Comportamento da Progress Bar</a></li>
+<li><a href="#cores">Cores da Progress Bar</a></li>
+<li><a href="#acessibilidade">Acessibilidade da Progress Bar</a></li>
+<li><a href="#figma">Progress Bar no Figma (Desktop e Mobile)</a></li>
+<li><a href="#divergencias">Diferenças entre Figma e código (pontos de atenção no handoff)</a></li>
+<li><a href="#handoff">Handoff: o que informar para quem desenvolve</a></li>
+<li><a href="#suporte">Dúvidas reais respondidas pelo suporte</a></li>
+<li><a href="#faq">Perguntas frequentes sobre a Progress Bar</a></li>
+<li><a href="#historico">Histórico de mudanças da Progress Bar</a></li>
+</ol>
+</nav>
+
+<section id="quando-usar">
+<h2>Quando usar e quando não usar a Progress Bar</h2>
+<h3>Use a Progress Bar quando</h3>
+<ul>
+<li>O progresso pode ser medido: um envio de arquivo, o preenchimento de um cadastro, uma etapa de um fluxo (Progress Bar).</li>
+<li>O fluxo tem um número conhecido de etapas e a pessoa precisa saber quantas faltam (Stepped).</li>
+</ul>
+<h3>Não use a Progress Bar quando</h3>
+<ul>
+<li>Não dá para saber quanto falta: use um <a href="componente-spinner.html">Spinner</a> ou a <a href="componente-loading-bar.html">Loading bar</a>.</li>
+<li>As etapas precisam de nome ou a pessoa pode voltar a uma delas: use um <a href="componente-stepper.html">Stepper</a>.</li>
+<li>O valor é um consumo ou uma medida (dados usados, limite do cartão): use o <a href="componente-meter.html">Meter</a>.</li>
+<li>É para escolher um valor: use o <a href="componente-slider.html">Slider</a>.</li>
+</ul>
 </section>
+
+<section id="anatomia">
+<h2>Anatomia da Progress Bar</h2>
+<h3>Progress Bar</h3>
+<ol>
+<li><strong>Trilho</strong>: a barra inteira, em cor clara.</li>
+<li><strong>Progresso</strong>: a parte preenchida, da esquerda para a direita, do tamanho da porcentagem.</li>
+</ol>
+<h3>Progress Bar Stepped</h3>
+<ol>
+<li><strong>Segmentos</strong>: um por etapa, todos com a mesma largura.</li>
+<li><strong>Segmentos preenchidos</strong>: as etapas já alcançadas. Com etapa atual 3, os três primeiros ficam preenchidos.</li>
+</ol>
+<h3>Medidas</h3>
+<table>
+<thead><tr><th>Medida</th><th>Valor (mobile e desktop)</th></tr></thead>
+<tbody>
+<tr><td>Altura</td><td>4px</td></tr>
+<tr><td>Largura</td><td>Toda a largura disponível</td></tr>
+<tr><td>Cantos</td><td>Totalmente arredondados (trilho, progresso e cada segmento)</td></tr>
+<tr><td>Espaço entre segmentos (Stepped)</td><td>8px</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="comportamento">
+<h2>Comportamento da Progress Bar</h2>
+<ul>
+<li>🖱️ Ao aparecer ou mudar de valor, o progresso cresce com animação de 1 segundo.</li>
+<li>🖱️ Com <strong>Reverse</strong>, a animação de entrada começa com a barra cheia e diminui até o valor.</li>
+<li>🖱️ Na Stepped, ao avançar uma etapa, o segmento novo se preenche com animação; ao voltar, o segmento se esvazia com animação.</li>
+<li>🖱️ Quem pediu menos movimento no sistema não vê a animação.</li>
+<li>📝 A porcentagem aceita qualquer valor de 0 a 100; valores fora disso ficam no limite.</li>
+<li>📝 A Stepped aceita qualquer quantidade de etapas e etapa atual 0 (todos os segmentos vazios).</li>
+<li>📝 A cor do progresso pode ser trocada por outra cor do tema.</li>
+<li>📝 As cores mudam sozinhas em fundo de marca ou fundo escuro (negativo).</li>
+</ul>
+</section>
+
+<section id="cores">
+<h2>Cores da Progress Bar</h2>
+<table>
+<thead><tr><th>Elemento</th><th>Fundo padrão</th><th>Fundo de marca</th><th>Fundo negativo</th></tr></thead>
+<tbody>
+<tr><td>Trilho (e segmentos vazios)</td><td><code>barTrack</code></td><td><code>barTrackBrand</code></td><td><code>barTrackNegative</code></td></tr>
+<tr><td>Progresso (e segmentos preenchidos)</td><td><code>controlActivated</code></td><td><code>controlActivatedBrand</code></td><td><code>controlActivatedNegative</code></td></tr>
+</tbody>
+</table>
+<table>
+<thead><tr><th>Token</th><th>Skin padrão (claro)</th><th>Skin Evolution (claro)</th></tr></thead>
+<tbody>
+<tr><td><code>barTrack</code></td><td>#DDDDDD</td><td>#DCD8E5</td></tr>
+<tr><td><code>barTrackBrand</code> · <code>barTrackNegative</code></td><td>Branco a 50%</td><td>Branco a 50%</td></tr>
+<tr><td><code>controlActivated</code></td><td>#660099</td><td>#660099</td></tr>
+<tr><td><code>controlActivatedBrand</code> · <code>controlActivatedNegative</code></td><td>Branco</td><td>Branco</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="acessibilidade">
+<h2>Acessibilidade da Progress Bar</h2>
+<ul>
+<li>♿ A Progress Bar é anunciada como barra de progresso, com o valor: “30.0% concluído”. O nome padrão é “Carregando”; troque por um nome que diga o que está progredindo (por exemplo, “Envio do documento”).</li>
+<li>♿ A Stepped é anunciada como “Etapa 2 de 5”. Ela não tem nome padrão: informe um.</li>
+<li>♿ Se a barra for só decorativa (o progresso já está escrito na tela), ela pode ser escondida do leitor de tela.</li>
+<li>⚠️ O trilho tem pouco contraste com o fundo. Não dependa só da barra: mostre também o progresso em texto (“Etapa 2 de 5”, “30%”) quando ele for importante.</li>
+</ul>
+</section>
+
+<section id="figma">
+<h2>Progress Bar no Figma (Desktop e Mobile)</h2>
+<h3>Progress Bar: propriedades e equivalente no código</h3>
+<table>
+<thead><tr><th>Propriedade no Figma</th><th>Valores</th><th>No código</th><th>Status</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td><code>Progress</code></td><td>0% a 100%, de 10 em 10 (padrão 30%)</td><td><code>progressPercent</code></td><td>⚠️</td><td>No código, qualquer valor de 0 a 100 (ex.: 62).</td></tr>
+<tr><td><code>Reverse</code></td><td>True · False</td><td><code>reverse</code></td><td>✅</td><td>Só muda a animação de entrada. No Figma, liga uma marcação escondida; a barra parada fica igual.</td></tr>
+<tr><td><code>Theme context</code></td><td>Default · Brand · Negative</td><td>sem propriedade</td><td>⚠️</td><td>No código, as cores mudam sozinhas conforme o fundo.</td></tr>
+<tr><td>—</td><td>—</td><td><code>color</code></td><td>⚠️</td><td>Cor do progresso personalizável, só no código.</td></tr>
+</tbody>
+</table>
+<h3>Progress Bar Stepped: propriedades e equivalente no código</h3>
+<table>
+<thead><tr><th>Propriedade no Figma</th><th>Valores</th><th>No código</th><th>Status</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td><code>Steps</code></td><td>2 a 6 (padrão 6)</td><td><code>steps</code></td><td>⚠️</td><td>No código, sem limite.</td></tr>
+<tr><td><code>Current step</code></td><td>1 a 6 (padrão 1)</td><td><code>currentStep</code></td><td>⚠️</td><td>Nos dois, é a quantidade de segmentos preenchidos. O código também aceita 0.</td></tr>
+<tr><td><code>Theme context</code></td><td>Default · Brand · Negative</td><td>sem propriedade</td><td>⚠️</td><td>No código, as cores mudam sozinhas conforme o fundo.</td></tr>
+</tbody>
+</table>
+<p>Cada segmento é uma instância de <code>_resources/step</code>, preenchida (<code>Active=True</code>) ou vazia.</p>
+<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver <a href="#divergencias">Diferenças entre Figma e código</a>).</p>
+<h3>Diferenças entre Desktop e Mobile no Figma</h3>
+<table>
+<thead><tr><th>Tema</th><th>Desktop</th><th>Mobile</th></tr></thead>
+<tbody>
+<tr><td>Largura de referência</td><td>600px</td><td>343px</td></tr>
+<tr><td>Propriedades, altura, cantos e espaço entre segmentos</td><td colspan="2">Iguais</td></tr>
+<tr><td>Código no Dev Mode (Stepped)</td><td>Ligado ao código</td><td>Sem ligação de código</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="divergencias">
+<h2>Diferenças entre Figma e código (pontos de atenção no handoff)</h2>
+<table>
+<thead><tr><th>#</th><th>Tema</th><th>No Figma</th><th>No código</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr id="dif-valores"><td>1</td><td>Valores de <code>Progress</code></td><td>De 10 em 10%.</td><td>Qualquer valor de 0 a 100.</td><td>Informe o valor real ou a regra de cálculo; ajuste a largura do progresso à mão no protótipo, se precisar.</td></tr>
+<tr id="dif-etapas"><td>2</td><td>Quantidade de etapas (Stepped)</td><td>2 a 6.</td><td>Sem limite.</td><td>Para mais de 6 etapas, monte a barra com mais segmentos de <code>_resources/step</code>. Com muitas etapas, prefira a Progress Bar contínua.</td></tr>
+<tr id="dif-etapa-zero"><td>3</td><td>Etapa 0 (Stepped)</td><td>Não existe: o mínimo é 1 segmento preenchido.</td><td>Aceita 0, com todos os segmentos vazios.</td><td>Para o estado inicial vazio, troque o primeiro segmento para <code>Active=False</code>.</td></tr>
+<tr id="dif-theme"><td>4</td><td><code>Theme context</code></td><td>Escolhido na propriedade.</td><td>Automático pelo fundo.</td><td>Indique só o fundo onde a barra fica.</td></tr>
+<tr id="dif-cor"><td>5</td><td>Cor do progresso</td><td>Fixa.</td><td>Pode ser trocada.</td><td>Se usar outra cor, informe o token.</td></tr>
+<tr id="dif-animacao"><td>6</td><td>Animação</td><td>Não aparece (Reverse só liga uma marcação escondida).</td><td>1 segundo ao aparecer e a cada mudança; na Stepped, também ao voltar uma etapa.</td><td>Informe se a barra deve começar cheia (Reverse).</td></tr>
+<tr id="dif-stepped-mobile"><td>7</td><td>Stepped no Mobile</td><td>Componente sem ligação de código no Dev Mode.</td><td>O mesmo componente em todos os tamanhos de tela.</td><td>No handoff, cite a Progress Bar Stepped pelo nome.</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ Sem diferença: altura de 4px, cantos totalmente arredondados, espaço de 8px entre segmentos, largura total e cores (<code>barTrack</code> e <code>controlActivated</code>).</p>
+</section>
+
+<section id="handoff">
+<h2>Handoff: o que informar para quem desenvolve</h2>
+<ul>
+<li>Qual barra: <strong>contínua</strong> ou <strong>Stepped</strong>.</li>
+<li>De onde vem o valor (porcentagem real, etapa do fluxo) e o total de etapas.</li>
+<li>O <strong>nome</strong> para o leitor de tela (o que está progredindo).</li>
+<li>Se a animação começa cheia (Reverse) e o fundo onde a barra fica.</li>
+<li>O que fazer em caso de erro (veja a dúvida do suporte abaixo).</li>
+</ul>
+</section>
+
+<section id="suporte">
+<h2>Dúvidas reais respondidas pelo suporte</h2>
+<dl>
+<dt>Como representar erro no Progress Bar?</dt>
+<dd>Para estado de erro, use o Empty State Card, conforme a recomendação do arquivo Master.<br><sub>Ref. #39 · 10/2024</sub></dd>
+</dl>
+<p class="nota">Veja também: <a href="componente-empty-state-card.html">Empty State Card</a>. Outras dúvidas: <a href="suporte-guias-e-duvidas.html">Suporte: guias e dúvidas</a>.</p>
+</section>
+
+<section id="faq">
+<h2>Perguntas frequentes sobre a Progress Bar</h2>
+<dl>
+<dt>Qual a altura da Progress Bar?</dt>
+<dd>4px, no mobile e no desktop.</dd>
+<dt>A Progress Bar tem texto ou porcentagem?</dt>
+<dd>Não. Se o valor for importante, escreva o progresso num texto perto da barra.</dd>
+<dt>Qual a diferença entre Progress Bar Stepped e Stepper?</dt>
+<dd>A Stepped só mostra quantas etapas foram feitas, sem nomes. O Stepper mostra o nome de cada etapa.</dd>
+<dt>Qual a diferença entre Progress Bar e Meter?</dt>
+<dd>A Progress Bar mostra o avanço de uma tarefa. O Meter mostra uma medida, como consumo ou limite.</dd>
+<dt>Quantas etapas a Stepped aceita?</dt>
+<dd>No Figma, de 2 a 6. No código, qualquer quantidade.</dd>
+<dt>Posso usar valores quebrados, como 62%?</dt>
+<dd>Sim, no código. O Figma só tem valores de 10 em 10%.</dd>
+<dt>O que o Reverse faz?</dt>
+<dd>Faz a animação de entrada começar com a barra cheia e diminuir até o valor. Parada, a barra fica igual.</dd>
+<dt>Como representar erro na Progress Bar?</dt>
+<dd>A barra não tem estado de erro. Use o Empty State Card.</dd>
+<dt>Posso mudar a cor da barra?</dt>
+<dd>Sim, no código a cor do progresso pode ser trocada. O trilho segue o fundo.</dd>
+</dl>
+</section>
+
+<section id="historico">
+<h2>Histórico de mudanças da Progress Bar</h2>
+<h3>Componente no código</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>10.7.0</td><td>Cor personalizável.</td></tr>
+<tr><td>14.5.0</td><td>Animação reversa (Reverse).</td></tr>
+<tr><td>14.26.0</td><td>Criação da Progress Bar Stepped.</td></tr>
+<tr><td>16.4.0</td><td>Cores para fundo negativo.</td></tr>
+<tr><td>16.30.0</td><td>Correção do anúncio no leitor de tela.</td></tr>
+</tbody>
+</table>
+<h3>Bibliotecas do Figma</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>8.0.0</td><td>Especificações da Progress Bar.</td></tr>
+<tr><td>8.1.0</td><td>Progress Bar invertida.</td></tr>
+<tr><td>8.3.0</td><td>A Progress Bar deixa de ser usada dentro do Stepper.</td></tr>
+<tr><td>11.1.0</td><td>Criação da Progress Bar Stepped.</td></tr>
+<tr><td>12.0.0</td><td>Trilho passa a usar o token <code>barTrack</code>.</td></tr>
+<tr><td>13.3.0</td><td>Acessibilidade da Progress Bar.</td></tr>
+<tr><td>15.2.0</td><td>Versão para fundo negativo.</td></tr>
+</tbody>
+</table>
+</section>
+</article>
+</main>
 <nav class="vizinhos" aria-label="Outros componentes"><p><a href="componente-popover.html" rel="prev">← Popover</a> · <a href="index.html#componentes">Todos os componentes</a> · <a href="componente-radio-button.html" rel="next">Radio Button →</a></p></nav>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
-</body></html>
+</body>
+</html>

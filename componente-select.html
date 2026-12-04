@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Select, Selects, Dropdown, Lista de opções, Combo · Design System</title>
-<meta name="description" content="Select (dropdown, lista de opções) no Design System: campo para escolher uma opção numa lista. Regras, props no código e diferenças no Figma.">
+<meta name="description" content="Select no Design System: campo com lista de opções, lista nativa no celular, lista aberta no desktop, estados, erro, largura e diferenças entre Figma e código.">
 <link rel="canonical" href="https://agente-ops.vercel.app/componente-select.html">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;color:#1a1a1a;max-width:1100px;margin:0 auto;padding:24px}
@@ -14,17 +14,24 @@ table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.92em}th,td{bo
 th{background:#f3eef7}code{background:#f2f2f2;padding:0 3px;border-radius:3px;font-size:.92em}
 blockquote{border-left:4px solid #c9b3dc;margin:.6em 0;padding:.2em 1em;background:#faf7fc}
 .cat{color:#666;margin-top:-.6em;font-size:.9em}.nota{color:#555;font-size:.9em}.meta{background:#f6f6f6;padding:10px 14px;border-radius:6px}
-nav ul{columns:3;font-size:.92em}nav li{break-inside:avoid}section.familia{border-top:4px solid #eee;margin-top:2em}
+nav.sumario ol{columns:2;font-size:.92em}nav.sumario li{break-inside:avoid}
+dt{font-weight:600;margin-top:.9em}dd{margin-left:0}
 sub{color:#777}
-.voltar{font-size:.9em}.resumo{font-size:1.08em}.desc{color:#555}</style>
+.voltar{font-size:.9em}.resumo{font-size:1.08em}</style>
 <script type="application/ld+json">
 [
  {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Select",
-  "description": "Select (dropdown, lista de opções) no Design System: campo para escolher uma opção numa lista. Regras, props no código e diferenças no Figma.",
+  "description": "Select no Design System: campo com lista de opções, lista nativa no celular, lista aberta no desktop, estados, erro, largura e diferenças entre Figma e código.",
+  "keywords": "select, dropdown, lista de opções, combo, combobox, campo de seleção, lista suspensa, seletor",
+  "audience": {
+   "@type": "Audience",
+   "audienceType": "Designers de produto"
+  },
   "inLanguage": "pt-BR",
+  "dateModified": "2026-12-02",
   "url": "https://agente-ops.vercel.app/componente-select.html",
   "isPartOf": {
    "@type": "WebSite",
@@ -49,95 +56,388 @@ sub{color:#777}
     "item": "https://agente-ops.vercel.app/componente-select.html"
    }
   ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "O Select aceita description nos itens da lista? Há estado “aberto” no Figma?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não aceita description. O estado aberto não existe no Figma (só no código e na documentação); a sugestão foi levada ao time. Evoluções de componente exigem o fluxo no Figma, a necessidade confirmada e aprovação da liderança; o prazo depende do roadmap do time global."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "No Select aberto, qual sombra usar, qual a altura máxima e tem divider entre as opções?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "No mobile (app), as opções são nativas do sistema. Na web (mobile ou desktop), as opções seguem o padrão do navegador, não as nativas de iOS/Android. A sombra já vem no componente; a altura depende da quantidade de opções (não há limite de itens, mas a partir de certa quantidade há rolagem; pense na experiência). Siga o padrão do componente (sem divider entre as opções)."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso desenhar um visual próprio para o Select aberto na web?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Em aplicação web, as opções do Select seguem o sistema operacional ou o navegador: não precisa prever o visual no handoff, só listar as opções. (No app iOS, a seleção abre num sheet com radios.)"
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Como o Select mostra textos longos no mobile?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "No estado aberto, o texto quebra em várias linhas, ocupando a largura da tela. As reticências aparecem só no estado fechado. O componente foi feito para opções curtas, e reticências são ruins para acessibilidade: evite textos longos e veja limites com o time de conteúdo."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Preciso desenhar a lista aberta do Select no celular?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. Em iOS e Android, a lista é a do sistema. Só liste as opções."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Quantas opções aparecem na lista do desktop?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Até 8; com mais, a lista rola."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "As opções podem ter descrição ou ícone?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. Só texto."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Tem divider entre as opções?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual a largura do Select no desktop?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "328px por padrão, ou toda a largura disponível se pedido. O Figma Desktop usa 496px."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O Select pode ficar sobre fundo de marca?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Pode, mas mantém o visual de fundo claro. As variantes Brand e Negative do Figma não existem no código."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O Select é obrigatório?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim, por padrão. Pode ser marcado como opcional."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O que acontece com textos longos?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "No campo fechado, terminam em reticências. Na lista, quebram linha. Prefira opções curtas."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual a diferença entre Select e Menu?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O Select guarda uma escolha num formulário. O Menu mostra ações."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual o canto da lista aberta?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "16px no código, e 12px em cada opção. O Figma mostra 24px e 16px."
+    }
+   }
+  ]
  }
 ]
 </script>
 </head>
 <body>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
+<main>
+<article>
 <h1>Select</h1>
-<p class="resumo">O Select é o campo de formulário em que o usuário escolhe uma opção numa lista que abre ao tocar, como "Estado" ou "Tipo de documento". Use quando há muitas opções para mostrar como Radio Button; se a lista for muito longa e precisar de busca, use o Autocomplete.</p>
-<p class="cat">Parte 5 · Referência por componente</p><p>Cada página de componente tem: <strong>Resumo</strong>; <strong>Regras que não aparecem no Figma</strong>; <strong>Comportamento no código</strong> (o que acontece de fato na tela); <strong>No Figma</strong> (propriedades e diferenças Desktop × Mobile); e <strong>Dúvidas reais respondidas pelo suporte</strong>. Legenda: 🎨 muda o visual; ♿ acessibilidade; ⚠️ ponto de atenção; ℹ️ informação.</p><section class="familia" id="c-select">
-<p class="cat">Componentes</p>
-<h3>Resumo</h3>
-<p>Campo de formulário em que o usuário escolhe uma opção numa lista que abre ao tocar, como "Estado" ou "Tipo de documento". Mostra o rótulo, a opção escolhida, uma seta e, embaixo, um texto de ajuda ou de erro.</p>
-<h3>Regras que não aparecem no Figma (pontos de atenção no handoff)</h3>
-<h4>Select</h4><ul>
-<li>⚠️ <strong>Fundo de marca:</strong> não use o Select com <code>Theme context=Brand</code> ou <code>Negative</code> esperando essas cores: no código, o campo sempre tem o visual do fundo padrão.
-</li>
-<li>⚠️ <strong>Largura:</strong> o Figma Desktop desenha o campo com 496px, mas o código usa 328px por padrão no desktop (ou a largura toda, com <code>fullWidth</code>). Informe a largura desejada.
-</li>
-<li>⚠️ <strong>Lista no celular:</strong> no iOS e no Android, a lista é a nativa do sistema, não a do Figma Desktop.
-</li>
-<li>⚠️ <strong>Campo opcional:</strong> se o campo não for obrigatório, avise no handoff e diga se o rótulo deve mostrar "(opcional)".
-</li>
-<li>⚠️ <strong>Dev Mode:</strong> o trecho de código usa rótulo e opções fixos ("Label", "Option 1", "Option 2"); só <code>helperText</code>, <code>error</code> e <code>disabled</code> seguem o design.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><table><thead><tr><th>Combinação</th><th>Figma</th><th>Código</th></tr></thead><tbody>
-<tr><td>Select sobre fundo <code>Brand</code> ou <code>Negative</code></td><td>Existe, com cores próprias</td><td>O campo fica com o visual do fundo padrão. ⚠️ Diferente.</td></tr>
-<tr><td>Lista aberta com o campo desabilitado (Mobile)</td><td>Existe (<code>State=Opened</code>, <code>Disabled=True</code>)</td><td>Não existe: o campo desabilitado não abre. ⚠️ Diferente.</td></tr>
-<tr><td>Campo com erro sem texto de ajuda (Desktop)</td><td>Não existe</td><td>Existe (<code>error</code> sem <code>helperText</code>). ⚠️ Diferente.</td></tr>
-<tr><td>Voltar o campo para vazio depois de escolher</td><td>Dá para desenhar (<code>State=Inactive</code>)</td><td>Não existe: o usuário não consegue limpar a escolha. ⚠️ Diferente.</td></tr>
-</tbody></table>
-<h3>Comportamento no código (versão 18.0.0)</h3>
-<p class="nota">Tabelas de propriedades sem as props só técnicas. "Padrão" é o valor usado quando nada é informado.</p>
-<h4>Select</h4><h5>Propriedades</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>small</code></td><td>sim/não</td><td></td><td>🎨 Versão menor do campo e das opções.</td></tr>
-<tr><td><code>fullWidth</code></td><td>sim/não</td><td></td><td>🎨 No desktop, o campo ocupa toda a largura disponível em vez de 328px. No celular e no tablet, já ocupa a largura toda.</td></tr>
-<tr><td><code>label</code> (obrigatória)</td><td></td><td></td><td>Rótulo do campo. Fica dentro do campo e sobe quando há uma opção escolhida.</td></tr>
-<tr><td><code>options</code> (obrigatória)</td><td></td><td></td><td>Opções da lista: <code>value</code> é o valor devolvido e <code>text</code>, o texto mostrado.</td></tr>
-<tr><td><code>value</code></td><td></td><td></td><td>Opção escolhida, controlada por quem usa o componente (atualize-a no <code>onChangeValue</code>).¹</td></tr>
-<tr><td><code>defaultValue</code></td><td></td><td></td><td>Opção escolhida no início, quando o campo controla a escolha sozinho.¹</td></tr>
-<tr><td><code>onChangeValue</code></td><td></td><td></td><td>Chamada com o <code>value</code> da opção escolhida.</td></tr>
-<tr><td><code>helperText</code></td><td></td><td></td><td>Texto de ajuda abaixo do campo. Com erro do <code>Form</code>, é substituído pela mensagem de erro.</td></tr>
-<tr><td><code>error</code></td><td>sim/não</td><td></td><td>Mostra o campo em estado de erro.</td></tr>
-<tr><td><code>optional</code></td><td>sim/não</td><td></td><td>Torna o campo opcional. Sem ela, o campo é obrigatório dentro de um <code>Form</code>.</td></tr>
-<tr><td><code>showOptionalLabel</code></td><td>sim/não</td><td></td><td>Mostra "(opcional)" ao lado do rótulo. Só com <code>optional</code>.</td></tr>
-<tr><td><code>disabled</code></td><td>sim/não</td><td></td><td>Desabilita o campo. Dentro de um <code>Form</code>, ele também fica desabilitado enquanto o formulário é enviado.</td></tr>
-<tr><td><code>native</code></td><td>sim/não</td><td></td><td>Usa a lista nativa do sistema em qualquer aparelho.²</td></tr>
-<tr><td><code>autoFocus</code></td><td>sim/não</td><td><code>false</code></td><td>Coloca o foco no campo ao aparecer na tela.</td></tr>
-<tr><td><code>onBlur</code></td><td></td><td></td><td>Chamada quando o campo perde o foco. <strong>Só funciona com a lista nativa.</strong>²</td></tr>
-<tr><td><code>validate</code></td><td></td><td></td><td><strong>Não tem efeito:</strong> existe no tipo, mas o <code>Select</code> não usa.³</td></tr>
-</tbody></table>
-<p>¹ ℹ️ <strong>Escolha controlada ou não:</strong> com <code>value</code>, quem usa o componente guarda a opção e precisa atualizá-la no <code>onChangeValue</code>; sem ela, o campo começa no <code>defaultValue</code> (ou vazio) e troca sozinho. Dentro de um <code>Form</code>, o valor fica guardado no formulário pelo <code>name</code>.</p>
-<p>² ℹ️ <strong>Lista nativa ou do Design System:</strong></p>
-<table><thead><tr><th></th><th>Lista nativa do sistema</th><th>Lista do Design System</th></tr></thead><tbody>
-<tr><td>Quando aparece</td><td>Em aparelhos iOS e Android (celular ou tablet) e sempre que <code>native</code> está ligado</td><td>Nos outros casos, como navegadores de computador</td></tr>
-<tr><td>Aparência</td><td>A do sistema operacional</td><td>Caixa abaixo do campo (ou acima, se faltar espaço), com até 8 opções visíveis e rolagem para o resto</td></tr>
-<tr><td>Teclado</td><td>O do sistema</td><td>Enter ou Espaço abre; ↑ ↓ passam pelas opções; Enter ou Espaço escolhe; Esc fecha</td></tr>
-<tr><td><code>onBlur</code></td><td>Funciona</td><td><strong>Não é chamado</strong></td></tr>
-</tbody></table>
-<p>³ ⚠️ <strong><code>validate</code> não funciona:</strong> a validação do <code>Select</code> dentro de um <code>Form</code> é só a de campo obrigatório. Para outras regras, valide no <code>onSubmit</code> do <code>Form</code> ou no <code>onChangeValue</code> e use <code>error</code> e <code>helperText</code> para mostrar a mensagem.</p>
-<p>⚠️ <strong>Sem opção vazia:</strong> depois de escolher uma opção, o usuário não consegue voltar o campo para vazio. Se for preciso, inclua uma opção como "Nenhum" na lista.</p>
-<p>ℹ️ <strong>Fundo:</strong> o campo sempre usa o visual do fundo padrão (<code>default</code>), mesmo sobre fundos <code>brand</code> ou <code>negative</code>.</p>
-<p>ℹ️ O <code>Select</code> não aceita <code>children</code>.</p>
-<h3>No Figma: propriedades e diferenças Desktop × Mobile</h3>
-<h4>Select</h4><p><strong>Figma:</strong> biblioteca Desktop › Select [D] · biblioteca Mobile › Select</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><table><thead><tr><th>Propriedade</th><th>Desktop</th><th>Mobile</th><th>Diferença</th></tr></thead><tbody>
-<tr><td>Nome da propriedade de fundo</td><td><code>Theme context</code></td><td><code>Theme Context</code></td><td>Só o nome da propriedade (maiúscula)</td></tr>
-<tr><td><code>Helper text</code> com <code>Error=Yes</code></td><td>Sempre visível: a propriedade não esconde o texto</td><td>Liga e desliga</td><td>No Desktop, o campo com erro sempre mostra o texto de ajuda</td></tr>
-<tr><td><code>State=Opened</code></td><td>Mostra a lista de opções do Design System abaixo do campo</td><td>Não mostra lista</td><td>Muda o design, igual ao código: no celular a lista é a nativa do sistema</td></tr>
-</tbody></table>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td>Rótulo (camada <code>Label</code>)</td><td>texto livre</td><td><code>label</code></td><td>✅</td><td>Obrigatório no código.</td></tr>
-<tr><td><code>Helper text</code></td><td><code>True</code> · <code>False</code></td><td><code>helperText</code></td><td>✅</td><td>Com erro do <code>Form</code>, o código troca o texto de ajuda pela mensagem de erro.</td></tr>
-<tr><td><code>Error</code></td><td><code>No</code> · <code>Yes</code></td><td><code>error</code></td><td>✅</td><td>Dentro de um <code>Form</code>, o erro também aparece sozinho quando o campo obrigatório fica vazio.</td></tr>
-<tr><td><code>Disabled</code></td><td><code>False</code> · <code>True</code></td><td><code>disabled</code></td><td>✅</td><td></td></tr>
-<tr><td>Opções (em <code>State=Opened</code>)</td><td>lista desenhada</td><td><code>options</code></td><td>✅</td><td>No código, cada opção tem <code>value</code> e <code>text</code>. A lista do Design System mostra até 8 opções e rola para o resto.</td></tr>
-<tr><td><code>State</code></td><td><code>Inactive</code> · <code>Focused</code> · <code>Activated</code> · <code>Opened</code></td><td>sem prop</td><td>⚠️</td><td>No código, os estados vêm da interação: <code>Focused</code> com o campo em foco, <code>Opened</code> com a lista aberta e <code>Activated</code> quando há uma opção escolhida (<code>value</code> ou <code>defaultValue</code>).</td></tr>
-<tr><td><code>Theme context</code></td><td><code>Default</code> · <code>Brand</code> · <code>Negative</code></td><td>sem prop</td><td>⚠️</td><td>No código, o <code>Select</code> <strong>sempre usa o visual do fundo padrão</strong>, mesmo sobre fundos <code>brand</code> ou <code>negative</code>. As variantes <code>Brand</code> e <code>Negative</code> do Figma não existem no código.</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
-<h3>Dúvidas reais respondidas pelo suporte</h3>
-<p><strong>Dúvida:</strong> O Select aceita description nos itens da lista? Há estado "aberto" no Figma? <strong>Resposta:</strong> <strong>Não</strong> aceita description. O estado aberto não existe no Figma (só no código e na documentação); a sugestão foi levada ao time. Evoluções de componente exigem o fluxo no Figma, a necessidade confirmada e aprovação da liderança; o prazo depende do roadmap do time global.</p>
-<p><sub>Ref. #46 · 10/2024 · ⚠️ limitação atual</sub></p>
-<p><strong>Dúvida:</strong> No Select aberto, qual sombra usar, qual a altura máxima e tem divider entre as opções? <strong>Resposta:</strong> No <strong>mobile</strong> (app), as opções são <strong>nativas</strong> do sistema. Na <strong>web</strong> (mobile ou desktop), as opções seguem o padrão do navegador, não as nativas de iOS/Android. A sombra já vem no componente; a altura depende da quantidade de opções (não há limite de itens, mas a partir de certa quantidade há rolagem; pense na experiência). Siga o padrão do componente (<strong>sem divider</strong> entre as opções).</p>
-<p><sub>Ref. #79 · 12/2024</sub></p>
-<p><strong>Dúvida:</strong> Posso desenhar um visual próprio para o Select aberto na web? <strong>Resposta:</strong> Em aplicação <strong>web</strong>, as opções do Select seguem o <strong>sistema operacional ou o navegador</strong>: não precisa prever o visual no handoff, só listar as opções. (No app iOS, a seleção abre num sheet com radios.)</p>
-<p><sub>Ref. #770 · 01/2026</sub></p>
-<p><strong>Dúvida:</strong> Como o Select mostra textos longos no mobile? <strong>Resposta:</strong> No estado <strong>aberto</strong>, o texto quebra em várias linhas, ocupando a largura da tela. As <strong>reticências</strong> aparecem <strong>só no estado fechado</strong>. O componente foi feito para opções curtas, e reticências são ruins para acessibilidade: evite textos longos e veja limites com o time de conteúdo.</p>
-<p><sub>Ref. #910 · 03/2026</sub></p>
+<p class="resumo">O <strong>Select</strong> é um campo de formulário em que a pessoa escolhe <strong>uma opção</strong> de uma lista. Fechado, parece um campo de texto com uma seta para baixo. No celular (iOS e Android), a lista que abre é a do sistema; no computador, é a lista do Design System, com até 8 opções visíveis.</p>
+<div class="meta">
+<p><strong>No Figma:</strong> <code>Select [D]</code> na biblioteca Desktop e <code>Select</code> na biblioteca Mobile.<br>
+<strong>No código (nomes para o handoff):</strong> <code>Select</code>, com o rótulo em <code>label</code> e as opções em <code>options</code> (cada uma com <code>value</code> e <code>text</code>).<br>
+<strong>Também chamado de:</strong> dropdown, lista suspensa, combo, combobox, campo de seleção, seletor.<br>
+<strong>Atualizado em:</strong> 02/12/2026.</p>
+<p>Legenda: 🎨 muda o visual · ♿ acessibilidade · ⚠️ ponto de atenção · ℹ️ informação.</p>
+</div>
+
+<nav class="sumario" aria-label="Nesta página">
+<h2 id="sumario">Nesta página</h2>
+<ol>
+<li><a href="#quando-usar">Quando usar e quando não usar o Select</a></li>
+<li><a href="#anatomia">Anatomia do Select</a></li>
+<li><a href="#comportamento">Comportamento do Select</a></li>
+<li><a href="#cores">Cores do Select</a></li>
+<li><a href="#acessibilidade">Acessibilidade do Select</a></li>
+<li><a href="#figma">Select no Figma (Desktop e Mobile)</a></li>
+<li><a href="#divergencias">Diferenças entre Figma e código (pontos de atenção no handoff)</a></li>
+<li><a href="#handoff">Handoff: o que informar para quem desenvolve</a></li>
+<li><a href="#suporte">Dúvidas reais respondidas pelo suporte</a></li>
+<li><a href="#faq">Perguntas frequentes sobre o Select</a></li>
+<li><a href="#historico">Histórico de mudanças do Select</a></li>
+</ol>
+</nav>
+
+<section id="quando-usar">
+<h2>Quando usar e quando não usar o Select</h2>
+<h3>Use o Select quando</h3>
+<ul>
+<li>A pessoa precisa escolher <strong>uma opção</strong> de uma lista com muitas opções (por exemplo, estado ou banco).</li>
+<li>O espaço é curto e mostrar todas as opções ao mesmo tempo atrapalharia.</li>
+<li>As opções são textos curtos.</li>
+</ul>
+<h3>Não use o Select quando</h3>
+<ul>
+<li>São poucas opções (até cerca de 5) e vê-las ajuda a decidir: use <a href="componente-radio-button.html">Radio Button</a>.</li>
+<li>A pessoa pode escolher várias opções: use <a href="componente-checkbox.html">Checkbox</a>.</li>
+<li>A lista é enorme e a pessoa sabe o que procura: use um campo com busca ou sugestões.</li>
+<li>É um menu de ações, não uma escolha de valor: use o <a href="componente-menu.html">Menu</a>.</li>
+<li>As opções precisam de descrição ou ícone: o Select só mostra texto.</li>
+</ul>
 </section>
+
+<section id="anatomia">
+<h2>Anatomia do Select</h2>
+<ol>
+<li><strong>Caixa do campo</strong>: igual à do <a href="componente-text-field.html">Text Field</a>, com cantos de 16px.</li>
+<li><strong>Rótulo</strong>: obrigatório. Fica dentro da caixa e sobe quando há uma opção escolhida.</li>
+<li><strong>Valor escolhido</strong>: o texto da opção. Se for longo, termina em reticências.</li>
+<li><strong>Seta para baixo</strong>: ícone de 20px na direita.</li>
+<li><strong>Texto de ajuda</strong> (opcional): abaixo da caixa. Com erro, vira a mensagem de erro.</li>
+<li><strong>Lista de opções</strong>: aparece ao tocar no campo.</li>
+</ol>
+<h3>Medidas</h3>
+<table>
+<thead><tr><th>Medida</th><th>Celular e tablet</th><th>Desktop (1024px ou mais)</th></tr></thead>
+<tbody>
+<tr><td>Largura do campo</td><td>Toda a largura disponível</td><td>328px (ou toda a largura, se pedido)</td></tr>
+<tr><td>Valor e rótulo</td><td>16/24</td><td>18/24</td></tr>
+<tr><td>Texto de ajuda</td><td>12/16</td><td>14/20</td></tr>
+<tr><td>Cantos do campo</td><td colspan="2">16px</td></tr>
+</tbody>
+</table>
+<h3>Lista de opções no desktop</h3>
+<table>
+<thead><tr><th>Medida</th><th>Valor</th></tr></thead>
+<tbody>
+<tr><td>Largura</td><td>No mínimo a largura do campo</td></tr>
+<tr><td>Opções visíveis</td><td>Até 8; com mais, a lista rola</td></tr>
+<tr><td>Altura de cada opção</td><td>48px, com 8px de espaço interno</td></tr>
+<tr><td>Espaço interno da lista</td><td>8px</td></tr>
+<tr><td>Cantos da lista</td><td>16px</td></tr>
+<tr><td>Cantos de cada opção</td><td>12px</td></tr>
+<tr><td>Sombra</td><td>Preto a 20%, 2px para baixo, desfoque de 4px, com contorno de 1px (<code>popupBorder</code>)</td></tr>
+<tr><td>Fundo</td><td><code>backgroundContainer</code></td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="comportamento">
+<h2>Comportamento do Select</h2>
+<ul>
+<li>📱 Em celulares e tablets <strong>iOS e Android</strong> (no app e no navegador), a lista é a <strong>nativa do sistema</strong>. O visual dela não é desenhado pelo Design System.</li>
+<li>🖥️ No computador, abre a lista do Design System, abaixo do campo; se não houver espaço embaixo, abre acima.</li>
+<li>🖥️ A opção escolhida fica com fundo <code>backgroundAlternative</code>; ao passar o mouse, a opção fica com fundo <code>backgroundContainerHover</code>.</li>
+<li>🖥️ Pelo teclado: Enter ou Espaço abre a lista, as setas passam pelas opções, Enter escolhe e Esc fecha.</li>
+<li>📝 O campo pode começar vazio (só com o rótulo) ou com uma opção escolhida.</li>
+<li>📝 Por padrão, o Select é obrigatório: dentro de um <a href="componente-form.html">Form</a>, se ficar vazio, mostra erro sozinho ao enviar. Pode ser marcado como opcional.</li>
+<li>📝 Desabilitado, o campo não abre e o texto fica com 50% de opacidade.</li>
+<li>📝 Em fundo de marca ou escuro, o Select continua com o visual de fundo claro.</li>
+</ul>
+</section>
+
+<section id="cores">
+<h2>Cores do Select</h2>
+<table>
+<thead><tr><th>Elemento</th><th>Token</th></tr></thead>
+<tbody>
+<tr><td>Fundo do campo e da lista</td><td><code>backgroundContainer</code></td></tr>
+<tr><td>Borda do campo</td><td><code>inputBorder</code> (com foco, cor da marca; com erro, <code>error</code>)</td></tr>
+<tr><td>Rótulo e texto de ajuda</td><td><code>textSecondary</code></td></tr>
+<tr><td>Valor e opções</td><td><code>textPrimary</code></td></tr>
+<tr><td>Seta</td><td><code>neutralMedium</code></td></tr>
+<tr><td>Opção escolhida (desktop)</td><td><code>backgroundAlternative</code></td></tr>
+<tr><td>Opção com mouse em cima (desktop)</td><td><code>backgroundContainerHover</code></td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="acessibilidade">
+<h2>Acessibilidade do Select</h2>
+<ul>
+<li>♿ O rótulo é obrigatório e é lido como nome do campo.</li>
+<li>♿ No celular, a lista nativa já é acessível pelo leitor de tela do sistema.</li>
+<li>♿ No computador, o campo é anunciado como lista de opções; cada opção, com o estado de escolhida.</li>
+<li>⚠️ Evite textos longos nas opções: o valor escolhido é cortado com reticências no campo fechado, o que dificulta a leitura.</li>
+<li>⚠️ A mensagem de erro deve dizer o que fazer (“Escolha um estado”), não só “Campo obrigatório”.</li>
+</ul>
+</section>
+
+<section id="figma">
+<h2>Select no Figma (Desktop e Mobile)</h2>
+<h3>Propriedades no Figma e equivalente no código</h3>
+<table>
+<thead><tr><th>Propriedade no Figma</th><th>Valores</th><th>No código</th><th>Status</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td>Rótulo (camada <code>Label</code>)</td><td>texto livre</td><td><code>label</code></td><td>✅</td><td>Obrigatório no código.</td></tr>
+<tr><td><code>Helper text</code></td><td>True · False</td><td><code>helperText</code></td><td>✅</td><td>Com erro do Form, o texto de ajuda dá lugar à mensagem de erro.</td></tr>
+<tr><td><code>Error</code></td><td>No · Yes</td><td><code>error</code></td><td>✅</td><td>Dentro de um Form, o erro também aparece sozinho quando o campo obrigatório fica vazio.</td></tr>
+<tr><td><code>Disabled</code></td><td>False · True</td><td><code>disabled</code></td><td>✅</td><td></td></tr>
+<tr><td>Opções (em <code>State=Opened</code>)</td><td>lista desenhada</td><td><code>options</code></td><td>✅</td><td>Cada opção tem um valor e um texto.</td></tr>
+<tr><td><code>State</code></td><td>Inactive · Focused · Activated · Opened</td><td>sem propriedade</td><td>⚠️</td><td>No código, vem da interação: Focused com o campo em foco, Opened com a lista aberta, Activated com uma opção escolhida.</td></tr>
+<tr><td><code>Theme context</code> (Desktop) · <code>Theme Context</code> (Mobile)</td><td>Default · Brand · Negative</td><td>sem propriedade</td><td>⚠️</td><td>No código, o Select sempre usa o visual de fundo claro.</td></tr>
+<tr><td>—</td><td>—</td><td><code>optional</code></td><td>⚠️</td><td>Campo opcional, só no código.</td></tr>
+<tr><td>—</td><td>—</td><td><code>fullWidth</code></td><td>⚠️</td><td>Ocupa toda a largura no desktop.</td></tr>
+</tbody>
+</table>
+<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver <a href="#divergencias">Diferenças entre Figma e código</a>).</p>
+<h3>Diferenças entre Desktop e Mobile no Figma</h3>
+<table>
+<thead><tr><th>Tema</th><th>Desktop</th><th>Mobile</th></tr></thead>
+<tbody>
+<tr><td>Nome da propriedade de fundo</td><td><code>Theme context</code></td><td><code>Theme Context</code></td></tr>
+<tr><td>Largura de referência</td><td>496px</td><td>343px</td></tr>
+<tr><td>Altura da caixa</td><td>50px</td><td>58px</td></tr>
+<tr><td><code>Helper text</code></td><td>Desligado por padrão; com <code>Error=Yes</code>, aparece sempre</td><td>Ligado por padrão; liga e desliga também com erro</td></tr>
+<tr><td><code>State=Opened</code></td><td>Mostra a lista do Design System abaixo do campo</td><td>Não mostra lista, como no código (a lista é a do sistema)</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="divergencias">
+<h2>Diferenças entre Figma e código (pontos de atenção no handoff)</h2>
+<table>
+<thead><tr><th>#</th><th>Tema</th><th>No Figma</th><th>No código</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr id="dif-largura"><td>1</td><td>Largura no Desktop</td><td>496px.</td><td>328px; toda a largura só se pedido.</td><td>Desenhe com 328px ou informe que o campo ocupa toda a largura.</td></tr>
+<tr id="dif-cantos-lista"><td>2</td><td>Cantos da lista aberta</td><td>24px (<code>radii/container</code>).</td><td>16px (mesmo canto do campo).</td><td>Use 16px na lista.</td></tr>
+<tr id="dif-cantos-opcao"><td>3</td><td>Cantos de cada opção</td><td>16px (<code>radii/popup</code>).</td><td>12px.</td><td>Use 12px no fundo da opção.</td></tr>
+<tr id="dif-sombra"><td>4</td><td>Sombra da lista</td><td>Três camadas: 4px para baixo com desfoque de 4px (20% e 14%) e 3px para baixo com desfoque de 14px (12%).</td><td>Uma camada: 2px para baixo com desfoque de 4px (20%), mais contorno de 1px.</td><td>Sem ação no desenho; a sombra do código é mais leve.</td></tr>
+<tr id="dif-opcoes-visiveis"><td>5</td><td>Opções visíveis</td><td>4 opções desenhadas.</td><td>Até 8 antes de rolar.</td><td>Informe todas as opções; não limite a lista ao desenho.</td></tr>
+<tr id="dif-nativo"><td>6</td><td>Lista no celular e tablet</td><td>Mobile sem lista; Desktop com a lista do Design System.</td><td>Em iOS e Android (inclusive no navegador), a lista é a do sistema.</td><td>No handoff para celular, só liste as opções; não desenhe a lista aberta.</td></tr>
+<tr id="dif-theme"><td>7</td><td><code>Theme context</code> Brand e Negative</td><td>Variantes para fundo de marca e escuro.</td><td>Não existem: o Select fica sempre com o visual de fundo claro.</td><td>Não use as variantes Brand e Negative.</td></tr>
+<tr id="dif-state"><td>8</td><td><code>State</code></td><td>Escolhido na propriedade.</td><td>Vem da interação.</td><td>Use os estados só para mostrar o fluxo no protótipo.</td></tr>
+<tr id="dif-helper-erro"><td>9</td><td>Texto de ajuda com erro (Desktop)</td><td>Com <code>Error=Yes</code>, aparece sempre, mesmo com <code>Helper text</code> desligado.</td><td>Aparece se houver texto de ajuda ou mensagem de erro.</td><td>Informe a mensagem de erro.</td></tr>
+<tr id="dif-opcional"><td>10</td><td>Campo opcional</td><td>Não existe.</td><td>O Select é obrigatório por padrão e pode ser marcado como opcional (o rótulo ganha “opcional”).</td><td>Informe se o campo é opcional.</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ Sem diferença: cantos do campo (16px), altura das opções (48px) e espaço interno da lista (8px), texto do valor (16/24 no mobile, 18/24 no desktop) e cores do campo.</p>
+</section>
+
+<section id="handoff">
+<h2>Handoff: o que informar para quem desenvolve</h2>
+<ul>
+<li>O <strong>rótulo</strong> e a <strong>lista completa de opções</strong>, na ordem.</li>
+<li>Se começa vazio ou com uma opção escolhida.</li>
+<li>Se é <strong>obrigatório ou opcional</strong>, e a mensagem de erro.</li>
+<li>O texto de ajuda, se houver.</li>
+<li>No desktop, se o campo ocupa toda a largura.</li>
+</ul>
+</section>
+
+<section id="suporte">
+<h2>Dúvidas reais respondidas pelo suporte</h2>
+<dl>
+<dt>O Select aceita description nos itens da lista? Há estado “aberto” no Figma?</dt>
+<dd>Não aceita description. O estado aberto não existe no Figma (só no código e na documentação); a sugestão foi levada ao time. Evoluções de componente exigem o fluxo no Figma, a necessidade confirmada e aprovação da liderança; o prazo depende do roadmap do time global.<br><sub>Ref. #46 · 10/2024 · ⚠️ limitação atual</sub></dd>
+<dt>No Select aberto, qual sombra usar, qual a altura máxima e tem divider entre as opções?</dt>
+<dd>No mobile (app), as opções são nativas do sistema. Na web (mobile ou desktop), as opções seguem o padrão do navegador, não as nativas de iOS/Android. A sombra já vem no componente; a altura depende da quantidade de opções (não há limite de itens, mas a partir de certa quantidade há rolagem; pense na experiência). Siga o padrão do componente (sem divider entre as opções).<br><sub>Ref. #79 · 12/2024</sub></dd>
+<dt>Posso desenhar um visual próprio para o Select aberto na web?</dt>
+<dd>Em aplicação web, as opções do Select seguem o sistema operacional ou o navegador: não precisa prever o visual no handoff, só listar as opções. (No app iOS, a seleção abre num sheet com radios.)<br><sub>Ref. #770 · 01/2026</sub></dd>
+<dt>Como o Select mostra textos longos no mobile?</dt>
+<dd>No estado aberto, o texto quebra em várias linhas, ocupando a largura da tela. As reticências aparecem só no estado fechado. O componente foi feito para opções curtas, e reticências são ruins para acessibilidade: evite textos longos e veja limites com o time de conteúdo.<br><sub>Ref. #910 · 03/2026</sub></dd>
+</dl>
+<p class="nota">ℹ️ Hoje, o Figma Desktop já tem <code>State=Opened</code> com a lista. Outras dúvidas: <a href="suporte-guias-e-duvidas.html">Suporte: guias e dúvidas</a>.</p>
+</section>
+
+<section id="faq">
+<h2>Perguntas frequentes sobre o Select</h2>
+<dl>
+<dt>Preciso desenhar a lista aberta do Select no celular?</dt>
+<dd>Não. Em iOS e Android, a lista é a do sistema. Só liste as opções.</dd>
+<dt>Quantas opções aparecem na lista do desktop?</dt>
+<dd>Até 8; com mais, a lista rola.</dd>
+<dt>As opções podem ter descrição ou ícone?</dt>
+<dd>Não. Só texto.</dd>
+<dt>Tem divider entre as opções?</dt>
+<dd>Não.</dd>
+<dt>Qual a largura do Select no desktop?</dt>
+<dd>328px por padrão, ou toda a largura disponível se pedido. O Figma Desktop usa 496px.</dd>
+<dt>O Select pode ficar sobre fundo de marca?</dt>
+<dd>Pode, mas mantém o visual de fundo claro. As variantes Brand e Negative do Figma não existem no código.</dd>
+<dt>O Select é obrigatório?</dt>
+<dd>Sim, por padrão. Pode ser marcado como opcional.</dd>
+<dt>O que acontece com textos longos?</dt>
+<dd>No campo fechado, terminam em reticências. Na lista, quebram linha. Prefira opções curtas.</dd>
+<dt>Qual a diferença entre Select e Menu?</dt>
+<dd>O Select guarda uma escolha num formulário. O Menu mostra ações.</dd>
+<dt>Qual o canto da lista aberta?</dt>
+<dd>16px no código, e 12px em cada opção. O Figma mostra 24px e 16px.</dd>
+</dl>
+</section>
+
+<section id="historico">
+<h2>Histórico de mudanças do Select</h2>
+<h3>Componente no código</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>7.7.0</td><td>Rótulo obrigatório e foco no primeiro campo com erro ao enviar.</td></tr>
+<tr><td>14.18.2</td><td>Correção de valores longos.</td></tr>
+<tr><td>15.0.0</td><td>Valor inicial (<code>defaultValue</code>).</td></tr>
+<tr><td>15.17.0</td><td>Correção de opção vazia no iOS.</td></tr>
+<tr><td>16.24.0</td><td>Seta padronizada.</td></tr>
+<tr><td>16.32.0</td><td>Anel de foco na versão nativa.</td></tr>
+<tr><td>16.56.0</td><td>Opções com o mesmo estilo do Menu e da busca.</td></tr>
+<tr><td>16.70.0</td><td>Correção da validação no desktop.</td></tr>
+<tr><td>18.2.0</td><td>Escolha ignorada quando o campo está desabilitado.</td></tr>
+</tbody>
+</table>
+<h3>Bibliotecas do Figma</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>7.2.0</td><td>Select separado dos campos de texto.</td></tr>
+<tr><td>14.3.0</td><td>Ícone de erro no texto de ajuda.</td></tr>
+<tr><td>18.0.0</td><td>Guia do estado aberto.</td></tr>
+<tr><td>20.3.0 · 20.4.0</td><td>Tokens de rótulo, texto e texto de ajuda.</td></tr>
+</tbody>
+</table>
+</section>
+</article>
+</main>
 <nav class="vizinhos" aria-label="Outros componentes"><p><a href="componente-search.html" rel="prev">← Search Field</a> · <a href="index.html#componentes">Todos os componentes</a> · <a href="componente-sheet.html" rel="next">Sheet →</a></p></nav>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
-</body></html>
+</body>
+</html>

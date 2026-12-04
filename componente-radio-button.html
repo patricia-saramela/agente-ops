@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Radio Button, Radio, Radio Group, Botão de opção · Design System</title>
-<meta name="description" content="Radio Button (radio, Radio Group, botão de opção) no Design System: escolher uma só opção de um grupo. Regras, props no código e diferenças no Figma.">
+<meta name="description" content="Radio Button no Design System: grupo de opções com uma escolha, estados, visual iOS, teclado, erro em grupo obrigatório e diferenças entre Figma e código.">
 <link rel="canonical" href="https://agente-ops.vercel.app/componente-radio-button.html">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;color:#1a1a1a;max-width:1100px;margin:0 auto;padding:24px}
@@ -14,17 +14,24 @@ table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.92em}th,td{bo
 th{background:#f3eef7}code{background:#f2f2f2;padding:0 3px;border-radius:3px;font-size:.92em}
 blockquote{border-left:4px solid #c9b3dc;margin:.6em 0;padding:.2em 1em;background:#faf7fc}
 .cat{color:#666;margin-top:-.6em;font-size:.9em}.nota{color:#555;font-size:.9em}.meta{background:#f6f6f6;padding:10px 14px;border-radius:6px}
-nav ul{columns:3;font-size:.92em}nav li{break-inside:avoid}section.familia{border-top:4px solid #eee;margin-top:2em}
+nav.sumario ol{columns:2;font-size:.92em}nav.sumario li{break-inside:avoid}
+dt{font-weight:600;margin-top:.9em}dd{margin-left:0}
 sub{color:#777}
-.voltar{font-size:.9em}.resumo{font-size:1.08em}.desc{color:#555}</style>
+.voltar{font-size:.9em}.resumo{font-size:1.08em}</style>
 <script type="application/ld+json">
 [
  {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Radio Button",
-  "description": "Radio Button (radio, Radio Group, botão de opção) no Design System: escolher uma só opção de um grupo. Regras, props no código e diferenças no Figma.",
+  "description": "Radio Button no Design System: grupo de opções com uma escolha, estados, visual iOS, teclado, erro em grupo obrigatório e diferenças entre Figma e código.",
+  "keywords": "radio button, radio, radio group, botão de opção, botão de rádio, escolha única, opção única, grupo de opções",
+  "audience": {
+   "@type": "Audience",
+   "audienceType": "Designers de produto"
+  },
   "inLanguage": "pt-BR",
+  "dateModified": "2026-12-02",
   "url": "https://agente-ops.vercel.app/componente-radio-button.html",
   "isPartOf": {
    "@type": "WebSite",
@@ -49,77 +56,325 @@ sub{color:#777}
     "item": "https://agente-ops.vercel.app/componente-radio-button.html"
    }
   ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Como mostrar erro num grupo de Radio buttons obrigatório não preenchido?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Faça como nos inputs obrigatórios: um helper text de erro abaixo do grupo."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual a diferença entre Radio Button e Checkbox?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "No Radio Button, a pessoa escolhe uma opção só. No Checkbox, pode escolher várias."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual o tamanho do Radio Button?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "20 × 20px, com borda de 2px e círculo interno de 10px quando marcado."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso desabilitar uma opção só?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não no código: o desabilitado vale para o grupo inteiro."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O grupo pode começar sem nenhuma opção marcada?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim. Mas, depois de marcar, a pessoa não consegue desmarcar tudo."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Como mostrar erro num grupo obrigatório?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Com um texto de erro abaixo do grupo, como nos campos obrigatórios."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual o espaço entre o círculo e o texto?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "16px."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Preciso desenhar o visual iOS?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. O código aplica o visual iOS sozinho nos aparelhos iOS."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso usar Radio Button dentro de uma lista?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim, a List tem linhas com Radio Button."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Quantas opções no máximo?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não há limite, mas com muitas opções prefira o Select."
+    }
+   }
+  ]
  }
 ]
 </script>
 </head>
 <body>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
+<main>
+<article>
 <h1>Radio Button</h1>
-<p class="resumo">O Radio Button é uma opção dentro de um grupo (Radio Group) em que o usuário escolhe uma só, como a forma de entrega. Use quando as opções são excludentes e poucas o suficiente para ficarem todas visíveis; para muitas opções, use o Select.</p>
-<p class="cat">Parte 5 · Referência por componente</p><p>Cada página de componente tem: <strong>Resumo</strong>; <strong>Regras que não aparecem no Figma</strong>; <strong>Comportamento no código</strong> (o que acontece de fato na tela); <strong>No Figma</strong> (propriedades e diferenças Desktop × Mobile); e <strong>Dúvidas reais respondidas pelo suporte</strong>. Legenda: 🎨 muda o visual; ♿ acessibilidade; ⚠️ ponto de atenção; ℹ️ informação.</p><section class="familia" id="c-radio-button">
-<p class="cat">Componentes</p>
-<h3>Resumo</h3>
-<p>Grupo de opções em que o usuário escolhe <strong>uma só</strong>, como a forma de entrega. Ao marcar uma opção, a que estava marcada é desmarcada.</p>
+<p class="resumo">O <strong>Radio Button</strong> deixa a pessoa escolher <strong>uma única opção</strong> de uma lista. As opções ficam sempre dentro de um <strong>Radio Group</strong>: ao marcar uma, a anterior é desmarcada. Cada opção é um círculo de 20px com o texto ao lado.</p>
+<div class="meta">
+<p><strong>No Figma:</strong> <code>Radio Button [D]</code> na biblioteca Desktop; <code>Web/Radio Button</code>, <code>iOS/Radio Button</code> e <code>Android/Radio Button</code> na biblioteca Mobile.<br>
+<strong>No código (nomes para o handoff):</strong> <code>RadioGroup</code> com um <code>RadioButton</code> por opção; cada opção tem um <code>value</code> e o grupo guarda o valor escolhido.<br>
+<strong>Também chamado de:</strong> radio, botão de opção, botão de rádio, escolha única, grupo de opções.<br>
+<strong>Atualizado em:</strong> 02/12/2026.</p>
+<p>Legenda: 🎨 muda o visual · ♿ acessibilidade · ⚠️ ponto de atenção · ℹ️ informação.</p>
+</div>
+
+<nav class="sumario" aria-label="Nesta página">
+<h2 id="sumario">Nesta página</h2>
+<ol>
+<li><a href="#quando-usar">Quando usar e quando não usar o Radio Button</a></li>
+<li><a href="#anatomia">Anatomia do Radio Button</a></li>
+<li><a href="#comportamento">Comportamento do Radio Button</a></li>
+<li><a href="#cores">Cores do Radio Button</a></li>
+<li><a href="#acessibilidade">Acessibilidade do Radio Button</a></li>
+<li><a href="#figma">Radio Button no Figma (Desktop e Mobile)</a></li>
+<li><a href="#divergencias">Diferenças entre Figma e código (pontos de atenção no handoff)</a></li>
+<li><a href="#handoff">Handoff: o que informar para quem desenvolve</a></li>
+<li><a href="#suporte">Dúvidas reais respondidas pelo suporte</a></li>
+<li><a href="#faq">Perguntas frequentes sobre o Radio Button</a></li>
+<li><a href="#historico">Histórico de mudanças do Radio Button</a></li>
+</ol>
+</nav>
+
+<section id="quando-usar">
+<h2>Quando usar e quando não usar o Radio Button</h2>
+<h3>Use o Radio Button quando</h3>
 <ul>
-<li><strong><code>RadioGroup</code></strong>: o grupo. Guarda qual opção está marcada, controla o teclado e o estado desabilitado, e se integra ao <code>Form</code>.
-</li>
-<li><strong><code>RadioButton</code></strong>: cada opção, com o círculo e o texto. Só funciona dentro de um <code>RadioGroup</code>. Não dá para desabilitar uma opção específica: só o grupo inteiro.
-</li></ul>
-<h3>Regras que não aparecem no Figma (pontos de atenção no handoff)</h3>
-<h4>RadioButton</h4><ul>
-<li>⚠️ <strong>Opção desabilitada:</strong> não desenhe uma opção desabilitada no meio de opções ativas. O código só desabilita o grupo inteiro. Se uma opção não puder ser escolhida, tire-a da lista ou explique ao lado por que ela não está disponível.
-</li>
-<li>⚠️ <strong>Uma opção marcada por grupo:</strong> no Figma nada impede marcar duas. No código, só uma fica marcada.
-</li>
-<li>⚠️ <strong>Texto da opção:</strong> o código coloca o texto à direita do círculo, com 16px de espaço. Para opções com título, descrição ou imagem, use o <code>Row</code> ou o <code>BoxedRow</code> com radio.
-</li>
-<li>⚠️ <strong>iOS e Android:</strong> em aparelhos iOS, o código usa sozinho o visual do sistema (equivalente ao <code>iOS/Radio Button</code>). Não há visual específico de Android: vale o <code>Web/Radio Button</code>.
-</li>
-<li>⚠️ <strong>Dev Mode:</strong> o trecho de código é sempre um exemplo fixo com duas opções. Com <code>Disabled=On</code>, ele mostra o <code>disabled</code> no <code>RadioGroup</code>, desabilitando o grupo inteiro.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><table><thead><tr><th>Combinação</th><th>Figma</th><th>Código</th></tr></thead><tbody>
-<tr><td>Uma opção desabilitada e as outras ativas, no mesmo grupo</td><td>Existe (<code>Disabled=On</code> só numa instância)</td><td>Não existe: só o grupo inteiro pode ser desabilitado. ⚠️ Diferente.</td></tr>
-<tr><td>Duas opções marcadas no mesmo grupo</td><td>Dá para montar (<code>State=On</code> em duas instâncias)</td><td>Não existe: marcar uma desmarca a outra. ⚠️ Diferente.</td></tr>
-<tr><td>Radio sem texto ao lado</td><td>Existe (o componente é só o círculo)</td><td>Existe, com <code>render</code> ou <code>aria-label</code>, mas a opção precisa de um nome para o leitor de tela. ✅ Igual.</td></tr>
-</tbody></table>
-<h3>Comportamento no código (versão 18.0.0)</h3>
-<p class="nota">Tabelas de propriedades sem as props só técnicas. "Padrão" é o valor usado quando nada é informado.</p>
-<h4>RadioButton / RadioGroup</h4><h5>Propriedades</h5><h6>RadioGroup</h6>
-<table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>children</code> (obrigatória)</td><td></td><td></td><td>As opções (<code>RadioButton</code>). O grupo não organiza o layout: use um <code>Stack</code> ou um <code>Inline</code> em volta delas.</td></tr>
-<tr><td><code>value</code></td><td></td><td></td><td>Opção marcada, controlada por quem usa o componente (atualize-a no <code>onChange</code>).¹</td></tr>
-<tr><td><code>defaultValue</code></td><td></td><td></td><td>Opção marcada no início, quando o grupo controla a escolha sozinho.¹</td></tr>
-<tr><td><code>onChange</code></td><td></td><td></td><td>Chamada com o <code>value</code> da opção escolhida.</td></tr>
-<tr><td><code>disabled</code></td><td>sim/não</td><td></td><td>Desabilita <strong>todas</strong> as opções do grupo. É o único jeito de desabilitar: não dá para desabilitar só uma opção.² Dentro de um <code>Form</code>, o grupo também fica desabilitado enquanto o formulário é enviado.</td></tr>
-</tbody></table>
-<h6>RadioButton</h6>
-<table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>value</code> (obrigatória)</td><td></td><td></td><td>Valor da opção, devolvido no <code>onChange</code> do grupo.</td></tr>
-<tr><td><code>children</code></td><td></td><td></td><td>Texto da opção, à direita do círculo. Não usar junto com <code>render</code>.</td></tr>
-<tr><td><code>render</code></td><td></td><td></td><td>Monta a opção com um layout próprio: <code>controlElement</code> é o círculo, <code>labelId</code> deve ir no texto que nomeia a opção, e <code>checked</code>/<code>disabled</code> dizem o estado. Não usar junto com <code>children</code>.</td></tr>
-</tbody></table>
-<p>¹ ℹ️ <strong>Escolha controlada ou não:</strong> com <code>value</code>, quem usa o componente guarda a opção marcada e precisa atualizá-la no <code>onChange</code>; sem ela, o grupo começa no <code>defaultValue</code> (ou sem nada marcado) e troca sozinho. Dentro de um <code>Form</code>, o valor fica guardado no formulário pelo <code>name</code>.</p>
-<p>² ⚠️ <strong>Não dá para desabilitar uma opção específica:</strong> o <code>RadioButton</code> não tem <code>disabled</code>. Só o <code>RadioGroup</code> tem, e ele desabilita o grupo inteiro. Se uma opção não puder ser escolhida, tire-a do grupo ou explique ao lado por que ela não está disponível.</p>
-<p>ℹ️ <strong>Teclado:</strong> Tab entra no grupo pela opção marcada (ou pela primeira, se nenhuma estiver marcada). As setas ↑ ↓ ← → passam para a opção anterior ou seguinte <strong>e já a marcam</strong>, voltando ao início depois da última. Espaço marca a opção em foco.</p>
-<p>ℹ️ <strong>Aparência:</strong> círculo de 20px. No iOS, o visual segue o padrão do sistema (borda fina e marcado com borda grossa). As cores mudam sozinhas conforme o fundo (<code>brand</code>, <code>negative</code>, <code>media</code>).</p>
-<h3>No Figma: propriedades e diferenças Desktop × Mobile</h3>
-<h4>RadioButton</h4><p><strong>Figma:</strong> biblioteca Desktop › Radio Button [D] · biblioteca Mobile › Web/Radio Button</p>
-<p>ℹ️ No Figma, o Radio Button é <strong>só o círculo</strong> (20 × 20px), sem texto. O texto da opção é desenhado ao lado. No código, o <code>RadioButton</code> já inclui o texto (<code>children</code>) e sempre fica dentro de um <code>RadioGroup</code>.</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><table><thead><tr><th>Propriedade</th><th>Desktop</th><th>Mobile</th><th>Diferença</th></tr></thead><tbody>
-<tr><td>Nome do componente</td><td><code>Radio Button [D]</code></td><td><code>Web/Radio Button</code></td><td>Só o nome do componente</td></tr>
-<tr><td>Versões de sistema</td><td>Não existem</td><td><code>iOS/Radio Button</code> e <code>Android/Radio Button</code></td><td>Só no Mobile. No código, o visual de iOS é aplicado sozinho em aparelhos iOS; não há visual de Android</td></tr>
-</tbody></table>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td><code>State</code></td><td><code>On</code> · <code>Off</code></td><td><code>value</code> (ou <code>defaultValue</code>) do <code>RadioGroup</code></td><td>✅</td><td>No código, a opção fica marcada quando o <code>value</code> dela é o valor do grupo.</td></tr>
-<tr><td><code>Disabled</code></td><td><code>On</code> · <code>Off</code></td><td><code>disabled</code> do <code>RadioGroup</code></td><td>⚠️</td><td>No Figma, cada radio pode ser desabilitado. <strong>No código, não dá para desabilitar uma opção específica: o <code>disabled</code> desabilita o grupo inteiro.</strong></td></tr>
-<tr><td><code>Theme context</code></td><td><code>Default</code> · <code>Brand</code> · <code>Negative</code></td><td>sem prop</td><td>⚠️</td><td>No código, as cores mudam sozinhas conforme o fundo onde o grupo está.</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
-<h3>Dúvidas reais respondidas pelo suporte</h3>
-<p><strong>Dúvida:</strong> Como mostrar erro num grupo de Radio buttons obrigatório não preenchido? <strong>Resposta:</strong> Faça como nos inputs obrigatórios: um <strong>helper text de erro</strong> abaixo do grupo.</p>
-<p><sub>Ref. #887 · 03/2026</sub></p>
+<li>A pessoa precisa escolher <strong>exatamente uma</strong> opção, e ver todas ao mesmo tempo ajuda a decidir (até cerca de 6 opções).</li>
+<li>As opções são excludentes, como forma de pagamento ou plano.</li>
+</ul>
+<h3>Não use o Radio Button quando</h3>
+<ul>
+<li>A pessoa pode escolher várias opções: use o <a href="componente-checkbox.html">Checkbox</a>.</li>
+<li>É ligar ou desligar uma coisa só: use o <a href="componente-switch.html">Switch</a>.</li>
+<li>Há muitas opções ou pouco espaço: use o <a href="componente-select.html">Select</a>.</li>
+<li>As opções são filtros rápidos: use o <a href="componente-chip.html">Chip</a>.</li>
+</ul>
 </section>
+
+<section id="anatomia">
+<h2>Anatomia do Radio Button</h2>
+<ol>
+<li><strong>Círculo</strong>: 20 × 20px, borda de 2px.</li>
+<li><strong>Marcação</strong>: quando marcado, a borda fica na cor da marca e aparece um círculo interno de 10px.</li>
+<li><strong>Texto da opção</strong>: ao lado do círculo, a 16px.</li>
+</ol>
+<h3>Medidas</h3>
+<table>
+<thead><tr><th>Medida</th><th>Mobile</th><th>Desktop</th></tr></thead>
+<tbody>
+<tr><td>Círculo</td><td colspan="2">20 × 20px</td></tr>
+<tr><td>Borda</td><td colspan="2">2px (1px no visual iOS)</td></tr>
+<tr><td>Círculo interno (marcado)</td><td colspan="2">10px</td></tr>
+<tr><td>Espaço entre círculo e texto</td><td colspan="2">16px</td></tr>
+<tr><td>Texto da opção</td><td>16/24, regular</td><td>18/24, regular</td></tr>
+<tr><td>Alinhamento</td><td colspan="2">Círculo centralizado na primeira linha do texto</td></tr>
+</tbody>
+</table>
+<h3>Visual iOS</h3>
+<p>Em aparelhos iOS, o código aplica sozinho outro visual: borda de 1px quando desmarcado e, quando marcado, um anel de 5px na cor da marca com o centro branco (<code>iosControlKnob</code>). Não existe visual de Android no código: o Android usa o visual padrão.</p>
+</section>
+
+<section id="comportamento">
+<h2>Comportamento do Radio Button</h2>
+<ul>
+<li>🖱️ Tocar no círculo ou no texto marca a opção. A opção marcada não se desmarca com outro toque.</li>
+<li>🖱️ O círculo interno aparece com animação curta (0,2s).</li>
+<li>🖱️ Pelo teclado: Tab entra no grupo (na opção marcada, ou na primeira se nenhuma estiver marcada); as setas mudam a opção marcada; Espaço marca a opção em foco.</li>
+<li>📝 O grupo pode começar com uma opção marcada ou com nenhuma.</li>
+<li>📝 O estado desabilitado vale para o <strong>grupo inteiro</strong>: círculo e texto ficam com 50% de opacidade.</li>
+<li>📝 O Radio Button pode ficar dentro de uma linha de <a href="componente-list.html">List</a>, com o círculo à direita.</li>
+<li>📝 As cores mudam sozinhas em fundo de marca ou fundo escuro (negativo).</li>
+</ul>
+</section>
+
+<section id="cores">
+<h2>Cores do Radio Button</h2>
+<table>
+<thead><tr><th>Elemento</th><th>Fundo padrão</th><th>Fundo de marca</th><th>Fundo negativo</th></tr></thead>
+<tbody>
+<tr><td>Borda (desmarcado)</td><td><code>control</code></td><td><code>controlBrand</code></td><td><code>controlBrand</code> (Figma: <code>controlNegative</code>, mesma cor)</td></tr>
+<tr><td>Fundo do círculo</td><td><code>background</code></td><td>transparente</td><td>transparente</td></tr>
+<tr><td>Borda (marcado)</td><td><code>controlActivated</code></td><td><code>controlActivatedBrand</code></td><td><code>controlActivatedBrand</code> (Figma: <code>controlActivatedNegative</code>, mesma cor)</td></tr>
+<tr><td>Círculo interno</td><td><code>controlActivated</code></td><td><code>controlActivatedBrand</code></td><td><code>controlActivatedNegative</code></td></tr>
+</tbody>
+</table>
+<table>
+<thead><tr><th>Token</th><th>Skin padrão (claro)</th><th>Skin Evolution (claro)</th></tr></thead>
+<tbody>
+<tr><td><code>control</code></td><td>#8A8C90</td><td>#9187A8</td></tr>
+<tr><td><code>controlActivated</code></td><td>#660099</td><td>#660099</td></tr>
+<tr><td><code>controlBrand</code></td><td>#B280CC</td><td>#B77DDB</td></tr>
+<tr><td><code>controlActivatedBrand</code> · <code>controlActivatedNegative</code></td><td>Branco</td><td>Branco</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="acessibilidade">
+<h2>Acessibilidade do Radio Button</h2>
+<ul>
+<li>♿ Cada opção é anunciada como botão de opção, com o texto e o estado (marcado ou não).</li>
+<li>♿ Dê um <strong>nome ao grupo</strong> (a pergunta, como “Forma de pagamento”), com um título visível ligado ao grupo ou um rótulo.</li>
+<li>♿ Só uma opção do grupo recebe o foco pelo Tab; as setas passam pelas outras.</li>
+<li>⚠️ Se a opção não tiver texto visível (por exemplo, numa linha de lista), ela precisa de um nome para o leitor de tela.</li>
+<li>⚠️ Em grupo obrigatório, mostre o erro em texto abaixo do grupo, não só pela cor.</li>
+</ul>
+</section>
+
+<section id="figma">
+<h2>Radio Button no Figma (Desktop e Mobile)</h2>
+<p>No Figma, o Radio Button é só o círculo (20 × 20px), sem texto: o texto da opção é desenhado ao lado. No código, o RadioButton já inclui o texto e fica sempre dentro de um RadioGroup.</p>
+<h3>Propriedades no Figma e equivalente no código</h3>
+<table>
+<thead><tr><th>Propriedade no Figma</th><th>Valores</th><th>No código</th><th>Status</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td><code>State</code></td><td>On · Off</td><td><code>value</code> ou <code>defaultValue</code> do RadioGroup</td><td>✅</td><td>No código, a opção fica marcada quando o valor dela é o valor do grupo.</td></tr>
+<tr><td><code>Disabled</code></td><td>On · Off</td><td><code>disabled</code> do RadioGroup</td><td>⚠️</td><td>No Figma, cada radio pode ser desabilitado. No código, só o grupo inteiro.</td></tr>
+<tr><td><code>Theme context</code></td><td>Default · Brand · Negative</td><td>sem propriedade</td><td>⚠️</td><td>No código, as cores mudam sozinhas conforme o fundo.</td></tr>
+</tbody>
+</table>
+<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver <a href="#divergencias">Diferenças entre Figma e código</a>).</p>
+<h3>Diferenças entre Desktop e Mobile no Figma</h3>
+<table>
+<thead><tr><th>Tema</th><th>Desktop</th><th>Mobile</th></tr></thead>
+<tbody>
+<tr><td>Nome do componente</td><td><code>Radio Button [D]</code></td><td><code>Web/Radio Button</code></td></tr>
+<tr><td>Versões de sistema</td><td>Não existem</td><td><code>iOS/Radio Button</code> (borda de 1px; marcado com anel de 5px e centro branco) e <code>Android/Radio Button</code> (igual ao Web)</td></tr>
+<tr><td>Propriedades, tamanho e cores</td><td colspan="2">Iguais</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="divergencias">
+<h2>Diferenças entre Figma e código (pontos de atenção no handoff)</h2>
+<table>
+<thead><tr><th>#</th><th>Tema</th><th>No Figma</th><th>No código</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr id="dif-disabled"><td>1</td><td>Opção desabilitada</td><td>Cada radio pode ser desabilitado sozinho.</td><td>Só o grupo inteiro fica desabilitado.</td><td>Não desenhe uma opção desabilitada no meio de opções ativas. Se uma opção não estiver disponível, esconda-a ou explique em texto.</td></tr>
+<tr id="dif-texto"><td>2</td><td>Texto da opção</td><td>Fora do componente: desenhado ao lado.</td><td>Faz parte do RadioButton (16px do círculo, 16/24 no mobile e 18/24 no desktop, regular); tocar no texto marca a opção.</td><td>Use essas medidas para o texto.</td></tr>
+<tr id="dif-grupo"><td>3</td><td>Grupo</td><td>Não existe componente de grupo.</td><td>As opções ficam sempre num RadioGroup, que controla qual está marcada.</td><td>No handoff, deixe claro quais radios formam um grupo e o nome do grupo.</td></tr>
+<tr id="dif-ios-android"><td>4</td><td>Visual de sistema</td><td>Mobile tem <code>iOS/Radio Button</code> e <code>Android/Radio Button</code>.</td><td>O visual iOS é aplicado sozinho em aparelhos iOS; não há visual de Android (usa o padrão, que é igual).</td><td>Desenhe com o Web/Radio Button; o iOS só serve para ver como fica no iPhone.</td></tr>
+<tr id="dif-theme"><td>5</td><td><code>Theme context</code></td><td>Escolhido na propriedade.</td><td>Automático pelo fundo.</td><td>Indique só o fundo onde o grupo fica.</td></tr>
+<tr id="dif-dev-mode"><td>6</td><td>Código no Dev Mode</td><td>O trecho de código mostra um grupo de exemplo com duas opções e só repete o <code>Disabled</code>.</td><td>O estado marcado vem do valor do grupo.</td><td>Informe as opções reais, os valores e qual começa marcada.</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ Sem diferença: círculo de 20px, borda de 2px, círculo interno de 10px, opacidade de 50% no desabilitado e cores nas skins padrão e Evolution (no fundo negativo os nomes das variáveis mudam, mas a cor é a mesma).</p>
+</section>
+
+<section id="handoff">
+<h2>Handoff: o que informar para quem desenvolve</h2>
+<ul>
+<li>O <strong>nome do grupo</strong> (a pergunta) e as <strong>opções</strong>, na ordem.</li>
+<li>Qual opção começa <strong>marcada</strong>, ou se nenhuma.</li>
+<li>Se o grupo é <strong>obrigatório</strong> e o texto de erro.</li>
+<li>Se o grupo fica desabilitado em algum momento.</li>
+<li>Se as opções ficam em linhas de lista (e o que acontece ao tocar na linha).</li>
+</ul>
+</section>
+
+<section id="suporte">
+<h2>Dúvidas reais respondidas pelo suporte</h2>
+<dl>
+<dt>Como mostrar erro num grupo de Radio buttons obrigatório não preenchido?</dt>
+<dd>Faça como nos inputs obrigatórios: um helper text de erro abaixo do grupo.<br><sub>Ref. #887 · 03/2026</sub></dd>
+</dl>
+<p class="nota">Outras dúvidas: <a href="suporte-guias-e-duvidas.html">Suporte: guias e dúvidas</a>.</p>
+</section>
+
+<section id="faq">
+<h2>Perguntas frequentes sobre o Radio Button</h2>
+<dl>
+<dt>Qual a diferença entre Radio Button e Checkbox?</dt>
+<dd>No Radio Button, a pessoa escolhe uma opção só. No Checkbox, pode escolher várias.</dd>
+<dt>Qual o tamanho do Radio Button?</dt>
+<dd>20 × 20px, com borda de 2px e círculo interno de 10px quando marcado.</dd>
+<dt>Posso desabilitar uma opção só?</dt>
+<dd>Não no código: o desabilitado vale para o grupo inteiro.</dd>
+<dt>O grupo pode começar sem nenhuma opção marcada?</dt>
+<dd>Sim. Mas, depois de marcar, a pessoa não consegue desmarcar tudo.</dd>
+<dt>Como mostrar erro num grupo obrigatório?</dt>
+<dd>Com um texto de erro abaixo do grupo, como nos campos obrigatórios.</dd>
+<dt>Qual o espaço entre o círculo e o texto?</dt>
+<dd>16px.</dd>
+<dt>Preciso desenhar o visual iOS?</dt>
+<dd>Não. O código aplica o visual iOS sozinho nos aparelhos iOS.</dd>
+<dt>Posso usar Radio Button dentro de uma lista?</dt>
+<dd>Sim, a List tem linhas com Radio Button.</dd>
+<dt>Quantas opções no máximo?</dt>
+<dd>Não há limite, mas com muitas opções prefira o Select.</dd>
+</dl>
+</section>
+
+<section id="historico">
+<h2>Histórico de mudanças do Radio Button</h2>
+<h3>Componente no código</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>3.0.0</td><td>Criação do Radio Button e uso em linhas de lista.</td></tr>
+<tr><td>7.10.0</td><td>Estado desabilitado no RadioGroup.</td></tr>
+<tr><td>8.7.0</td><td>Animação e melhorias no modo escuro.</td></tr>
+<tr><td>10.14.0</td><td>Alinhamento com a primeira linha do texto por padrão.</td></tr>
+<tr><td>12.10.0</td><td>Valor controlado pelo formulário.</td></tr>
+<tr><td>14.5.0</td><td>Linhas de lista com Radio Button e ação separada.</td></tr>
+<tr><td>16.4.0</td><td>Cores para fundo negativo.</td></tr>
+<tr><td>16.32.0</td><td>Foco pelo teclado quando nenhuma opção está marcada.</td></tr>
+</tbody>
+</table>
+<h3>Bibliotecas do Figma</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>9.1.0</td><td>Radio em listas com duas áreas de toque.</td></tr>
+<tr><td>10.0.0</td><td>Fundo no círculo.</td></tr>
+<tr><td>21.0.0</td><td>Atualização do visual iOS (iOS 26).</td></tr>
+</tbody>
+</table>
+</section>
+</article>
+</main>
 <nav class="vizinhos" aria-label="Outros componentes"><p><a href="componente-progress-bar.html" rel="prev">← Progress bar</a> · <a href="index.html#componentes">Todos os componentes</a> · <a href="componente-rating.html" rel="next">Rating →</a></p></nav>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
-</body></html>
+</body>
+</html>

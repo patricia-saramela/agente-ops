@@ -98,7 +98,7 @@ sub{color:#777}
     "name": "Qual a altura de um item do Menu?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "48px no código, no mobile e no desktop (sem descrição). No Figma Mobile o item tem 46px."
+     "text": "48px, no mobile e no desktop (sem descrição), no Figma e no código."
     }
    },
    {
@@ -199,7 +199,7 @@ sub{color:#777}
 <h2>Anatomia e medidas do Menu</h2>
 <ol>
 <li><strong>Elemento que abre o menu</strong>: um botão (geralmente um Icon Button). Não faz parte do Menu: é escolhido pelo produto.</li>
-<li><strong>Caixa</strong>: fundo de container, cantos de <strong>16px</strong>, padding de <strong>8px</strong> e sombra.</li>
+<li><strong>Caixa</strong>: fundo de container, cantos de <strong>16px</strong> (no Figma, 24px: ver <a href="#dif-cantos">diferença nº 1</a>), padding de <strong>8px</strong> e sombra.</li>
 <li><strong>Itens</strong>: cada um com padding de 8px nas laterais e 12px em cima e embaixo.
 <ul>
 <li>Ícone (24px) ou imagem pequena opcional, à esquerda, com 8px até o texto.</li>
@@ -307,11 +307,9 @@ sub{color:#777}
 <table>
 <thead><tr><th>Tema</th><th>Desktop (<code>Menu [D]</code>)</th><th>Mobile (<code>Menu</code>)</th></tr></thead>
 <tbody>
-<tr><td>Altura do item</td><td>48px</td><td>46px</td></tr>
-<tr><td>Texto do item</td><td>18/24</td><td>16/22</td></tr>
+<tr><td>Texto do item</td><td>18/24</td><td>16/24 (igual ao código em cada tamanho de tela)</td></tr>
 <tr><td>Ícone no item</td><td>Ligado por padrão (<code>Icon</code>)</td><td>Desligado por padrão; a propriedade <code>Icon</code> está descontinuada</td></tr>
 <tr><td>Imagem no item (<code>Asset</code>)</td><td>Não existe</td><td>Existe</td></tr>
-<tr><td>Altura da caixa com 5 itens</td><td>256px</td><td>246px</td></tr>
 <tr><td>Nome da propriedade de slot</td><td><code>Show Slot</code></td><td><code>Show slot</code></td></tr>
 </tbody>
 </table>
@@ -322,7 +320,7 @@ sub{color:#777}
 <table>
 <thead><tr><th>#</th><th>Tema</th><th>No Figma</th><th>No código</th><th>O que fazer</th></tr></thead>
 <tbody>
-<tr id="dif-altura-mobile"><td>1</td><td>Altura do item no Mobile</td><td>46px, com texto 16/22.</td><td>48px, com texto 16/24.</td><td>Conte 2px a mais por item no produto. A caixa com 5 itens fica com 256px, não 246px.</td></tr>
+<tr id="dif-cantos"><td>1</td><td>Cantos da caixa</td><td>24px (mesmo raio dos containers, como cards e modais).</td><td>16px (raio de popups).</td><td>Espere cantos menos arredondados no produto. Não é preciso pedir ajuste.</td></tr>
 <tr id="dif-quantidade"><td>2</td><td>Quantidade de itens</td><td>Até 6 (Item 1 a Item 6).</td><td>Sem limite; com muitos itens, a caixa ganha rolagem.</td><td>Para mais de 6 itens, desenhe a caixa com rolagem ou repense o conteúdo.</td></tr>
 <tr id="dif-largura"><td>3</td><td>Largura</td><td>136px.</td><td>Entre 136px e 280px; sem largura definida, acompanha o texto mais longo.</td><td>Informe a largura se ela for fixa. Textos longos passam para a linha de baixo depois de 280px.</td></tr>
 <tr id="dif-posicao"><td>4</td><td>Posição</td><td>Sem propriedade; posicionado à mão.</td><td>Abaixo, acima, à esquerda ou à direita do botão, alinhado ao início, meio ou fim, a 8px. Inverte o lado se faltar espaço.</td><td>Informe o lado e o alinhamento.</td></tr>
@@ -334,7 +332,7 @@ sub{color:#777}
 <tr id="dif-link"><td>10</td><td>Item que é link</td><td>Sem distinção.</td><td>Ação ou link (que pode abrir em nova aba).</td><td>Informe o que cada item faz.</td></tr>
 </tbody>
 </table>
-<p class="nota">ℹ️ Sem diferença: cantos de 16px, padding de 8px na caixa, padding dos itens, ícone de 24px, descrição, destrutivo e desabilitado, e altura do item no Desktop (48px).</p>
+<p class="nota">ℹ️ Sem diferença: padding de 8px na caixa, padding dos itens, altura do item (48px no Mobile e no Desktop), tamanho dos textos, ícone de 24px, descrição, destrutivo e desabilitado.</p>
 </section>
 
 <section id="handoff">
@@ -367,7 +365,7 @@ sub{color:#777}
 <dt>Quantos itens o Menu pode ter?</dt>
 <dd>No Figma, até 6. No código não há limite: com muitos itens, a caixa ganha rolagem.</dd>
 <dt>Qual a altura de um item do Menu?</dt>
-<dd>48px no código, no mobile e no desktop (sem descrição). No Figma Mobile o item tem 46px.</dd>
+<dd>48px, no mobile e no desktop (sem descrição), no Figma e no código.</dd>
 <dt>O Menu pode abrir para cima?</dt>
 <dd>Sim. Ele pode abrir abaixo, acima, à esquerda ou à direita do botão, e inverte o lado sozinho se faltar espaço.</dd>
 <dt>O Menu fecha quando marco um checkbox?</dt>

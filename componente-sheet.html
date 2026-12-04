@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sheet, Bottom Sheet, Action Sheet · Design System</title>
-<meta name="description" content="Sheet (bottom sheet, action sheet, sheet dialog) no Design System: painel que sobe da parte de baixo da tela. Tipos, props e regras no código e no Figma.">
+<meta name="description" content="Sheet no Design System: bottom sheet no celular e janela no desktop, tipos, medidas, app × web, dúvidas do suporte e diferenças entre Figma e código.">
 <link rel="canonical" href="https://agente-ops.vercel.app/componente-sheet.html">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;color:#1a1a1a;max-width:1100px;margin:0 auto;padding:24px}
@@ -14,17 +14,24 @@ table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.92em}th,td{bo
 th{background:#f3eef7}code{background:#f2f2f2;padding:0 3px;border-radius:3px;font-size:.92em}
 blockquote{border-left:4px solid #c9b3dc;margin:.6em 0;padding:.2em 1em;background:#faf7fc}
 .cat{color:#666;margin-top:-.6em;font-size:.9em}.nota{color:#555;font-size:.9em}.meta{background:#f6f6f6;padding:10px 14px;border-radius:6px}
-nav ul{columns:3;font-size:.92em}nav li{break-inside:avoid}section.familia{border-top:4px solid #eee;margin-top:2em}
+nav.sumario ol{columns:2;font-size:.92em}nav.sumario li{break-inside:avoid}
+dt{font-weight:600;margin-top:.9em}dd{margin-left:0}
 sub{color:#777}
-.voltar{font-size:.9em}.resumo{font-size:1.08em}.desc{color:#555}</style>
+.voltar{font-size:.9em}.resumo{font-size:1.08em}</style>
 <script type="application/ld+json">
 [
  {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Sheet",
-  "description": "Sheet (bottom sheet, action sheet, sheet dialog) no Design System: painel que sobe da parte de baixo da tela. Tipos, props e regras no código e no Figma.",
+  "description": "Sheet no Design System: bottom sheet no celular e janela no desktop, tipos, medidas, app × web, dúvidas do suporte e diferenças entre Figma e código.",
+  "keywords": "sheet, bottom sheet, action sheet, folha inferior, painel inferior, lista de ações, seleção em sheet, sheet informativo, custom sheet",
+  "audience": {
+   "@type": "Audience",
+   "audienceType": "Designers de produto"
+  },
   "inLanguage": "pt-BR",
+  "dateModified": "2026-12-02",
   "url": "https://agente-ops.vercel.app/componente-sheet.html",
   "isPartOf": {
    "@type": "WebSite",
@@ -49,305 +56,662 @@ sub{color:#777}
     "item": "https://agente-ops.vercel.app/componente-sheet.html"
    }
   ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Ao ativar o slot de uma Row dentro do Page Sheet e colocar uma List, o Figma dá erro.",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Um componente não pode ser colocado dentro dele mesmo: a List é feita de Rows, então não dá para pôr Row dentro de Row. O Page Sheet é formado por Accordions, e dentro do Accordion é possível colocar List/Row."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O Sheet não está sobrepondo o header (navbar) no app.",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Como a navbar e a tab bar do app são nativas, o Sheet dentro da webview fica por baixo delas. É preciso usar o Sheet da bridge nativa do app. Para dúvidas de desenvolvimento, o dev deve procurar o canal de suporte de desenvolvimento do Design System; o suporte de Ops cobre só a camada de design."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Ao tocar no ícone de 3 pontos (meatball) de um card, como as ações aparecem?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "As opções aparecem num Sheet (bottom sheet no mobile; versão desktop no desktop), na variação Action List. Essa variação não deveria trazer botão primário obrigatório no desktop (reportado ao time global). Um modal de confirmação depois do Sheet não foi vetado."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O minicart da biblioteca Extended já pode ser usado?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Pode, mas valide o caso de uso com o lead e com Pesquisa e Evolução (ele estava sendo usado em e-commerce, ainda não no app)."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Que regras de espaçamento seguir num Sheet com Input + Button Link?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "A aplicação de tokens de espaçamento está no guia de fundamentos. ⚠️ Campo de texto dentro de slot do bottom sheet só funciona na web: no app (mobile) há problema de sobreposição com o teclado, por isso o Design System não permite. Deixe o campo fora do bottom sheet."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual a altura máxima do mini cart desktop? Tem scroll próprio?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O mini cart segue as regras do Sheet desktop: a altura máxima é a altura da janela menos 64px; ao chegar nela, entra o scroll interno. O mini cart não sobrepõe o footer: é um bloco alinhado à direita que empurra o footer para baixo. O scroll da página é o nativo do navegador."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "No mini cart, dá para esconder o título e o valor em negrito da seção Other Values?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não havia propriedade para isso; a melhoria entrou no backlog de System Ops."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O título do Sheet com 48 caracteres não quebra em duas linhas (aparecem reticências).",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Há casos no app com título de Sheet de 64 caracteres: o corte é uma pré-definição que os devs conseguem tirar no código."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O Sheet da Extended foi descontinuado?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim. Use só o Sheet do Design System."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O Sheet não cobre o header no app; numa tela de sucesso em modal, preciso esconder voltar e fechar.",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Existem dois bottom sheets: o do Design System, que atua só dentro da webview (fica sob a nav bar e a toolbar nativas), e o da bridge nativa, que cobre a tela toda. No app, use o da bridge. Os botões de navegação na tela de sucesso não são obrigatórios: os próprios botões de ação podem servir de saída. Use os componentes de sucesso vinculados ao Design System (não desvinculados nem descontinuados); hoje o componente não traz mais a navbar, então coloque a navbar de modal separada."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso usar o slot do Sheet (ex.: frete e cupons no carrinho)?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O slot do Sheet é só para aplicações web, como diz a propriedade. Na web, pode usar."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O Mini Cart (Extended) pode ser usado no app?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Em tese foi feito para o e-commerce, mas como existe versão mobile, tecnicamente pode ser usado no app."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Que componente usar para anexar arquivos num chat web, com regras de quantidade, tamanho e extensão?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "No mobile usa-se um Sheet; na web, um modal faz sentido. Use o Sheet com a opção Slot e um componente local com 2 Rows no slot (há exemplo no Playroom)."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Como mostrar preço “De/Por” no mini cart?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O uso do componente não está errado, mas esse tipo de mudança deve passar por Pesquisa e Evolução, porque o “De/Por” costuma precisar de destaque visual."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O bottom sheet não fecha no iOS.",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Como as docs não resolveram, o dev deve procurar o canal de suporte de desenvolvimento."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Para o aviso de cookies, o Sheet pode fechar só pelo botão “Continuar”?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Normalmente a pessoa pode recusar cookies. Use o Sheet no estado padrão, permitindo fechar sem aceitar."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso colocar um card dentro de um bottom sheet no app? E num modal?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O bottom sheet só aceita slot na web. No app, use uma das variações prontas do Sheet. Feedback em modal só se a jornada já estava em modal; caso contrário, use a tela inteira."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso pôr chevron na última Row de um bottom sheet (alterando de forma atômica)?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "No caso relatado, após revisão com Pesquisa e Evolução, não foi permitido, e a Row foi removida."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "No Sheet desktop (Actions), a description e o espaçamento até os botões divergem entre Figma e código. Qual seguir?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Provavelmente o Figma está correto: siga o Figma enquanto o bug aberto com o time global não é resolvido."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O Sheet continua sem sobrepor o header no app na nova versão do app?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Na nova versão do app, os componentes serão em Flutter e tab bar e nav bar deixam de ser nativas, então é provável que o problema não aconteça mais."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Dá para ter links (termos e política) na descrição do Sheet?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O Action Sheet limita hyperlinks. Use o Custom Sheet com TextLink. Todos os links devem ter sublinhado, além da cor, para reforçar que são links."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O Sheet agora tem X para fechar. Se a única ação é fechar, oculto o botão primário?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim: nesse caso use o Sheet Info, que só apresenta informação."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso usar o slot do Sheet para colocar um ícone no topo no app?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não no app: o Sheet customizado (slot) funciona na web, mas não é suportado pela bridge nativa. O Action Sheet também não permite. Mantenha o padrão atual; isso pode mudar com a migração do app para Flutter."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Devo ajustar o mini cart ao padrão da nova versão do app?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não mexa no componente. Resete-o para garantir os espaçamentos corretos; ajuste só a distância até a borda da tela (8px). As evoluções da nova versão estão sendo feitas no próprio componente e chegam automaticamente."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Como montar um bottom sheet para incluir cartão de crédito (número, nome, CPF)?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O bottom sheet no mobile é nativo, sem slot (o slot é “only web”). Além disso, o Sheet é para ações rápidas. Para um fluxo de cadastro de cartão, use um Drawer."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O bottom sheet (action list) não aceita ícones da biblioteca de ícones, só imagens.",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Limitação do componente nativo (por isso os ícones ficam com baixa resolução). Na nova versão do app, em Flutter, os ícones do Design System poderão ser usados."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Bottom sheet com slot para ajustar valor e parcelas; imagem no topo com a navegação transparente; valor em destaque editável.",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "(1) O bottom sheet com slot não funciona no app (só React/web); verifique se o fluxo já tem o componente em Flutter. (2) A navegação transparente com blur desfoca a imagem do topo, e isso não muda, por acessibilidade; um fluxo em modal pode ajudar. (3) Para o valor em destaque, use o Highlighted Value Block ou uma construção atômica."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual a diferença entre Sheet e Modal?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O Sheet é para escolhas e ações rápidas e, no celular, sobe de baixo. O Modal interrompe a pessoa para uma decisão importante ou um aviso."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Como o Sheet aparece no desktop?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Como uma janela de 680px no centro da tela, com cantos de 24px e até 560px de altura."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso colocar campo de texto no Sheet?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Só na web, pelo slot. No app, não: há problema com o teclado e o Sheet nativo não aceita slot."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Como o Sheet fecha?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Pelo X, tocando no fundo escurecido ou, no celular, arrastando para baixo."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O título do Sheet quebra linha?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "No código, não: fica em uma linha com reticências. Quem desenvolve pode tirar esse corte."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Por que o Sheet fica por baixo da barra do app?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Porque é o Sheet da web dentro do app. Use o Sheet nativo, que cobre a tela toda."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O Single selection tem botão de confirmar?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "No desktop, sim (“Continuar”). No celular, tocar na opção já confirma e fecha."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso usar ícones do Design System nas linhas?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não no código: as linhas recebem imagens por endereço, que não mudam de cor com o tema."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Os tipos de filtro existem no código?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. Single Filter e Multiple filter existem só no Figma."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Se a única ação é fechar, qual tipo usar?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O Informative, sem botão ou com um botão que só fecha."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual a altura máxima do Sheet?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "No celular, a altura da tela menos 64px. No desktop, 560px (ou a janela menos 64px, se menor). Depois disso, o conteúdo rola."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso ter links na descrição?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Use o Sheet com slot (só web) e links sublinhados."
+    }
+   }
+  ]
  }
 ]
 </script>
 </head>
 <body>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
+<main>
+<article>
 <h1>Sheet</h1>
-<p class="resumo">O Sheet é um painel que, no celular, sobe da parte de baixo da tela, e no desktop aparece como uma janela no centro. Use para escolher uma opção, mostrar ações ou um conteúdo curto sem sair da tela; os tipos prontos abrem por código, e o Sheet com conteúdo livre é montado à mão.</p>
-<p class="cat">Parte 5 · Referência por componente</p><p>Cada página de componente tem: <strong>Resumo</strong>; <strong>Regras que não aparecem no Figma</strong>; <strong>Comportamento no código</strong> (o que acontece de fato na tela); <strong>No Figma</strong> (propriedades e diferenças Desktop × Mobile); e <strong>Dúvidas reais respondidas pelo suporte</strong>. Legenda: 🎨 muda o visual; ♿ acessibilidade; ⚠️ ponto de atenção; ℹ️ informação.</p><section class="familia" id="c-sheet">
-<p class="cat">Componentes</p>
-<h3>Resumo</h3>
-<h4>Sheet / SheetBody / SheetRoot: Slot (Only web)</h4>
-<p>Painel com conteúdo livre, montado à mão quando os tipos prontos do <code>showSheet</code> não bastam (ex.: um formulário curto). No celular, sobe a partir da parte de baixo da tela; no desktop, aparece como uma janela no centro. No Figma, é o <strong>Sheet dialog</strong> com <code>Type=Slot (Only web)</code>.</p>
+<p class="resumo">O <strong>Sheet</strong> mostra uma escolha ou ação rápida por cima da tela. No celular, sobe de baixo (bottom sheet); no desktop, aparece como uma janela no centro. Tem tipos prontos: <strong>seleção única</strong>, <strong>lista de ações</strong>, <strong>informativo</strong> e <strong>botões de ação</strong>, além do Sheet com conteúdo livre (só na web).</p>
+<div class="meta">
+<p><strong>No Figma:</strong> <code>Sheet [D]</code> (com o painel <code>Sheet dialog</code>) na biblioteca Desktop; <code>Sheet</code> (com o painel <code>_resources/Sheet Dialog</code>) na biblioteca Mobile.<br>
+<strong>No código (nomes para o handoff):</strong> <code>showSheet</code> com o tipo (<code>RADIO_LIST</code>, <code>ACTIONS_LIST</code>, <code>INFO</code>, <code>ACTIONS</code>), ou <code>Sheet</code> + <code>SheetBody</code> para conteúdo livre.<br>
+<strong>Também chamado de:</strong> bottom sheet, action sheet, folha inferior, painel inferior, gaveta inferior.<br>
+<strong>Atualizado em:</strong> 02/12/2026.</p>
+<p>Legenda: 🎨 muda o visual · ♿ acessibilidade · ⚠️ ponto de atenção · ℹ️ informação.</p>
+</div>
+
+<nav class="sumario" aria-label="Nesta página">
+<h2 id="sumario">Nesta página</h2>
+<ol>
+<li><a href="#quando-usar">Quando usar e quando não usar o Sheet</a></li>
+<li><a href="#anatomia">Anatomia e tipos do Sheet</a></li>
+<li><a href="#comportamento">Comportamento do Sheet</a></li>
+<li><a href="#cores">Cores do Sheet</a></li>
+<li><a href="#acessibilidade">Acessibilidade do Sheet</a></li>
+<li><a href="#figma">Sheet no Figma (Desktop e Mobile)</a></li>
+<li><a href="#divergencias">Diferenças entre Figma e código (pontos de atenção no handoff)</a></li>
+<li><a href="#handoff">Handoff: o que informar para quem desenvolve</a></li>
+<li><a href="#suporte">Dúvidas reais respondidas pelo suporte</a></li>
+<li><a href="#faq">Perguntas frequentes sobre o Sheet</a></li>
+<li><a href="#historico">Histórico de mudanças do Sheet</a></li>
+</ol>
+</nav>
+
+<section id="quando-usar">
+<h2>Quando usar e quando não usar o Sheet</h2>
+<h3>Use o Sheet quando</h3>
 <ul>
-<li><strong><code>Sheet</code></strong>: a moldura do painel (fundo escuro, animação, botão X, arrastar para fechar). Coloque-o na tela quando quiser abrir o sheet e tire-o no <code>onClose</code>.
-</li>
-<li><strong><code>SheetBody</code></strong>: o conteúdo padrão dentro do <code>Sheet</code>: título, subtítulo, descrição, conteúdo livre e botões no rodapé.
-</li>
-<li><strong><code>SheetRoot</code></strong>: precisa estar montado uma vez no app para o <code>showSheet</code> funcionar. Não é usado pelo <code>Sheet</code> montado à mão.
-</li></ul>
-<h4>Sheet: Action list (<code>ACTIONS_LIST</code>)</h4>
-<p>Painel com uma lista de ações para o usuário escolher uma, como "Editar", "Compartilhar" e "Excluir". No celular, sobe a partir da parte de baixo da tela; no desktop, aparece como uma janela no centro. No Figma, é o <strong>Sheet dialog</strong> com <code>Type=Action list</code>.</p>
-<p>ℹ️ Não existe um componente para colocar na tela: o sheet é aberto por código, com <code>showSheet({type: 'ACTIONS_LIST', props: {...}})</code>. A função devolve uma <code>Promise</code> com a ação escolhida.</p>
-<h4>Sheet: Actions (<code>ACTIONS</code>)</h4>
-<p>Painel com um texto e botões para o usuário decidir, como "Deseja salvar as alterações?". No celular, sobe a partir da parte de baixo da tela; no desktop, aparece como uma janela no centro. No Figma, é o <strong>Sheet dialog</strong> com <code>Type=Actions</code>.</p>
-<p>ℹ️ Não existe um componente para colocar na tela: o sheet é aberto por código, com <code>showSheet({type: 'ACTIONS', props: {...}})</code>. A função devolve uma <code>Promise</code> com o botão apertado.</p>
-<h4>Sheet: Informative (<code>INFO</code>)</h4>
-<p>Painel que mostra uma lista de informações, cada uma com ícone ou marcador, título e descrição, como as vantagens de um plano. Não pede escolha: o usuário só lê e fecha. No celular, sobe a partir da parte de baixo da tela; no desktop, aparece como uma janela no centro. No Figma, é o <strong>Sheet dialog</strong> com <code>Type=Informative</code>.</p>
-<p>ℹ️ Não existe um componente para colocar na tela: o sheet é aberto por código, com <code>showSheet({type: 'INFO', props: {...}})</code>. A função devolve uma <code>Promise</code> que termina quando o sheet fecha.</p>
-<h4>Sheet: Single selection (<code>RADIO_LIST</code>)</h4>
-<p>Painel com uma lista de opções em que o usuário escolhe <strong>uma</strong>, como "Escolha a forma de pagamento". No celular, sobe a partir da parte de baixo da tela; no desktop, aparece como uma janela no centro. No Figma, é o <strong>Sheet dialog</strong> com <code>Type=Single selection</code>.</p>
-<p>ℹ️ Não existe um componente para colocar na tela: o sheet é aberto por código, com <code>showSheet({type: 'RADIO_LIST', props: {...}})</code>. A função devolve uma <code>Promise</code> com a escolha do usuário.</p>
-<h3>Regras que não aparecem no Figma (pontos de atenção no handoff)</h3>
-<h4>Sheet</h4><ul>
-<li>⚠️ <strong>Ícones no Action list e no Single selection:</strong> o código não aceita ícone do Design System nem avatar, só imagens redondas por endereço (40px, ou 24px no Single selection com <code>size: 'small'</code>). Se o design precisar de ícones do Design System, há duas saídas: o Sheet montado à mão (<code>Slot (Only web)</code>), com uma lista de <code>Row</code> com ícones, que perde o visual nativo no app; ou o <strong>Menu</strong>, cujo item aceita ícone do Design System e a variação destrutiva.
-</li>
-<li>⚠️ <strong>Filtros:</strong> <code>Single Filter</code> e <code>Multiple filter</code> não existem no código. Combine com o desenvolvimento: dá para montar com o Sheet à mão, que é só web.
-</li>
-<li>⚠️ <strong>Dentro do app:</strong> com o visual nativo ligado, os tipos do <code>showSheet</code> aparecem no visual do sistema (iOS/Android), não no do Figma. O <code>Slot (Only web)</code> sempre aparece no visual web.
-</li>
-<li>⚠️ <strong>Single selection:</strong> no celular não há botão; tocar na opção já confirma e fecha. No desktop, o texto do botão é sempre o do tema ("Continuar").
-</li>
-<li>⚠️ <strong>Título:</strong> fica em uma linha só no código. Evite títulos longos.
-</li>
-<li>⚠️ <strong>Fechar:</strong> o sheet fecha pelo X, tocando fora e, no celular, arrastando para baixo. A tecla Esc não fecha.
-</li>
-<li>⚠️ <strong>Dev Mode:</strong> no Desktop, o trecho de código é sempre o <code>Sheet</code> com o <code>SheetBody</code> e textos fixos, qualquer que seja o <code>Type</code>; não mostra o <code>showSheet</code>. No Mobile, o trecho mostra <code>&lt;SheetWeb /&gt;</code>, um componente que não é exportado pelo Design System.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><table><thead><tr><th>Combinação</th><th>Figma</th><th>Código</th></tr></thead><tbody>
-<tr><td><code>Type=Single Filter</code> ou <code>Multiple filter</code></td><td>Existe</td><td>Não existe. Dá para montar com o Sheet à mão (<code>Sheet</code> + <code>SheetBody</code> com chips), mas aí é só web. ⚠️ Diferente.</td></tr>
-<tr><td><code>Type=Actions</code> sem o botão principal</td><td>Existe</td><td>Não existe: <code>button</code> é obrigatório. ⚠️ Diferente.</td></tr>
-<tr><td><code>Type=Action list</code> com ícone do Design System</td><td>Existe</td><td>Não existe: só imagem redonda por endereço. ⚠️ Diferente.</td></tr>
-<tr><td><code>Type=Single selection</code> com avatar ou ícone sem círculo</td><td>Existe</td><td>Não existe: só imagem redonda por endereço. ⚠️ Diferente.</td></tr>
-<tr><td><code>Type=Slot (Only web)</code> dentro do app</td><td>Marcado como só web</td><td>O Sheet montado à mão sempre usa o visual web. ✅ Igual.</td></tr>
-</tbody></table>
-<h3>Comportamento no código (versão 18.0.0)</h3>
-<p class="nota">Tabelas de propriedades sem as props só técnicas. "Padrão" é o valor usado quando nada é informado.</p>
-<h4>Sheet / SheetBody / SheetRoot: Slot (Only web)</h4><h5>Propriedades</h5><h6>Sheet</h6>
-<table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>children</code> (obrigatória)</td><td></td><td></td><td>Conteúdo do sheet. Na forma de função, recebe <code>closeModal</code> (fecha o sheet) e <code>modalTitleId</code> (para passar ao <code>SheetBody</code>).</td></tr>
-<tr><td><code>onClose</code></td><td></td><td></td><td>Chamada depois que o sheet termina de fechar. Nela, <strong>tire o <code>Sheet</code> da tela</strong>.</td></tr>
-</tbody></table>
-<h6>SheetBody</h6>
-<table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>title</code></td><td></td><td></td><td>Título, fixo no topo, em uma linha (o excedente é cortado com reticências).</td></tr>
-<tr><td><code>subtitle</code></td><td></td><td></td><td>Subtítulo, abaixo do título.</td></tr>
-<tr><td><code>description</code></td><td></td><td></td><td>Descrição em cor secundária. Com uma lista, cada item vira um parágrafo.</td></tr>
-<tr><td><code>button</code></td><td></td><td></td><td>Botão principal no rodapé.</td></tr>
-<tr><td><code>secondaryButton</code></td><td></td><td></td><td>Botão secundário no rodapé.</td></tr>
-<tr><td><code>link</code></td><td></td><td></td><td>Link no rodapé.</td></tr>
-<tr><td><code>children</code></td><td></td><td></td><td>Conteúdo livre, abaixo da descrição.</td></tr>
-<tr><td><code>modalTitleId</code> (obrigatória)</td><td></td><td></td><td>♿ Passe o <code>modalTitleId</code> recebido do <code>Sheet</code>: liga o título ao painel para o leitor de tela.</td></tr>
-</tbody></table>
-<h6>SheetRoot</h6>
-<table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>nativeImplementation</code></td><td></td><td></td><td>Função <code>bottomSheet</code> do <code>@tef-novum/webview-bridge</code>. Com ela, o <code>showSheet</code> abre o visual nativo dentro do app.</td></tr>
-<tr><td><code>children</code></td><td></td><td></td><td>O app.</td></tr>
-</tbody></table>
-<p>⚠️ <strong>Botões:</strong> os botões do <code>SheetBody</code> <strong>não fecham o sheet sozinhos</strong>. Chame <code>closeModal</code> no <code>onPress</code> deles. Sem <code>button</code>, <code>secondaryButton</code> e <code>link</code>, o rodapé não aparece.</p>
-<p>ℹ️ <strong>Só web:</strong> o <code>Sheet</code> montado à mão sempre usa o visual web, também dentro do app.</p>
-<p>ℹ️ <strong>Fechar:</strong> pelo botão X, tocando fora ou, no celular, arrastando o sheet para baixo. A tecla Esc não fecha.</p>
-<p>ℹ️ <strong>Tamanho:</strong> no celular, a largura é a da tela e a altura acompanha o conteúdo (com uma margem livre no topo). No desktop, a janela tem 680px de largura e até 560px de altura. O título e os botões ficam fixos; quando o meio rola, aparecem linhas divisórias.</p>
-<h5>Diferença entre os tipos de Sheet</h5><table><thead><tr><th></th><th>Single selection</th><th>Action list</th><th>Informative</th><th>Actions</th><th>Slot (Only web)</th></tr></thead><tbody>
-<tr><td><strong>No código</strong></td><td><code>showSheet</code> <code>RADIO_LIST</code></td><td><code>showSheet</code> <code>ACTIONS_LIST</code></td><td><code>showSheet</code> <code>INFO</code></td><td><code>showSheet</code> <code>ACTIONS</code></td><td><code>Sheet</code> + <code>SheetBody</code></td></tr>
-<tr><td><strong>Para que serve</strong></td><td>Escolher uma opção</td><td>Escolher uma ação</td><td>Mostrar informações em lista</td><td>Pedir uma decisão com botões</td><td>Conteúdo livre</td></tr>
-<tr><td><strong>Conteúdo</strong></td><td>Lista com radio</td><td>Lista de ações (texto, ícone, destrutiva)</td><td>Lista com ícone ou marcador</td><td>Só textos e botões</td><td>Qualquer conteúdo</td></tr>
-<tr><td><strong>Botões no rodapé</strong></td><td>Continuar (só no desktop)</td><td>Nenhum</td><td>Um, opcional, que só fecha</td><td>Principal (obrigatório), secundário e link</td><td>Principal, secundário e link, opcionais</td></tr>
-<tr><td><strong>Resultado</strong></td><td>Opção escolhida</td><td>Ação escolhida</td><td>Sempre <code>DISMISS</code></td><td>Botão apertado</td><td>Definido por quem usa</td></tr>
-<tr><td><strong>Visual nativo no app</strong></td><td>Sim</td><td>Sim</td><td>Sim</td><td>Sim</td><td>Não</td></tr>
-</tbody></table>
-<p>ℹ️ São <strong>componentes irmãos</strong>: os quatro tipos do <code>showSheet</code> são montados com o <code>Sheet</code> e o <code>SheetBody</code>, mas cada um tem conteúdo, botões e resultado próprios. Cada um tem seu arquivo.</p>
-<h4>Sheet: Action list (<code>ACTIONS_LIST</code>)</h4><h5>Propriedades</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>type</code> (obrigatória)</td><td><code>'ACTIONS_LIST'</code></td><td></td><td>Tipo do sheet.</td></tr>
-<tr><td><code>props.items</code> (obrigatória)</td><td></td><td></td><td>Ações da lista (ver "Item").</td></tr>
-<tr><td><code>props.title</code></td><td></td><td></td><td>Título, fixo no topo, em uma linha (o excedente é cortado com reticências).</td></tr>
-<tr><td><code>props.subtitle</code></td><td></td><td></td><td>Subtítulo, abaixo do título.</td></tr>
-<tr><td><code>props.description</code></td><td></td><td></td><td>Descrição em cor secundária. Com uma lista, cada item vira um parágrafo.</td></tr>
-</tbody></table>
-<h6>Item</h6>
-<table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>title</code> (obrigatória)</td><td></td><td></td><td>Texto da ação.</td></tr>
-<tr><td><code>icon.url</code></td><td></td><td></td><td>Imagem redonda de 40px à esquerda.</td></tr>
-<tr><td><code>icon.urlDark</code></td><td></td><td></td><td>Imagem para o tema escuro.</td></tr>
-</tbody></table>
-<p>ℹ️ <strong>Escolha:</strong> tocar numa ação fecha o sheet na hora. Não há botões no rodapé.</p>
-<p>ℹ️ <strong>Resultado:</strong> <code>{action: 'SUBMIT', selectedId}</code> com o <code>id</code> da ação escolhida, ou <code>{action: 'DISMISS'}</code> quando o usuário fecha sem escolher.</p>
-<p>ℹ️ <strong>Antes de usar:</strong> o <code>SheetRoot</code> precisa estar montado uma vez no app, em volta do conteúdo. Sem ele, o <code>showSheet</code> falha. Só um sheet pode estar aberto por vez.</p>
-<p>ℹ️ <strong>App nativo:</strong> com <code>&lt;SheetRoot nativeImplementation={bottomSheet}&gt;</code> (do <code>@tef-novum/webview-bridge</code>), dentro do app o sheet abre no visual nativo do sistema. Se o app não tiver esse tipo, abre o visual web.</p>
-<p>ℹ️ <strong>Fechar:</strong> pelo botão X, tocando fora ou, no celular, arrastando o sheet para baixo. A tecla Esc não fecha. Ao fechar, o foco volta para o elemento que abriu o sheet.</p>
-<p>ℹ️ <strong>Tamanho:</strong> no celular, a largura é a da tela e a altura acompanha o conteúdo (com uma margem livre no topo). No desktop, a janela tem 680px de largura e até 560px de altura. O título fica fixo; quando a lista rola, aparece uma linha divisória abaixo dele.</p>
-<h5>Diferença entre os tipos de Sheet</h5><table><thead><tr><th></th><th>Single selection</th><th>Action list</th><th>Informative</th><th>Actions</th><th>Slot (Only web)</th></tr></thead><tbody>
-<tr><td><strong>No código</strong></td><td><code>showSheet</code> <code>RADIO_LIST</code></td><td><code>showSheet</code> <code>ACTIONS_LIST</code></td><td><code>showSheet</code> <code>INFO</code></td><td><code>showSheet</code> <code>ACTIONS</code></td><td><code>Sheet</code> + <code>SheetBody</code></td></tr>
-<tr><td><strong>Para que serve</strong></td><td>Escolher uma opção</td><td>Escolher uma ação</td><td>Mostrar informações em lista</td><td>Pedir uma decisão com botões</td><td>Conteúdo livre</td></tr>
-<tr><td><strong>Conteúdo</strong></td><td>Lista com radio</td><td>Lista de ações (texto, ícone, destrutiva)</td><td>Lista com ícone ou marcador</td><td>Só textos e botões</td><td>Qualquer conteúdo</td></tr>
-<tr><td><strong>Botões no rodapé</strong></td><td>Continuar (só no desktop)</td><td>Nenhum</td><td>Um, opcional, que só fecha</td><td>Principal (obrigatório), secundário e link</td><td>Principal, secundário e link, opcionais</td></tr>
-<tr><td><strong>Resultado</strong></td><td>Opção escolhida</td><td>Ação escolhida</td><td>Sempre <code>DISMISS</code></td><td>Botão apertado</td><td>Definido por quem usa</td></tr>
-<tr><td><strong>Visual nativo no app</strong></td><td>Sim</td><td>Sim</td><td>Sim</td><td>Sim</td><td>Não</td></tr>
-</tbody></table>
-<p>ℹ️ São <strong>componentes irmãos</strong>: os quatro tipos do <code>showSheet</code> são montados com o <code>Sheet</code> e o <code>SheetBody</code>, mas cada um tem conteúdo, botões e resultado próprios. Cada um tem seu arquivo.</p>
-<h4>Sheet: Actions (<code>ACTIONS</code>)</h4><h5>Propriedades</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>type</code> (obrigatória)</td><td><code>'ACTIONS'</code></td><td></td><td>Tipo do sheet.</td></tr>
-<tr><td><code>props.button</code> (obrigatória)</td><td></td><td></td><td>Botão principal.</td></tr>
-<tr><td><code>props.title</code></td><td></td><td></td><td>Título, fixo no topo, em uma linha (o excedente é cortado com reticências).</td></tr>
-<tr><td><code>props.subtitle</code></td><td></td><td></td><td>Subtítulo, abaixo do título.</td></tr>
-<tr><td><code>props.description</code></td><td></td><td></td><td>Descrição em cor secundária. Com uma lista, cada item vira um parágrafo.</td></tr>
-<tr><td><code>props.secondaryButton</code></td><td></td><td></td><td>Botão secundário.</td></tr>
-<tr><td><code>props.link</code></td><td></td><td></td><td>Link pequeno. Com <code>withChevron</code>, ganha uma seta (›) depois do texto.</td></tr>
-</tbody></table>
-<p>ℹ️ <strong>Botões:</strong> apertar qualquer botão fecha o sheet. Os botões ficam lado a lado no desktop; no celular, ocupam a largura toda, um embaixo do outro.</p>
-<p>ℹ️ <strong>Resultado:</strong> <code>{action: 'PRIMARY'}</code>, <code>{action: 'SECONDARY'}</code> ou <code>{action: 'LINK'}</code>, conforme o botão apertado, ou <code>{action: 'DISMISS'}</code> quando o usuário fecha sem apertar nenhum.</p>
-<p>ℹ️ <strong>Antes de usar:</strong> o <code>SheetRoot</code> precisa estar montado uma vez no app, em volta do conteúdo. Sem ele, o <code>showSheet</code> falha. Só um sheet pode estar aberto por vez.</p>
-<p>ℹ️ <strong>App nativo:</strong> com <code>&lt;SheetRoot nativeImplementation={bottomSheet}&gt;</code> (do <code>@tef-novum/webview-bridge</code>), dentro do app o sheet abre no visual nativo do sistema. Se o app não tiver esse tipo, abre o visual web.</p>
-<p>ℹ️ <strong>Fechar:</strong> pelos botões, pelo botão X, tocando fora ou, no celular, arrastando o sheet para baixo. A tecla Esc não fecha. Ao fechar, o foco volta para o elemento que abriu o sheet.</p>
-<p>ℹ️ <strong>Tamanho:</strong> no celular, a largura é a da tela e a altura acompanha o conteúdo (com uma margem livre no topo). No desktop, a janela tem 680px de largura e até 560px de altura.</p>
-<h5>Diferença entre os tipos de Sheet</h5><table><thead><tr><th></th><th>Single selection</th><th>Action list</th><th>Informative</th><th>Actions</th><th>Slot (Only web)</th></tr></thead><tbody>
-<tr><td><strong>No código</strong></td><td><code>showSheet</code> <code>RADIO_LIST</code></td><td><code>showSheet</code> <code>ACTIONS_LIST</code></td><td><code>showSheet</code> <code>INFO</code></td><td><code>showSheet</code> <code>ACTIONS</code></td><td><code>Sheet</code> + <code>SheetBody</code></td></tr>
-<tr><td><strong>Para que serve</strong></td><td>Escolher uma opção</td><td>Escolher uma ação</td><td>Mostrar informações em lista</td><td>Pedir uma decisão com botões</td><td>Conteúdo livre</td></tr>
-<tr><td><strong>Conteúdo</strong></td><td>Lista com radio</td><td>Lista de ações (texto, ícone, destrutiva)</td><td>Lista com ícone ou marcador</td><td>Só textos e botões</td><td>Qualquer conteúdo</td></tr>
-<tr><td><strong>Botões no rodapé</strong></td><td>Continuar (só no desktop)</td><td>Nenhum</td><td>Um, opcional, que só fecha</td><td>Principal (obrigatório), secundário e link</td><td>Principal, secundário e link, opcionais</td></tr>
-<tr><td><strong>Resultado</strong></td><td>Opção escolhida</td><td>Ação escolhida</td><td>Sempre <code>DISMISS</code></td><td>Botão apertado</td><td>Definido por quem usa</td></tr>
-<tr><td><strong>Visual nativo no app</strong></td><td>Sim</td><td>Sim</td><td>Sim</td><td>Sim</td><td>Não</td></tr>
-</tbody></table>
-<p>ℹ️ São <strong>componentes irmãos</strong>: os quatro tipos do <code>showSheet</code> são montados com o <code>Sheet</code> e o <code>SheetBody</code>, mas cada um tem conteúdo, botões e resultado próprios. Cada um tem seu arquivo.</p>
-<h4>Sheet: Informative (<code>INFO</code>)</h4><h5>Propriedades</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>type</code> (obrigatória)</td><td><code>'INFO'</code></td><td></td><td>Tipo do sheet.</td></tr>
-<tr><td><code>props.items</code> (obrigatória)</td><td></td><td></td><td>Informações da lista (ver "Item"), separadas por linhas divisórias.</td></tr>
-<tr><td><code>props.title</code></td><td></td><td></td><td>Título, fixo no topo, em uma linha (o excedente é cortado com reticências).</td></tr>
-<tr><td><code>props.subtitle</code></td><td></td><td></td><td>Subtítulo, abaixo do título.</td></tr>
-<tr><td><code>props.description</code></td><td></td><td></td><td>Descrição em cor secundária. Com uma lista, cada item vira um parágrafo.</td></tr>
-<tr><td><code>props.button</code></td><td></td><td></td><td>Botão principal no rodapé. Só fecha o sheet.</td></tr>
-</tbody></table>
-<h6>Item</h6>
-<table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>icon.type</code> (obrigatória)</td><td><code>'bullet' | 'small' | 'regular'</code></td><td></td><td>🎨 <code>'bullet'</code> é um marcador redondo de 8px; <code>'small'</code> é uma imagem de 16px; <code>'regular'</code> é uma imagem de 24px.</td></tr>
-<tr><td><code>title</code> (obrigatória)</td><td></td><td></td><td>Texto principal.</td></tr>
-<tr><td><code>description</code></td><td></td><td></td><td>Texto abaixo do título, em cor secundária.</td></tr>
-<tr><td><code>icon.url</code> (obrigatória)</td><td></td><td></td><td>Imagem do ícone. Não existe com <code>'bullet'</code>.</td></tr>
-<tr><td><code>icon.urlDark</code></td><td></td><td></td><td>Imagem para o tema escuro.</td></tr>
-</tbody></table>
-<p>ℹ️ <strong>Resultado:</strong> sempre <code>{action: 'DISMISS'}</code>, feche o usuário pelo botão, pelo X ou tocando fora.</p>
-<p>ℹ️ <strong>Antes de usar:</strong> o <code>SheetRoot</code> precisa estar montado uma vez no app, em volta do conteúdo. Sem ele, o <code>showSheet</code> falha. Só um sheet pode estar aberto por vez.</p>
-<p>ℹ️ <strong>App nativo:</strong> com <code>&lt;SheetRoot nativeImplementation={bottomSheet}&gt;</code> (do <code>@tef-novum/webview-bridge</code>), dentro do app o sheet abre no visual nativo do sistema. Se o app não tiver esse tipo, abre o visual web.</p>
-<p>ℹ️ <strong>Fechar:</strong> pelo botão do rodapé, pelo botão X, tocando fora ou, no celular, arrastando o sheet para baixo. A tecla Esc não fecha. Ao fechar, o foco volta para o elemento que abriu o sheet.</p>
-<p>ℹ️ <strong>Tamanho:</strong> no celular, a largura é a da tela e a altura acompanha o conteúdo (com uma margem livre no topo). No desktop, a janela tem 680px de largura e até 560px de altura. O título e o botão ficam fixos; quando o meio rola, aparecem linhas divisórias.</p>
-<h5>Diferença entre os tipos de Sheet</h5><table><thead><tr><th></th><th>Single selection</th><th>Action list</th><th>Informative</th><th>Actions</th><th>Slot (Only web)</th></tr></thead><tbody>
-<tr><td><strong>No código</strong></td><td><code>showSheet</code> <code>RADIO_LIST</code></td><td><code>showSheet</code> <code>ACTIONS_LIST</code></td><td><code>showSheet</code> <code>INFO</code></td><td><code>showSheet</code> <code>ACTIONS</code></td><td><code>Sheet</code> + <code>SheetBody</code></td></tr>
-<tr><td><strong>Para que serve</strong></td><td>Escolher uma opção</td><td>Escolher uma ação</td><td>Mostrar informações em lista</td><td>Pedir uma decisão com botões</td><td>Conteúdo livre</td></tr>
-<tr><td><strong>Conteúdo</strong></td><td>Lista com radio</td><td>Lista de ações (texto, ícone, destrutiva)</td><td>Lista com ícone ou marcador</td><td>Só textos e botões</td><td>Qualquer conteúdo</td></tr>
-<tr><td><strong>Botões no rodapé</strong></td><td>Continuar (só no desktop)</td><td>Nenhum</td><td>Um, opcional, que só fecha</td><td>Principal (obrigatório), secundário e link</td><td>Principal, secundário e link, opcionais</td></tr>
-<tr><td><strong>Resultado</strong></td><td>Opção escolhida</td><td>Ação escolhida</td><td>Sempre <code>DISMISS</code></td><td>Botão apertado</td><td>Definido por quem usa</td></tr>
-<tr><td><strong>Visual nativo no app</strong></td><td>Sim</td><td>Sim</td><td>Sim</td><td>Sim</td><td>Não</td></tr>
-</tbody></table>
-<p>ℹ️ São <strong>componentes irmãos</strong>: os quatro tipos do <code>showSheet</code> são montados com o <code>Sheet</code> e o <code>SheetBody</code>, mas cada um tem conteúdo, botões e resultado próprios. Cada um tem seu arquivo.</p>
-<h4>Sheet: Single selection (<code>RADIO_LIST</code>)</h4><h5>Propriedades</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>type</code> (obrigatória)</td><td><code>'RADIO_LIST'</code></td><td></td><td>Tipo do sheet.</td></tr>
-<tr><td><code>props.items</code> (obrigatória)</td><td></td><td></td><td>Opções da lista (ver "Item").</td></tr>
-<tr><td><code>props.title</code></td><td></td><td></td><td>Título, fixo no topo, em uma linha (o excedente é cortado com reticências).</td></tr>
-<tr><td><code>props.subtitle</code></td><td></td><td></td><td>Subtítulo, abaixo do título.</td></tr>
-<tr><td><code>props.description</code></td><td></td><td></td><td>Descrição em cor secundária. Com uma lista, cada item vira um parágrafo.</td></tr>
-<tr><td><code>props.selectedId</code></td><td></td><td></td><td><code>id</code> da opção que já vem marcada.</td></tr>
-</tbody></table>
-<h6>Item</h6>
-<table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>icon.size</code></td><td><code>'small' | 'large'</code></td><td><code>'large'</code></td><td>🎨 Tamanho da imagem redonda: 24px (<code>'small'</code>) ou 40px (<code>'large'</code>).</td></tr>
-<tr><td><code>title</code></td><td></td><td></td><td>Texto da opção.</td></tr>
-<tr><td><code>description</code></td><td></td><td></td><td>Texto abaixo do título, em cor secundária.</td></tr>
-<tr><td><code>tag</code></td><td></td><td></td><td>Tag acima do título.</td></tr>
-<tr><td><code>icon.url</code></td><td></td><td></td><td>Imagem redonda à esquerda.</td></tr>
-<tr><td><code>icon.urlDark</code></td><td></td><td></td><td>Imagem para o tema escuro.</td></tr>
-</tbody></table>
-<p>⚠️ <strong>Escolha:</strong> no celular, tocar numa opção já confirma a escolha e fecha o sheet. No desktop, a opção fica marcada e o usuário confirma no botão <strong>Continuar</strong> (texto do tema, sem prop para trocar).</p>
-<p>⚠️ <strong>Resultado:</strong> <code>{action: 'SUBMIT', selectedId}</code> quando o usuário escolhe uma opção, ou <code>{action: 'DISMISS'}</code> quando fecha sem escolher. No desktop, apertar Continuar sem mudar a opção marcada também devolve <code>DISMISS</code>.</p>
-<p>ℹ️ <strong>Antes de usar:</strong> o <code>SheetRoot</code> precisa estar montado uma vez no app, em volta do conteúdo. Sem ele, o <code>showSheet</code> falha. Só um sheet pode estar aberto por vez.</p>
-<p>ℹ️ <strong>App nativo:</strong> com <code>&lt;SheetRoot nativeImplementation={bottomSheet}&gt;</code> (do <code>@tef-novum/webview-bridge</code>), dentro do app o sheet abre no visual nativo do sistema. Se o app não tiver esse tipo, abre o visual web.</p>
-<p>ℹ️ <strong>Fechar:</strong> pelo botão X, tocando fora ou, no celular, arrastando o sheet para baixo. A tecla Esc não fecha. Ao fechar, o foco volta para o elemento que abriu o sheet.</p>
-<p>ℹ️ <strong>Tamanho:</strong> no celular, a largura é a da tela e a altura acompanha o conteúdo (com uma margem livre no topo). No desktop, a janela tem 680px de largura e até 560px de altura. O título e os botões ficam fixos; quando o meio rola, aparecem linhas divisórias.</p>
-<h5>Diferença entre os tipos de Sheet</h5><table><thead><tr><th></th><th>Single selection</th><th>Action list</th><th>Informative</th><th>Actions</th><th>Slot (Only web)</th></tr></thead><tbody>
-<tr><td><strong>No código</strong></td><td><code>showSheet</code> <code>RADIO_LIST</code></td><td><code>showSheet</code> <code>ACTIONS_LIST</code></td><td><code>showSheet</code> <code>INFO</code></td><td><code>showSheet</code> <code>ACTIONS</code></td><td><code>Sheet</code> + <code>SheetBody</code></td></tr>
-<tr><td><strong>Para que serve</strong></td><td>Escolher uma opção</td><td>Escolher uma ação</td><td>Mostrar informações em lista</td><td>Pedir uma decisão com botões</td><td>Conteúdo livre</td></tr>
-<tr><td><strong>Conteúdo</strong></td><td>Lista com radio</td><td>Lista de ações (texto, ícone, destrutiva)</td><td>Lista com ícone ou marcador</td><td>Só textos e botões</td><td>Qualquer conteúdo</td></tr>
-<tr><td><strong>Botões no rodapé</strong></td><td>Continuar (só no desktop)</td><td>Nenhum</td><td>Um, opcional, que só fecha</td><td>Principal (obrigatório), secundário e link</td><td>Principal, secundário e link, opcionais</td></tr>
-<tr><td><strong>Resultado</strong></td><td>Opção escolhida</td><td>Ação escolhida</td><td>Sempre <code>DISMISS</code></td><td>Botão apertado</td><td>Definido por quem usa</td></tr>
-<tr><td><strong>Visual nativo no app</strong></td><td>Sim</td><td>Sim</td><td>Sim</td><td>Sim</td><td>Não</td></tr>
-</tbody></table>
-<p>ℹ️ São <strong>componentes irmãos</strong>: os quatro tipos do <code>showSheet</code> são montados com o <code>Sheet</code> e o <code>SheetBody</code>, mas cada um tem conteúdo, botões e resultado próprios. Cada um tem seu arquivo.</p>
-<h3>No Figma: propriedades e diferenças Desktop × Mobile</h3>
-<h4>Sheet</h4><p><strong>Figma:</strong></p>
+<li>A pessoa precisa fazer uma <strong>escolha rápida</strong> sem sair da tela: escolher uma opção, uma ação (por exemplo, no menu de três pontos de um card) ou confirmar algo.</li>
+<li>Quer mostrar uma <strong>informação curta</strong> de apoio, em lista.</li>
+</ul>
+<h3>Não use o Sheet quando</h3>
 <ul>
-<li>Sheet com o fundo da tela: biblioteca Desktop › Sheet [D] · biblioteca Mobile › Sheet
-</li>
-<li>Painel: biblioteca Desktop › Sheet dialog · biblioteca Mobile › _resources/Sheet Dialog
-</li></ul>
-<p>ℹ️ O <strong>Sheet [D]</strong> (Desktop) e o <strong>Sheet</strong> (Mobile) mostram a tela escurecida com o painel por cima. O painel é a instância interna <strong>Sheet dialog</strong> (Desktop) ou <strong>_resources/Sheet Dialog</strong> (Mobile), onde ficam <code>Type</code>, <code>Title</code>, <code>Subtitle</code>, <code>Description</code> e <code>Action</code>. As linhas de cada lista são instâncias próprias: <strong>_resources/Sheet Row</strong> (Single selection), <strong>_resources</strong> com <strong>_resources/List asset</strong> (Informative) e <strong>_resources/Sheet_Action</strong> (Action list).</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><table><thead><tr><th>Propriedade</th><th>Desktop</th><th>Mobile</th><th>Diferença</th></tr></thead><tbody>
-<tr><td>Troca do conteúdo do slot</td><td>Não existe: troque a camada <code>REPLACE ME!</code> à mão</td><td><code>🔄 Replace slot</code></td><td>Muda só a forma de preencher o slot no painel</td></tr>
-<tr><td>Botões do <code>Type=Actions</code></td><td>Instância <code>Button Layout [D]</code>, com <code>Primary</code>, <code>Secondary</code>, <code>Link</code> e <code>Align</code></td><td>Instância <code>_resources/Sheet Actions</code>, com <code>Primary button</code>, <code>Secondary button</code> e <code>Button link</code></td><td>Nomes diferentes, e o Desktop também tem <code>Align</code></td></tr>
-<tr><td>Botão do <code>Type=Single selection</code></td><td>Botão principal sempre visível</td><td>Sem botão</td><td>Muda o design, igual ao código: no celular, tocar na opção já confirma</td></tr>
-<tr><td>Botão do <code>Type=Single Filter</code></td><td>Botão principal, ligado ao <code>Action</code></td><td>Sem botão</td><td>Muda o design</td></tr>
-<tr><td>Propriedades de protótipo</td><td>Não existem</td><td><code>PROTO GUIDE</code> e <code>Hide sheet (for prototyping)</code> no Sheet</td><td>Só servem para montar protótipos</td></tr>
-</tbody></table>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td><code>Type</code></td><td><code>Single selection</code> · <code>Action list</code> · <code>Informative</code> · <code>Single Filter</code> · <code>Multiple filter</code> · <code>Actions</code> · <code>Slot (Only web)</code></td><td><code>type</code> do <code>showSheet</code> (<code>RADIO_LIST</code>, <code>ACTIONS_LIST</code>, <code>INFO</code>, <code>ACTIONS</code>) ou <code>Sheet</code> + <code>SheetBody</code></td><td>⚠️</td><td><code>Single Filter</code> e <code>Multiple filter</code> <strong>não existem no código</strong>. <code>Slot (Only web)</code> é o <code>Sheet</code> com o <code>SheetBody</code> montado à mão.</td></tr>
-<tr><td><code>Title</code></td><td><code>True</code> · <code>False</code></td><td><code>title</code></td><td>✅</td><td>No código, o título fica em uma linha só; o excedente é cortado com reticências.</td></tr>
-<tr><td><code>Subtitle</code></td><td><code>True</code> · <code>False</code></td><td><code>subtitle</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Description</code></td><td><code>True</code> · <code>False</code></td><td><code>description</code></td><td>✅</td><td>No código, uma lista de textos vira vários parágrafos.</td></tr>
-<tr><td><code>Action</code></td><td><code>True</code> · <code>False</code></td><td><code>button</code> (Informative)</td><td>✅</td><td>No Informative, o botão só fecha o sheet. No Single selection, o botão Continuar aparece sozinho no desktop, como no Figma.</td></tr>
-<tr><td><code> Asset</code> + tipo do asset (Sheet Row)</td><td><code>True</code> · <code>False</code> + <code>Circled Icon</code> · <code>Avatar</code> · <code>Icon</code> · <code>Image</code></td><td><code>items[].icon</code> (<code>url</code>, <code>size</code>)</td><td>⚠️</td><td>No código, o asset é sempre uma <strong>imagem redonda</strong> passada por endereço, com 24px (<code>size: 'small'</code>) ou 40px (<code>'large'</code>). Não há ícone do Design System nem avatar.</td></tr>
-<tr><td><code>Tag</code> (Sheet Row)</td><td><code>True</code> · <code>False</code></td><td><code>items[].tag</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Selected</code> (Sheet Row)</td><td><code>True</code> · <code>False</code></td><td><code>selectedId</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Centered</code> (Sheet Row)</td><td><code>True</code> · <code>False</code></td><td>sem prop</td><td>⚠️</td><td>No código não dá para escolher o alinhamento da linha.</td></tr>
-<tr><td><code>Asset type</code> (List asset, Informative)</td><td><code>Bullet</code> · <code>Icon default</code> · <code>Icon small</code></td><td><code>items[].icon.type</code></td><td>✅</td><td><code>'bullet'</code> (marcador de 8px), <code>'regular'</code> (24px) e <code>'small'</code> (16px). O ícone é uma imagem passada por endereço.</td></tr>
-<tr><td><code>Description</code> (item do Informative)</td><td><code>True</code> · <code>False</code></td><td><code>items[].description</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Divider</code> (item do Informative)</td><td><code>True</code> · <code>False</code></td><td>sem prop</td><td>⚠️</td><td>No código é automático: há uma linha entre cada item, menos depois do último.</td></tr>
-<tr><td><code>Centered</code> (item do Informative)</td><td><code>True</code> · <code>False</code></td><td>sem prop</td><td>⚠️</td><td>No código é automático: o ícone fica centralizado quando o item não tem descrição.</td></tr>
-<tr><td><code>Icon</code> + <code>Choose icon</code> (Sheet_Action)</td><td><code>True</code> · <code>False</code> + ícone do Design System (24px)</td><td><code>items[].icon.url</code></td><td>⚠️</td><td>No código, não aceita ícone do Design System: é uma <strong>imagem redonda de 40px</strong> passada por endereço, que não muda de cor com o tema nem com a ação destrutiva.</td></tr>
-<tr><td><code>Destructive</code> (Sheet_Action)</td><td><code>True</code> · <code>False</code></td><td><code>items[].style</code></td><td>✅</td><td><code>'destructive'</code> mostra o texto na cor de erro.</td></tr>
-<tr><td><code>State</code> (Sheet_Action)</td><td><code>Default</code> · <code>Hover</code></td><td>sem prop</td><td>✅</td><td>No código, o hover é automático.</td></tr>
-<tr><td>Botões do <code>Type=Actions</code></td><td><code>Primary</code> · <code>Secondary</code> · <code>Link</code> (cada um ligado ou desligado)</td><td><code>button</code>, <code>secondaryButton</code>, <code>link</code></td><td>⚠️</td><td>No código, o botão principal é <strong>obrigatório</strong>: não existe sheet de ações sem ele.</td></tr>
-<tr><td>Slot (<code>REPLACE ME!</code>)</td><td>instância</td><td><code>children</code> do <code>SheetBody</code></td><td>✅</td><td>Só no Sheet montado à mão (<code>Slot (Only web)</code>).</td></tr>
-<tr><td>Chips (<code>Chip 1</code> a <code>Chip 12</code>)</td><td><code>True</code> · <code>False</code></td><td>sem prop</td><td>⚠️</td><td>Só nos filtros, que não existem no código.</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
-<h3>Dúvidas reais respondidas pelo suporte</h3>
-<p><strong>Dúvida:</strong> Ao ativar o slot de uma Row dentro do Page Sheet e colocar uma List, o Figma dá erro. <strong>Resposta:</strong> Um componente não pode ser colocado dentro dele mesmo: a List é feita de Rows, então não dá para pôr Row dentro de Row. O Page Sheet é formado por Accordions, e dentro do Accordion é possível colocar List/Row.</p>
-<p><sub>Ref. #10 · 04/2024</sub></p>
-<p><strong>Dúvida:</strong> O Sheet não está sobrepondo o header (navbar) no app. <strong>Resposta:</strong> Como a navbar e a tab bar do app são <strong>nativas</strong>, o Sheet dentro da webview fica por baixo delas. É preciso usar o Sheet da <strong>bridge nativa</strong> do app. Para dúvidas de desenvolvimento, o dev deve procurar o canal de suporte de desenvolvimento do Design System; o suporte de Ops cobre só a camada de design.</p>
-<p><sub>Ref. #54 · 11/2024</sub></p>
-<p><strong>Dúvida:</strong> Ao tocar no ícone de 3 pontos (meatball) de um card, como as ações aparecem? <strong>Resposta:</strong> As opções aparecem num <strong>Sheet</strong> (bottom sheet no mobile; versão desktop no desktop), na variação <strong>Action List</strong>. Essa variação não deveria trazer botão primário obrigatório no desktop (reportado ao time global). Um modal de confirmação depois do Sheet não foi vetado.</p>
-<p><sub>Ref. #127 · 01/2025</sub></p>
-<p><strong>Dúvida:</strong> O minicart da biblioteca Extended já pode ser usado? <strong>Resposta:</strong> Pode, mas valide o caso de uso com o lead e com Pesquisa e Evolução (ele estava sendo usado em e-commerce, ainda não no app).</p>
-<p><sub>Ref. #138 · 02/2025</sub></p>
-<p><strong>Dúvida:</strong> Que regras de espaçamento seguir num Sheet com Input + Button Link? <strong>Resposta:</strong> A aplicação de tokens de espaçamento está no guia de fundamentos. ⚠️ <strong>Campo de texto dentro de slot do bottom sheet só funciona na web</strong>: no app (mobile) há problema de sobreposição com o teclado, por isso o Design System não permite. Deixe o campo fora do bottom sheet.</p>
-<p><sub>Ref. #153 · 02/2025</sub></p>
-<p><strong>Dúvida:</strong> Qual a altura máxima do mini cart desktop? Tem scroll próprio? <strong>Resposta:</strong> O mini cart segue as regras do <strong>Sheet desktop</strong>: a altura máxima é a altura da janela <strong>menos 64px</strong>; ao chegar nela, entra o scroll interno. O mini cart não sobrepõe o footer: é um bloco alinhado à direita que empurra o footer para baixo. O scroll da página é o nativo do navegador.</p>
-<p><sub>Ref. #189 · 03/2025</sub></p>
-<p><strong>Dúvida:</strong> No mini cart, dá para esconder o título e o valor em negrito da seção Other Values? <strong>Resposta:</strong> Não havia propriedade para isso; a melhoria entrou no backlog de System Ops.</p>
-<p><sub>Ref. #242 · 04/2025 · ⚠️ limitação atual</sub></p>
-<p><strong>Dúvida:</strong> O título do Sheet com 48 caracteres não quebra em duas linhas (aparecem reticências). <strong>Resposta:</strong> Há casos no app com título de Sheet de 64 caracteres: o corte é uma pré-definição que os devs conseguem tirar no código.</p>
-<p><sub>Ref. #575 · 10/2025</sub></p>
-<p><strong>Dúvida:</strong> O Sheet da Extended foi descontinuado? <strong>Resposta:</strong> <strong>Sim.</strong> Use só o Sheet do Design System.</p>
-<p><sub>Ref. #627 · 10/2025</sub></p>
-<p><strong>Dúvida:</strong> O Sheet não cobre o header no app; numa tela de sucesso em modal, preciso esconder voltar e fechar. <strong>Resposta:</strong> Existem dois bottom sheets: o do Design System, que atua <strong>só dentro da webview</strong> (fica sob a nav bar e a toolbar nativas), e o da <strong>bridge nativa</strong>, que cobre a tela toda. No app, use o da bridge. Os botões de navegação na tela de sucesso <strong>não são obrigatórios</strong>: os próprios botões de ação podem servir de saída. Use os componentes de sucesso vinculados ao Design System (não desvinculados nem descontinuados); hoje o componente não traz mais a navbar, então coloque a navbar de modal separada.</p>
-<p><sub>Ref. #637 · 10/2025</sub></p>
-<p><strong>Dúvida:</strong> Posso usar o slot do Sheet (ex.: frete e cupons no carrinho)? <strong>Resposta:</strong> O slot do Sheet é <strong>só para aplicações web</strong>, como diz a propriedade. Na web, pode usar.</p>
-<p><sub>Ref. #701 · 11/2025</sub></p>
-<p><strong>Dúvida:</strong> O Mini Cart (Extended) pode ser usado no app? <strong>Resposta:</strong> Em tese foi feito para o e-commerce, mas como existe versão mobile, <strong>tecnicamente pode ser usado</strong> no app.</p>
-<p><sub>Ref. #907 · 03/2026</sub></p>
-<p><strong>Dúvida:</strong> Que componente usar para anexar arquivos num chat web, com regras de quantidade, tamanho e extensão? <strong>Resposta:</strong> No mobile usa-se um <strong>Sheet</strong>; na web, um <strong>modal</strong> faz sentido. Use o <strong>Sheet</strong> com a opção <strong>Slot</strong> e um componente local com <strong>2 Rows</strong> no slot (há exemplo no Playroom).</p>
-<p><sub>Ref. #922 · 03/2026</sub></p>
-<p><strong>Dúvida:</strong> Como mostrar preço "De/Por" no mini cart? <strong>Resposta:</strong> O uso do componente não está errado, mas esse tipo de mudança deve passar por <strong>Pesquisa e Evolução</strong>, porque o "De/Por" costuma precisar de destaque visual.</p>
-<p><sub>Ref. #972 · 04/2026</sub></p>
-<p><strong>Dúvida:</strong> O bottom sheet não fecha no iOS. <strong>Resposta:</strong> Como as docs não resolveram, o dev deve procurar o canal de suporte de desenvolvimento.</p>
-<p><sub>Ref. #1035 · 05/2026</sub></p>
-<p><strong>Dúvida:</strong> Para o aviso de cookies, o Sheet pode fechar só pelo botão "Continuar"? <strong>Resposta:</strong> Normalmente a pessoa pode <strong>recusar</strong> cookies. Use o Sheet no estado padrão, permitindo fechar sem aceitar.</p>
-<p><sub>Ref. #1036 · 05/2026</sub></p>
-<p><strong>Dúvida:</strong> Posso colocar um card dentro de um bottom sheet no app? E num modal? <strong>Resposta:</strong> O bottom sheet <strong>só aceita slot na web</strong>. No app, use uma das variações prontas do Sheet. Feedback em modal só se a jornada já estava em modal; caso contrário, use a tela inteira.</p>
-<p><sub>Ref. #1091 · 06/2026</sub></p>
-<p><strong>Dúvida:</strong> Posso pôr chevron na última Row de um bottom sheet (alterando de forma atômica)? <strong>Resposta:</strong> No caso relatado, após revisão com Pesquisa e Evolução, <strong>não foi permitido</strong>, e a Row foi removida.</p>
-<p><sub>Ref. #1096 · 06/2026</sub></p>
-<p><strong>Dúvida:</strong> No Sheet desktop (Actions), a description e o espaçamento até os botões divergem entre Figma e código. Qual seguir? <strong>Resposta:</strong> Provavelmente o <strong>Figma</strong> está correto: siga o Figma enquanto o bug aberto com o time global não é resolvido.</p>
-<p><sub>Ref. #1138 · 07/2026</sub></p>
-<p>⚠️ <strong>Regra desta base:</strong> em divergência, vale o código, que é o que vai para produção. A diferença está registrada como bug com o time global.</p>
-<p><strong>Dúvida:</strong> O Sheet continua sem sobrepor o header no app na nova versão do app? <strong>Resposta:</strong> Na nova versão do app, os componentes serão em <strong>Flutter</strong> e tab bar e nav bar deixam de ser nativas, então é provável que o problema não aconteça mais.</p>
-<p><sub>Ref. #1164 · 07/2026</sub></p>
-<p><strong>Dúvida:</strong> Dá para ter links (termos e política) na descrição do Sheet? <strong>Resposta:</strong> O <strong>Action Sheet</strong> limita hyperlinks. Use o <strong>Custom Sheet</strong> com <strong>TextLink</strong>. Todos os links devem ter <strong>sublinhado</strong>, além da cor, para reforçar que são links.</p>
-<p><sub>Ref. #1207 · 08/2026</sub></p>
-<p><strong>Dúvida:</strong> O Sheet agora tem X para fechar. Se a única ação é fechar, oculto o botão primário? <strong>Resposta:</strong> Sim: nesse caso use o <strong>Sheet Info</strong>, que só apresenta informação.</p>
-<p><sub>Ref. #1209 · 08/2026</sub></p>
-<p><strong>Dúvida:</strong> Posso usar o slot do Sheet para colocar um ícone no topo no app? <strong>Resposta:</strong> <strong>Não no app</strong>: o Sheet customizado (slot) funciona na web, mas <strong>não é suportado pela bridge nativa</strong>. O Action Sheet também não permite. Mantenha o padrão atual; isso pode mudar com a migração do app para Flutter.</p>
-<p><sub>Ref. #1213 · 08/2026 · ⚠️ limitação atual</sub></p>
-<p><strong>Dúvida:</strong> Devo ajustar o mini cart ao padrão da nova versão do app? <strong>Resposta:</strong> <strong>Não mexa no componente.</strong> Resete-o para garantir os espaçamentos corretos; ajuste só a distância até a borda da tela (8px). As evoluções da nova versão estão sendo feitas no próprio componente e chegam automaticamente.</p>
-<p><sub>Ref. #1261 · 08/2026</sub></p>
-<p><strong>Dúvida:</strong> Como montar um bottom sheet para incluir cartão de crédito (número, nome, CPF)? <strong>Resposta:</strong> O bottom sheet no mobile é <strong>nativo</strong>, sem slot (o slot é "only web"). Além disso, o Sheet é para <strong>ações rápidas</strong>. Para um fluxo de cadastro de cartão, use um <strong>Drawer</strong>.</p>
-<p><sub>Ref. #1269 · 09/2026</sub></p>
-<p><strong>Dúvida:</strong> O bottom sheet (action list) não aceita ícones da biblioteca de ícones, só imagens. <strong>Resposta:</strong> Limitação do componente <strong>nativo</strong> (por isso os ícones ficam com baixa resolução). Na nova versão do app, em Flutter, os ícones do Design System poderão ser usados.</p>
-<p><sub>Ref. #1356 · 10/2026 · ⚠️ limitação atual</sub></p>
-<p><strong>Dúvida:</strong> Bottom sheet com slot para ajustar valor e parcelas; imagem no topo com a navegação transparente; valor em destaque editável. <strong>Resposta:</strong> (1) O bottom sheet com slot <strong>não funciona no app</strong> (só React/web); verifique se o fluxo já tem o componente em Flutter. (2) A navegação transparente com blur <strong>desfoca a imagem do topo</strong>, e isso não muda, por acessibilidade; um fluxo em modal pode ajudar. (3) Para o valor em destaque, use o <strong>Highlighted Value Block</strong> ou uma construção atômica.</p>
-<p><sub>Ref. #1381 · 11/2026 · ⚠️ limitação atual</sub></p>
+<li>É um fluxo com formulário (por exemplo, cadastrar um cartão): use um <a href="componente-drawer.html">Drawer</a> ou uma tela.</li>
+<li>É uma confirmação crítica que exige atenção: use um <a href="componente-modals.html">Modal</a>.</li>
+<li>No app, precisa de campo de texto ou conteúdo livre: o Sheet do app não aceita slot.</li>
+<li>É uma dica curta ligada a um elemento: use o <a href="componente-popover.html">Popover</a>.</li>
+</ul>
 </section>
+
+<section id="anatomia">
+<h2>Anatomia e tipos do Sheet</h2>
+<ol>
+<li><strong>Fundo escurecido</strong> (<code>backgroundOverlay</code>) por cima da tela.</li>
+<li><strong>Painel</strong>: no celular, preso embaixo, com cantos de 24px em cima e a <strong>alça</strong> (24 × 4px) no topo. No desktop, janela de 680px no centro, com cantos de 24px.</li>
+<li><strong>Botão X</strong> para fechar, no canto superior direito.</li>
+<li><strong>Título</strong>, <strong>subtítulo</strong> e <strong>descrição</strong> (todos opcionais).</li>
+<li><strong>Conteúdo</strong>: depende do tipo.</li>
+<li><strong>Botões</strong> (quando o tipo tem), fixos embaixo.</li>
+</ol>
+<h3>Tipos</h3>
+<table>
+<thead><tr><th>Tipo no Figma</th><th>No código</th><th>Para que serve</th></tr></thead>
+<tbody>
+<tr><td>Single selection</td><td><code>RADIO_LIST</code></td><td>Escolher uma opção numa lista com radio. No celular, tocar na opção já confirma e fecha; no desktop, há o botão “Continuar”.</td></tr>
+<tr><td>Action list</td><td><code>ACTIONS_LIST</code></td><td>Lista de ações (como no menu de três pontos). Tocar numa ação a executa e fecha. Ações destrutivas ficam na cor de erro.</td></tr>
+<tr><td>Informative</td><td><code>INFO</code></td><td>Lista de informações com marcador ou ícone, com um botão opcional que só fecha.</td></tr>
+<tr><td>Actions</td><td><code>ACTIONS</code></td><td>Título, textos e até três botões: principal (obrigatório), secundário e link.</td></tr>
+<tr><td>Slot (Only web)</td><td><code>Sheet</code> + <code>SheetBody</code></td><td>Conteúdo livre. Só na web.</td></tr>
+<tr><td>Single Filter · Multiple filter</td><td>—</td><td>Só no Figma: não existem no código.</td></tr>
+</tbody>
+</table>
+<h3>Medidas</h3>
+<table>
+<thead><tr><th>Medida</th><th>Celular</th><th>Desktop (1024px ou mais)</th></tr></thead>
+<tbody>
+<tr><td>Largura</td><td>Toda a tela</td><td>680px, no centro</td></tr>
+<tr><td>Altura máxima</td><td>Altura da tela menos 64px</td><td>560px (ou a altura da janela menos 64px, se for menor)</td></tr>
+<tr><td>Cantos</td><td>24px em cima</td><td>24px</td></tr>
+<tr><td>Espaço nas laterais</td><td>16px (32px no tablet)</td><td>40px</td></tr>
+<tr><td>Espaço acima do título</td><td>32px (área da alça)</td><td>40px</td></tr>
+<tr><td>Espaço em volta dos botões</td><td>16px acima e abaixo</td><td>40px acima e abaixo</td></tr>
+<tr><td>Título</td><td>20/24, uma linha</td><td>28/32, uma linha</td></tr>
+<tr><td>Subtítulo</td><td>16/24</td><td>18/24</td></tr>
+<tr><td>Descrição</td><td>14/20, cor secundária</td><td>16/24, cor secundária</td></tr>
+<tr><td>Espaço entre título e textos</td><td>8px</td><td>8px</td></tr>
+<tr><td>Espaço entre subtítulo e descrição</td><td>8px</td><td>16px</td></tr>
+<tr><td>Botão X</td><td>Ícone de 20px numa área de 32px, a 24px do topo e 16px da direita</td><td>Ícone de 24px numa área de 48px, a 28px do topo e da direita</td></tr>
+<tr><td>Alça</td><td>24 × 4px, cor <code>control</code>, a 8px do topo</td><td>Não existe</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="comportamento">
+<h2>Comportamento do Sheet</h2>
+<ul>
+<li>🖱️ No celular, o Sheet sobe de baixo; no desktop, aparece no centro com um leve aumento de tamanho.</li>
+<li>🖱️ Fecha pelo <strong>X</strong>, ao tocar no <strong>fundo escurecido</strong> ou, no celular, ao <strong>arrastar para baixo</strong> (mais de 50px, rápido ou até perto do fim da tela).</li>
+<li>🖱️ Quando o conteúdo é maior que a altura máxima, ele rola; título e botões ficam fixos, e aparece uma linha divisória quando há conteúdo por baixo deles.</li>
+<li>📝 O título ocupa uma linha só; o que passar é cortado com reticências.</li>
+<li>📝 A descrição pode ter vários parágrafos.</li>
+<li>📱 <strong>No app</strong>, o Sheet pode ser o <strong>nativo</strong> (pela ponte com o app), que cobre a tela toda, inclusive barras nativas. O Sheet da web, dentro do app, fica por baixo da barra de navegação e da barra de abas nativas.</li>
+<li>📱 O Sheet nativo aceita só os tipos prontos: sem slot, sem campo de texto e sem ícones do Design System (as imagens dos itens são passadas por endereço). Se o tipo não for suportado pelo app, o código usa o Sheet da web.</li>
+<li>📝 Ao fechar, o foco volta para o elemento que abriu o Sheet.</li>
+</ul>
+</section>
+
+<section id="cores">
+<h2>Cores do Sheet</h2>
+<table>
+<thead><tr><th>Elemento</th><th>Token</th></tr></thead>
+<tbody>
+<tr><td>Fundo escurecido</td><td><code>backgroundOverlay</code></td></tr>
+<tr><td>Painel</td><td><code>background</code></td></tr>
+<tr><td>Alça</td><td><code>control</code></td></tr>
+<tr><td>Título e subtítulo</td><td><code>textPrimary</code></td></tr>
+<tr><td>Descrição</td><td><code>textSecondary</code></td></tr>
+<tr><td>Ação destrutiva (Action list)</td><td>cor de erro</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="acessibilidade">
+<h2>Acessibilidade do Sheet</h2>
+<ul>
+<li>♿ O Sheet é anunciado como janela, com o título como nome.</li>
+<li>♿ O foco fica preso dentro do Sheet enquanto ele está aberto e volta ao elemento que o abriu ao fechar.</li>
+<li>♿ O botão X é lido como “Fechar”; o Sheet também pode ser fechado pelo teclado e pelo leitor de tela.</li>
+<li>⚠️ Links na descrição precisam de sublinhado, além da cor.</li>
+<li>⚠️ Não dependa só do arraste para fechar: o X e o toque no fundo continuam disponíveis.</li>
+</ul>
+</section>
+
+<section id="figma">
+<h2>Sheet no Figma (Desktop e Mobile)</h2>
+<p>O <code>Sheet [D]</code> (Desktop) e o <code>Sheet</code> (Mobile) mostram a tela escurecida com o painel por cima. O painel é a instância <code>Sheet dialog</code> (Desktop) ou <code>_resources/Sheet Dialog</code> (Mobile), onde ficam <code>Type</code>, <code>Title</code>, <code>Subtitle</code>, <code>Description</code> e <code>Action</code>. As linhas são instâncias próprias: <code>_resources/Sheet Row</code> (Single selection), <code>_resources/List asset</code> (Informative) e <code>_resources/Sheet_Action</code> (Action list).</p>
+<h3>Propriedades no Figma e equivalente no código</h3>
+<table>
+<thead><tr><th>Propriedade no Figma</th><th>Valores</th><th>No código</th><th>Status</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td><code>Type</code></td><td>Single selection · Action list · Informative · Single Filter · Multiple filter · Actions · Slot (Only web)</td><td>tipo do <code>showSheet</code> ou <code>Sheet</code> + <code>SheetBody</code></td><td>⚠️</td><td>Single Filter e Multiple filter não existem no código.</td></tr>
+<tr><td><code>Title</code></td><td>True · False</td><td><code>title</code></td><td>⚠️</td><td>No código, uma linha só, com reticências.</td></tr>
+<tr><td><code>Subtitle</code></td><td>True · False</td><td><code>subtitle</code></td><td>✅</td><td></td></tr>
+<tr><td><code>Description</code></td><td>True · False</td><td><code>description</code></td><td>✅</td><td>No código, aceita vários parágrafos.</td></tr>
+<tr><td><code>Action</code></td><td>True · False</td><td><code>button</code> (Informative)</td><td>✅</td><td>No Informative, o botão só fecha. No Single selection, o botão “Continuar” aparece sozinho no desktop.</td></tr>
+<tr><td>Asset da linha (<code>Sheet Row</code>)</td><td>Circled Icon · Avatar · Icon · Image</td><td>imagem do item (24 ou 40px)</td><td>⚠️</td><td>No código, sempre uma imagem redonda passada por endereço. Sem ícone do Design System nem avatar.</td></tr>
+<tr><td><code>Tag</code> (Sheet Row)</td><td>True · False</td><td>tag do item</td><td>✅</td><td></td></tr>
+<tr><td><code>Selected</code> (Sheet Row)</td><td>True · False</td><td>opção escolhida</td><td>✅</td><td></td></tr>
+<tr><td><code>Centered</code> (Sheet Row)</td><td>True · False</td><td>sem propriedade</td><td>⚠️</td><td>No código, não dá para escolher o alinhamento.</td></tr>
+<tr><td><code>Asset type</code> (Informative)</td><td>Bullet · Icon default · Icon small</td><td>tipo do ícone do item</td><td>✅</td><td>Marcador de 8px, ícone de 24px ou de 16px (imagem passada por endereço).</td></tr>
+<tr><td><code>Divider</code> e <code>Centered</code> (item do Informative)</td><td>True · False</td><td>sem propriedade</td><td>⚠️</td><td>No código, automáticos: linha entre os itens (menos depois do último) e ícone centralizado quando o item não tem descrição.</td></tr>
+<tr><td><code>Icon</code> (Sheet_Action)</td><td>ícone do Design System (24px)</td><td>imagem do item</td><td>⚠️</td><td>No código, imagem redonda de 40px, que não muda de cor com o tema nem na ação destrutiva.</td></tr>
+<tr><td><code>Destructive</code> (Sheet_Action)</td><td>True · False</td><td>estilo destrutivo</td><td>✅</td><td>Texto na cor de erro.</td></tr>
+<tr><td><code>State</code> (Sheet_Action)</td><td>Default · Hover</td><td>automático</td><td>✅</td><td></td></tr>
+<tr><td>Botões do <code>Type=Actions</code></td><td>Primary · Secondary · Link</td><td>botão principal, secundário e link</td><td>⚠️</td><td>No código, o botão principal é obrigatório.</td></tr>
+<tr><td>Slot (<code>REPLACE ME!</code>)</td><td>instância</td><td>conteúdo do <code>SheetBody</code></td><td>✅</td><td>Só no Slot (Only web).</td></tr>
+<tr><td>Chips (Chip 1 a Chip 12)</td><td>True · False</td><td>sem propriedade</td><td>⚠️</td><td>Só nos filtros, que não existem no código.</td></tr>
+</tbody>
+</table>
+<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver <a href="#divergencias">Diferenças entre Figma e código</a>).</p>
+<h3>Diferenças entre Desktop e Mobile no Figma</h3>
+<table>
+<thead><tr><th>Tema</th><th>Desktop</th><th>Mobile</th></tr></thead>
+<tbody>
+<tr><td>Troca do conteúdo do slot</td><td>Troque a camada <code>REPLACE ME!</code> à mão</td><td><code>🔄 Replace slot</code></td></tr>
+<tr><td>Botões do <code>Type=Actions</code></td><td>Instância <code>Button Layout [D]</code>, com alinhamento</td><td>Instância <code>_resources/Sheet Actions</code></td></tr>
+<tr><td>Botão do Single selection</td><td>Sempre visível</td><td>Sem botão (como no código: tocar na opção confirma)</td></tr>
+<tr><td>Botão do Single Filter</td><td>Existe</td><td>Não existe</td></tr>
+<tr><td>Propriedades de protótipo</td><td>Não existem</td><td><code>PROTO GUIDE</code> e <code>Hide sheet (for prototyping)</code></td></tr>
+<tr><td>Textos</td><td>Título 28/32 · subtítulo 24/28 · descrição 18/24</td><td>Título 20/24 · subtítulo 16/24 · descrição 14/20</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="divergencias">
+<h2>Diferenças entre Figma e código (pontos de atenção no handoff)</h2>
+<table>
+<thead><tr><th>#</th><th>Tema</th><th>No Figma</th><th>No código</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr id="dif-textos-desktop"><td>1</td><td>Subtítulo e descrição no Desktop</td><td>Subtítulo 24/28; descrição 18/24.</td><td>Subtítulo 18/24; descrição 16/24, cor secundária.</td><td>No desktop, considere os tamanhos do código. No mobile não há diferença.</td></tr>
+<tr id="dif-espaco-botoes"><td>2</td><td>Espaço entre conteúdo e botões no Desktop</td><td>32px.</td><td>40px.</td><td>O suporte orienta seguir o Figma enquanto a correção não sai (veja a dúvida Ref. #1138).</td></tr>
+<tr id="dif-titulo"><td>3</td><td>Título longo</td><td>Quebra em várias linhas.</td><td>Uma linha só, com reticências (quem desenvolve pode mudar).</td><td>Use títulos curtos ou peça a quebra de linha no handoff.</td></tr>
+<tr id="dif-filtros"><td>4</td><td>Single Filter e Multiple filter</td><td>Existem.</td><td>Não existem.</td><td>Não use os tipos de filtro; monte o filtro com o Slot (só web) ou outra solução.</td></tr>
+<tr id="dif-assets"><td>5</td><td>Ícones e avatares nas linhas</td><td>Circled Icon, Avatar, Icon e Image; ícones do Design System.</td><td>Sempre imagem redonda passada por endereço (24 ou 40px nas linhas de seleção; 40px nas ações). Não muda de cor com o tema nem na ação destrutiva.</td><td>Entregue as imagens dos ícones; não conte com troca de cor.</td></tr>
+<tr id="dif-alinhamento"><td>6</td><td><code>Centered</code> e <code>Divider</code></td><td>Escolhidos em cada linha.</td><td>Automáticos (Informative) ou sem opção (Single selection).</td><td>Não use essas chaves para mudar o desenho.</td></tr>
+<tr id="dif-botao-principal"><td>7</td><td>Botões do <code>Type=Actions</code></td><td>Cada botão liga e desliga, inclusive o principal.</td><td>O botão principal é obrigatório.</td><td>Se a única ação é fechar, use o Informative.</td></tr>
+<tr id="dif-slot-app"><td>8</td><td>Slot no app</td><td>Disponível (com o aviso “Only web”).</td><td>O Sheet nativo do app não aceita slot nem campo de texto.</td><td>No app, use só os tipos prontos.</td></tr>
+<tr id="dif-sobreposicao"><td>9</td><td>Sobreposição das barras do app</td><td>O Sheet cobre a tela toda.</td><td>O Sheet da web, dentro do app, fica sob as barras nativas; só o nativo cobre tudo.</td><td>No app, peça o Sheet nativo.</td></tr>
+<tr id="dif-altura-desktop"><td>10</td><td>Altura máxima no Desktop</td><td>Não definida.</td><td>560px (ou a janela menos 64px, se menor); depois disso, rola.</td><td>Com muito conteúdo, desenhe o estado com rolagem.</td></tr>
+<tr id="dif-dev-mode"><td>11</td><td>Código no Dev Mode</td><td>Desktop: trecho genérico (título e descrição), igual para todos os tipos. Mobile: trecho sem nenhuma propriedade.</td><td>Cada tipo é chamado de um jeito.</td><td>No handoff, informe o tipo e todos os textos e itens.</td></tr>
+<tr id="dif-tablet"><td>12</td><td>Tablet</td><td>Sem versão de tablet.</td><td>Bottom sheet como no celular, com 32px nas laterais.</td><td>No tablet, siga o celular.</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ Sem diferença: largura de 680px e espaço interno de 40px no desktop, cantos de 24px, botão X (posição e tamanho no desktop), textos do mobile e título do desktop (28/32).</p>
+</section>
+
+<section id="handoff">
+<h2>Handoff: o que informar para quem desenvolve</h2>
+<ul>
+<li>O <strong>tipo</strong> do Sheet e se é no <strong>app</strong> (nativo) ou na <strong>web</strong>.</li>
+<li>Título, subtítulo, descrição e a lista de <strong>itens</strong> (com imagens, tags e ações destrutivas).</li>
+<li>No Single selection, qual opção começa escolhida.</li>
+<li>Os botões e o que cada um faz.</li>
+<li>Se o título pode quebrar em duas linhas.</li>
+</ul>
+</section>
+
+<section id="suporte">
+<h2>Dúvidas reais respondidas pelo suporte</h2>
+<dl>
+<dt>Ao ativar o slot de uma Row dentro do Page Sheet e colocar uma List, o Figma dá erro.</dt>
+<dd>Um componente não pode ser colocado dentro dele mesmo: a List é feita de Rows, então não dá para pôr Row dentro de Row. O Page Sheet é formado por Accordions, e dentro do Accordion é possível colocar List/Row.<br><sub>Ref. #10 · 04/2024</sub></dd>
+<dt>O Sheet não está sobrepondo o header (navbar) no app.</dt>
+<dd>Como a navbar e a tab bar do app são nativas, o Sheet dentro da webview fica por baixo delas. É preciso usar o Sheet da bridge nativa do app. Para dúvidas de desenvolvimento, o dev deve procurar o canal de suporte de desenvolvimento do Design System; o suporte de Ops cobre só a camada de design.<br><sub>Ref. #54 · 11/2024</sub></dd>
+<dt>Ao tocar no ícone de 3 pontos (meatball) de um card, como as ações aparecem?</dt>
+<dd>As opções aparecem num Sheet (bottom sheet no mobile; versão desktop no desktop), na variação Action List. Essa variação não deveria trazer botão primário obrigatório no desktop (reportado ao time global). Um modal de confirmação depois do Sheet não foi vetado.<br><sub>Ref. #127 · 01/2025</sub></dd>
+<dt>O minicart da biblioteca Extended já pode ser usado?</dt>
+<dd>Pode, mas valide o caso de uso com o lead e com Pesquisa e Evolução (ele estava sendo usado em e-commerce, ainda não no app).<br><sub>Ref. #138 · 02/2025</sub></dd>
+<dt>Que regras de espaçamento seguir num Sheet com Input + Button Link?</dt>
+<dd>A aplicação de tokens de espaçamento está no guia de fundamentos. ⚠️ Campo de texto dentro de slot do bottom sheet só funciona na web: no app (mobile) há problema de sobreposição com o teclado, por isso o Design System não permite. Deixe o campo fora do bottom sheet.<br><sub>Ref. #153 · 02/2025</sub></dd>
+<dt>Qual a altura máxima do mini cart desktop? Tem scroll próprio?</dt>
+<dd>O mini cart segue as regras do Sheet desktop: a altura máxima é a altura da janela menos 64px; ao chegar nela, entra o scroll interno. O mini cart não sobrepõe o footer: é um bloco alinhado à direita que empurra o footer para baixo. O scroll da página é o nativo do navegador.<br><sub>Ref. #189 · 03/2025</sub></dd>
+<dt>No mini cart, dá para esconder o título e o valor em negrito da seção Other Values?</dt>
+<dd>Não havia propriedade para isso; a melhoria entrou no backlog de System Ops.<br><sub>Ref. #242 · 04/2025 · ⚠️ limitação atual</sub></dd>
+<dt>O título do Sheet com 48 caracteres não quebra em duas linhas (aparecem reticências).</dt>
+<dd>Há casos no app com título de Sheet de 64 caracteres: o corte é uma pré-definição que os devs conseguem tirar no código.<br><sub>Ref. #575 · 10/2025</sub></dd>
+<dt>O Sheet da Extended foi descontinuado?</dt>
+<dd>Sim. Use só o Sheet do Design System.<br><sub>Ref. #627 · 10/2025</sub></dd>
+<dt>O Sheet não cobre o header no app; numa tela de sucesso em modal, preciso esconder voltar e fechar.</dt>
+<dd>Existem dois bottom sheets: o do Design System, que atua só dentro da webview (fica sob a nav bar e a toolbar nativas), e o da bridge nativa, que cobre a tela toda. No app, use o da bridge. Os botões de navegação na tela de sucesso não são obrigatórios: os próprios botões de ação podem servir de saída. Use os componentes de sucesso vinculados ao Design System (não desvinculados nem descontinuados); hoje o componente não traz mais a navbar, então coloque a navbar de modal separada.<br><sub>Ref. #637 · 10/2025</sub></dd>
+<dt>Posso usar o slot do Sheet (ex.: frete e cupons no carrinho)?</dt>
+<dd>O slot do Sheet é só para aplicações web, como diz a propriedade. Na web, pode usar.<br><sub>Ref. #701 · 11/2025</sub></dd>
+<dt>O Mini Cart (Extended) pode ser usado no app?</dt>
+<dd>Em tese foi feito para o e-commerce, mas como existe versão mobile, tecnicamente pode ser usado no app.<br><sub>Ref. #907 · 03/2026</sub></dd>
+<dt>Que componente usar para anexar arquivos num chat web, com regras de quantidade, tamanho e extensão?</dt>
+<dd>No mobile usa-se um Sheet; na web, um modal faz sentido. Use o Sheet com a opção Slot e um componente local com 2 Rows no slot (há exemplo no Playroom).<br><sub>Ref. #922 · 03/2026</sub></dd>
+<dt>Como mostrar preço “De/Por” no mini cart?</dt>
+<dd>O uso do componente não está errado, mas esse tipo de mudança deve passar por Pesquisa e Evolução, porque o “De/Por” costuma precisar de destaque visual.<br><sub>Ref. #972 · 04/2026</sub></dd>
+<dt>O bottom sheet não fecha no iOS.</dt>
+<dd>Como as docs não resolveram, o dev deve procurar o canal de suporte de desenvolvimento.<br><sub>Ref. #1035 · 05/2026</sub></dd>
+<dt>Para o aviso de cookies, o Sheet pode fechar só pelo botão “Continuar”?</dt>
+<dd>Normalmente a pessoa pode recusar cookies. Use o Sheet no estado padrão, permitindo fechar sem aceitar.<br><sub>Ref. #1036 · 05/2026</sub></dd>
+<dt>Posso colocar um card dentro de um bottom sheet no app? E num modal?</dt>
+<dd>O bottom sheet só aceita slot na web. No app, use uma das variações prontas do Sheet. Feedback em modal só se a jornada já estava em modal; caso contrário, use a tela inteira.<br><sub>Ref. #1091 · 06/2026</sub></dd>
+<dt>Posso pôr chevron na última Row de um bottom sheet (alterando de forma atômica)?</dt>
+<dd>No caso relatado, após revisão com Pesquisa e Evolução, não foi permitido, e a Row foi removida.<br><sub>Ref. #1096 · 06/2026</sub></dd>
+<dt>No Sheet desktop (Actions), a description e o espaçamento até os botões divergem entre Figma e código. Qual seguir?</dt>
+<dd>Provavelmente o Figma está correto: siga o Figma enquanto o bug aberto com o time global não é resolvido.<br><sub>Ref. #1138 · 07/2026</sub></dd>
+<dt>O Sheet continua sem sobrepor o header no app na nova versão do app?</dt>
+<dd>Na nova versão do app, os componentes serão em Flutter e tab bar e nav bar deixam de ser nativas, então é provável que o problema não aconteça mais.<br><sub>Ref. #1164 · 07/2026</sub></dd>
+<dt>Dá para ter links (termos e política) na descrição do Sheet?</dt>
+<dd>O Action Sheet limita hyperlinks. Use o Custom Sheet com TextLink. Todos os links devem ter sublinhado, além da cor, para reforçar que são links.<br><sub>Ref. #1207 · 08/2026</sub></dd>
+<dt>O Sheet agora tem X para fechar. Se a única ação é fechar, oculto o botão primário?</dt>
+<dd>Sim: nesse caso use o Sheet Info, que só apresenta informação.<br><sub>Ref. #1209 · 08/2026</sub></dd>
+<dt>Posso usar o slot do Sheet para colocar um ícone no topo no app?</dt>
+<dd>Não no app: o Sheet customizado (slot) funciona na web, mas não é suportado pela bridge nativa. O Action Sheet também não permite. Mantenha o padrão atual; isso pode mudar com a migração do app para Flutter.<br><sub>Ref. #1213 · 08/2026 · ⚠️ limitação atual</sub></dd>
+<dt>Devo ajustar o mini cart ao padrão da nova versão do app?</dt>
+<dd>Não mexa no componente. Resete-o para garantir os espaçamentos corretos; ajuste só a distância até a borda da tela (8px). As evoluções da nova versão estão sendo feitas no próprio componente e chegam automaticamente.<br><sub>Ref. #1261 · 08/2026</sub></dd>
+<dt>Como montar um bottom sheet para incluir cartão de crédito (número, nome, CPF)?</dt>
+<dd>O bottom sheet no mobile é nativo, sem slot (o slot é “only web”). Além disso, o Sheet é para ações rápidas. Para um fluxo de cadastro de cartão, use um Drawer.<br><sub>Ref. #1269 · 09/2026</sub></dd>
+<dt>O bottom sheet (action list) não aceita ícones da biblioteca de ícones, só imagens.</dt>
+<dd>Limitação do componente nativo (por isso os ícones ficam com baixa resolução). Na nova versão do app, em Flutter, os ícones do Design System poderão ser usados.<br><sub>Ref. #1356 · 10/2026 · ⚠️ limitação atual</sub></dd>
+<dt>Bottom sheet com slot para ajustar valor e parcelas; imagem no topo com a navegação transparente; valor em destaque editável.</dt>
+<dd>(1) O bottom sheet com slot não funciona no app (só React/web); verifique se o fluxo já tem o componente em Flutter. (2) A navegação transparente com blur desfoca a imagem do topo, e isso não muda, por acessibilidade; um fluxo em modal pode ajudar. (3) Para o valor em destaque, use o Highlighted Value Block ou uma construção atômica.<br><sub>Ref. #1381 · 11/2026 · ⚠️ limitação atual</sub></dd>
+</dl>
+<p class="nota">ℹ️ Sobre a altura do Sheet desktop (Ref. #189): no código, além da regra “janela menos 64px”, há um limite de 560px. Outras dúvidas: <a href="suporte-guias-e-duvidas.html">Suporte: guias e dúvidas</a>.</p>
+</section>
+
+<section id="faq">
+<h2>Perguntas frequentes sobre o Sheet</h2>
+<dl>
+<dt>Qual a diferença entre Sheet e Modal?</dt>
+<dd>O Sheet é para escolhas e ações rápidas e, no celular, sobe de baixo. O Modal interrompe a pessoa para uma decisão importante ou um aviso.</dd>
+<dt>Como o Sheet aparece no desktop?</dt>
+<dd>Como uma janela de 680px no centro da tela, com cantos de 24px e até 560px de altura.</dd>
+<dt>Posso colocar campo de texto no Sheet?</dt>
+<dd>Só na web, pelo slot. No app, não: há problema com o teclado e o Sheet nativo não aceita slot.</dd>
+<dt>Como o Sheet fecha?</dt>
+<dd>Pelo X, tocando no fundo escurecido ou, no celular, arrastando para baixo.</dd>
+<dt>O título do Sheet quebra linha?</dt>
+<dd>No código, não: fica em uma linha com reticências. Quem desenvolve pode tirar esse corte.</dd>
+<dt>Por que o Sheet fica por baixo da barra do app?</dt>
+<dd>Porque é o Sheet da web dentro do app. Use o Sheet nativo, que cobre a tela toda.</dd>
+<dt>O Single selection tem botão de confirmar?</dt>
+<dd>No desktop, sim (“Continuar”). No celular, tocar na opção já confirma e fecha.</dd>
+<dt>Posso usar ícones do Design System nas linhas?</dt>
+<dd>Não no código: as linhas recebem imagens por endereço, que não mudam de cor com o tema.</dd>
+<dt>Os tipos de filtro existem no código?</dt>
+<dd>Não. Single Filter e Multiple filter existem só no Figma.</dd>
+<dt>Se a única ação é fechar, qual tipo usar?</dt>
+<dd>O Informative, sem botão ou com um botão que só fecha.</dd>
+<dt>Qual a altura máxima do Sheet?</dt>
+<dd>No celular, a altura da tela menos 64px. No desktop, 560px (ou a janela menos 64px, se menor). Depois disso, o conteúdo rola.</dd>
+<dt>Posso ter links na descrição?</dt>
+<dd>Use o Sheet com slot (só web) e links sublinhados.</dd>
+</dl>
+</section>
+
+<section id="historico">
+<h2>Histórico de mudanças do Sheet</h2>
+<h3>Componente no código</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>14.21.0</td><td>Criação do Sheet.</td></tr>
+<tr><td>14.22.0</td><td>Usa o Sheet da web quando o nativo falha.</td></tr>
+<tr><td>14.24.0</td><td>Descrição com vários parágrafos.</td></tr>
+<tr><td>14.40.0</td><td>Área segura no fim do conteúdo (celulares com barra inferior).</td></tr>
+<tr><td>15.3.0</td><td>Correção em telas grandes.</td></tr>
+<tr><td>16.6.0</td><td>Fechar pelo teclado e pelo leitor de tela; botão no Informative.</td></tr>
+<tr><td>16.28.1</td><td>Linhas divisórias ao rolar no desktop.</td></tr>
+<tr><td>16.31.0</td><td>Foco volta ao elemento que abriu o Sheet.</td></tr>
+<tr><td>16.50.0</td><td>Botão X para fechar.</td></tr>
+<tr><td>16.55.0</td><td>Tags nos itens do Single selection.</td></tr>
+<tr><td>17.1.0</td><td>Margens responsivas.</td></tr>
+</tbody>
+</table>
+<h3>Bibliotecas do Figma</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>6.0.0</td><td>Criação do Sheet (Single selection).</td></tr>
+<tr><td>6.2.0</td><td>Tipos Informative e Actions.</td></tr>
+<tr><td>9.1.0</td><td>Novos botões do Sheet.</td></tr>
+<tr><td>10.0.0</td><td>Descrição com vários parágrafos.</td></tr>
+<tr><td>13.2.0</td><td>Sheet com conteúdo livre (slot).</td></tr>
+<tr><td>16.0.0</td><td>Divider e novo comportamento dos ícones.</td></tr>
+<tr><td>17.0.0</td><td>Rolagem alinhada com o Modal.</td></tr>
+<tr><td>20.3.0</td><td>Botão X para fechar.</td></tr>
+<tr><td>20.5.0</td><td>Cantos com valor fixo.</td></tr>
+<tr><td>21.0.0</td><td>Tags nos itens.</td></tr>
+</tbody>
+</table>
+</section>
+</article>
+</main>
 <nav class="vizinhos" aria-label="Outros componentes"><p><a href="componente-select.html" rel="prev">← Select</a> · <a href="index.html#componentes">Todos os componentes</a> · <a href="componente-sidenav.html" rel="next">Sidenav →</a></p></nav>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
-</body></html>
+</body>
+</html>

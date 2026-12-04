@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pagination, Paginação, Páginas, Anterior e Próximo · Design System</title>
-<meta name="description" content="Pagination (paginação) no Design System: navegação entre páginas com Anterior, Próximo e números. Regras, props no código e diferenças no Figma.">
+<meta name="description" content="Pagination no Design System: páginas visíveis, reticências, Anterior e Próximo, modo só ícones, medidas desktop e mobile e diferenças entre Figma e código.">
 <link rel="canonical" href="https://agente-ops.vercel.app/componente-pagination.html">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;color:#1a1a1a;max-width:1100px;margin:0 auto;padding:24px}
@@ -14,17 +14,24 @@ table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.92em}th,td{bo
 th{background:#f3eef7}code{background:#f2f2f2;padding:0 3px;border-radius:3px;font-size:.92em}
 blockquote{border-left:4px solid #c9b3dc;margin:.6em 0;padding:.2em 1em;background:#faf7fc}
 .cat{color:#666;margin-top:-.6em;font-size:.9em}.nota{color:#555;font-size:.9em}.meta{background:#f6f6f6;padding:10px 14px;border-radius:6px}
-nav ul{columns:3;font-size:.92em}nav li{break-inside:avoid}section.familia{border-top:4px solid #eee;margin-top:2em}
+nav.sumario ol{columns:2;font-size:.92em}nav.sumario li{break-inside:avoid}
+dt{font-weight:600;margin-top:.9em}dd{margin-left:0}
 sub{color:#777}
-.voltar{font-size:.9em}.resumo{font-size:1.08em}.desc{color:#555}</style>
+.voltar{font-size:.9em}.resumo{font-size:1.08em}</style>
 <script type="application/ld+json">
 [
  {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Pagination",
-  "description": "Pagination (paginação) no Design System: navegação entre páginas com Anterior, Próximo e números. Regras, props no código e diferenças no Figma.",
+  "description": "Pagination no Design System: páginas visíveis, reticências, Anterior e Próximo, modo só ícones, medidas desktop e mobile e diferenças entre Figma e código.",
+  "keywords": "pagination, paginação, páginas, anterior e próximo, navegação entre páginas, reticências, paginador, page list",
+  "audience": {
+   "@type": "Audience",
+   "audienceType": "Designers de produto"
+  },
   "inLanguage": "pt-BR",
+  "dateModified": "2026-12-02",
   "url": "https://agente-ops.vercel.app/componente-pagination.html",
   "isPartOf": {
    "@type": "WebSite",
@@ -49,81 +56,341 @@ sub{color:#777}
     "item": "https://agente-ops.vercel.app/componente-pagination.html"
    }
   ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Na paginação, as reticências são clicáveis? Como funciona o atalho?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "As reticências não são interativas. Na biblioteca legada do Portal, a partir de 9 páginas, aparecem sempre a primeira e a última página e um conjunto em volta da atual; com muitas páginas, há reticências e atalhos intermediários (ex.: 40 páginas, atual 38 → 1 … 19 … 37 38 39 40). A paginação pode ser usada com tabelas, formulários, abas, accordion, feedback e listas; a distância até o conteúdo varia conforme o contexto."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "As reticências são clicáveis?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. Para pular páginas, a pessoa usa os números ou Anterior e Próximo."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Quantas páginas aparecem ao mesmo tempo?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "No desktop, 7 posições (com primeira e última sempre visíveis). No mobile, 5 posições. Com poucas páginas, aparecem todas."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso mostrar só as setas?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim: Mode=Icon only no Figma, mode=\"iconOnly\" no código."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso esconder os números e deixar só Anterior e Próximo?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim. No Figma, desligue Hide page list (False esconde). No código, use hidePageList."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Por que o Dev Mode mostra hidePageList se os números estão visíveis?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Porque as chaves do Figma funcionam ao contrário do nome e o trecho de código não inverte. Veja a diferença 6."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual o tamanho do destaque da página atual?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "32px de altura, em formato de pílula, com no mínimo 32px de largura. No mobile, a área de toque é de 48 × 48px."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "A Pagination aparece com uma página só?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. No código, com 1 página ou menos, ela não é exibida."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso mudar os textos “Anterior” e “Próximo”?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim, no código os dois textos podem ser trocados."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Como fica a Pagination em fundo de marca ou escuro?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "As cores mudam sozinhas no código. No Figma, use Theme context Brand ou Negative."
+    }
+   }
+  ]
  }
 ]
 </script>
 </head>
 <body>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
+<main>
+<article>
 <h1>Pagination</h1>
-<p class="resumo">A Pagination é a navegação entre páginas de um conteúdo dividido, com os botões Anterior e Próximo e os números das páginas. Use em listas longas, como faturas ou resultados de busca, quando mostrar tudo de uma vez deixaria a tela pesada.</p>
-<p class="cat">Parte 5 · Referência por componente</p><p>Cada página de componente tem: <strong>Resumo</strong>; <strong>Regras que não aparecem no Figma</strong>; <strong>Comportamento no código</strong> (o que acontece de fato na tela); <strong>No Figma</strong> (propriedades e diferenças Desktop × Mobile); e <strong>Dúvidas reais respondidas pelo suporte</strong>. Legenda: 🎨 muda o visual; ♿ acessibilidade; ⚠️ ponto de atenção; ℹ️ informação.</p><section class="familia" id="c-pagination">
-<p class="cat">Componentes</p>
-<h3>Resumo</h3>
-<p>Navegação entre páginas de um conteúdo dividido, como uma lista de faturas ou resultados de busca. Mostra os botões <strong>Anterior</strong> e <strong>Próximo</strong> nas pontas e, entre eles, os números das páginas, com reticências (...) quando há muitas.</p>
-<h3>Regras que não aparecem no Figma (pontos de atenção no handoff)</h3>
-<h4>Pagination</h4><ul>
-<li>⚠️ <strong>Dev Mode errado:</strong> como <code>Hide navigation controls</code> e <code>Hide page list</code> funcionam ao contrário, o trecho de código traz <code>hideNavigationControls</code> e <code>hidePageList</code> justamente quando os botões e os números estão <strong>visíveis</strong> (o padrão). Ignore essas duas props no trecho. Ele também mostra sempre <code>totalPages={9}</code> e <code>currentPage={3}</code>, fixos.
-</li>
-<li>⚠️ <strong>Quantidade de páginas:</strong> informe quantas páginas há (ou o máximo esperado) e se devem aparecer todas ou com reticências. Isso define o <code>surroundingPageCount</code>.
-</li>
-<li>⚠️ <strong>Celular:</strong> no código, os números ficam maiores (48px) e a lista mais curta que no Figma Mobile. Confira o espaço disponível no layout.
-</li>
-<li>⚠️ <strong>Textos:</strong> o Figma usa "Previous" e "Next". No código, o padrão em português é "Anterior" e "Próximo".
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><table><thead><tr><th>Combinação</th><th>Figma</th><th>Código</th></tr></thead><tbody>
-<tr><td>10 páginas sem reticências (<code>Show all pages=True</code>)</td><td>Existe</td><td>Só com um <code>surroundingPageCount</code> maior: com 10 páginas, 3 ou mais no desktop e 4 ou mais no celular. ⚠️ Diferente.</td></tr>
-<tr><td><code>Theme context=Alternative</code> + <code>Show all pages=True</code></td><td>Mostra reticências antes da página 10, diferente dos outros fundos</td><td>O fundo não muda a lista de páginas. ⚠️ Diferente (inconsistência no Figma).</td></tr>
-<tr><td>Lista de páginas no celular</td><td>O Mobile mostra a mesma lista do desktop (ex.: <code>1 ... 4 5 6 ... 10</code>)</td><td>No celular, a lista é mais curta e sem a primeira e a última quando estão longe (ex.: <code>... 4 5 6 ...</code>). ⚠️ Diferente.</td></tr>
-<tr><td>Tamanho dos números no celular</td><td>32 × 32px</td><td>48 × 48px (área de toque). ⚠️ Diferente.</td></tr>
-<tr><td>Página 1 e página 10 (<code>Current page=Start</code> e <code>End</code>)</td><td>Anterior desabilitado no início, Próximo no fim</td><td>Igual. ✅ Igual.</td></tr>
-</tbody></table>
-<h3>Comportamento no código (versão 18.0.0)</h3>
-<p class="nota">Tabelas de propriedades sem as props só técnicas. "Padrão" é o valor usado quando nada é informado.</p>
-<h4>Pagination</h4><h5>Propriedades</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>mode</code></td><td><code>'default' | 'iconOnly'</code></td><td><code>'default'</code></td><td>🎨 <code>'default'</code> mostra os botões de navegação com seta e texto; <code>'iconOnly'</code>, só a seta.</td></tr>
-<tr><td><code>totalPages</code> (obrigatória)</td><td>número</td><td></td><td>Quantidade de páginas. Com 1 ou menos, a paginação não aparece.</td></tr>
-<tr><td><code>currentPage</code></td><td>número</td><td></td><td>Página atual, controlada por quem usa o componente (atualize-a no <code>onChange</code>).¹</td></tr>
-<tr><td><code>defaultPage</code></td><td>número</td><td><code>1</code></td><td>Página inicial, quando o componente controla a página sozinho.¹</td></tr>
-<tr><td><code>onChange</code></td><td></td><td></td><td>Chamada com a nova página quando o usuário troca de página.</td></tr>
-<tr><td><code>hideNavigationControls</code></td><td>sim/não</td><td><code>false</code></td><td>Esconde os botões Anterior e Próximo.</td></tr>
-<tr><td><code>hidePageList</code></td><td>sim/não</td><td><code>false</code></td><td>Esconde os números das páginas, deixando só Anterior e Próximo.</td></tr>
-<tr><td><code>surroundingPageCount</code></td><td>número</td><td><code>1</code></td><td>Quantas páginas aparecem de cada lado da página atual antes das reticências.²</td></tr>
-<tr><td><code>navLeftLabel</code></td><td></td><td>"Anterior"</td><td>Texto do botão Anterior. Também passa a ser o texto lido pelo leitor de tela.³</td></tr>
-<tr><td><code>navRightLabel</code></td><td></td><td>"Próximo"</td><td>Texto do botão Próximo. Também passa a ser o texto lido pelo leitor de tela.³</td></tr>
-<tr><td><code>disabled</code></td><td>sim/não</td><td><code>false</code></td><td>Desabilita todos os botões.</td></tr>
-</tbody></table>
-<p>¹ ℹ️ <strong>Página controlada ou não:</strong> com <code>currentPage</code>, quem usa o componente guarda a página e precisa atualizá-la no <code>onChange</code>; sem ela, o componente começa no <code>defaultPage</code> e troca de página sozinho. Valores fora do intervalo são ajustados para a primeira ou a última página.</p>
-<p>² ℹ️ <strong>Números das páginas:</strong> o desktop e o celular mostram listas diferentes. Exemplo com 9 páginas e <code>surroundingPageCount</code> 1:</p>
-<table><thead><tr><th>Página atual</th><th>Desktop</th><th>Celular e tablet</th></tr></thead><tbody>
-<tr><td>1</td><td>1 2 3 4 5 ... 9</td><td>1 2 3 4 ...</td></tr>
-<tr><td>5</td><td>1 ... 4 5 6 ... 9</td><td>... 4 5 6 ...</td></tr>
-<tr><td>9</td><td>1 ... 5 6 7 8 9</td><td>... 6 7 8 9</td></tr>
-</tbody></table>
-<p>No desktop, a primeira e a última página aparecem sempre (são 7 posições com o padrão). No celular, a lista é mais curta (5 posições) e a primeira e a última só aparecem quando estão perto da página atual. Quando todas as páginas cabem, não há reticências.</p>
-<p>³ ⚠️ <strong>Texto do leitor de tela:</strong> sem <code>navLeftLabel</code> e <code>navRightLabel</code>, o leitor de tela lê "Página anterior" e "Página seguinte", mais completos que o texto visível. Ao passar essas props, o mesmo texto vale para os dois. No modo <code>'iconOnly'</code>, elas só mudam o que o leitor de tela lê.</p>
-<p>ℹ️ <strong>Botões:</strong> Anterior fica desabilitado na primeira página e Próximo, na última. A página atual fica destacada e não é clicável.</p>
-<p>ℹ️ <strong>Tamanho:</strong> cada número ocupa 48 × 48px no celular e no tablet (área de toque) e 32 × 32px no desktop. A paginação ocupa só a largura do conteúdo.</p>
-<p>ℹ️ <strong>Cores:</strong> se adaptam sozinhas ao fundo onde a paginação está (ex.: <code>brand</code>, <code>negative</code>).</p>
-<p>ℹ️ Com <code>hideNavigationControls</code> e <code>hidePageList</code> ao mesmo tempo, a paginação não aparece.</p>
-<h3>No Figma: propriedades e diferenças Desktop × Mobile</h3>
-<h4>Pagination</h4><p><strong>Figma:</strong> biblioteca Desktop › Pagination [D] · biblioteca Mobile › Pagination</p>
-<p>ℹ️ No Figma, a paginação sempre tem 10 páginas. Os botões de navegação ficam na instância <strong>_resources/Navigation control</strong> e os números, na instância <strong>_resources/Page list</strong>.</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><p>Desktop e Mobile têm as mesmas propriedades e valores.</p>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td><code>Mode</code></td><td><code>Default</code> · <code>Icon only</code></td><td><code>mode</code></td><td>✅</td><td><code>Icon only</code> = <code>'iconOnly'</code>: só as setas, sem o texto.</td></tr>
-<tr><td><code>Current page</code></td><td><code>Start</code> · <code>Middle</code> · <code>End</code></td><td><code>currentPage</code></td><td>⚠️</td><td>No Figma são três momentos (início, meio e fim). No código, <code>currentPage</code> é o número da página. Igual nos dois: Anterior fica desabilitado no início e Próximo, no fim.</td></tr>
-<tr><td><code>Show all pages</code></td><td><code>True</code> · <code>False</code></td><td><code>surroundingPageCount</code></td><td>⚠️</td><td>No código não é uma prop: as reticências dependem da quantidade de páginas e do <code>surroundingPageCount</code>. Com 10 páginas e o padrão (<code>1</code>), o código sempre mostra reticências.</td></tr>
-<tr><td><code>Hide navigation controls</code></td><td><code>True</code> · <code>False</code></td><td><code>hideNavigationControls</code></td><td>⚠️</td><td><strong>Funciona ao contrário do nome:</strong> no Figma, <code>True</code> (o padrão) <strong>mostra</strong> Anterior e Próximo. No código, <code>hideNavigationControls</code> esconde.</td></tr>
-<tr><td><code>Hide page list</code></td><td><code>True</code> · <code>False</code></td><td><code>hidePageList</code></td><td>⚠️</td><td><strong>Funciona ao contrário do nome:</strong> no Figma, <code>True</code> (o padrão) <strong>mostra</strong> os números. No código, <code>hidePageList</code> esconde.</td></tr>
-<tr><td><code>Show Custom Page list</code> + <code>Custom page list</code></td><td><code>True</code> · <code>False</code> + conteúdo</td><td>sem prop</td><td>⚠️</td><td>O código não aceita uma lista personalizada no lugar dos números.</td></tr>
-<tr><td><code>Theme context</code></td><td><code>Default</code> · <code>Brand</code> · <code>Negative</code> · <code>Alternative</code></td><td>sem prop</td><td>⚠️</td><td>No código, as cores mudam sozinhas conforme o fundo onde a paginação está.</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
-<h3>Dúvidas reais respondidas pelo suporte</h3>
-<p><strong>Dúvida:</strong> Na paginação (biblioteca legada do Portal), as reticências são clicáveis? Como funciona o atalho? <strong>Resposta:</strong> As reticências <strong>não são interativas</strong>. A partir da página 9: mostra sempre a <strong>primeira e a última página</strong> e um conjunto de páginas em volta da atual. Com muitas páginas, usa reticências e <strong>atalhos intermediários</strong> (pontos médios entre blocos). Ex.: 40 páginas, atual 38 → 1 … 19 … 37 38 39 40. Pode ser usada com tabelas, formulários, abas, accordion, feedback e listas. A distância até o conteúdo varia conforme o contexto.</p>
-<p><sub>Ref. #634 · 10/2025</sub></p>
+<p class="resumo">A <strong>Pagination</strong> leva a pessoa de uma página de resultados para outra. Mostra os números das páginas, com reticências quando há muitas, e os botões <strong>Anterior</strong> e <strong>Próximo</strong> (com texto ou só com setas). A página atual fica destacada.</p>
+<div class="meta">
+<p><strong>No Figma:</strong> <code>Pagination [D]</code> na biblioteca Desktop e <code>Pagination</code> na biblioteca Mobile.<br>
+<strong>No código (nomes para o handoff):</strong> <code>Pagination</code>, com o total em <code>totalPages</code> e a página atual em <code>currentPage</code>.<br>
+<strong>Também chamado de:</strong> paginação, paginador, páginas, anterior e próximo, navegação entre páginas.<br>
+<strong>Atualizado em:</strong> 02/12/2026.</p>
+<p>Legenda: 🎨 muda o visual · ♿ acessibilidade · ⚠️ ponto de atenção · ℹ️ informação.</p>
+</div>
+
+<nav class="sumario" aria-label="Nesta página">
+<h2 id="sumario">Nesta página</h2>
+<ol>
+<li><a href="#quando-usar">Quando usar e quando não usar a Pagination</a></li>
+<li><a href="#anatomia">Anatomia da Pagination</a></li>
+<li><a href="#comportamento">Comportamento da Pagination</a></li>
+<li><a href="#cores">Cores da Pagination</a></li>
+<li><a href="#acessibilidade">Acessibilidade da Pagination</a></li>
+<li><a href="#figma">Pagination no Figma (Desktop e Mobile)</a></li>
+<li><a href="#divergencias">Diferenças entre Figma e código (pontos de atenção no handoff)</a></li>
+<li><a href="#handoff">Handoff: o que informar para quem desenvolve</a></li>
+<li><a href="#suporte">Dúvidas reais respondidas pelo suporte</a></li>
+<li><a href="#faq">Perguntas frequentes sobre a Pagination</a></li>
+<li><a href="#historico">Histórico de mudanças da Pagination</a></li>
+</ol>
+</nav>
+
+<section id="quando-usar">
+<h2>Quando usar e quando não usar a Pagination</h2>
+<h3>Use a Pagination quando</h3>
+<ul>
+<li>Uma lista, tabela ou resultado de busca é dividido em páginas e a pessoa precisa ir e voltar entre elas.</li>
+<li>Saber em qual página está (e quantas existem) ajuda a pessoa, por exemplo num histórico de faturas ou de pedidos.</li>
+</ul>
+<h3>Não use a Pagination quando</h3>
+<ul>
+<li>O conteúdo é um passo a passo: use um <a href="componente-stepper.html">Stepper</a> ou uma <a href="componente-progress-bar.html">Progress bar</a>.</li>
+<li>São slides de um carrossel: use os bullets do <a href="componente-carousel.html">Carousel</a>.</li>
+<li>Há uma só página: no código a Pagination nem aparece.</li>
+</ul>
 </section>
+
+<section id="anatomia">
+<h2>Anatomia da Pagination</h2>
+<ol>
+<li><strong>Anterior</strong>: botão com seta para a esquerda e o texto “Anterior” (ou só a seta, no modo só ícones). Fica desabilitado na primeira página.</li>
+<li><strong>Lista de páginas</strong>: números das páginas, com reticências quando há páginas escondidas. As reticências não são clicáveis.</li>
+<li><strong>Página atual</strong>: número destacado com fundo em pílula (cor <code>brandLow</code>) e texto na cor da marca.</li>
+<li><strong>Próximo</strong>: botão com o texto “Próximo” e seta para a direita (ou só a seta). Fica desabilitado na última página.</li>
+</ol>
+<p>Dá para esconder os botões Anterior e Próximo, ou a lista de páginas, mas não os dois ao mesmo tempo.</p>
+<h3>Quais páginas aparecem (código)</h3>
+<p>Por padrão, aparece 1 página de cada lado da atual. Exemplos com 10 páginas:</p>
+<table>
+<thead><tr><th>Página atual</th><th>Desktop (1024px ou mais)</th><th>Mobile e tablet (abaixo de 1024px)</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>1 2 3 4 5 … 10</td><td>1 2 3 4 …</td></tr>
+<tr><td>5</td><td>1 … 4 5 6 … 10</td><td>… 4 5 6 …</td></tr>
+<tr><td>10</td><td>1 … 6 7 8 9 10</td><td>… 7 8 9 10</td></tr>
+</tbody>
+</table>
+<ul>
+<li>No desktop, a primeira e a última página aparecem sempre, e o total de posições fica fixo em 7.</li>
+<li>No mobile, a primeira e a última página só aparecem quando estão perto da atual, e o total fica em 5 posições.</li>
+<li>Todas as páginas aparecem sem reticências quando o total é pequeno: até 7 no desktop e até 5 no mobile (com 1 página de cada lado).</li>
+<li>Quem desenvolve pode aumentar o número de páginas de cada lado da atual.</li>
+</ul>
+<h3>Medidas</h3>
+<table>
+<thead><tr><th>Medida</th><th>Mobile e tablet (abaixo de 1024px)</th><th>Desktop (1024px ou mais)</th></tr></thead>
+<tbody>
+<tr><td>Altura total</td><td>64px (área de toque de 48px + 8px acima e abaixo)</td><td>48px (32px + 8px acima e abaixo)</td></tr>
+<tr><td>Área de cada número</td><td>48 × 48px (o destaque visível tem 32px de altura)</td><td>32 × 32px</td></tr>
+<tr><td>Espaço entre os elementos</td><td>4px</td><td>8px</td></tr>
+<tr><td>Espaço nas laterais</td><td>0</td><td>16px</td></tr>
+<tr><td>Texto dos números</td><td>16/24, medium</td><td>18/24, medium</td></tr>
+<tr><td>Texto de Anterior e Próximo</td><td>14/20, medium</td><td>14/20, medium</td></tr>
+<tr><td>Cantos do destaque</td><td colspan="2">Pílula (totalmente arredondado)</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="comportamento">
+<h2>Comportamento da Pagination</h2>
+<ul>
+<li>🖱️ Clicar num número leva àquela página. Clicar na página atual não faz nada.</li>
+<li>🖱️ Ao passar o mouse sobre um número, aparece um fundo cinza claro (<code>neutralLow</code>); ao pressionar, o fundo fica <code>brandLow</code>.</li>
+<li>🖱️ Anterior fica desabilitado na primeira página e Próximo, na última (opacidade de 50%).</li>
+<li>📝 Os textos “Anterior” e “Próximo” podem ser trocados.</li>
+<li>📝 Existe um estado desabilitado para a Pagination inteira (por exemplo, enquanto a página carrega).</li>
+<li>📝 As cores se ajustam sozinhas ao fundo: em fundo de marca ou fundo escuro (negativo), números e botões mudam de cor.</li>
+</ul>
+</section>
+
+<section id="cores">
+<h2>Cores da Pagination</h2>
+<table>
+<thead><tr><th>Elemento</th><th>Fundo padrão</th><th>Fundo de marca</th><th>Fundo negativo</th></tr></thead>
+<tbody>
+<tr><td>Números</td><td><code>textPrimary</code></td><td><code>textButtonSecondaryBrand</code></td><td><code>textButtonSecondaryNegative</code></td></tr>
+<tr><td>Página atual (texto)</td><td><code>textActivated</code></td><td><code>textBrand</code></td><td><code>textButtonPrimaryNegative</code></td></tr>
+<tr><td>Página atual (fundo)</td><td><code>brandLow</code></td><td><code>brandLow</code></td><td><code>buttonPrimaryBackgroundNegative</code></td></tr>
+<tr><td>Reticências</td><td><code>textSecondary</code></td><td><code>textButtonSecondaryBrand</code></td><td><code>textButtonSecondaryNegative</code></td></tr>
+<tr><td>Anterior e Próximo</td><td><code>textLink</code></td><td><code>textButtonSecondaryBrand</code></td><td><code>textButtonSecondaryNegative</code></td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ O Figma usa <code>textBrand</code> no texto da página atual; nas skins padrão e Evolution, <code>textActivated</code> e <code>textBrand</code> têm a mesma cor.</p>
+</section>
+
+<section id="acessibilidade">
+<h2>Acessibilidade da Pagination</h2>
+<ul>
+<li>♿ A Pagination é anunciada como navegação: “Paginação - Página 3 de 10”. Dá para acrescentar um nome, por exemplo “Faturas”.</li>
+<li>♿ Cada número é lido como “Ir para a página 4”; a atual, como “Página 3, página atual”.</li>
+<li>♿ No modo só ícones, as setas são lidas como “Página anterior” e “Página seguinte”.</li>
+<li>♿ As reticências não são lidas pelo leitor de tela.</li>
+<li>⚠️ No mobile, cada número tem área de toque de 48 × 48px, mesmo com o destaque visível menor.</li>
+<li>⚠️ Ao trocar de página, leve o foco (ou a rolagem) para o começo do conteúdo novo.</li>
+</ul>
+</section>
+
+<section id="figma">
+<h2>Pagination no Figma (Desktop e Mobile)</h2>
+<p>No Figma, a paginação sempre tem 10 páginas. Os botões ficam na instância <code>Navigation control</code> e os números, na instância <code>Page list</code>.</p>
+<h3>Propriedades no Figma e equivalente no código</h3>
+<table>
+<thead><tr><th>Propriedade no Figma</th><th>Valores</th><th>No código</th><th>Status</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td><code>Mode</code></td><td>Default · Icon only</td><td><code>mode</code></td><td>✅</td><td>Icon only mostra só as setas, sem texto.</td></tr>
+<tr><td><code>Current page</code></td><td>Start · Middle · End</td><td><code>currentPage</code></td><td>⚠️</td><td>No Figma são três momentos (página 1, 5 e 10). No código é o número da página.</td></tr>
+<tr><td><code>Show all pages</code></td><td>True · False</td><td><code>surroundingPageCount</code></td><td>⚠️</td><td>No código não existe “mostrar todas”: depende do total de páginas e de quantas aparecem em volta da atual.</td></tr>
+<tr><td><code>Hide navigation controls</code></td><td>True · False (padrão True)</td><td><code>hideNavigationControls</code></td><td>⚠️</td><td>Ao contrário do nome: no Figma, True <strong>mostra</strong> Anterior e Próximo. No código, a prop esconde.</td></tr>
+<tr><td><code>Hide page list</code></td><td>True · False (padrão True)</td><td><code>hidePageList</code></td><td>⚠️</td><td>Ao contrário do nome: no Figma, True <strong>mostra</strong> os números. No código, a prop esconde.</td></tr>
+<tr><td><code>Show Custom Page list</code> + <code>Custom page list</code></td><td>True · False + conteúdo</td><td>sem propriedade</td><td>⚠️</td><td>O código não aceita outro conteúdo no lugar dos números.</td></tr>
+<tr><td><code>Theme context</code></td><td>Default · Brand · Negative · Alternative</td><td>sem propriedade</td><td>⚠️</td><td>No código, as cores mudam sozinhas conforme o fundo.</td></tr>
+<tr><td>—</td><td>—</td><td><code>disabled</code></td><td>⚠️</td><td>Estado desabilitado da Pagination inteira, só no código.</td></tr>
+</tbody>
+</table>
+<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver <a href="#divergencias">Diferenças entre Figma e código</a>).</p>
+<h3>Diferenças entre Desktop e Mobile no Figma</h3>
+<table>
+<thead><tr><th>Tema</th><th>Desktop</th><th>Mobile</th></tr></thead>
+<tbody>
+<tr><td>Propriedades</td><td colspan="2">As mesmas</td></tr>
+<tr><td>Páginas visíveis (<code>Show all pages=False</code>)</td><td colspan="2">Iguais: 1 2 3 4 5 … 10 · 1 … 4 5 6 … 10 · 1 … 6 7 8 9 10</td></tr>
+<tr><td>Área de cada número e espaço entre eles</td><td colspan="2">32 × 32px, 8px</td></tr>
+<tr><td>Texto dos números</td><td>18/24</td><td>16/24</td></tr>
+<tr><td>Largura do botão de seta no modo Icon only</td><td>26px</td><td>34px (26px no Próximo da variante End)</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="divergencias">
+<h2>Diferenças entre Figma e código (pontos de atenção no handoff)</h2>
+<table>
+<thead><tr><th>#</th><th>Tema</th><th>No Figma</th><th>No código</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr id="dif-paginas-mobile"><td>1</td><td>Páginas visíveis no Mobile</td><td>As mesmas do Desktop: primeira e última sempre visíveis, 7 posições (ex.: 1 … 4 5 6 … 10).</td><td>Abaixo de 1024px: 5 posições, sem primeira e última quando estão longe (ex.: … 4 5 6 …).</td><td>No mobile, desenhe a lista com 5 posições.</td></tr>
+<tr id="dif-medidas-mobile"><td>2</td><td>Área e espaço dos números no Mobile</td><td>32 × 32px, 8px entre eles; altura total 48px.</td><td>Área de toque de 48 × 48px, 4px entre eles; altura total 64px. O destaque visível continua com 32px de altura.</td><td>Reserve 64px de altura e conte 52px por número no mobile.</td></tr>
+<tr id="dif-largura-mobile"><td>3</td><td>Largura no Mobile</td><td>De 348 a 569px: não cabe numa tela de 360px.</td><td>Cabe na tela: menos posições e sem espaço nas laterais.</td><td>Não use a largura do Figma Mobile como referência.</td></tr>
+<tr id="dif-lateral-desktop"><td>4</td><td>Espaço nas laterais no Desktop</td><td>0.</td><td>16px de cada lado a partir de 1024px.</td><td>Conte 32px a mais na largura do desktop.</td></tr>
+<tr id="dif-hide"><td>5</td><td><code>Hide navigation controls</code> e <code>Hide page list</code></td><td>True mostra a parte; False esconde.</td><td>As props fazem o contrário: ligadas, escondem.</td><td>No handoff, diga o que aparece (“com Anterior e Próximo”, “sem números”), não o valor da chave.</td></tr>
+<tr id="dif-dev-mode"><td>6</td><td>Código no Dev Mode</td><td>O trecho de código repete as chaves acima sem inverter. No padrão (as duas True), sai com <code>hideNavigationControls</code> e <code>hidePageList</code>.</td><td>Com as duas props ligadas, a Pagination não aparece.</td><td>Avise quem desenvolve para não copiar essas duas props do Dev Mode.</td></tr>
+<tr id="dif-show-all"><td>7</td><td><code>Show all pages</code></td><td>Mostra as 10 páginas.</td><td>Mostra todas só até 7 (desktop) ou 5 (mobile); com mais, depende de quantas páginas aparecem em volta da atual.</td><td>Para mostrar 10 páginas sem reticências, peça 3 páginas de cada lado (só no desktop).</td></tr>
+<tr id="dif-current"><td>8</td><td><code>Current page</code></td><td>Start, Middle e End (página 1, 5 e 10 de 10).</td><td>Qualquer página.</td><td>Informe o total de páginas, ou se ele varia.</td></tr>
+<tr id="dif-custom"><td>9</td><td>Lista personalizada</td><td><code>Custom page list</code> troca os números por outro conteúdo.</td><td>Não existe.</td><td>Não use a lista personalizada.</td></tr>
+<tr id="dif-textos"><td>10</td><td>Textos dos botões</td><td>“Previous” e “Next”, em inglês.</td><td>“Anterior” e “Próximo” (podem ser trocados).</td><td>Troque os textos no protótipo.</td></tr>
+<tr id="dif-theme"><td>11</td><td><code>Theme context</code></td><td>Escolhido na propriedade.</td><td>Automático pelo fundo. Alternative fica igual ao padrão.</td><td>Indique só o fundo onde a Pagination fica.</td></tr>
+<tr id="dif-disabled"><td>12</td><td>Pagination desabilitada</td><td>Não existe.</td><td>Existe: todos os números e botões ficam inativos.</td><td>Se precisar, peça o estado desabilitado.</td></tr>
+<tr id="dif-tablet"><td>13</td><td>Tablet</td><td>Sem versão de tablet.</td><td>Usa o comportamento do mobile até 1023px.</td><td>No tablet, siga o mobile.</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ Sem diferença: páginas visíveis no Desktop, destaque da página atual, texto dos números (18/24 no desktop, 16/24 no mobile), texto de Anterior e Próximo (14/20) e botão desabilitado na primeira e na última página.</p>
+</section>
+
+<section id="handoff">
+<h2>Handoff: o que informar para quem desenvolve</h2>
+<ul>
+<li>O <strong>total de páginas</strong> (ou de onde ele vem) e a página inicial.</li>
+<li>Se aparecem <strong>Anterior e Próximo</strong>, se com texto ou só setas, e se a <strong>lista de páginas</strong> aparece.</li>
+<li>Quantas páginas mostrar <strong>em volta da atual</strong>, se for diferente de 1.</li>
+<li>O que acontece ao trocar de página: rolagem para o topo, foco, carregamento.</li>
+<li>Um <strong>nome</strong> para o leitor de tela, se houver mais de uma Pagination na tela.</li>
+</ul>
+</section>
+
+<section id="suporte">
+<h2>Dúvidas reais respondidas pelo suporte</h2>
+<dl>
+<dt>Na paginação, as reticências são clicáveis? Como funciona o atalho?</dt>
+<dd>As reticências não são interativas. Na biblioteca legada do Portal, a partir de 9 páginas, aparecem sempre a primeira e a última página e um conjunto em volta da atual; com muitas páginas, há reticências e atalhos intermediários (ex.: 40 páginas, atual 38 → 1 … 19 … 37 38 39 40). A paginação pode ser usada com tabelas, formulários, abas, accordion, feedback e listas; a distância até o conteúdo varia conforme o contexto.<br><sub>Ref. #634 · 10/2025</sub></dd>
+</dl>
+<p class="nota">ℹ️ A Pagination atual não tem atalhos intermediários: veja <a href="#anatomia">Quais páginas aparecem</a>.</p>
+<p class="nota">Outras dúvidas: <a href="suporte-guias-e-duvidas.html">Suporte: guias e dúvidas</a>.</p>
+</section>
+
+<section id="faq">
+<h2>Perguntas frequentes sobre a Pagination</h2>
+<dl>
+<dt>As reticências são clicáveis?</dt>
+<dd>Não. Para pular páginas, a pessoa usa os números ou Anterior e Próximo.</dd>
+<dt>Quantas páginas aparecem ao mesmo tempo?</dt>
+<dd>No desktop, 7 posições (com primeira e última sempre visíveis). No mobile, 5 posições. Com poucas páginas, aparecem todas.</dd>
+<dt>Posso mostrar só as setas?</dt>
+<dd>Sim: <code>Mode=Icon only</code> no Figma, <code>mode="iconOnly"</code> no código.</dd>
+<dt>Posso esconder os números e deixar só Anterior e Próximo?</dt>
+<dd>Sim. No Figma, desligue <code>Hide page list</code> (False esconde). No código, use <code>hidePageList</code>.</dd>
+<dt>Por que o Dev Mode mostra <code>hidePageList</code> se os números estão visíveis?</dt>
+<dd>Porque as chaves do Figma funcionam ao contrário do nome e o trecho de código não inverte. Veja a <a href="#dif-dev-mode">diferença 6</a>.</dd>
+<dt>Qual o tamanho do destaque da página atual?</dt>
+<dd>32px de altura, em formato de pílula, com no mínimo 32px de largura. No mobile, a área de toque é de 48 × 48px.</dd>
+<dt>A Pagination aparece com uma página só?</dt>
+<dd>Não. No código, com 1 página ou menos, ela não é exibida.</dd>
+<dt>Posso mudar os textos “Anterior” e “Próximo”?</dt>
+<dd>Sim, no código os dois textos podem ser trocados.</dd>
+<dt>Como fica a Pagination em fundo de marca ou escuro?</dt>
+<dd>As cores mudam sozinhas no código. No Figma, use <code>Theme context</code> Brand ou Negative.</dd>
+</dl>
+</section>
+
+<section id="historico">
+<h2>Histórico de mudanças da Pagination</h2>
+<h3>Componente no código</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>16.71.0</td><td>Criação da Pagination.</td></tr>
+</tbody>
+</table>
+<h3>Bibliotecas do Figma</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>21.2.0</td><td>Criação da Pagination.</td></tr>
+<tr><td>21.3.0</td><td>Ajustes na Pagination.</td></tr>
+</tbody>
+</table>
+</section>
+</article>
+</main>
 <nav class="vizinhos" aria-label="Outros componentes"><p><a href="componente-negative-box.html" rel="prev">← NegativeBox</a> · <a href="index.html#componentes">Todos os componentes</a> · <a href="componente-password.html" rel="next">Password Field →</a></p></nav>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
-</body></html>
+</body>
+</html>
