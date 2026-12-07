@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Autocomplete, Autocompletar, Combobox · Design System</title>
-<meta name="description" content="Autocomplete (autocompletar, combobox, campo com busca) no Design System: o usuário digita e escolhe uma opção filtrada. Regras, props no código e Figma.">
+<meta name="description" content="Autocomplete no Design System: campo de texto com lista de opções, teclado, estado vazio, cores e diferenças entre Figma e código.">
 <link rel="canonical" href="https://agente-ops.vercel.app/componente-autocomplete.html">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;color:#1a1a1a;max-width:1100px;margin:0 auto;padding:24px}
@@ -14,17 +14,24 @@ table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.92em}th,td{bo
 th{background:#f3eef7}code{background:#f2f2f2;padding:0 3px;border-radius:3px;font-size:.92em}
 blockquote{border-left:4px solid #c9b3dc;margin:.6em 0;padding:.2em 1em;background:#faf7fc}
 .cat{color:#666;margin-top:-.6em;font-size:.9em}.nota{color:#555;font-size:.9em}.meta{background:#f6f6f6;padding:10px 14px;border-radius:6px}
-nav ul{columns:3;font-size:.92em}nav li{break-inside:avoid}section.familia{border-top:4px solid #eee;margin-top:2em}
+nav.sumario ol{columns:2;font-size:.92em}nav.sumario li{break-inside:avoid}
+dt{font-weight:600;margin-top:.9em}dd{margin-left:0}
 sub{color:#777}
-.voltar{font-size:.9em}.resumo{font-size:1.08em}.desc{color:#555}</style>
+.voltar{font-size:.9em}.resumo{font-size:1.08em}</style>
 <script type="application/ld+json">
 [
  {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Autocomplete",
-  "description": "Autocomplete (autocompletar, combobox, campo com busca) no Design System: o usuário digita e escolhe uma opção filtrada. Regras, props no código e Figma.",
+  "description": "Autocomplete no Design System: campo de texto com lista de opções, teclado, estado vazio, cores e diferenças entre Figma e código.",
+  "keywords": "autocomplete, autocompletar, combobox, campo com sugestões, lista de opções, campo de busca com opções",
+  "audience": {
+   "@type": "Audience",
+   "audienceType": "Designers de produto"
+  },
   "inLanguage": "pt-BR",
+  "dateModified": "2026-12-02",
   "url": "https://agente-ops.vercel.app/componente-autocomplete.html",
   "isPartOf": {
    "@type": "WebSite",
@@ -49,120 +56,284 @@ sub{color:#777}
     "item": "https://agente-ops.vercel.app/componente-autocomplete.html"
    }
   ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "No B2B, preciso de um Input Text com autocomplete que não existe no DS B2B antigo. Crio um componente novo?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Desde 08/2024 não se deve atualizar componentes do DS B2B antigo, porque o B2B está migrando para o Design System (Web Components). Use o componente nas possibilidades atuais. Muitas vezes o código já faz o que se precisa e só falta a variante no Figma: converse com o dev. Se necessário, System Ops cria a variante."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Como ter lista de sugestões (autocomplete de endereço) num Text Field?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O Text Field tem a prop de sugestões, mas não implementa o autocomplete: exige modo controlled, com todo o estado gerenciado pela squad. O Search Field já encapsula essa lógica (incluindo limpar). Recomendação: use o Search Field ou peça uma evolução do Text Field ao time global."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Autocomplete ou Search Field?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Autocomplete quando o valor tem que ser uma das opções; Search Field quando a pessoa pode buscar qualquer texto."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Autocomplete ou Select?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Select para listas curtas; Autocomplete para listas longas, em que digitar é mais rápido."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Quantas opções a lista mostra?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "No Figma, até 5. No código não há limite: defina no handoff."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O que acontece se a pessoa digitar algo que não está na lista?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Ao sair do campo, o texto é apagado."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual o texto quando nada combina?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "“Sem opções”, se o estado vazio estiver ligado. Dá para usar outro texto."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "A opção pode ter ícone?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. No código, cada opção é só um texto."
+    }
+   }
+  ]
  }
 ]
 </script>
 </head>
 <body>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
+<main>
+<article>
 <h1>Autocomplete</h1>
-<p class="resumo">O Autocomplete é um campo de texto em que o usuário digita e escolhe uma opção de uma lista que vai sendo filtrada enquanto ele escreve. Use quando a lista de opções é longa demais para um Select, como escolher a cidade ou o banco; o valor final precisa ser uma das opções.</p>
-<p class="cat">Parte 5 · Referência por componente</p><p>Cada página de componente tem: <strong>Resumo</strong>; <strong>Regras que não aparecem no Figma</strong>; <strong>Comportamento no código</strong> (o que acontece de fato na tela); <strong>No Figma</strong> (propriedades e diferenças Desktop × Mobile); e <strong>Dúvidas reais respondidas pelo suporte</strong>. Legenda: 🎨 muda o visual; ♿ acessibilidade; ⚠️ ponto de atenção; ℹ️ informação.</p><section class="familia" id="c-autocomplete">
-<p class="cat">Campos de formulário</p>
-<h3>Resumo</h3>
-<p>Campo de texto em que o usuário digita e <strong>escolhe uma opção de uma lista</strong>, que vai sendo filtrada enquanto ele digita (ex.: escolher a cidade ou o banco). É um campo de escolha com busca: o valor final precisa ser uma das opções da lista. Tem o mesmo visual do TextField e funciona sozinho ou dentro de um <code>Form</code>.</p>
-<h3>Regras que não aparecem no Figma (pontos de atenção no handoff)</h3>
-<h4>Autocomplete</h4><ul>
-<li>⚠️ <strong>Lista de opções:</strong> diga de onde vêm as opções e como são filtradas (ex.: "cidades que contêm o texto digitado") e quantas aparecem no máximo. No código, a lista não tem rolagem e cresce com todas as opções.
-</li>
-<li>⚠️ <strong>Só opções da lista:</strong> o valor final precisa ser uma das opções. Se o usuário puder digitar qualquer texto, o componente certo é o Text Field com sugestões.
-</li>
-<li>⚠️ <strong>Conteúdo livre na lista:</strong> não use o <code>Slot</code> da lista esperando esse conteúdo no código: cada opção é só um texto.
-</li>
-<li>⚠️ <strong>Lista vazia:</strong> escreva o texto do estado vazio (ex.: "Nenhuma cidade encontrada"). Sem ele, o código mostra "Sem opções".
-</li>
-<li>⚠️ <strong>Largura no desktop:</strong> diga se o campo ocupa a largura toda (<code>fullWidth</code>). Sem isso, o campo tem 328px e a lista pode ficar mais larga que ele.
-</li>
-<li>⚠️ <strong>Dev Mode:</strong> no Desktop, o trecho de código segue o rótulo, o texto de ajuda, o <code>Error</code>, o <code>Disabled</code> e o <code>Read only</code>, mas sempre com <code>value=""</code> e <code>getSuggestions</code> vazio: as opções do design não aparecem. No Mobile, não há trecho de código.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><table><thead><tr><th>Combinação</th><th>Figma</th><th>Código</th></tr></thead><tbody>
-<tr><td>Lista com mais de 5 opções</td><td>Não existe</td><td>Existe, sem rolagem: a lista cresce com todas as opções. ⚠️ Diferente.</td></tr>
-<tr><td>Lista acima do campo</td><td>Não existe</td><td>Existe: abre acima quando não cabe embaixo. ⚠️ Diferente.</td></tr>
-<tr><td>Lista com a largura do campo</td><td>Existe (496px, a mesma do campo)</td><td>Só quando o campo ocupa a largura do espaço (<code>fullWidth</code>). Sem <code>fullWidth</code>, no desktop o campo tem 328px e a lista pode ficar mais larga. ⚠️ Diferente.</td></tr>
-<tr><td>Texto digitado que não é uma das opções</td><td>Dá para mostrar no campo</td><td>É apagado quando o usuário sai do campo. ⚠️ Diferente.</td></tr>
-<tr><td>Distância entre o campo e a lista, e altura das opções</td><td>8px e 48px</td><td>8px e 48px. ✅ Igual.</td></tr>
-<tr><td>Versão menor do campo</td><td>Não existe</td><td>Existe (<code>small</code>). ⚠️ Diferente.</td></tr>
-</tbody></table>
-<h3>Comportamento no código (versão 18.0.0)</h3>
-<p class="nota">Tabelas de propriedades sem as props só técnicas. "Padrão" é o valor usado quando nada é informado.</p>
-<h4>Autocomplete</h4><h5>Quando usar</h5><ul>
-<li><strong>Use o <code>Autocomplete</code></strong> quando o usuário precisa escolher <strong>uma opção de uma lista longa</strong>, e digitar parte do nome ajuda a encontrar (ex.: cidades, bancos, modelos de aparelho).
-</li>
-<li><strong>Use o <code>Select</code></strong> quando a lista é curta e dá para escolher só olhando, sem digitar.
-</li>
-<li><strong>Use o <code>TextField</code> com <code>getSuggestions</code></strong> quando as opções são só sugestões e o usuário pode digitar <strong>qualquer texto</strong> (o Autocomplete apaga o que não for uma das opções).
-</li></ul>
-<h5>Propriedades</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>small</code></td><td>sim/não</td><td></td><td>🎨 Versão menor do campo, com o texto do campo e da lista em <code>Text2</code>.</td></tr>
-<tr><td><code>fullWidth</code></td><td>sim/não</td><td></td><td>🎨 Ocupa toda a largura disponível. Sem ela, o campo tem 328px no desktop e a largura toda no celular e no tablet.¹</td></tr>
-<tr><td><code>label</code> (obrigatória)</td><td></td><td></td><td>Rótulo do campo. Também é o nome da lista para o leitor de tela.</td></tr>
-<tr><td><code>value</code> (obrigatória)</td><td></td><td></td><td>Valor do campo. O Autocomplete é sempre controlado: guarde o valor e atualize-o no <code>onChangeValue</code>.</td></tr>
-<tr><td><code>onChangeValue</code> (obrigatória)</td><td></td><td></td><td>Chamada a cada mudança: quando o usuário digita, escolhe uma opção ou quando o valor é apagado.²</td></tr>
-<tr><td><code>getSuggestions</code> (obrigatória)</td><td></td><td></td><td>Recebe o texto digitado e devolve as opções da lista, já filtradas (ex.: as cidades que começam com o texto).</td></tr>
-<tr><td><code>suggestionEmptyCase</code></td><td></td><td>"Sem opções"</td><td>Texto mostrado na lista quando nenhuma opção corresponde ao texto digitado.</td></tr>
-<tr><td><code>helperText</code></td><td></td><td></td><td>Texto de ajuda embaixo do campo. Quando há erro, a mensagem de erro aparece no lugar dele.</td></tr>
-<tr><td><code>error</code></td><td>sim/não</td><td></td><td>Mostra o campo com visual de erro.</td></tr>
-<tr><td><code>optional</code></td><td>sim/não</td><td></td><td>Torna o campo não obrigatório e mostra "(opcional)" depois do rótulo.</td></tr>
-<tr><td><code>showOptionalLabel</code></td><td>sim/não</td><td><code>true</code></td><td>Com <code>false</code>, esconde o "(opcional)" do rótulo.</td></tr>
-<tr><td><code>validate</code></td><td></td><td></td><td>Valida o valor dentro de um <code>Form</code>: devolve a mensagem de erro, ou <code>undefined</code> se estiver certo.</td></tr>
-<tr><td><code>validateOnBlurInsideForm</code></td><td>sim/não</td><td><code>true</code></td><td>Dentro de um <code>Form</code>, valida ao perder o foco. Com <code>false</code>, só valida ao enviar.</td></tr>
-<tr><td><code>disabled</code></td><td>sim/não</td><td></td><td>Desabilita o campo. Dentro de um <code>Form</code>, também fica desabilitado durante o envio.</td></tr>
-<tr><td><code>readOnly</code></td><td>sim/não</td><td></td><td>Campo só para leitura. A lista não abre.</td></tr>
-<tr><td><code>maxLength</code></td><td>número</td><td></td><td>Número máximo de caracteres.</td></tr>
-<tr><td><code>placeholder</code></td><td></td><td></td><td>Texto de exemplo, que aparece quando o campo tem foco e está vazio.</td></tr>
-<tr><td><code>autoFocus</code></td><td>sim/não</td><td></td><td>Coloca o foco no campo ao abrir a tela (e abre a lista).</td></tr>
-<tr><td><code>onChange</code></td><td></td><td></td><td>Chamada quando o usuário digita, com o evento.</td></tr>
-<tr><td><code>onBlur</code></td><td></td><td></td><td>Chamada quando o campo perde o foco.</td></tr>
-<tr><td><code>preventCopy</code></td><td>sim/não</td><td>configuração do tema</td><td>Impede copiar e recortar o texto do campo.</td></tr>
-<tr><td><code>autoComplete</code></td><td></td><td></td><td>Não aceita: o preenchimento automático do navegador fica sempre desligado.</td></tr>
-<tr><td><code>defaultValue</code></td><td></td><td></td><td>Não aceita: use <code>value</code>.</td></tr>
-<tr><td><code>children</code></td><td></td><td></td><td>Não aceita <code>children</code>.</td></tr>
-</tbody></table>
-<p>¹ ⚠️ <strong>Largura da lista:</strong> a lista de opções tem a largura do espaço onde o Autocomplete está, e não a do campo. No desktop, sem <code>fullWidth</code>, o campo tem 328px, mas a lista pode ficar mais larga que ele. Use <code>fullWidth</code> ou coloque o Autocomplete num espaço com a largura do campo.</p>
-<p>² ⚠️ <strong>O valor precisa ser uma opção da lista:</strong> se o usuário digitar um texto que não é uma das opções e sair do campo (clicando fora ou com a tecla Tab), <strong>o valor é apagado</strong>. Dentro de um <code>Form</code>, o campo vazio e obrigatório mostra "Este campo é obrigatório". Para aceitar qualquer texto, use o <code>TextField</code> com <code>getSuggestions</code>.</p>
-<p>³ ℹ️ <strong><code>testid</code>:</strong> o Autocomplete usa o <code>TextField</code> por dentro, então o <code>testid</code> padrão do campo é <code>TextField</code>.</p>
-<p>ℹ️ <strong>Lista de opções:</strong></p>
+<p class="resumo">O <strong>Autocomplete</strong> é um campo de texto que mostra uma lista de opções enquanto a pessoa digita. Ela só pode escolher um valor da lista: se o texto não for uma das opções, o campo é limpo ao sair dele.</p>
+<div class="meta">
+<p><strong>No Figma:</strong> <code>Autocomplete [D]</code> na biblioteca Desktop e <code>Autocomplete</code> na biblioteca Mobile.<br>
+<strong>No código (nomes para o handoff):</strong> <code>Autocomplete</code>.<br>
+<strong>Também chamado de:</strong> autocompletar, combobox, campo com sugestões.<br>
+<strong>Atualizado em:</strong> 02/12/2026.</p>
+<p>Legenda: 🎨 muda o visual · ♿ acessibilidade · ⚠️ ponto de atenção · ℹ️ informação.</p>
+</div>
+
+<nav class="sumario" aria-label="Nesta página">
+<h2 id="sumario">Nesta página</h2>
+<ol>
+<li><a href="#quando-usar">Quando usar o Autocomplete</a></li>
+<li><a href="#anatomia">Anatomia do Autocomplete</a></li>
+<li><a href="#comportamento">Comportamento do Autocomplete</a></li>
+<li><a href="#cores">Cores do Autocomplete</a></li>
+<li><a href="#acessibilidade">Acessibilidade do Autocomplete</a></li>
+<li><a href="#figma">Autocomplete no Figma (Desktop e Mobile)</a></li>
+<li><a href="#divergencias">Diferenças entre Figma e código (pontos de atenção no handoff)</a></li>
+<li><a href="#handoff">Handoff: o que informar para quem desenvolve</a></li>
+<li><a href="#suporte">Dúvidas reais respondidas pelo suporte</a></li>
+<li><a href="#faq">Perguntas frequentes sobre o Autocomplete</a></li>
+<li><a href="#historico">Histórico de mudanças do Autocomplete</a></li>
+</ol>
+</nav>
+
+<section id="quando-usar">
+<h2>Quando usar o Autocomplete</h2>
+<h3>Use o Autocomplete quando</h3>
 <ul>
-<li>Abre quando o campo recebe o foco e enquanto o usuário digita. Fecha ao escolher uma opção, ao clicar fora ou com a tecla Esc.
-</li>
-<li>Fica 8px abaixo do campo ou, se não couber na tela, 8px acima.
-</li>
-<li>Cada opção tem 48px de altura. A lista não tem altura máxima: mostra todas as opções que o <code>getSuggestions</code> devolver. Limite a quantidade de opções no <code>getSuggestions</code>.
-</li>
-<li>Fundo branco com sombra, sempre com as cores do fundo padrão.
-</li></ul>
-<p>ℹ️ <strong>Teclado:</strong></p>
-<table><thead><tr><th>Tecla</th><th>Lista fechada</th><th>Lista aberta</th></tr></thead><tbody>
-<tr><td>↓ / ↑</td><td>Abre a lista</td><td>Passa para a opção seguinte ou anterior (da última volta para a primeira)</td></tr>
-<tr><td>Enter</td><td>Nada</td><td>Escolhe a opção destacada</td></tr>
-<tr><td>Tab</td><td>Sai do campo (apaga o valor se não for uma opção)</td><td>Escolhe a opção destacada e sai do campo</td></tr>
-<tr><td>Esc</td><td><strong>Apaga o valor</strong></td><td>Fecha a lista</td></tr>
-</tbody></table>
-<p>ℹ️ <strong>Leitor de tela:</strong> o campo é anunciado como uma caixa de combinação com lista. A opção destacada pelas setas é lida, e "Sem opções" é anunciado quando nada corresponde ao texto.</p>
-<h3>No Figma: propriedades e diferenças Desktop × Mobile</h3>
-<h4>Autocomplete</h4><p><strong>Figma:</strong> biblioteca Desktop › Autocomplete [D] · biblioteca Mobile › Autocomplete</p>
-<p>ℹ️ No Figma, a lista de opções é a instância <strong>_Resources/optionsList</strong>, ligada pela propriedade <code>Suggestions</code>. Ela tem até 5 opções (<code>Option 1</code> a <code>Option 5</code>), cada uma um <strong>_Resources/optionItem</strong>, e um estado vazio. No código, as opções vêm do <code>getSuggestions</code> e a lista abre sozinha quando o usuário toca no campo ou digita.</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><table><thead><tr><th>Propriedade</th><th>Desktop</th><th>Mobile</th><th>Diferença</th></tr></thead><tbody>
-<tr><td>Nome da propriedade de tema</td><td><code>Theme Context</code></td><td><code>Theme context</code></td><td>Só o nome da propriedade (maiúscula)</td></tr>
-<tr><td>Autocomplete</td><td>Existe</td><td>Sem ligação de código</td><td>No Mobile, o Autocomplete não está ligado ao código: o Dev Mode não mostra o trecho do <code>Autocomplete</code></td></tr>
-</tbody></table>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
+<li>A pessoa precisa escolher <strong>um valor de uma lista longa</strong> (cidade, banco, país) e é mais rápido digitar do que rolar.</li>
+<li>O valor tem que ser <strong>um dos itens da lista</strong>.</li>
+</ul>
+<h3>Não use o Autocomplete quando</h3>
+<ul>
+<li>A lista é curta (até umas 10 opções): use o <a href="componente-select.html">Select</a>.</li>
+<li>A pessoa pode digitar qualquer texto e as sugestões são só uma ajuda: use o <a href="componente-search.html">Search Field</a>.</li>
+<li>Não há lista de opções: use o <a href="componente-text-field.html">Text Field</a>.</li>
+</ul>
+</section>
+
+<section id="anatomia">
+<h2>Anatomia do Autocomplete</h2>
+<ul>
+<li><strong>Caixa do campo</strong>: igual à do <a href="componente-text-field.html">Text Field</a>. Tem borda de 1px, raio de 16px nas duas skins, altura de 56px no Mobile e 60px no Desktop, rótulo e texto de ajuda opcional.</li>
+<li><strong>Lista de opções</strong>: abre 8px abaixo do campo, com a mesma largura. Tem padding de 8px, raio de 16px, borda fina e sombra.</li>
+<li><strong>Opção</strong>: um texto por linha, com altura mínima de 48px e padding de 12px × 8px.</li>
+<li><strong>Estado vazio</strong> (opcional): um texto quando nenhuma opção combina com o que foi digitado. O texto padrão é “Sem opções”.</li>
+</ul>
+</section>
+
+<section id="comportamento">
+<h2>Comportamento do Autocomplete</h2>
+<ul>
+<li>📋 A lista abre quando a pessoa toca no campo ou digita, e mostra as opções que combinam com o texto.</li>
+<li>↕️ Se não há espaço abaixo do campo, a lista abre acima dele.</li>
+<li>✅ Ao escolher uma opção, o texto dela vai para o campo e a lista fecha.</li>
+<li>🧹 Se a pessoa sai do campo ou clica fora com um texto que não é uma das opções, o campo é limpo.</li>
+<li>🖱️ A opção muda de fundo no hover e ao ser pressionada.</li>
+<li>🚫 Desabilitado, só leitura ou durante o envio de um formulário, a lista não abre.</li>
+<li>📏 A lista não tem limite de opções nem rolagem própria: mostre poucas opções de cada vez.</li>
+</ul>
+</section>
+
+<section id="cores">
+<h2>Cores do Autocomplete</h2>
+<table>
+<thead><tr><th>Elemento</th><th>Token</th><th>Skin padrão (claro · escuro)</th><th>Skin Evolution (claro · escuro)</th></tr></thead>
+<tbody>
+<tr><td>Borda do campo</td><td><code>inputBorder</code></td><td>#8A8C90 · #6D7D88</td><td>#9187A8 · #665D7A</td></tr>
+<tr><td>Texto de erro</td><td><code>textError</code></td><td>#CC1F59 · #CC1F59</td><td>#CC1F59 · #CC1F59</td></tr>
+<tr><td>Fundo do campo e da lista</td><td><code>backgroundContainer</code></td><td>#FFFFFF · #242424</td><td>#FFFFFF · #252233</td></tr>
+<tr><td>Borda da lista</td><td><code>popupBorder</code></td><td>transparente · #6D7D88</td><td>transparente · #665D7A</td></tr>
+<tr><td>Fundo da opção no hover</td><td><code>backgroundContainerHover</code></td><td>#191919 5% · #FFFFFF 5%</td><td>#16131E 5% · #FFFFFF 5%</td></tr>
+<tr><td>Fundo da opção pressionada</td><td><code>backgroundContainerPressed</code></td><td>#191919 8% · #FFFFFF 8%</td><td>#16131E 8% · #FFFFFF 8%</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ As outras cores da caixa (fundo, rótulo, texto, foco) são as do <a href="componente-text-field.html">Text Field</a>.</p>
+</section>
+
+<section id="acessibilidade">
+<h2>Acessibilidade do Autocomplete</h2>
+<ul>
+<li>⌨️ Setas para cima e para baixo percorrem as opções, Enter escolhe, Esc fecha a lista e Tab sai do campo.</li>
+<li>♿ O leitor de tela anuncia o campo como uma caixa com lista de opções e diz qual opção está em destaque.</li>
+<li>♿ Use sempre um rótulo que diga o que escolher (“Cidade”, não “Digite aqui”).</li>
+</ul>
+</section>
+
+<section id="figma">
+<h2>Autocomplete no Figma (Desktop e Mobile)</h2>
+<p>No Figma, a lista de opções é uma instância ligada pela propriedade <code>Suggestions</code>. Ela tem até 5 opções escritas à mão (Option 1 a Option 5) e um estado vazio. No código, as opções vêm de uma função e a lista abre sozinha.</p>
+<h3>Propriedades no Figma e equivalente no código</h3>
+<table>
+<thead><tr><th>Propriedade no Figma</th><th>Valores</th><th>No código</th><th>Status</th><th>Observação</th></tr></thead>
+<tbody>
 <tr><td>Rótulo (camada <code>Label</code>)</td><td>texto livre</td><td><code>label</code></td><td>✅</td><td></td></tr>
 <tr><td>Valor (camada <code>Input Text</code>)</td><td>texto livre</td><td><code>value</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Helper text</code> + camada <code>Helper text</code></td><td><code>True</code> · <code>False</code> + texto</td><td><code>helperText</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Error</code></td><td><code>No</code> · <code>Yes</code></td><td><code>error</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Disabled</code></td><td><code>False</code> · <code>True</code></td><td><code>disabled</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Read only</code></td><td><code>False</code> · <code>True</code></td><td><code>readOnly</code></td><td>✅</td><td>Nos dois, a lista não abre no campo só para leitura.</td></tr>
-<tr><td><code>Option 1</code> a <code>Option 5</code> (optionsList)</td><td><code>True</code> · <code>False</code> + texto de cada opção</td><td><code>getSuggestions</code></td><td>⚠️</td><td>No Figma, até 5 opções, escritas à mão. No código, as opções vêm do <code>getSuggestions</code>, sem limite de quantidade, e a lista não tem rolagem.</td></tr>
-<tr><td><code>Empty state</code> + <code>Empty default text</code> (optionsList)</td><td><code>False</code> · <code>True</code> + texto</td><td><code>suggestionEmptyCase</code></td><td>✅</td><td>No código, o texto padrão é "Sem opções".</td></tr>
-<tr><td><code>Slot</code> + <code>🔄 Replace Slot</code> (optionsList)</td><td><code>True</code> · <code>False</code> + qualquer conteúdo</td><td>sem prop</td><td>⚠️</td><td>O código não aceita conteúdo livre na lista: cada opção é só um texto.</td></tr>
-<tr><td><code>State</code> (optionItem)</td><td><code>Default</code> · <code>Hover</code> · <code>Pressed</code></td><td>sem prop</td><td>⚠️</td><td>No código, o estado da opção muda sozinho com o mouse e o toque. A opção destacada pelas setas do teclado também fica com o fundo de <code>Hover</code>.</td></tr>
-<tr><td><code>Suggestions</code></td><td><code>True</code> · <code>False</code></td><td>sem prop</td><td>⚠️</td><td>No código, a lista abre sozinha quando o campo recebe o foco ou o usuário digita, e fecha ao escolher uma opção, ao clicar fora ou com Esc.</td></tr>
-<tr><td><code>State</code></td><td><code>Inactive</code> · <code>Focused</code> · <code>Activated</code></td><td>sem prop</td><td>⚠️</td><td>No código, o estado muda sozinho: <code>Inactive</code> = vazio e sem foco, <code>Focused</code> = com foco, <code>Activated</code> = preenchido e sem foco.</td></tr>
-<tr><td><code>Theme Context</code></td><td><code>Default</code> · <code>Brand</code> · <code>Negative</code></td><td>sem prop</td><td>⚠️</td><td>No código, o campo e a lista têm sempre fundo branco; só o texto de ajuda muda de cor conforme o fundo.</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
+<tr><td><code>Helper text</code></td><td>True · False + texto</td><td><code>helperText</code></td><td>✅</td><td></td></tr>
+<tr><td><code>Suggestions</code> + Option 1 a Option 5</td><td>True · False + texto de cada opção</td><td><code>getSuggestions</code></td><td>⚠️</td><td>No código, sem limite de opções.</td></tr>
+<tr><td><code>Empty state</code> (na lista)</td><td>False · True + texto</td><td><code>suggestionEmptyCase</code></td><td>✅</td><td>Texto padrão “Sem opções” no código.</td></tr>
+<tr><td><code>Slot</code> (na lista)</td><td>True · False + conteúdo livre</td><td>sem propriedade</td><td>⚠️</td><td>No código, cada opção é só um texto.</td></tr>
+<tr><td><code>State</code> (na opção)</td><td>Default · Hover · Pressed</td><td>sem propriedade</td><td>⚠️</td><td>Automático no código.</td></tr>
+<tr><td><code>Error</code></td><td>No · Yes</td><td><code>error</code></td><td>✅</td><td></td></tr>
+<tr><td><code>Disabled</code></td><td>False · True</td><td><code>disabled</code></td><td>✅</td><td></td></tr>
+<tr><td><code>Read only</code></td><td>False · True</td><td><code>readOnly</code></td><td>✅</td><td>A lista não abre nos dois.</td></tr>
+<tr><td><code>State</code></td><td>Inactive · Focused · Activated</td><td>sem propriedade</td><td>⚠️</td><td>Automático no código.</td></tr>
+<tr><td><code>Theme Context</code></td><td>Default · Brand · Negative</td><td>sem propriedade</td><td>⚠️</td><td>No código, o campo não muda de cor pelo fundo.</td></tr>
+</tbody>
+</table>
+<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver <a href="#divergencias">Diferenças entre Figma e código</a>).</p>
+<h3>Diferenças entre Desktop e Mobile no Figma</h3>
+<table>
+<thead><tr><th>Tema</th><th>Desktop</th><th>Mobile</th></tr></thead>
+<tbody>
+<tr><td>Nome da propriedade de tema</td><td><code>Theme Context</code></td><td><code>Theme context</code></td></tr>
+<tr><td>Trecho de código no Dev Mode</td><td>Mostra o Autocomplete</td><td>Não mostra (sem ligação com o código)</td></tr>
+</tbody>
+</table>
 </section>
+
+<section id="divergencias">
+<h2>Diferenças entre Figma e código (pontos de atenção no handoff)</h2>
+<table>
+<thead><tr><th>#</th><th>Tema</th><th>No Figma</th><th>No código</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr id="dif-quantidade"><td>1</td><td>Quantidade de opções</td><td>Até 5.</td><td>Sem limite e sem rolagem na lista.</td><td>Informe no handoff quantas opções mostrar no máximo.</td></tr>
+<tr id="dif-slot"><td>2</td><td>Conteúdo da opção</td><td><code>Slot</code> aceita qualquer conteúdo.</td><td>Só texto.</td><td>Não use ícones, imagens ou duas linhas nas opções.</td></tr>
+<tr id="dif-limpar"><td>3</td><td>Texto que não é opção</td><td>Não representado.</td><td>O campo é limpo ao sair dele.</td><td>Se o valor livre precisa ser aceito, use o Search Field.</td></tr>
+<tr id="dif-posicao"><td>4</td><td>Posição da lista</td><td>Sempre abaixo.</td><td>Abaixo ou acima, conforme o espaço.</td><td>Sem ação.</td></tr>
+<tr id="dif-largura"><td>5</td><td>Largura padrão no Desktop</td><td>496px.</td><td>328px se nada for definido.</td><td>Informe a largura no handoff.</td></tr>
+<tr id="dif-foco"><td>6</td><td>Foco</td><td>Borda continua <code>inputBorder</code>.</td><td>Anel de foco do navegador em volta do campo.</td><td>Sem ação.</td></tr>
+<tr id="dif-theme-context"><td>7</td><td>Cor pelo fundo</td><td><code>Theme Context</code> Brand e Negative.</td><td>O campo é igual em qualquer fundo.</td><td>Use o campo sobre fundo Default ou Alternative.</td></tr>
+<tr id="dif-mobile"><td>8</td><td>Dev Mode no Mobile</td><td>Sem trecho de código.</td><td>Componente <code>Autocomplete</code>.</td><td>Informe no handoff que é um Autocomplete.</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ Sem diferença: caixa do campo, rótulo, texto de ajuda, erro, desabilitado e só leitura.</p>
+</section>
+
+<section id="handoff">
+<h2>Handoff: o que informar para quem desenvolve</h2>
+<ul>
+<li>O <strong>rótulo</strong> e a <strong>origem das opções</strong> (lista fixa ou busca no servidor).</li>
+<li>Quantas opções mostrar e quando a lista abre (ao tocar ou depois de alguns caracteres).</li>
+<li>O texto do <strong>estado vazio</strong>, se houver.</li>
+<li>A largura do campo no Desktop.</li>
+</ul>
+</section>
+
+<section id="suporte">
+<h2>Dúvidas reais respondidas pelo suporte</h2>
+<dl>
+<dt>No B2B, preciso de um Input Text com autocomplete que não existe no DS B2B antigo. Crio um componente novo?</dt>
+<dd>Desde 08/2024 não se deve atualizar componentes do DS B2B antigo, porque o B2B está migrando para o Design System (Web Components). Use o componente nas possibilidades atuais. Muitas vezes o código já faz o que se precisa e só falta a variante no Figma: converse com o dev. Se necessário, System Ops cria a variante.<br><sub>Ref. #53 · 11/2024</sub></dd>
+<dt>Como ter lista de sugestões (autocomplete de endereço) num Text Field?</dt>
+<dd>O Text Field tem a prop de sugestões, mas não implementa o autocomplete: exige modo controlled, com todo o estado gerenciado pela squad. O Search Field já encapsula essa lógica (incluindo limpar). Recomendação: use o Search Field ou peça uma evolução do Text Field ao time global.<br><sub>Ref. #705 · 12/2025</sub></dd>
+</dl>
+</section>
+
+<section id="faq">
+<h2>Perguntas frequentes sobre o Autocomplete</h2>
+<dl>
+<dt>Autocomplete ou Search Field?</dt>
+<dd>Autocomplete quando o valor tem que ser uma das opções; Search Field quando a pessoa pode buscar qualquer texto.</dd>
+<dt>Autocomplete ou Select?</dt>
+<dd>Select para listas curtas; Autocomplete para listas longas, em que digitar é mais rápido.</dd>
+<dt>Quantas opções a lista mostra?</dt>
+<dd>No Figma, até 5. No código não há limite: defina no handoff.</dd>
+<dt>O que acontece se a pessoa digitar algo que não está na lista?</dt>
+<dd>Ao sair do campo, o texto é apagado.</dd>
+<dt>Qual o texto quando nada combina?</dt>
+<dd>“Sem opções”, se o estado vazio estiver ligado. Dá para usar outro texto.</dd>
+<dt>A opção pode ter ícone?</dt>
+<dd>Não. No código, cada opção é só um texto.</dd>
+</dl>
+</section>
+
+<section id="historico">
+<h2>Histórico de mudanças do Autocomplete</h2>
+<h3>Componente no código</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>18.2.0</td><td>A lista fecha quando o campo está desabilitado.</td></tr>
+<tr><td>16.56.0</td><td>Estilo das opções alinhado com o Select e o Search Field.</td></tr>
+<tr><td>16.47.0</td><td>Autocomplete como componente.</td></tr>
+</tbody>
+</table>
+<h3>Bibliotecas do Figma</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>20.6.0</td><td>Autocomplete como componente.</td></tr>
+</tbody>
+</table>
+</section>
+</article>
+</main>
 <nav class="vizinhos" aria-label="Outros componentes"><p><a href="componente-align.html" rel="prev">← Align</a> · <a href="index.html#componentes">Todos os componentes</a> · <a href="componente-avatar.html" rel="next">Avatar →</a></p></nav>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
-</body></html>
+</body>
+</html>

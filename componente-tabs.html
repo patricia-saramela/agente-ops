@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tabs, Tab, Abas, Aba · Design System</title>
-<meta name="description" content="Tabs (abas) no Design System: alternar entre conteúdos da mesma tela com uma aba selecionada. Regras, props no código e diferenças no Figma.">
+<meta name="description" content="Tabs no Design System: abas para alternar conteúdos na mesma tela, aba selecionada, ícone, rolagem no celular, cores e diferenças entre Figma e código.">
 <link rel="canonical" href="https://agente-ops.vercel.app/componente-tabs.html">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;color:#1a1a1a;max-width:1100px;margin:0 auto;padding:24px}
@@ -14,17 +14,24 @@ table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.92em}th,td{bo
 th{background:#f3eef7}code{background:#f2f2f2;padding:0 3px;border-radius:3px;font-size:.92em}
 blockquote{border-left:4px solid #c9b3dc;margin:.6em 0;padding:.2em 1em;background:#faf7fc}
 .cat{color:#666;margin-top:-.6em;font-size:.9em}.nota{color:#555;font-size:.9em}.meta{background:#f6f6f6;padding:10px 14px;border-radius:6px}
-nav ul{columns:3;font-size:.92em}nav li{break-inside:avoid}section.familia{border-top:4px solid #eee;margin-top:2em}
+nav.sumario ol{columns:2;font-size:.92em}nav.sumario li{break-inside:avoid}
+dt{font-weight:600;margin-top:.9em}dd{margin-left:0}
 sub{color:#777}
-.voltar{font-size:.9em}.resumo{font-size:1.08em}.desc{color:#555}</style>
+.voltar{font-size:.9em}.resumo{font-size:1.08em}</style>
 <script type="application/ld+json">
 [
  {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Tabs",
-  "description": "Tabs (abas) no Design System: alternar entre conteúdos da mesma tela com uma aba selecionada. Regras, props no código e diferenças no Figma.",
+  "description": "Tabs no Design System: abas para alternar conteúdos na mesma tela, aba selecionada, ícone, rolagem no celular, cores e diferenças entre Figma e código.",
+  "keywords": "tabs, abas, guias, tab bar, navegação por abas, aba selecionada, segmentos",
+  "audience": {
+   "@type": "Audience",
+   "audienceType": "Designers de produto"
+  },
   "inLanguage": "pt-BR",
+  "dateModified": "2026-12-02",
   "url": "https://agente-ops.vercel.app/componente-tabs.html",
   "isPartOf": {
    "@type": "WebSite",
@@ -49,84 +56,281 @@ sub{color:#777}
     "item": "https://agente-ops.vercel.app/componente-tabs.html"
    }
   ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Quantas abas posso usar?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "No código, qualquer quantidade. No celular, até 3 dividem a largura; a partir de 4, a barra rola para o lado."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "As abas podem ter ícone?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim, de 24px, à esquerda do texto."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual o tamanho do texto das abas?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "18/24, medium, no celular e no desktop."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso ter duas abas selecionadas?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. Só uma aba fica selecionada."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O que acontece com textos longos?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Quebram em mais de uma linha; a aba tem no máximo 284px de largura."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Tabs ou Chip?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Tabs trocam o conteúdo da tela; Chips filtram uma lista."
+    }
+   }
+  ]
  }
 ]
 </script>
 </head>
 <body>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
+<main>
+<article>
 <h1>Tabs</h1>
-<p class="resumo">As Tabs são abas para alternar entre conteúdos da mesma tela, como "Faturas", "Consumo" e "Plano", com uma aba selecionada por vez. Use quando os conteúdos são do mesmo nível e o usuário não precisa vê-los ao mesmo tempo.</p>
-<p class="cat">Parte 5 · Referência por componente</p><p>Cada página de componente tem: <strong>Resumo</strong>; <strong>Regras que não aparecem no Figma</strong>; <strong>Comportamento no código</strong> (o que acontece de fato na tela); <strong>No Figma</strong> (propriedades e diferenças Desktop × Mobile); e <strong>Dúvidas reais respondidas pelo suporte</strong>. Legenda: 🎨 muda o visual; ♿ acessibilidade; ⚠️ ponto de atenção; ℹ️ informação.</p><section class="familia" id="c-tabs">
-<p class="cat">Componentes</p>
-<h3>Resumo</h3>
-<p>Abas para alternar entre conteúdos da mesma tela, como "Faturas", "Consumo" e "Plano". Só uma aba fica selecionada, marcada com uma linha embaixo. O componente controla só as abas: quem usa guarda a aba selecionada (<code>selectedIndex</code>) e mostra o conteúdo dela, direto na tela ou pelo <code>renderPanel</code>.</p>
-<h3>Regras que não aparecem no Figma (pontos de atenção no handoff)</h3>
-<h4>Tabs</h4><ul>
-<li>⚠️ <strong>Aba selecionada:</strong> marque só uma aba com <code>Checked=True</code>. No código, não há como ter duas abas selecionadas.
-</li>
-<li>⚠️ <strong>Largura no celular:</strong> com até 3 abas, elas sempre dividem a largura toda; com 4 ou mais, cada uma tem a largura do texto e a barra rola para o lado. Não desenhe 4 abas dividindo a largura nem 2 ou 3 com a largura do texto.
-</li>
-<li>⚠️ <strong>Texto longo:</strong> no código, cada aba tem no máximo 284px de largura (e no mínimo 80px). Textos maiores quebram em mais linhas, sem cortar palavras no meio. Prefira textos curtos.
-</li>
-<li>⚠️ <strong>Conteúdo das abas:</strong> desenhe o conteúdo de cada aba e indique qual aba vem selecionada ao abrir a tela.
-</li>
-<li>⚠️ <strong>Dev Mode:</strong> o trecho de código é sempre um exemplo fixo com 3 abas ("Tab 1", "Tab 2" e "Tab 3"), sem ícone e com a primeira selecionada. O <code>Icon</code> e o <code>Theme context</code> do design não aparecem.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><table><thead><tr><th>Combinação</th><th>Figma</th><th>Código</th></tr></thead><tbody>
-<tr><td>Duas abas selecionadas</td><td>Dá para montar (<code>Checked=True</code> em mais de uma aba)</td><td>Não existe: só uma aba fica selecionada. ⚠️ Diferente.</td></tr>
-<tr><td>Algumas abas com ícone e outras sem</td><td>Só escondendo a camada do ícone</td><td>Existe: o <code>Icon</code> é escolhido em cada aba. ⚠️ Diferente.</td></tr>
-<tr><td>Uma aba só</td><td>Não existe</td><td>Existe e, no celular, ocupa a largura toda. ⚠️ Diferente.</td></tr>
-<tr><td>Até 3 abas dividindo a largura no celular</td><td>Existe (<code>Item number</code> <code>2</code> e <code>3</code>)</td><td>Existe. ✅ Igual.</td></tr>
-<tr><td>Mais abas do que cabem na tela</td><td>Existe (<code>+3 (Scroll)</code>)</td><td>Existe: a barra rola para o lado, sem barra de rolagem visível. ✅ Igual.</td></tr>
-</tbody></table>
-<h3>Comportamento no código (versão 18.0.0)</h3>
-<p class="nota">Tabelas de propriedades sem as props só técnicas. "Padrão" é o valor usado quando nada é informado.</p>
-<h4>Tabs</h4><h5>Propriedades</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>selectedIndex</code> (obrigatória)</td><td>número</td><td></td><td>Posição (a partir de 0) da aba selecionada. O componente é sempre controlado: atualize o valor no <code>onChange</code>.</td></tr>
-<tr><td><code>onChange</code> (obrigatória)</td><td></td><td></td><td>Chamada com a posição da aba clicada. Não é chamada ao clicar na aba que já está selecionada, nem durante a animação da linha (300ms).¹</td></tr>
-<tr><td><code>tabs</code> (obrigatória)</td><td><code>ReadonlyArray&lt;{text, Icon?, trackingEvent?, id?, 'aria-controls'?}&gt;</code></td><td></td><td>Lista das abas, na ordem.²</td></tr>
-<tr><td><code>renderPanel</code></td><td></td><td></td><td>Mostra, logo abaixo das abas, o conteúdo da aba selecionada. Espalhe o <code>panelProps</code> no elemento do conteúdo: ele traz o <code>id</code>, o <code>role="tabpanel"</code>, o <code>tabIndex</code> e o <code>aria-labelledby</code>, que ligam o conteúdo à aba para o leitor de tela.³</td></tr>
-<tr><td><code>selectedTabRef</code></td><td></td><td></td><td>Referência ao elemento da aba selecionada (ex.: para rolar até ela).</td></tr>
-<tr><td><code>children</code></td><td></td><td></td><td>Não aceita <code>children</code>.</td></tr>
-</tbody></table>
-<p>¹ ℹ️ <strong>Animação:</strong> ao trocar de aba, a linha desliza da aba anterior para a nova em 300ms. Cliques durante esse tempo são ignorados.</p>
-<p>² ℹ️ <strong>Cada aba</strong> (item de <code>tabs</code>):</p>
-<table><thead><tr><th>Campo</th><th>Tipo</th><th>Obrigatório</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>text</code></td><td><code>string</code></td><td>Sim</td><td>Texto da aba.</td></tr>
-<tr><td><code>Icon</code></td><td><code>(props: IconProps) =&gt; JSX.Element</code></td><td></td><td>Ícone de 24px à esquerda do texto (ex.: <code>IconBusRegular</code>).</td></tr>
-<tr><td><code>trackingEvent</code></td><td><code>TrackingEvent | ReadonlyArray&lt;TrackingEvent&gt;</code></td><td></td><td>Evento de analytics enviado ao clicar na aba.</td></tr>
-<tr><td><code>id</code></td><td><code>string</code></td><td></td><td><code>id</code> do elemento da aba. Sem ele, o id é gerado sozinho.³</td></tr>
-<tr><td><code>aria-controls</code></td><td><code>string</code></td><td></td><td>♿ <code>id</code> do conteúdo que a aba mostra. Com <code>renderPanel</code>, é gerado sozinho, e passar este campo troca o <code>id</code> do <code>panelProps</code>.</td></tr>
-</tbody></table>
-<p>³ ⚠️ <strong><code>id</code> próprio com <code>renderPanel</code>:</strong> o <code>aria-labelledby</code> do <code>panelProps</code> sempre usa o id gerado da aba, mesmo quando a aba tem um <code>id</code> próprio. Nesse caso, o conteúdo fica ligado a um id que não existe e o leitor de tela não diz o nome da aba. Com <code>renderPanel</code>, não passe <code>id</code> nas abas.</p>
-<p>ℹ️ <strong>Largura das abas:</strong></p>
-<table><thead><tr><th></th><th>Desktop</th><th>Tablet e celular</th></tr></thead><tbody>
-<tr><td>Até 3 abas</td><td>Cada aba tem a largura do texto, alinhadas à esquerda</td><td>As abas dividem a largura toda em partes iguais</td></tr>
-<tr><td>4 abas ou mais</td><td>Cada aba tem a largura do texto, alinhadas à esquerda</td><td>Cada aba tem a largura do texto</td></tr>
-</tbody></table>
-<p>Cada aba tem no mínimo 80px e no máximo 284px de largura, e 56px de altura. Quando as abas não cabem, a barra rola para o lado (sem barra de rolagem visível). O texto não é quebrado no meio das palavras.</p>
-<p>ℹ️ <strong>Teclado:</strong> só a aba selecionada recebe foco pela tecla Tab. As setas <strong>←</strong> e <strong>→</strong> movem o foco entre as abas (da última volta para a primeira), e <strong>Enter</strong> ou <strong>Espaço</strong> seleciona a aba com foco.</p>
-<p>ℹ️ <strong>Aparência:</strong> a aba selecionada tem o texto na cor principal e a linha embaixo; as outras ficam na cor secundária. Há uma linha fina embaixo de todas as abas. As cores mudam sozinhas conforme o fundo <code>brand</code> ou <code>negative</code> (no fundo <code>media</code>, só a linha fina muda de cor). O componente ocupa a largura toda, sem margens laterais.</p>
-<h3>No Figma: propriedades e diferenças Desktop × Mobile</h3>
-<h4>Tabs</h4><p><strong>Figma:</strong> biblioteca Desktop › Tabs [D] · biblioteca Mobile › Tabs</p>
-<p>ℹ️ No Figma, cada aba é uma instância interna <strong>_resources/Tab</strong>, com <code>Checked</code> (<code>True</code> · <code>False</code>). A aba selecionada é escolhida à mão. No código, as abas são uma lista (<code>tabs</code>) e a selecionada vem do <code>selectedIndex</code>.</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><table><thead><tr><th>Propriedade</th><th>Desktop</th><th>Mobile</th><th>Diferença</th></tr></thead><tbody>
-<tr><td>Valores de <code>Icon</code></td><td><code>Off</code> · <code>On</code></td><td><code>True</code> · <code>False</code></td><td>Só o nome dos valores</td></tr>
-<tr><td>Quantidade de abas</td><td>Não existe propriedade: 5 abas visíveis e mais 4 escondidas nas camadas</td><td><code>Item number</code> (<code>2</code> · <code>3</code> · <code>+3 (Scroll)</code>)</td><td>No Desktop, para mudar a quantidade, é preciso mostrar ou esconder camadas</td></tr>
-<tr><td>Largura das abas</td><td>Cada aba tem a largura do texto</td><td>Com <code>2</code> ou <code>3</code>, as abas dividem a largura toda; com <code>+3 (Scroll)</code>, cada uma tem a largura do texto e a barra rola para o lado</td><td>Muda o design, igual ao código: no celular, até 3 abas ocupam a largura toda</td></tr>
-<tr><td><code>Choose icon</code> (_resources/Tab)</td><td>Não existe na aba: o ícone é trocado na camada interna do ícone</td><td>Existe na aba</td><td>No Mobile, o ícone é trocado direto na aba</td></tr>
-</tbody></table>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td>Texto da aba (camada <code>Label</code>)</td><td>texto livre</td><td><code>text</code> de cada item de <code>tabs</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Icon</code></td><td><code>Off</code> · <code>On</code></td><td><code>Icon</code> de cada item de <code>tabs</code></td><td>✅</td><td>No Figma, liga ou desliga o ícone em todas as abas. No código, cada aba pode ter ou não ícone.</td></tr>
-<tr><td><code>Choose icon</code> (_resources/Tab)</td><td>qualquer ícone</td><td><code>Icon</code> de cada item de <code>tabs</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Checked</code> (_resources/Tab)</td><td><code>True</code> · <code>False</code></td><td><code>selectedIndex</code></td><td>⚠️</td><td>No Figma, cada aba é marcada à mão. No código, só uma aba fica selecionada: a da posição <code>selectedIndex</code> (a primeira é <code>0</code>).</td></tr>
-<tr><td>Quantidade de abas</td><td>5 a 9 pelas camadas (Desktop) · <code>Item number</code> <code>2</code>, <code>3</code> ou <code>+3 (Scroll)</code> (Mobile)</td><td>quantidade de itens em <code>tabs</code></td><td>⚠️</td><td>No código, pode haver qualquer quantidade de abas, inclusive uma só.</td></tr>
-<tr><td><code>Theme context</code></td><td><code>Default</code> · <code>Brand</code> · <code>Negative</code></td><td>sem prop</td><td>⚠️</td><td>No código, as cores mudam sozinhas conforme o fundo onde as abas estão.</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
+<p class="resumo">As <strong>Tabs</strong> (abas) dividem o conteúdo de uma tela em seções do mesmo nível. A pessoa toca numa aba para ver o conteúdo dela, sem sair da tela. A aba selecionada fica com o texto em destaque e uma linha embaixo.</p>
+<div class="meta">
+<p><strong>No Figma:</strong> <code>Tabs [D]</code> na biblioteca Desktop e <code>Tabs</code> na biblioteca Mobile; cada aba é a instância interna <code>_resources/Tab</code>.<br>
+<strong>No código (nomes para o handoff):</strong> <code>Tabs</code>, com a lista de abas em <code>tabs</code> e a aba selecionada em <code>selectedIndex</code>.<br>
+<strong>Também chamado de:</strong> abas, guias, tab bar, navegação por abas, segmentos.<br>
+<strong>Atualizado em:</strong> 02/12/2026.</p>
+<p>Legenda: 🎨 muda o visual · ♿ acessibilidade · ⚠️ ponto de atenção · ℹ️ informação.</p>
+</div>
+
+<nav class="sumario" aria-label="Nesta página">
+<h2 id="sumario">Nesta página</h2>
+<ol>
+<li><a href="#quando-usar">Quando usar as Tabs</a></li>
+<li><a href="#anatomia">Anatomia das Tabs</a></li>
+<li><a href="#comportamento">Comportamento das Tabs</a></li>
+<li><a href="#cores">Cores das Tabs</a></li>
+<li><a href="#acessibilidade">Acessibilidade das Tabs</a></li>
+<li><a href="#figma">Tabs no Figma (Desktop e Mobile)</a></li>
+<li><a href="#divergencias">Diferenças entre Figma e código (pontos de atenção no handoff)</a></li>
+<li><a href="#handoff">Handoff: o que informar para quem desenvolve</a></li>
+<li><a href="#suporte">Dúvidas reais respondidas pelo suporte</a></li>
+<li><a href="#faq">Perguntas frequentes sobre as Tabs</a></li>
+<li><a href="#historico">Histórico de mudanças das Tabs</a></li>
+</ol>
+</nav>
+
+<section id="quando-usar">
+<h2>Quando usar as Tabs</h2>
+<h3>Use as Tabs quando</h3>
+<ul>
+<li>O conteúdo de uma tela se divide em seções do mesmo nível e a pessoa vê uma de cada vez (por exemplo, “Consumo”, “Faturas”, “Serviços”).</li>
+<li>As seções têm nomes curtos e fáceis de comparar.</li>
+</ul>
+<h3>Não use as Tabs quando</h3>
+<ul>
+<li>As seções são etapas de um fluxo: use o <a href="componente-stepper.html">Stepper</a>.</li>
+<li>A navegação é entre telas principais do app ou do site: use a <a href="componente-navigation-bar.html">Navigation Bar</a>.</li>
+<li>É para filtrar uma lista: use o <a href="componente-chip.html">Chip</a>.</li>
+</ul>
 </section>
+
+<section id="anatomia">
+<h2>Anatomia das Tabs</h2>
+<ol>
+<li><strong>Aba</strong>: texto 18/24, medium, com ícone opcional de 24px à esquerda, a 8px do texto.</li>
+<li><strong>Linha da aba selecionada</strong>: 2px embaixo da aba, cor <code>controlActivated</code>.</li>
+<li><strong>Divisor</strong>: linha de 1px embaixo de todas as abas, cor <code>divider</code>.</li>
+</ol>
+<h3>Medidas</h3>
+<table>
+<thead><tr><th>Medida</th><th>Celular e tablet</th><th>Desktop</th></tr></thead>
+<tbody>
+<tr><td>Altura da aba</td><td colspan="2">56px</td></tr>
+<tr><td>Espaço interno da aba</td><td>16px nas laterais</td><td>32px nas laterais, 16px em cima e embaixo</td></tr>
+<tr><td>Largura da aba</td><td colspan="2">de 80px a 284px</td></tr>
+<tr><td>Texto</td><td colspan="2">18/24, medium (nas duas skins)</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="comportamento">
+<h2>Comportamento das Tabs</h2>
+<ul>
+<li>🔢 Só uma aba fica selecionada. Ao trocar, a linha desliza até a nova aba (0,3s).</li>
+<li>📱 No celular e no tablet, com até 3 abas, elas dividem a largura toda. Com 4 ou mais, cada aba tem a largura do texto e a barra rola para o lado, sem barra de rolagem visível.</li>
+<li>🖥️ No desktop, cada aba tem a largura do texto; se não couberem, a barra rola para o lado.</li>
+<li>📝 Textos longos quebram em mais de uma linha, até a largura máxima de 284px.</li>
+<li>🖱️ No hover, o texto da aba não selecionada fica na cor do texto principal.</li>
+<li>⌨️ Só a aba selecionada recebe o foco pelo Tab; as setas esquerda e direita passam de uma aba para outra (da última volta para a primeira).</li>
+<li>🎨 Sobre fundo Brand ou Negative, as cores mudam sozinhas.</li>
+</ul>
+</section>
+
+<section id="cores">
+<h2>Cores das Tabs</h2>
+<table>
+<thead><tr><th>Fundo</th><th>Parte</th><th>Token</th><th>Skin padrão (claro · escuro)</th><th>Skin Evolution (claro · escuro)</th></tr></thead>
+<tbody>
+<tr><td rowspan="4">Default</td><td>Texto da aba selecionada</td><td><code>textPrimary</code></td><td>#000000 · #EEEEEE</td><td>#0E0C14 · #EAE6F0</td></tr>
+<tr><td>Texto das outras abas</td><td><code>textSecondary</code></td><td>#666666 · #DDDDDD</td><td>#665D7A · #DCD8E5</td></tr>
+<tr><td>Linha da selecionada</td><td><code>controlActivated</code></td><td>#660099 · #8433AD</td><td>#660099 · #7A2FB3</td></tr>
+<tr><td>Divisor</td><td><code>divider</code></td><td>#DDDDDD · branco a 5%</td><td>#DCD8E5 · branco a 5%</td></tr>
+<tr><td rowspan="4">Brand</td><td>Texto da aba selecionada</td><td><code>textPrimaryBrand</code></td><td>#FFFFFF · #EEEEEE</td><td>#FFFFFF · #EAE6F0</td></tr>
+<tr><td>Texto das outras abas</td><td><code>textSecondaryBrand</code></td><td>#E0CCEB · #DDDDDD</td><td>#DCC3EA · #DCD8E5</td></tr>
+<tr><td>Linha da selecionada</td><td><code>controlActivatedBrand</code></td><td>#FFFFFF · #8433AD</td><td>#FFFFFF · #7A2FB3</td></tr>
+<tr><td>Divisor</td><td><code>dividerInverse</code></td><td>branco a 20% · branco a 5%</td><td>branco a 20% · branco a 5%</td></tr>
+</tbody>
+</table>
+<p>Em Negative, os tokens são os equivalentes “Negative” (<code>textPrimaryNegative</code>, <code>textSecondaryNegative</code>, <code>controlActivatedNegative</code>, <code>dividerNegative</code>), com os mesmos valores do Brand.</p>
+<p class="nota">ℹ️ No código, o ícone usa a mesma cor do texto da aba.</p>
+</section>
+
+<section id="acessibilidade">
+<h2>Acessibilidade das Tabs</h2>
+<ul>
+<li>♿ As abas são anunciadas como lista de abas, com a aba selecionada marcada.</li>
+<li>♿ O conteúdo de cada aba fica ligado à aba, para o leitor de tela saber de qual aba ele é.</li>
+<li>♿ As abas podem receber um nome (por exemplo, “Seções da conta”).</li>
+<li>⌨️ O foco mostra um contorno dentro da aba.</li>
+</ul>
+</section>
+
+<section id="figma">
+<h2>Tabs no Figma (Desktop e Mobile)</h2>
+<p>No Figma, cada aba é uma instância interna <code>_resources/Tab</code>, com <code>Checked</code> (True · False). A aba selecionada é escolhida à mão. No código, as abas são uma lista e a selecionada vem da posição.</p>
+<h3>Propriedades no Figma e equivalente no código</h3>
+<table>
+<thead><tr><th>Propriedade no Figma</th><th>Valores</th><th>No código</th><th>Status</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td>Texto da aba (camada <code>Label</code>)</td><td>texto livre</td><td><code>text</code> de cada aba</td><td>✅</td><td></td></tr>
+<tr><td><code>Icon</code></td><td>Off · On (Desktop) · True · False (Mobile)</td><td><code>Icon</code> de cada aba</td><td>⚠️</td><td>No Figma, liga em todas as abas; no código, aba por aba.</td></tr>
+<tr><td><code>Choose icon</code> (aba, Mobile)</td><td>qualquer ícone</td><td><code>Icon</code> de cada aba</td><td>✅</td><td>No Desktop, o ícone é trocado na camada interna.</td></tr>
+<tr><td><code>Checked</code> (aba)</td><td>True · False</td><td><code>selectedIndex</code></td><td>⚠️</td><td>No código, só uma aba fica selecionada (a primeira é 0).</td></tr>
+<tr><td>Quantidade de abas</td><td>5 a 9 pelas camadas (Desktop) · <code>Item number</code> 2, 3 ou +3 (Scroll) (Mobile)</td><td>quantidade de itens em <code>tabs</code></td><td>⚠️</td><td>No código, qualquer quantidade.</td></tr>
+<tr><td><code>Theme context</code></td><td>Default · Brand · Negative</td><td>sem propriedade</td><td>⚠️</td><td>No código, as cores seguem o fundo.</td></tr>
+</tbody>
+</table>
+<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver <a href="#divergencias">Diferenças entre Figma e código</a>).</p>
+<h3>Diferenças entre Desktop e Mobile no Figma</h3>
+<table>
+<thead><tr><th>Tema</th><th>Desktop</th><th>Mobile</th></tr></thead>
+<tbody>
+<tr><td>Quantidade de abas</td><td>5 visíveis e 4 escondidas nas camadas</td><td><code>Item number</code> (2 · 3 · +3 (Scroll))</td></tr>
+<tr><td>Largura das abas</td><td>Largura do texto, 32px nas laterais</td><td>Com 2 ou 3, dividem a largura toda; com +3, largura do texto e rolagem; 16px nas laterais</td></tr>
+<tr><td>Troca do ícone</td><td>Na camada interna</td><td><code>Choose icon</code> na aba</td></tr>
+<tr><td>Valores de <code>Icon</code></td><td>Off · On</td><td>True · False</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="divergencias">
+<h2>Diferenças entre Figma e código (pontos de atenção no handoff)</h2>
+<table>
+<thead><tr><th>#</th><th>Tema</th><th>No Figma</th><th>No código</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr id="dif-selecao"><td>1</td><td>Aba selecionada</td><td>Marcada à mão; dá para marcar mais de uma.</td><td>Só uma, pela posição.</td><td>Marque uma só aba selecionada no protótipo.</td></tr>
+<tr id="dif-cor-icone"><td>2</td><td>Cor do ícone</td><td>Aba selecionada: <code>neutralHigh</code>; outras: <code>neutralMedium</code> (no modo escuro, #666666 / #665D7A).</td><td>Mesma cor do texto: <code>textPrimary</code> ou <code>textSecondary</code> (no modo escuro, #DDDDDD / #DCD8E5).</td><td>Considere a cor do texto. No modo escuro, o ícone das abas não selecionadas fica mais claro que no Figma.</td></tr>
+<tr id="dif-icone-por-aba"><td>3</td><td>Ícone por aba</td><td>Liga ou desliga em todas as abas.</td><td>Cada aba pode ter ou não ícone.</td><td>Mantenha todas com ícone ou todas sem.</td></tr>
+<tr id="dif-quantidade"><td>4</td><td>Quantidade de abas</td><td>Desktop: 5 a 9. Mobile: 2, 3 ou mais com rolagem.</td><td>Qualquer quantidade.</td><td>Informe a lista de abas.</td></tr>
+<tr id="dif-hover"><td>5</td><td>Hover, foco e animação</td><td>Não existem.</td><td>Hover escurece o texto; foco com contorno; linha desliza em 0,3s.</td><td>Sem ação.</td></tr>
+<tr id="dif-theme-context"><td>6</td><td>Cor pelo fundo</td><td>Escolhida no <code>Theme context</code>.</td><td>Automática.</td><td>Sem ação: use o <code>Theme context</code> do fundo real.</td></tr>
+<tr id="dif-tablet"><td>7</td><td>Tablet</td><td>Só Desktop e Mobile.</td><td>Tablet segue o celular: até 3 abas dividem a largura e o espaço lateral é de 16px.</td><td>No tablet, use o comportamento do Mobile.</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ Sem diferença: altura de 56px, texto 18/24 medium, ícone de 24px a 8px do texto, espaços laterais (32px no Desktop, 16px no Mobile), linha de 2px e divisor de 1px, e cores do texto e das linhas nas duas skins.</p>
+</section>
+
+<section id="handoff">
+<h2>Handoff: o que informar para quem desenvolve</h2>
+<ul>
+<li>A <strong>lista de abas</strong>, com texto e ícone (se houver).</li>
+<li>Qual aba começa <strong>selecionada</strong>.</li>
+<li>O <strong>conteúdo</strong> de cada aba.</li>
+<li>Um nome para o grupo de abas, se o contexto não deixar claro.</li>
+</ul>
+</section>
+
+<section id="suporte">
+<h2>Dúvidas reais respondidas pelo suporte</h2>
+<p>Ainda não há dúvidas registradas sobre as Tabs. Veja <a href="suporte-guias-e-duvidas.html">Suporte: guias e dúvidas</a>.</p>
+</section>
+
+<section id="faq">
+<h2>Perguntas frequentes sobre as Tabs</h2>
+<dl>
+<dt>Quantas abas posso usar?</dt>
+<dd>No código, qualquer quantidade. No celular, até 3 dividem a largura; a partir de 4, a barra rola para o lado.</dd>
+<dt>As abas podem ter ícone?</dt>
+<dd>Sim, de 24px, à esquerda do texto.</dd>
+<dt>Qual o tamanho do texto das abas?</dt>
+<dd>18/24, medium, no celular e no desktop.</dd>
+<dt>Posso ter duas abas selecionadas?</dt>
+<dd>Não. Só uma aba fica selecionada.</dd>
+<dt>O que acontece com textos longos?</dt>
+<dd>Quebram em mais de uma linha; a aba tem no máximo 284px de largura.</dd>
+<dt>Tabs ou Chip?</dt>
+<dd>Tabs trocam o conteúdo da tela; Chips filtram uma lista.</dd>
+</dl>
+</section>
+
+<section id="historico">
+<h2>Histórico de mudanças das Tabs</h2>
+<h3>Componente no código</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>16.31.0</td><td>Melhorias de acessibilidade e ligação com o conteúdo de cada aba.</td></tr>
+<tr><td>16.0.0</td><td>Ícone passa a ser informado só como componente de ícone.</td></tr>
+<tr><td>14.33.0</td><td>Cores para fundos invertidos e alternativos.</td></tr>
+<tr><td>14.20.0</td><td>Ajustes de estilo conforme a especificação.</td></tr>
+<tr><td>14.16.0</td><td>Novo tamanho do texto.</td></tr>
+<tr><td>9.9.0</td><td>Animação da linha ao trocar de aba.</td></tr>
+<tr><td>3.3.0</td><td>Criação das Tabs.</td></tr>
+</tbody>
+</table>
+<h3>Bibliotecas do Figma</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>21.0.0</td><td>Barra de abas do iOS 26.</td></tr>
+<tr><td>19.0.0</td><td>Correção dos espaços internos.</td></tr>
+<tr><td>16.3.0</td><td>Melhorias de acessibilidade.</td></tr>
+<tr><td>13.2.0</td><td>Mais abas no componente.</td></tr>
+<tr><td>11.4.0</td><td>Abas para fundos invertidos e alternativos.</td></tr>
+<tr><td>9.2.0</td><td>Correção para textos longos.</td></tr>
+<tr><td>8.3.0</td><td>Remoção do fundo das abas.</td></tr>
+</tbody>
+</table>
+</section>
+</article>
+</main>
 <nav class="vizinhos" aria-label="Outros componentes"><p><a href="componente-table.html" rel="prev">← Table</a> · <a href="index.html#componentes">Todos os componentes</a> · <a href="componente-tag.html" rel="next">Tag →</a></p></nav>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
-</body></html>
+</body>
+</html>

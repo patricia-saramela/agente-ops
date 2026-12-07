@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tooltip, Tooltips, Dica, Balão de dica, Hint · Design System</title>
-<meta name="description" content="Tooltip (dica, balão de dica) no Design System: dica curta ao passar o mouse sobre um elemento. Diferença do Popover, props e regras.">
+<meta name="description" content="Tooltip no Design System: balão de dica que abre no hover, foco ou toque, título e descrição, posição, atraso, medidas e diferenças entre Figma e código.">
 <link rel="canonical" href="https://agente-ops.vercel.app/componente-tooltip.html">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;color:#1a1a1a;max-width:1100px;margin:0 auto;padding:24px}
@@ -14,17 +14,24 @@ table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.92em}th,td{bo
 th{background:#f3eef7}code{background:#f2f2f2;padding:0 3px;border-radius:3px;font-size:.92em}
 blockquote{border-left:4px solid #c9b3dc;margin:.6em 0;padding:.2em 1em;background:#faf7fc}
 .cat{color:#666;margin-top:-.6em;font-size:.9em}.nota{color:#555;font-size:.9em}.meta{background:#f6f6f6;padding:10px 14px;border-radius:6px}
-nav ul{columns:3;font-size:.92em}nav li{break-inside:avoid}section.familia{border-top:4px solid #eee;margin-top:2em}
+nav.sumario ol{columns:2;font-size:.92em}nav.sumario li{break-inside:avoid}
+dt{font-weight:600;margin-top:.9em}dd{margin-left:0}
 sub{color:#777}
-.voltar{font-size:.9em}.resumo{font-size:1.08em}.desc{color:#555}</style>
+.voltar{font-size:.9em}.resumo{font-size:1.08em}</style>
 <script type="application/ld+json">
 [
  {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Tooltip",
-  "description": "Tooltip (dica, balão de dica) no Design System: dica curta ao passar o mouse sobre um elemento. Diferença do Popover, props e regras.",
+  "description": "Tooltip no Design System: balão de dica que abre no hover, foco ou toque, título e descrição, posição, atraso, medidas e diferenças entre Figma e código.",
+  "keywords": "tooltip, tooltips, dica, balão de dica, hint, balão de ajuda, informação extra, ícone de informação",
+  "audience": {
+   "@type": "Audience",
+   "audienceType": "Designers de produto"
+  },
   "inLanguage": "pt-BR",
+  "dateModified": "2026-12-02",
   "url": "https://agente-ops.vercel.app/componente-tooltip.html",
   "isPartOf": {
    "@type": "WebSite",
@@ -49,90 +56,274 @@ sub{color:#777}
     "item": "https://agente-ops.vercel.app/componente-tooltip.html"
    }
   ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Como o Tooltip abre no celular?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Ao tocar no elemento. Fecha ao tocar fora."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Por que o Tooltip demora para abrir?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Por padrão, ele espera 0,5s. Dá para tirar o atraso."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual a largura máxima do Tooltip?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "496px, ou a largura da tela, se for menor."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Tooltip ou Popover?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Tooltip para uma dica curta; Popover para conteúdo maior, com ação ou imagem."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso colocar um link no Tooltip?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não é recomendado: o balão fecha quando o foco sai do elemento."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Como escolher a posição no código?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Pelo lado do elemento onde o balão abre. A seta “↓ Bottom” do Figma equivale ao balão acima (top)."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual o raio do Tooltip?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "16px nas duas skins."
+    }
+   }
+  ]
  }
 ]
 </script>
 </head>
 <body>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
+<main>
+<article>
 <h1>Tooltip</h1>
-<p class="resumo">O Tooltip é um balão pequeno que aparece ao passar o mouse sobre um elemento, com uma dica curta, como o significado de um ícone. Use para informações rápidas e não essenciais; no celular, abre com um toque. Diferente do Popover, não tem botão de fechar.</p>
-<p class="cat">Parte 5 · Referência por componente</p><p>Cada página de componente tem: <strong>Resumo</strong>; <strong>Regras que não aparecem no Figma</strong>; <strong>Comportamento no código</strong> (o que acontece de fato na tela); <strong>No Figma</strong> (propriedades e diferenças Desktop × Mobile); e <strong>Dúvidas reais respondidas pelo suporte</strong>. Legenda: 🎨 muda o visual; ♿ acessibilidade; ⚠️ ponto de atenção; ℹ️ informação.</p><section class="familia" id="c-tooltip">
-<p class="cat">Componentes</p>
-<h3>Resumo</h3>
-<p>Balão pequeno que aparece ao passar o mouse sobre um elemento da tela (o alvo), com uma seta apontando para ele. Mostra uma dica curta, como o que significa um ícone. No celular, abre com um toque no alvo. Diferente do Popover, não tem botão de fechar: some sozinho quando o mouse sai.</p>
-<h3>Regras que não aparecem no Figma (pontos de atenção no handoff)</h3>
-<h4>Tooltip</h4><ul>
-<li>⚠️ <strong>Posição invertida:</strong> a <code>Arrow position</code> do Figma é o contrário da <code>position</code> do código. Diga onde o balão deve ficar em relação ao alvo (ex.: "abaixo do ícone"), e não só a posição da seta.
-</li>
-<li>⚠️ <strong>Dev Mode:</strong> o trecho de código copia a <code>Arrow position</code> direto para a <code>position</code> (<code>↑ Top</code> vira <code>position="top"</code>), então o balão abre do lado oposto ao do design. Corrija pela tabela de equivalência acima. O alvo do trecho é sempre um texto de exemplo (<code>&lt;span&gt;Target element&lt;/span&gt;</code>).
-</li>
-<li>⚠️ <strong>Alvo:</strong> use um alvo que receba foco pelo teclado, como um <code>IconButton</code>. Um ícone solto não abre o balão para quem usa teclado.
-</li>
-<li>⚠️ <strong>Informação importante:</strong> o leitor de tela não lê o conteúdo do Tooltip junto com o alvo. Não deixe uma informação só no balão.
-</li>
-<li>⚠️ <strong>Celular:</strong> no celular, o balão abre com um toque e fecha com um toque fora. Se o alvo também fizer outra coisa ao ser tocado (ex.: um botão), as duas coisas acontecem juntas.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><table><thead><tr><th>Combinação</th><th>Figma</th><th>Código</th></tr></thead><tbody>
-<tr><td>Seta fora do centro do balão</td><td>Não existe</td><td>Existe (<code>alignment="start"</code> ou <code>"end"</code>, ou quando o balão encosta na borda da tela). ⚠️ Diferente.</td></tr>
-<tr><td>Balão do lado oposto quando não há espaço</td><td>Não existe: a posição é fixa</td><td>O balão troca de lado sozinho. ⚠️ Diferente.</td></tr>
-<tr><td>Tooltip sobre fundo <code>brand</code> ou <code>negative</code></td><td>Não existe propriedade de tema</td><td>O conteúdo continua com as cores do fundo padrão; só a borda muda. ✅ Igual.</td></tr>
-<tr><td>Balão com botão X</td><td>Não existe</td><td>Não existe (para isso, use o Popover). ✅ Igual.</td></tr>
-</tbody></table>
-<h3>Comportamento no código (versão 18.0.0)</h3>
-<p class="nota">Tabelas de propriedades sem as props só técnicas. "Padrão" é o valor usado quando nada é informado.</p>
-<h4>Tooltip</h4><h5>Propriedades</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>position</code></td><td><code>'top' | 'bottom' | 'left' | 'right'</code></td><td><code>'top'</code></td><td>🎨 Lado do alvo em que o balão abre.¹</td></tr>
-<tr><td><code>alignment</code></td><td><code>'start' | 'middle' | 'end'</code></td><td><code>'middle'</code></td><td>🎨 Alinhamento do balão em relação ao alvo (início, centro ou fim).</td></tr>
-<tr><td><code>width</code></td><td>número</td><td></td><td>🎨 Largura do balão em px. Sem ela, acompanha o conteúdo. No máximo 496px (ou a largura da tela) e no mínimo 40px.</td></tr>
-<tr><td><code>centerContent</code></td><td>sim/não</td><td></td><td>🎨 Centraliza o conteúdo do balão. Sem ela, o conteúdo só é centralizado quando o balão tem a largura mínima (ex.: uma palavra só).</td></tr>
-<tr><td><code>targetStyle</code></td><td></td><td></td><td>🎨 Estilos do contêiner em volta do alvo.</td></tr>
-<tr><td><code>target</code> (obrigatória)</td><td></td><td></td><td>Elemento que mostra o balão (ex.: um ícone de informação).²</td></tr>
-<tr><td><code>title</code></td><td></td><td></td><td>Título, em <code>Text2</code> com peso médio.</td></tr>
-<tr><td><code>description</code></td><td></td><td></td><td>Descrição, em <code>Text2</code>, abaixo do título.</td></tr>
-<tr><td><code>slot</code></td><td></td><td></td><td>Conteúdo livre, abaixo dos textos.</td></tr>
-<tr><td><code>children</code></td><td></td><td></td><td>Igual ao <code>slot</code>. Só é usado quando não há <code>slot</code>.</td></tr>
-<tr><td><code>delay</code></td><td>sim/não</td><td><code>true</code></td><td>Espera meio segundo (500ms) antes de mostrar o balão. Com <code>false</code>, aparece na hora.</td></tr>
-<tr><td><code>open</code></td><td>sim/não</td><td></td><td>Controla se o balão está aberto. Com ela, o mouse, o foco e o toque deixam de abrir e fechar o balão.²</td></tr>
-</tbody></table>
-<p>¹ ℹ️ <strong>Posição automática:</strong> se não houver espaço no lado escolhido, o balão abre do lado oposto. Se for <code>'left'</code> ou <code>'right'</code> e não couber em nenhum dos dois lados, abre em cima ou embaixo, onde houver mais espaço. O balão nunca passa da borda da tela, e a seta continua apontando para o alvo.</p>
-<p>² ℹ️ <strong>Abrir e fechar</strong> (sem <code>open</code>):</p>
-<table><thead><tr><th></th><th>Desktop</th><th>Celular e tablet (toque)</th></tr></thead><tbody>
-<tr><td>Abre</td><td>Ao passar o mouse sobre o alvo, ou ao chegar no alvo com a tecla Tab</td><td>Ao tocar no alvo</td></tr>
-<tr><td>Continua aberto</td><td>Enquanto o mouse estiver sobre o alvo ou sobre o balão</td><td>Até tocar fora do alvo</td></tr>
-<tr><td>Fecha</td><td>Ao tirar o mouse, ao sair do alvo com o foco ou com a tecla Esc</td><td>Ao tocar fora do alvo ou com a tecla Esc</td></tr>
-</tbody></table>
-<p>Só um balão fica aberto por vez: abrir um Tooltip (ou um Popover) fecha o que estiver aberto.</p>
-<p>⚠️ <strong>Teclado:</strong> para o balão abrir pela tecla Tab, o alvo precisa ser um elemento focável, como um <code>IconButton</code>. Um ícone ou texto solto não recebe foco, e quem usa teclado não vê o balão.</p>
-<p>⚠️ <strong>Leitor de tela:</strong> o conteúdo do balão não fica ligado ao alvo para o leitor de tela (o <code>aria-describedby</code> do alvo aponta para um elemento que não existe). Não coloque no Tooltip uma informação que só exista ali; prefira repeti-la num texto visível ou num <code>aria-label</code> do alvo.</p>
-<p>ℹ️ <strong>Cores:</strong> o conteúdo do balão tem sempre as cores do fundo padrão. Só a borda muda conforme o fundo onde o alvo está (<code>brand</code>, <code>negative</code>, <code>media</code>).</p>
-<h5>Diferença entre Tooltip e Popover</h5><table><thead><tr><th></th><th><code>Tooltip</code></th><th><code>Popover</code></th></tr></thead><tbody>
-<tr><td><strong>Como abre</strong></td><td>Mouse sobre o alvo ou foco pela tecla Tab (toque no celular)</td><td>Clique no alvo</td></tr>
-<tr><td><strong>Como fecha</strong></td><td>Sozinho, quando o mouse ou o foco saem, ou com Esc</td><td>Só pelo botão X (ou mudando <code>open</code>)</td></tr>
-<tr><td><strong>Botão X</strong></td><td>Não tem</td><td>Sempre tem</td></tr>
-<tr><td><strong>Props exclusivas</strong></td><td><code>delay</code>, <code>centerContent</code></td><td><code>asset</code>, <code>onClose</code>, <code>closeButtonLabel</code>, <code>trackingEvent</code></td></tr>
-<tr><td><strong>Quando usar</strong></td><td>Dica curta, que pode sumir sozinha</td><td>Explicação que o usuário lê com calma</td></tr>
-</tbody></table>
-<p>ℹ️ <strong>Componentes irmãos:</strong> os dois têm a mesma base (balão com seta, posição automática, um aberto por vez), mas abrem e fecham de jeitos diferentes. Cada um tem seu próprio arquivo.</p>
-<h3>No Figma: propriedades e diferenças Desktop × Mobile</h3>
-<h4>Tooltip</h4><p><strong>Figma:</strong> biblioteca Desktop › Tooltip [D] · biblioteca Mobile › Tooltip</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><p>Desktop e Mobile têm as mesmas propriedades e valores.</p>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td><code>Title</code> + <code>Title Text</code></td><td><code>True</code> · <code>False</code> + texto</td><td><code>title</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Description</code> + <code>Description Text</code></td><td><code>True</code> · <code>False</code> + texto</td><td><code>description</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Slot</code> + <code>🔄 Replace Slot</code></td><td><code>True</code> · <code>False</code> + qualquer conteúdo</td><td><code>slot</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Delay</code></td><td><code>True</code> · <code>False</code></td><td><code>delay</code></td><td>✅</td><td>Padrão <code>True</code> nos dois: o balão espera meio segundo para aparecer.</td></tr>
-<tr><td><code>Arrow position</code></td><td><code>↑ Top</code> · <code>→ Right</code> · <code>↓ Bottom</code> · <code>← Left</code></td><td><code>position</code></td><td>⚠️</td><td><strong>Funcionam ao contrário.</strong> No Figma, é o lado do balão onde fica a seta. No código, <code>position</code> é o lado do alvo onde o balão abre. Seta em cima (<code>↑ Top</code>) = balão abaixo do alvo = <code>position="bottom"</code>.</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
-<p>ℹ️ <strong>Equivalência da posição:</strong></p>
-<table><thead><tr><th><code>Arrow position</code> no Figma</th><th>Onde o balão fica</th><th><code>position</code> no código</th></tr></thead><tbody>
-<tr><td><code>↑ Top</code></td><td>Abaixo do alvo</td><td><code>'bottom'</code></td></tr>
-<tr><td><code>↓ Bottom</code></td><td>Acima do alvo</td><td><code>'top'</code> (padrão)</td></tr>
-<tr><td><code>← Left</code></td><td>À direita do alvo</td><td><code>'right'</code></td></tr>
-<tr><td><code>→ Right</code></td><td>À esquerda do alvo</td><td><code>'left'</code></td></tr>
-</tbody></table>
+<p class="resumo">O <strong>Tooltip</strong> é um balão pequeno com uma dica curta sobre um elemento. Ele abre quando o mouse passa por cima, quando o elemento recebe o foco ou quando a pessoa toca nele, e fecha sozinho. Tem uma seta apontando para o elemento.</p>
+<div class="meta">
+<p><strong>No Figma:</strong> <code>Tooltip [D]</code> na biblioteca Desktop e <code>Tooltip</code> na biblioteca Mobile.<br>
+<strong>No código (nomes para o handoff):</strong> <code>Tooltip</code>, com o elemento em <code>target</code>.<br>
+<strong>Também chamado de:</strong> dica, balão de dica, hint, balão de ajuda.<br>
+<strong>Atualizado em:</strong> 02/12/2026.</p>
+<p>Legenda: 🎨 muda o visual · ♿ acessibilidade · ⚠️ ponto de atenção · ℹ️ informação.</p>
+</div>
+
+<nav class="sumario" aria-label="Nesta página">
+<h2 id="sumario">Nesta página</h2>
+<ol>
+<li><a href="#quando-usar">Quando usar o Tooltip</a></li>
+<li><a href="#anatomia">Anatomia do Tooltip</a></li>
+<li><a href="#comportamento">Comportamento do Tooltip</a></li>
+<li><a href="#cores">Cores do Tooltip</a></li>
+<li><a href="#acessibilidade">Acessibilidade do Tooltip</a></li>
+<li><a href="#figma">Tooltip no Figma (Desktop e Mobile)</a></li>
+<li><a href="#divergencias">Diferenças entre Figma e código (pontos de atenção no handoff)</a></li>
+<li><a href="#handoff">Handoff: o que informar para quem desenvolve</a></li>
+<li><a href="#suporte">Dúvidas reais respondidas pelo suporte</a></li>
+<li><a href="#faq">Perguntas frequentes sobre o Tooltip</a></li>
+<li><a href="#historico">Histórico de mudanças do Tooltip</a></li>
+</ol>
+</nav>
+
+<section id="quando-usar">
+<h2>Quando usar o Tooltip</h2>
+<h3>Use o Tooltip quando</h3>
+<ul>
+<li>Quiser explicar um ícone ou um termo com uma frase curta (por exemplo, onde fica o código de segurança do cartão).</li>
+<li>A informação é complementar: a pessoa consegue seguir sem ela.</li>
+</ul>
+<h3>Não use o Tooltip quando</h3>
+<ul>
+<li>O conteúdo é longo, tem ação ou imagem: use o <a href="componente-popover.html">Popover</a>.</li>
+<li>A informação é essencial para a tarefa: deixe-a visível na tela.</li>
+<li>É uma mensagem de retorno de uma ação: use o <a href="componente-snackbar.html">Snackbar</a>.</li>
+</ul>
 </section>
+
+<section id="anatomia">
+<h2>Anatomia do Tooltip</h2>
+<ol>
+<li><strong>Balão</strong>: fundo <code>backgroundContainer</code>, borda de 1px, cantos de 16px nas duas skins, sombra leve e 8px de espaço interno.</li>
+<li><strong>Título</strong> (opcional): Text2, medium (14/20 no celular, 16/24 no desktop).</li>
+<li><strong>Descrição</strong> (opcional): Text2, regular, 4px abaixo do título.</li>
+<li><strong>Conteúdo livre</strong> (opcional, slot): por exemplo, uma imagem do cartão.</li>
+<li><strong>Seta</strong>: aponta para o elemento; fica a pelo menos 16px do canto do balão.</li>
+</ol>
+<h3>Medidas</h3>
+<ul>
+<li>Largura: do conteúdo, de 40px a 496px (ou a largura da tela). A largura pode ser fixada.</li>
+<li>Distância até o elemento: 6px além da seta.</li>
+</ul>
+</section>
+
+<section id="comportamento">
+<h2>Comportamento do Tooltip</h2>
+<ul>
+<li>🖱️ <strong>Desktop:</strong> abre quando o mouse passa pelo elemento e continua aberto enquanto o mouse está no elemento ou no balão.</li>
+<li>⌨️ <strong>Teclado:</strong> abre quando o elemento recebe o foco; Esc fecha.</li>
+<li>📱 <strong>Toque:</strong> abre ao tocar no elemento e fecha ao tocar fora.</li>
+<li>⏱️ <strong>Atraso:</strong> por padrão, espera 0,5s para abrir, com um esmaecimento de 0,3s. Sem atraso, abre na hora. Fecha em 0,1s.</li>
+<li>📍 <strong>Posição:</strong> acima do elemento (padrão), abaixo, à esquerda ou à direita, alinhado ao início, ao meio (padrão) ou ao fim. Se não houver espaço, o balão vai para o lado oposto.</li>
+<li>🔢 Só um Tooltip fica aberto por vez.</li>
+</ul>
+</section>
+
+<section id="cores">
+<h2>Cores do Tooltip</h2>
+<table>
+<thead><tr><th>Parte</th><th>Token no código</th><th>Skin padrão (claro · escuro)</th><th>Skin Evolution (claro · escuro)</th></tr></thead>
+<tbody>
+<tr><td>Fundo</td><td><code>backgroundContainer</code></td><td>#FFFFFF · #242424</td><td>#FFFFFF · #252233</td></tr>
+<tr><td>Borda</td><td><code>tooltipBorder</code></td><td>#DDDDDD · #6D7D88</td><td>#DCD8E5 · #665D7A</td></tr>
+<tr><td>Borda sobre fundo Brand, Negative ou imagem</td><td><code>popupBorder</code></td><td>transparente · #6D7D88</td><td>transparente · #665D7A</td></tr>
+<tr><td>Texto</td><td><code>textPrimary</code></td><td>#000000 · #EEEEEE</td><td>#0E0C14 · #EAE6F0</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="acessibilidade">
+<h2>Acessibilidade do Tooltip</h2>
+<ul>
+<li>♿ O elemento que abre o Tooltip precisa receber o foco pelo teclado, e o conteúdo do balão fica ligado a ele para o leitor de tela.</li>
+<li>♿ Esc fecha o balão.</li>
+<li>⚠️ Não coloque links ou botões dentro do Tooltip: ele fecha quando o foco sai do elemento.</li>
+<li>⚠️ Se o elemento for só um ícone, ele precisa de um nome (por exemplo, “Mais informações sobre o código de segurança”).</li>
+</ul>
+</section>
+
+<section id="figma">
+<h2>Tooltip no Figma (Desktop e Mobile)</h2>
+<p>Desktop e Mobile têm as mesmas propriedades e valores.</p>
+<h3>Propriedades no Figma e equivalente no código</h3>
+<table>
+<thead><tr><th>Propriedade no Figma</th><th>Valores</th><th>No código</th><th>Status</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td><code>Title</code> + <code>Title Text</code></td><td>True · False + texto</td><td><code>title</code></td><td>✅</td><td></td></tr>
+<tr><td><code>Description</code> + <code>Description Text</code></td><td>True · False + texto</td><td><code>description</code></td><td>✅</td><td></td></tr>
+<tr><td><code>Slot</code> + <code>🔄 Replace Slot</code></td><td>True · False + qualquer conteúdo</td><td><code>slot</code></td><td>✅</td><td></td></tr>
+<tr><td><code>Delay</code></td><td>True · False</td><td><code>delay</code></td><td>✅</td><td>Padrão True nos dois.</td></tr>
+<tr><td><code>Arrow position</code></td><td>↑ Top · → Right · ↓ Bottom · ← Left</td><td><code>position</code></td><td>⚠️</td><td>Funcionam ao contrário (ver tabela abaixo).</td></tr>
+<tr><td>—</td><td>—</td><td><code>alignment</code>, <code>width</code></td><td>⚠️</td><td>Alinhamento e largura fixa, só no código.</td></tr>
+</tbody>
+</table>
+<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver <a href="#divergencias">Diferenças entre Figma e código</a>).</p>
+<h3>Equivalência da posição</h3>
+<table>
+<thead><tr><th><code>Arrow position</code> no Figma</th><th>Onde o balão fica</th><th><code>position</code> no código</th></tr></thead>
+<tbody>
+<tr><td>↑ Top</td><td>Abaixo do elemento</td><td>bottom</td></tr>
+<tr><td>↓ Bottom</td><td>Acima do elemento</td><td>top (padrão)</td></tr>
+<tr><td>← Left</td><td>À direita do elemento</td><td>right</td></tr>
+<tr><td>→ Right</td><td>À esquerda do elemento</td><td>left</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="divergencias">
+<h2>Diferenças entre Figma e código (pontos de atenção no handoff)</h2>
+<table>
+<thead><tr><th>#</th><th>Tema</th><th>No Figma</th><th>No código</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr id="dif-posicao"><td>1</td><td>Posição</td><td>Lado do balão onde fica a seta.</td><td>Lado do elemento onde o balão abre (o contrário).</td><td>No handoff, diga onde o balão fica (acima, abaixo, à esquerda ou à direita do elemento).</td></tr>
+<tr id="dif-borda-escuro"><td>2</td><td>Borda no modo escuro</td><td><code>border</code>, da mesma cor do fundo (some).</td><td><code>tooltipBorder</code>, cinza visível (#6D7D88 / #665D7A).</td><td>Considere a borda visível no modo escuro.</td></tr>
+<tr id="dif-sombra"><td>3</td><td>Sombra</td><td>2px para baixo, desfoque de 4px, preto a 20%.</td><td>2px para baixo, desfoque de 2px, preto a 20%.</td><td>Sem ação.</td></tr>
+<tr id="dif-alinhamento"><td>4</td><td>Alinhamento e troca de lado</td><td>Seta sempre no meio; lado fixo.</td><td>Início, meio ou fim; o balão troca de lado se não houver espaço.</td><td>Informe o alinhamento se não for no meio.</td></tr>
+<tr id="dif-um-por-vez"><td>5</td><td>Abertura</td><td>Balão sempre visível.</td><td>Abre no hover, no foco ou no toque; um por vez.</td><td>Mostre o balão como estado aberto no protótipo.</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ Sem diferença: fundo, cantos de 16px, espaço interno de 8px, textos do título e da descrição, e atraso ligado por padrão.</p>
+</section>
+
+<section id="handoff">
+<h2>Handoff: o que informar para quem desenvolve</h2>
+<ul>
+<li>O <strong>elemento</strong> que abre o Tooltip e o nome dele, se for só um ícone.</li>
+<li>O <strong>título</strong>, a <strong>descrição</strong> ou o conteúdo livre.</li>
+<li>Onde o balão fica em relação ao elemento e o alinhamento.</li>
+<li>Se abre com ou sem atraso, e se tem largura fixa.</li>
+</ul>
+</section>
+
+<section id="suporte">
+<h2>Dúvidas reais respondidas pelo suporte</h2>
+<p>Ainda não há dúvidas registradas sobre o Tooltip. Veja <a href="suporte-guias-e-duvidas.html">Suporte: guias e dúvidas</a>.</p>
+</section>
+
+<section id="faq">
+<h2>Perguntas frequentes sobre o Tooltip</h2>
+<dl>
+<dt>Como o Tooltip abre no celular?</dt>
+<dd>Ao tocar no elemento. Fecha ao tocar fora.</dd>
+<dt>Por que o Tooltip demora para abrir?</dt>
+<dd>Por padrão, ele espera 0,5s. Dá para tirar o atraso.</dd>
+<dt>Qual a largura máxima do Tooltip?</dt>
+<dd>496px, ou a largura da tela, se for menor.</dd>
+<dt>Tooltip ou Popover?</dt>
+<dd>Tooltip para uma dica curta; Popover para conteúdo maior, com ação ou imagem.</dd>
+<dt>Posso colocar um link no Tooltip?</dt>
+<dd>Não é recomendado: o balão fecha quando o foco sai do elemento.</dd>
+<dt>Como escolher a posição no código?</dt>
+<dd>Pelo lado do elemento onde o balão abre. A seta “↓ Bottom” do Figma equivale ao balão acima (top).</dd>
+<dt>Qual o raio do Tooltip?</dt>
+<dd>16px nas duas skins.</dd>
+</dl>
+</section>
+
+<section id="historico">
+<h2>Histórico de mudanças do Tooltip</h2>
+<h3>Componente no código</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>17.10.0</td><td>Posicionamento mais estável.</td></tr>
+<tr><td>17.7.0</td><td>Alinhamento e troca de lado quando não há espaço.</td></tr>
+<tr><td>14.40.0</td><td>Seta alinhada perto da borda da tela.</td></tr>
+<tr><td>14.35.0</td><td>Componente reescrito.</td></tr>
+<tr><td>12.6.0</td><td>Abre no hover no desktop.</td></tr>
+</tbody>
+</table>
+<h3>Bibliotecas do Figma</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>16.0.0</td><td>Correções de responsividade.</td></tr>
+<tr><td>12.2.0</td><td>Novo tamanho no Mobile e especificações atualizadas.</td></tr>
+<tr><td>11.4.0</td><td>Opção de atraso.</td></tr>
+<tr><td>6.1.0</td><td>Título e conteúdo livre.</td></tr>
+</tbody>
+</table>
+</section>
+</article>
+</main>
 <nav class="vizinhos" aria-label="Outros componentes"><p><a href="componente-title.html" rel="prev">← Title</a> · <a href="index.html#componentes">Todos os componentes</a> · <a href="componente-video.html" rel="next">Video →</a></p></nav>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
-</body></html>
+</body>
+</html>

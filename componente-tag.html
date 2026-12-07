@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tag, Tags, Etiqueta, Status, Label · Design System</title>
-<meta name="description" content="Tag (etiqueta, status, label) no Design System: etiqueta colorida para destacar status como Novo ou Paga. Regras, props no código e Figma.">
+<meta name="description" content="Tag no Design System: etiqueta de status ou destaque, 7 tipos, versão pequena, ícone, badge, limite de texto, cores por skin e diferenças entre Figma e código.">
 <link rel="canonical" href="https://agente-ops.vercel.app/componente-tag.html">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;color:#1a1a1a;max-width:1100px;margin:0 auto;padding:24px}
@@ -14,17 +14,24 @@ table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.92em}th,td{bo
 th{background:#f3eef7}code{background:#f2f2f2;padding:0 3px;border-radius:3px;font-size:.92em}
 blockquote{border-left:4px solid #c9b3dc;margin:.6em 0;padding:.2em 1em;background:#faf7fc}
 .cat{color:#666;margin-top:-.6em;font-size:.9em}.nota{color:#555;font-size:.9em}.meta{background:#f6f6f6;padding:10px 14px;border-radius:6px}
-nav ul{columns:3;font-size:.92em}nav li{break-inside:avoid}section.familia{border-top:4px solid #eee;margin-top:2em}
+nav.sumario ol{columns:2;font-size:.92em}nav.sumario li{break-inside:avoid}
+dt{font-weight:600;margin-top:.9em}dd{margin-left:0}
 sub{color:#777}
-.voltar{font-size:.9em}.resumo{font-size:1.08em}.desc{color:#555}</style>
+.voltar{font-size:.9em}.resumo{font-size:1.08em}</style>
 <script type="application/ld+json">
 [
  {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Tag",
-  "description": "Tag (etiqueta, status, label) no Design System: etiqueta colorida para destacar status como Novo ou Paga. Regras, props no código e Figma.",
+  "description": "Tag no Design System: etiqueta de status ou destaque, 7 tipos, versão pequena, ícone, badge, limite de texto, cores por skin e diferenças entre Figma e código.",
+  "keywords": "tag, tags, etiqueta, status, label, selo, rótulo, promo, novo, ativo, inativo",
+  "audience": {
+   "@type": "Audience",
+   "audienceType": "Designers de produto"
+  },
   "inLanguage": "pt-BR",
+  "dateModified": "2026-12-02",
   "url": "https://agente-ops.vercel.app/componente-tag.html",
   "isPartOf": {
    "@type": "WebSite",
@@ -49,71 +56,305 @@ sub{color:#777}
     "item": "https://agente-ops.vercel.app/componente-tag.html"
    }
   ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Qual o máximo de caracteres da Tag?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "24 caracteres, contando os espaços, segundo o guia de conteúdo (que traz outras particularidades do componente)."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Quantos caracteres cabem na Tag?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Até 24, contando os espaços. Texto maior é cortado com reticências."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Quais os tipos de Tag?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Active, Inactive, Promo, Info, Success, Warning e Error."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual o raio da Tag?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "10px na skin padrão e 8px na skin Evolution."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "A Tag pode ter ícone?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim, de 16px, à esquerda do texto."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "A Tag é clicável?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. Para algo clicável, use o Chip."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual a altura da Tag?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "28px na normal e 22px na pequena."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "A Tag quebra linha?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. Ela fica em uma linha e corta o texto que não cabe."
+    }
+   }
+  ]
  }
 ]
 </script>
 </head>
 <body>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
+<main>
+<article>
 <h1>Tag</h1>
-<p class="resumo">A Tag é uma etiqueta curta e colorida que destaca um status ou uma informação, como "Novo", "Paga" ou "Em aberto". Use para sinalizar o estado de um item; ela não é clicável. Para filtros ou seleção, use o Chip.</p>
-<p class="cat">Parte 5 · Referência por componente</p><p>Cada página de componente tem: <strong>Resumo</strong>; <strong>Regras que não aparecem no Figma</strong>; <strong>Comportamento no código</strong> (o que acontece de fato na tela); <strong>No Figma</strong> (propriedades e diferenças Desktop × Mobile); e <strong>Dúvidas reais respondidas pelo suporte</strong>. Legenda: 🎨 muda o visual; ♿ acessibilidade; ⚠️ ponto de atenção; ℹ️ informação.</p><section class="familia" id="c-tag">
-<p class="cat">Componentes</p>
-<h3>Resumo</h3>
-<p>Etiqueta curta e colorida para destacar um status ou uma informação, como "Novo", "Paga" ou "Em aberto". Tem uma cor para cada tipo (<code>type</code>), pode ter um ícone à esquerda e um badge à direita, e tem uma versão menor (<code>small</code>). Não é clicável.</p>
-<h3>Regras que não aparecem no Figma (pontos de atenção no handoff)</h3>
-<h4>Tag</h4><ul>
-<li>⚠️ <strong>Fundo negative:</strong> não use a Tag com <code>Theme context=Negative</code> esperando o fundo branco: no código, ela fica com as cores do fundo padrão.
-</li>
-<li>⚠️ <strong>Badge:</strong> diga se o badge é um ponto ou um número e, se for número, qual. Acima de 9, aparece "+9".
-</li>
-<li>⚠️ <strong>Cores próprias:</strong> se a tag tiver cores fora dos 7 tipos, informe as cores no handoff (<code>backgroundColor</code> e <code>textColor</code>).
-</li>
-<li>⚠️ <strong>Texto:</strong> a tag tem só texto, numa linha. Textos longos são cortados com reticências.
-</li>
-<li>⚠️ <strong>Dev Mode:</strong> o trecho de código segue o <code>State</code>, o <code>Small</code>, o <code>Icon</code> e o texto do design. O <code>Badge</code> sempre vira <code>badge</code> (o ponto), mesmo que o design mostre um número; o <code>Theme context</code> não aparece.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><table><thead><tr><th>Combinação</th><th>Figma</th><th>Código</th></tr></thead><tbody>
-<tr><td>Tag sobre fundo <code>Negative</code></td><td>Fundo branco e texto na cor do tipo</td><td>Cores do fundo padrão (ex.: a <code>promo</code> fica com fundo vermelho). ⚠️ Diferente.</td></tr>
-<tr><td>Tag <code>Inactive</code> sobre fundo <code>Alternative</code></td><td>Mesmo fundo do <code>Default</code></td><td>Fundo próprio para o fundo alternativo. ⚠️ Diferente.</td></tr>
-<tr><td>Badge de ponto (sem número)</td><td>Não existe</td><td>Existe (<code>badge</code> ou <code>badge={true}</code>). ⚠️ Diferente.</td></tr>
-<tr><td>Largura mínima da tag <code>Small</code></td><td>56px</td><td>40px. ⚠️ Diferente.</td></tr>
-<tr><td>Cores próprias de fundo e texto</td><td>Não existe</td><td>Existe (<code>backgroundColor</code> e <code>textColor</code>). ⚠️ Diferente.</td></tr>
-<tr><td>Texto maior que o espaço</td><td>Depende do redimensionamento</td><td>Fica numa linha só e é cortado com reticências. ✅ Igual.</td></tr>
-</tbody></table>
-<h3>Comportamento no código (versão 18.0.0)</h3>
-<p class="nota">Tabelas de propriedades sem as props só técnicas. "Padrão" é o valor usado quando nada é informado.</p>
-<h4>Tag</h4><h5>Propriedades</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>type</code></td><td><code>'promo' | 'info' | 'active' | 'inactive' | 'success' | 'warning' | 'error'</code></td><td><code>'promo'</code></td><td>🎨 Tipo da tag, que define as cores do texto e do fundo.¹</td></tr>
-<tr><td><code>small</code></td><td>sim/não</td><td><code>false</code></td><td>🎨 Versão menor: texto de 12px (em vez de 14px), menos espaço interno e altura mínima de 22px.</td></tr>
-<tr><td><code>backgroundColor</code></td><td></td><td></td><td>🎨 Cor de fundo própria, no lugar da cor do <code>type</code> (ex.: <code>skinVars.colors.brandLow</code>).</td></tr>
-<tr><td><code>textColor</code></td><td></td><td></td><td>🎨 Cor própria do texto e do ícone, no lugar da cor do <code>type</code>.</td></tr>
-<tr><td><code>children</code> (obrigatória)</td><td></td><td></td><td>Texto da tag. Fica numa linha só: se não couber, é cortado com reticências. Com texto vazio, a tag não aparece.</td></tr>
-<tr><td><code>Icon</code></td><td></td><td></td><td>Ícone de 16px à esquerda do texto (ex.: <code>IconStarFilled</code>), na mesma cor do texto.</td></tr>
-<tr><td><code>badge</code></td><td></td><td></td><td>Badge à direita do texto: <code>true</code> mostra um ponto, e um número mostra o número (acima de 9, aparece "+9"). Com <code>0</code> ou <code>false</code>, não aparece.</td></tr>
-</tbody></table>
-<p>¹ ℹ️ <strong>Cores por fundo:</strong> cada <code>type</code> tem um par de cores (texto e fundo) para o fundo padrão e outro para o fundo <code>brand</code> ou <code>media</code>. A troca é automática, conforme o fundo onde a tag está. No fundo <code>negative</code>, a tag usa as cores do fundo padrão. O <code>backgroundColor</code> e o <code>textColor</code> substituem essas cores em qualquer fundo, cada um só a sua parte: com só um deles, a outra cor continua vindo do <code>type</code>. O badge mantém a cor própria.</p>
-<p>ℹ️ <strong>Tamanho:</strong> a tag tem a largura do texto, com no mínimo 56px (40px na <code>small</code>). O espaço interno diminui do lado em que há ícone ou badge.</p>
-<p>⚠️ <strong>Só texto:</strong> o <code>children</code> aceita só texto. Para ícones, use o <code>Icon</code>; outros elementos dentro da tag dão erro de TypeScript.</p>
-<h3>No Figma: propriedades e diferenças Desktop × Mobile</h3>
-<h4>Tag</h4><p><strong>Figma:</strong> biblioteca Desktop › Tag [D] · biblioteca Mobile › Tag</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><table><thead><tr><th>Propriedade</th><th>Desktop</th><th>Mobile</th><th>Diferença</th></tr></thead><tbody>
-<tr><td>Valores de <code>Icon</code></td><td><code>Yes</code> · <code>No</code></td><td><code>True</code> · <code>False</code></td><td>Só o nome dos valores</td></tr>
-<tr><td>Troca do ícone</td><td>Duas propriedades: <code>Choose icon</code> (tag normal) e <code>Choose icon →</code> (tag <code>Small</code>)</td><td>Uma só: <code>Choose icon →</code></td><td>Só o nome: no Desktop, o nome da propriedade muda conforme o <code>Small</code></td></tr>
-</tbody></table>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td>Texto (camada <code>Text</code>)</td><td>texto livre</td><td><code>children</code></td><td>✅</td><td></td></tr>
-<tr><td><code>State</code></td><td><code>Active</code> · <code>Inactive</code> · <code>Promo</code> · <code>Info</code> · <code>Success</code> · <code>Warning</code> · <code>Error</code></td><td><code>type</code></td><td>✅</td><td>Os mesmos 7 tipos. No código, o padrão é <code>promo</code>; no Figma, <code>Active</code>.</td></tr>
-<tr><td><code>Small</code></td><td><code>False</code> · <code>True</code></td><td><code>small</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Icon</code> + <code>Choose icon</code></td><td><code>Yes</code> · <code>No</code> + qualquer ícone</td><td><code>Icon</code></td><td>✅</td><td>Ícone de 16px nos dois tamanhos, igual ao código.</td></tr>
-<tr><td><code>Badge</code></td><td><code>True</code> · <code>False</code></td><td><code>badge</code></td><td>⚠️</td><td>No Figma, o badge é o de número. No código, <code>badge</code> sozinho (<code>true</code>) mostra um ponto, e o número precisa ser passado (<code>badge={3}</code>).</td></tr>
-<tr><td><code>Theme context</code></td><td><code>Default</code> · <code>Brand</code> · <code>Alternative</code> · <code>Negative</code></td><td>sem prop</td><td>⚠️</td><td>No código, as cores mudam sozinhas conforme o fundo, mas <strong>no fundo <code>Negative</code> a tag usa as cores do fundo padrão</strong>, não as do Figma (fundo branco).</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
-<h3>Dúvidas reais respondidas pelo suporte</h3>
-<p><strong>Dúvida:</strong> Qual o máximo de caracteres da Tag? <strong>Resposta:</strong> <strong>24 caracteres</strong>, contando os espaços, segundo o guia de conteúdo (que traz outras particularidades do componente).</p>
-<p><sub>Ref. #880 · 03/2026</sub></p>
+<p class="resumo">A <strong>Tag</strong> é uma etiqueta curta que mostra o status ou um destaque de um item, como “Ativo”, “Novo” ou “Pendente”. Ela não é clicável. Há 7 tipos, cada um com sua cor, e uma versão pequena.</p>
+<div class="meta">
+<p><strong>No Figma:</strong> <code>Tag [D]</code> na biblioteca Desktop e <code>Tag</code> na biblioteca Mobile.<br>
+<strong>No código (nomes para o handoff):</strong> <code>Tag</code>, com o tipo em <code>type</code>.<br>
+<strong>Também chamado de:</strong> etiqueta, status, label, selo, rótulo.<br>
+<strong>Atualizado em:</strong> 02/12/2026.</p>
+<p>Legenda: 🎨 muda o visual · ♿ acessibilidade · ⚠️ ponto de atenção · ℹ️ informação.</p>
+</div>
+
+<nav class="sumario" aria-label="Nesta página">
+<h2 id="sumario">Nesta página</h2>
+<ol>
+<li><a href="#quando-usar">Quando usar a Tag</a></li>
+<li><a href="#anatomia">Anatomia da Tag</a></li>
+<li><a href="#comportamento">Comportamento da Tag</a></li>
+<li><a href="#cores">Cores da Tag</a></li>
+<li><a href="#acessibilidade">Acessibilidade da Tag</a></li>
+<li><a href="#figma">Tag no Figma (Desktop e Mobile)</a></li>
+<li><a href="#divergencias">Diferenças entre Figma e código (pontos de atenção no handoff)</a></li>
+<li><a href="#handoff">Handoff: o que informar para quem desenvolve</a></li>
+<li><a href="#suporte">Dúvidas reais respondidas pelo suporte</a></li>
+<li><a href="#faq">Perguntas frequentes sobre a Tag</a></li>
+<li><a href="#historico">Histórico de mudanças da Tag</a></li>
+</ol>
+</nav>
+
+<section id="quando-usar">
+<h2>Quando usar a Tag</h2>
+<h3>Use a Tag quando</h3>
+<ul>
+<li>Quiser mostrar o status de um item (ativo, pendente, cancelado).</li>
+<li>Quiser destacar uma condição especial (promoção, novidade).</li>
+</ul>
+<h3>Não use a Tag quando</h3>
+<ul>
+<li>A pessoa precisa tocar para filtrar ou escolher: use o <a href="componente-chip.html">Chip</a>.</li>
+<li>É um número de notificações: use o <a href="componente-badge.html">Badge</a>.</li>
+<li>O texto é longo ou é uma mensagem: use o <a href="componente-callout.html">Callout</a>.</li>
+</ul>
 </section>
+
+<section id="anatomia">
+<h2>Anatomia da Tag</h2>
+<ol>
+<li><strong>Caixa</strong>: fundo na cor do tipo, cantos de <strong>10px na skin padrão</strong> e <strong>8px na skin Evolution</strong>.</li>
+<li><strong>Ícone</strong> (opcional): 16px, à esquerda, a 4px do texto.</li>
+<li><strong>Texto</strong>: medium, em uma linha só.</li>
+<li><strong>Badge</strong> (opcional): à direita, a 4px do texto.</li>
+</ol>
+<h3>Medidas</h3>
+<table>
+<thead><tr><th>Medida</th><th>Normal</th><th>Pequena (small)</th></tr></thead>
+<tbody>
+<tr><td>Texto</td><td>14/20, medium</td><td>12/16, medium</td></tr>
+<tr><td>Altura</td><td>28px (4px em cima e embaixo)</td><td>22px (2px em cima e embaixo)</td></tr>
+<tr><td>Espaço lateral</td><td>12px; 8px do lado do ícone ou do badge</td><td>8px; 4px do lado do ícone ou do badge (2px com badge de número)</td></tr>
+<tr><td>Largura mínima</td><td>56px</td><td>40px no código · 56px no Figma</td></tr>
+<tr><td>Ícone</td><td colspan="2">16px</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="comportamento">
+<h2>Comportamento da Tag</h2>
+<ul>
+<li>📝 <strong>Limite de texto:</strong> até 24 caracteres, contando os espaços.</li>
+<li>📝 Texto que não cabe é cortado com reticências (…). A Tag não quebra linha.</li>
+<li>📝 Sem texto, a Tag não aparece.</li>
+<li>🔢 <strong>Badge:</strong> pode ser um número ou só um ponto.</li>
+<li>🎨 Sobre fundo Brand ou imagem, as cores mudam sozinhas para as versões claras. Sobre fundo Negative, o código mantém as cores do fundo padrão.</li>
+<li>🎨 O código aceita cor de fundo e de texto personalizadas.</li>
+</ul>
+</section>
+
+<section id="cores">
+<h2>Cores da Tag</h2>
+<p>Texto e fundo de cada tipo, no fundo padrão:</p>
+<table>
+<thead><tr><th>Tipo</th><th>Parte</th><th>Skin padrão (claro · escuro)</th><th>Skin Evolution (claro · escuro)</th></tr></thead>
+<tbody>
+<tr><td rowspan="2">Active</td><td>Texto</td><td>#660099 · #8433AD</td><td>#660099 · #7A2FB3</td></tr>
+<tr><td>Fundo</td><td>#F6F6F6 · #313235</td><td>#F1EFF6 · #2D2A3D</td></tr>
+<tr><td rowspan="2">Inactive</td><td>Texto</td><td>#666666 · #666666</td><td>#665D7A · #665D7A</td></tr>
+<tr><td>Fundo</td><td>#F6F6F6 · #313235</td><td>#F1EFF6 · #2D2A3D</td></tr>
+<tr><td rowspan="2">Promo (padrão no código)</td><td>Texto</td><td>#660099 · #B280CC</td><td>#660099 · #B77DDB</td></tr>
+<tr><td>Fundo</td><td>#EFE5F4 · #313235</td><td>#EEE7F3 · #2D2A3D</td></tr>
+<tr><td rowspan="2">Info</td><td>Texto</td><td>#660099 · #8433AD</td><td>#660099 · #7A2FB3</td></tr>
+<tr><td>Fundo</td><td>#EFE5F4 · #313235</td><td>#EEE7F3 · #2D2A3D</td></tr>
+<tr><td rowspan="2">Success</td><td>Texto</td><td>#225C3D · #91AE9E</td><td>#225C3D · #7FB029</td></tr>
+<tr><td>Fundo</td><td>#EDF8E8 · #313235</td><td>#EDF8E8 · #2D2A3D</td></tr>
+<tr><td rowspan="2">Warning</td><td>Texto</td><td>#972A1D · #FFB84C</td><td>#972A1D · #FFC266</td></tr>
+<tr><td>Fundo</td><td>#FFEFE1 · #313235</td><td>#FFEFE1 · #2D2A3D</td></tr>
+<tr><td rowspan="2">Error</td><td>Texto</td><td>#8F2052 · #DB628B</td><td>#8F2052 · #DB628B</td></tr>
+<tr><td>Fundo</td><td>#FCE4EF · #313235</td><td>#FCE4EF · #2D2A3D</td></tr>
+</tbody>
+</table>
+<p>Os tokens seguem o padrão <code>tagText…</code> e <code>tagBackground…</code> (por exemplo, <code>tagTextActive</code> e <code>tagBackgroundActive</code>). Sobre fundo Brand, são usadas as versões terminadas em <code>Brand</code>.</p>
+</section>
+
+<section id="acessibilidade">
+<h2>Acessibilidade da Tag</h2>
+<ul>
+<li>♿ A Tag é lida como texto comum. O ícone é decorativo: a informação precisa estar no texto.</li>
+<li>⚠️ Não use só a cor para dar o significado: o texto deve dizer o status (“Pago”, “Atrasado”).</li>
+<li>⚠️ A Tag não é clicável e não deve parecer um botão.</li>
+</ul>
+</section>
+
+<section id="figma">
+<h2>Tag no Figma (Desktop e Mobile)</h2>
+<h3>Propriedades no Figma e equivalente no código</h3>
+<table>
+<thead><tr><th>Propriedade no Figma</th><th>Valores</th><th>No código</th><th>Status</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td>Texto (camada <code>Text</code>)</td><td>texto livre</td><td>conteúdo da <code>Tag</code></td><td>✅</td><td></td></tr>
+<tr><td><code>State</code></td><td>Active · Inactive · Promo · Info · Success · Warning · Error</td><td><code>type</code></td><td>⚠️</td><td>Os mesmos 7 tipos. O padrão no código é Promo; no Figma, Active.</td></tr>
+<tr><td><code>Small</code></td><td>False · True</td><td><code>small</code></td><td>✅</td><td></td></tr>
+<tr><td><code>Icon</code> + <code>Choose icon</code></td><td>Yes · No (Desktop) · True · False (Mobile) + ícone</td><td><code>Icon</code></td><td>✅</td><td>Ícone de 16px nos dois tamanhos.</td></tr>
+<tr><td><code>Badge</code></td><td>True · False</td><td><code>badge</code></td><td>⚠️</td><td>No Figma, badge de número; no código, ponto ou número.</td></tr>
+<tr><td><code>Theme context</code></td><td>Default · Brand · Alternative · Negative</td><td>sem propriedade</td><td>⚠️</td><td>No código, as cores seguem o fundo, menos no Negative.</td></tr>
+</tbody>
+</table>
+<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver <a href="#divergencias">Diferenças entre Figma e código</a>).</p>
+<h3>Diferenças entre Desktop e Mobile no Figma</h3>
+<table>
+<thead><tr><th>Tema</th><th>Desktop</th><th>Mobile</th></tr></thead>
+<tbody>
+<tr><td>Valores de <code>Icon</code></td><td>Yes · No</td><td>True · False</td></tr>
+<tr><td>Troca do ícone</td><td>Duas propriedades: <code>Choose icon</code> (normal) e <code>Choose icon →</code> (Small)</td><td>Uma só: <code>Choose icon →</code></td></tr>
+<tr><td>Tamanhos, cores e cantos</td><td colspan="2">Iguais</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="divergencias">
+<h2>Diferenças entre Figma e código (pontos de atenção no handoff)</h2>
+<table>
+<thead><tr><th>#</th><th>Tema</th><th>No Figma</th><th>No código</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr id="dif-negative"><td>1</td><td>Tag sobre fundo Negative</td><td>Cores próprias para o Negative.</td><td>Cores do fundo padrão.</td><td>Considere as cores do fundo padrão sobre fundos Negative.</td></tr>
+<tr id="dif-badge"><td>2</td><td>Badge</td><td>Só de número.</td><td>Ponto (sem número) ou número.</td><td>Informe se é ponto ou número.</td></tr>
+<tr id="dif-tipo-padrao"><td>3</td><td>Tipo padrão</td><td>Active.</td><td>Promo.</td><td>Informe sempre o tipo.</td></tr>
+<tr id="dif-largura-small"><td>4</td><td>Largura mínima da Tag pequena</td><td>56px.</td><td>40px.</td><td>Sem ação: só muda com textos muito curtos.</td></tr>
+<tr id="dif-cor-livre"><td>5</td><td>Cor personalizada</td><td>Não existe.</td><td>Fundo e texto livres.</td><td>Evite; use um dos 7 tipos.</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ Sem diferença: cantos (10px na skin padrão, 8px na Evolution), textos 14/20 e 12/16 medium, espaços internos, ícone de 16px e cores dos 7 tipos nas duas skins.</p>
+</section>
+
+<section id="handoff">
+<h2>Handoff: o que informar para quem desenvolve</h2>
+<ul>
+<li>O <strong>tipo</strong> de cada Tag e o <strong>texto</strong> (até 24 caracteres).</li>
+<li>Se é <strong>pequena</strong>, se tem <strong>ícone</strong> (qual) e se tem <strong>badge</strong> (ponto ou número).</li>
+</ul>
+</section>
+
+<section id="suporte">
+<h2>Dúvidas reais respondidas pelo suporte</h2>
+<dl>
+<dt>Qual o máximo de caracteres da Tag?</dt>
+<dd>24 caracteres, contando os espaços, segundo o guia de conteúdo (que traz outras particularidades do componente).<br><sub>Ref. #880 · 03/2026</sub></dd>
+</dl>
+</section>
+
+<section id="faq">
+<h2>Perguntas frequentes sobre a Tag</h2>
+<dl>
+<dt>Quantos caracteres cabem na Tag?</dt>
+<dd>Até 24, contando os espaços. Texto maior é cortado com reticências.</dd>
+<dt>Quais os tipos de Tag?</dt>
+<dd>Active, Inactive, Promo, Info, Success, Warning e Error.</dd>
+<dt>Qual o raio da Tag?</dt>
+<dd>10px na skin padrão e 8px na skin Evolution.</dd>
+<dt>A Tag pode ter ícone?</dt>
+<dd>Sim, de 16px, à esquerda do texto.</dd>
+<dt>A Tag é clicável?</dt>
+<dd>Não. Para algo clicável, use o Chip.</dd>
+<dt>Qual a altura da Tag?</dt>
+<dd>28px na normal e 22px na pequena.</dd>
+<dt>A Tag quebra linha?</dt>
+<dd>Não. Ela fica em uma linha e corta o texto que não cabe.</dd>
+</dl>
+</section>
+
+<section id="historico">
+<h2>Histórico de mudanças da Tag</h2>
+<h3>Componente no código</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>16.48.0</td><td>Versão pequena.</td></tr>
+<tr><td>16.17.0</td><td>Novo tipo Info e cores personalizadas.</td></tr>
+<tr><td>15.15.0</td><td>Tag como destaque no Header.</td></tr>
+<tr><td>15.0.0</td><td>Novos tokens de cor.</td></tr>
+<tr><td>14.45.0</td><td>Badge na Tag.</td></tr>
+<tr><td>13.2.0</td><td>Cores para fundos invertidos.</td></tr>
+<tr><td>10.20.0</td><td>Evolução do componente.</td></tr>
+<tr><td>8.1.0</td><td>Criação da Tag.</td></tr>
+</tbody>
+</table>
+<h3>Bibliotecas do Figma</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>22.0.0</td><td>Novo raio da Tag na skin Evolution; regras de uso em listas.</td></tr>
+<tr><td>20.7.0</td><td>Versão pequena.</td></tr>
+<tr><td>20.6.0</td><td>Novo token de espaço interno.</td></tr>
+<tr><td>17.1.0</td><td>Novas cores da Tag Active.</td></tr>
+<tr><td>16.4.0</td><td>Tag Info.</td></tr>
+<tr><td>14.0.0</td><td>Tags com ícone.</td></tr>
+<tr><td>13.0.0</td><td>Tokens separados por tipo.</td></tr>
+<tr><td>12.3.0</td><td>Badge na Tag.</td></tr>
+<tr><td>10.0.0</td><td>Fundo da Tag Inactive no modo escuro.</td></tr>
+</tbody>
+</table>
+</section>
+</article>
+</main>
 <nav class="vizinhos" aria-label="Outros componentes"><p><a href="componente-tabs.html" rel="prev">← Tabs</a> · <a href="index.html#componentes">Todos os componentes</a> · <a href="componente-text.html" rel="next">Text →</a></p></nav>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
-</body></html>
+</body>
+</html>

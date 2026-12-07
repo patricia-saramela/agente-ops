@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Email Field, Campo de e-mail, E-mail, Email · Design System</title>
-<meta name="description" content="Email Field (campo de e-mail) no Design System: teclado de e-mail, sugestão do navegador e validação de formato. Regras, props no código e Figma.">
+<meta name="description" content="Email Field no Design System: campo de e-mail com teclado próprio, validação “Email incorreto”, cores e diferenças entre Figma e código.">
 <link rel="canonical" href="https://agente-ops.vercel.app/componente-email.html">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;color:#1a1a1a;max-width:1100px;margin:0 auto;padding:24px}
@@ -14,17 +14,24 @@ table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.92em}th,td{bo
 th{background:#f3eef7}code{background:#f2f2f2;padding:0 3px;border-radius:3px;font-size:.92em}
 blockquote{border-left:4px solid #c9b3dc;margin:.6em 0;padding:.2em 1em;background:#faf7fc}
 .cat{color:#666;margin-top:-.6em;font-size:.9em}.nota{color:#555;font-size:.9em}.meta{background:#f6f6f6;padding:10px 14px;border-radius:6px}
-nav ul{columns:3;font-size:.92em}nav li{break-inside:avoid}section.familia{border-top:4px solid #eee;margin-top:2em}
+nav.sumario ol{columns:2;font-size:.92em}nav.sumario li{break-inside:avoid}
+dt{font-weight:600;margin-top:.9em}dd{margin-left:0}
 sub{color:#777}
-.voltar{font-size:.9em}.resumo{font-size:1.08em}.desc{color:#555}</style>
+.voltar{font-size:.9em}.resumo{font-size:1.08em}</style>
 <script type="application/ld+json">
 [
  {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Email Field",
-  "description": "Email Field (campo de e-mail) no Design System: teclado de e-mail, sugestão do navegador e validação de formato. Regras, props no código e Figma.",
+  "description": "Email Field no Design System: campo de e-mail com teclado próprio, validação “Email incorreto”, cores e diferenças entre Figma e código.",
+  "keywords": "email field, campo de e-mail, e-mail, email, input de e-mail, validação de e-mail",
+  "audience": {
+   "@type": "Audience",
+   "audienceType": "Designers de produto"
+  },
   "inLanguage": "pt-BR",
+  "dateModified": "2026-12-02",
   "url": "https://agente-ops.vercel.app/componente-email.html",
   "isPartOf": {
    "@type": "WebSite",
@@ -49,95 +56,245 @@ sub{color:#777}
     "item": "https://agente-ops.vercel.app/componente-email.html"
    }
   ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "O Email Field valida o e-mail?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim, num formulário: mostra “Email incorreto” quando o texto não tem formato de e-mail."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O Email Field tem ícone?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "No código, não. O End icon do Figma não existe no código."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual teclado aparece no celular?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O teclado de e-mail, com @ e ponto."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "E se a pessoa digitar espaço no fim?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O espaço é removido."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual a altura do campo?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "56px no Mobile e 60px no Desktop."
+    }
+   }
+  ]
  }
 ]
 </script>
 </head>
 <body>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
+<main>
+<article>
 <h1>Email Field</h1>
-<p class="resumo">O Email Field é o campo para o usuário digitar um e-mail. Use sempre que pedir um e-mail: ele abre o teclado certo no celular, sugere o e-mail salvo no navegador e mostra erro se o formato estiver errado. Tem o mesmo visual do Text Field.</p>
-<p class="cat">Parte 5 · Referência por componente</p><p>Cada página de componente tem: <strong>Resumo</strong>; <strong>Regras que não aparecem no Figma</strong>; <strong>Comportamento no código</strong> (o que acontece de fato na tela); <strong>No Figma</strong> (propriedades e diferenças Desktop × Mobile); e <strong>Dúvidas reais respondidas pelo suporte</strong>. Legenda: 🎨 muda o visual; ♿ acessibilidade; ⚠️ ponto de atenção; ℹ️ informação.</p><section class="familia" id="c-email">
-<p class="cat">Campos de formulário</p>
-<h3>Resumo</h3>
-<p>Campo para o usuário digitar um e-mail. Já abre o teclado de e-mail no celular (com <code>@</code> e <code>.</code>), sugere o e-mail salvo no navegador e confere o formato: se o texto não for um e-mail, o campo mostra "Email incorreto". Tem o mesmo visual do TextField e funciona sozinho ou dentro de um <code>Form</code>.</p>
-<h3>Regras que não aparecem no Figma (pontos de atenção no handoff)</h3>
-<h4>EmailField</h4><ul>
-<li>⚠️ <strong>Mensagem de erro:</strong> o código já mostra "Email incorreto" quando o formato está errado. Se precisar de outro texto, ou de outras regras (ex.: só e-mails da empresa), informe as regras e as mensagens.
-</li>
-<li>⚠️ <strong>Campo opcional:</strong> hoje, um campo de e-mail opcional deixado em branco mostra "Email incorreto" e não deixa enviar o formulário. Se o e-mail for opcional na tela, avise no handoff para o time de desenvolvimento tratar o caso.
-</li>
-<li>⚠️ <strong>Formato:</strong> o código confere só o formato (<code>algo@algo.algo</code>, sem espaços), não se o e-mail existe.
-</li>
-<li>⚠️ <strong>Teclado:</strong> no celular, o campo abre o teclado de e-mail, com <code>@</code> e <code>.</code>. Não é preciso desenhar o teclado.
-</li>
-<li>⚠️ <strong>Dev Mode:</strong> o trecho de código segue o rótulo, o texto de ajuda, o <code>Error</code>, o <code>Disabled</code> e o <code>Read only</code> do design. O <code>name</code> é sempre <code>"email-field"</code>.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><table><thead><tr><th>Combinação</th><th>Figma</th><th>Código</th></tr></thead><tbody>
-<tr><td>Ícone à direita</td><td>Existe uma camada <code>Right icon</code>, escondida e sem propriedade</td><td>Não existe: o <code>EmailField</code> não aceita ícone. ⚠️ Diferente.</td></tr>
-<tr><td>Campo opcional vazio</td><td>Não existe (o Figma não tem opcional)</td><td>Mostra "Email incorreto" ao perder o foco e não deixa enviar o formulário. ⚠️ Diferente.</td></tr>
-<tr><td>Lista de sugestões aberta</td><td>Não existe</td><td>Existe, com <code>getSuggestions</code> (ex.: completar o domínio). ⚠️ Diferente.</td></tr>
-<tr><td>Campo desabilitado com foco (<code>Disabled=True</code>, <code>State=Focused</code>)</td><td>Existe no Desktop</td><td>Não existe: campo desabilitado não recebe foco. ⚠️ Diferente.</td></tr>
-<tr><td>Largura do campo no desktop</td><td>496px</td><td>328px, ou a largura toda com <code>fullWidth</code>. ⚠️ Diferente.</td></tr>
-<tr><td>Versão menor do campo</td><td>Não existe</td><td>Existe (<code>small</code>). ⚠️ Diferente.</td></tr>
-</tbody></table>
-<h3>Comportamento no código (versão 18.0.0)</h3>
-<p class="nota">Tabelas de propriedades sem as props só técnicas. "Padrão" é o valor usado quando nada é informado.</p>
-<h4>EmailField</h4><h5>Quando usar</h5><ul>
-<li><strong>Use o <code>EmailField</code></strong> sempre que o campo recebe um endereço de e-mail (cadastro, login, contato).
-</li>
-<li><strong>Use o <code>TextField</code></strong> quando o campo aceita outros dados além de e-mail (ex.: "e-mail ou CPF"), porque o <code>EmailField</code> recusa o que não for e-mail.
-</li></ul>
-<h5>Propriedades</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>small</code></td><td>sim/não</td><td></td><td>🎨 Versão menor do campo, com o texto em <code>Text2</code>.</td></tr>
-<tr><td><code>fullWidth</code></td><td>sim/não</td><td></td><td>🎨 Ocupa toda a largura disponível. Sem ela, o campo tem 328px no desktop e a largura toda no celular e no tablet.</td></tr>
-<tr><td><code>label</code> (obrigatória)</td><td></td><td></td><td>Rótulo do campo (ex.: "E-mail").</td></tr>
-<tr><td><code>value</code></td><td></td><td></td><td>Valor controlado por quem usa o campo (atualize-o no <code>onChange</code> ou no <code>onChangeValue</code>).</td></tr>
-<tr><td><code>defaultValue</code></td><td></td><td></td><td>Valor inicial, quando o campo controla o valor sozinho. Dentro de um <code>Form</code>, sem ele, usa o <code>initialValues</code>.</td></tr>
-<tr><td><code>onChangeValue</code></td><td></td><td></td><td>Chamada a cada mudança. <code>value</code> é o texto sem espaços nas pontas e <code>rawValue</code> é o texto como está no campo.</td></tr>
-<tr><td><code>onChange</code></td><td></td><td></td><td>Chamada a cada mudança, com o evento.</td></tr>
-<tr><td><code>validate</code></td><td></td><td></td><td>Validação extra, que roda depois da validação do formato de e-mail: devolve a mensagem de erro, ou <code>undefined</code> se estiver certo (ex.: só e-mails da empresa).¹</td></tr>
-<tr><td><code>validateOnBlurInsideForm</code></td><td>sim/não</td><td><code>true</code></td><td>Dentro de um <code>Form</code>, valida ao perder o foco. Com <code>false</code>, só valida ao enviar.</td></tr>
-<tr><td><code>helperText</code></td><td></td><td></td><td>Texto de ajuda embaixo do campo. Quando há erro, a mensagem de erro aparece no lugar dele.</td></tr>
-<tr><td><code>error</code></td><td>sim/não</td><td></td><td>Mostra o campo com visual de erro.</td></tr>
-<tr><td><code>optional</code></td><td>sim/não</td><td></td><td>Torna o campo não obrigatório e mostra "(opcional)" depois do rótulo. Sem ela, o campo é obrigatório dentro de um <code>Form</code>.²</td></tr>
-<tr><td><code>showOptionalLabel</code></td><td>sim/não</td><td><code>true</code></td><td>Com <code>false</code>, esconde o "(opcional)" do rótulo, mesmo com <code>optional</code>.</td></tr>
-<tr><td><code>disabled</code></td><td>sim/não</td><td></td><td>Desabilita o campo. Dentro de um <code>Form</code>, também fica desabilitado durante o envio.</td></tr>
-<tr><td><code>readOnly</code></td><td>sim/não</td><td></td><td>Campo só para leitura. O fundo fica cinza claro.</td></tr>
-<tr><td><code>autoComplete</code></td><td></td><td><code>'email'</code></td><td>Tipo de preenchimento automático do navegador. Com o padrão, o navegador sugere os e-mails salvos.</td></tr>
-<tr><td><code>maxLength</code></td><td>número</td><td></td><td>Número máximo de caracteres.</td></tr>
-<tr><td><code>placeholder</code></td><td></td><td></td><td>Texto de exemplo dentro do campo, que aparece quando o campo tem foco e está vazio (ex.: <code>"nome@exemplo.com"</code>).</td></tr>
-<tr><td><code>getSuggestions</code></td><td></td><td></td><td>Mostra uma lista de sugestões enquanto o usuário digita (ex.: completar o domínio). Só funciona com <code>value</code> e sem <code>defaultValue</code>.</td></tr>
-<tr><td><code>autoFocus</code></td><td>sim/não</td><td></td><td>Coloca o foco no campo ao abrir a tela.</td></tr>
-<tr><td><code>onFocus</code></td><td></td><td></td><td>Chamada quando o campo recebe o foco.</td></tr>
-<tr><td><code>onBlur</code></td><td></td><td></td><td>Chamada quando o campo perde o foco.</td></tr>
-<tr><td><code>preventCopy</code></td><td>sim/não</td><td>configuração do tema</td><td>Impede copiar e recortar o texto do campo.</td></tr>
-<tr><td><code>children</code></td><td></td><td></td><td>Não aceita <code>children</code>.</td></tr>
-</tbody></table>
-<p>¹ ℹ️ <strong>Validação do formato:</strong> dentro de um <code>Form</code>, o campo confere se o texto tem o formato <code>algo@algo.algo</code>, sem espaços. Se não tiver, mostra "Email incorreto" (o texto vem do tema e muda com o idioma). A regra é simples: confere só o formato, não se o e-mail existe nem se o domínio é válido. O <code>validate</code> só roda quando o formato está certo.</p>
-<p>² ⚠️ <strong>Campo opcional vazio:</strong> a validação do formato roda mesmo com o campo vazio. Então, um <code>EmailField</code> com <code>optional</code> que o usuário deixa em branco mostra "Email incorreto" ao perder o foco e não deixa enviar o <code>Form</code>. Hoje não há prop para mudar isso.</p>
-<p>ℹ️ <strong>Espaços:</strong> o valor guardado (no <code>onChangeValue</code> e no <code>onSubmit</code> do <code>Form</code>) não tem os espaços do começo e do fim.</p>
-<p>ℹ️ <strong>Teclado:</strong> no celular, o campo abre o teclado de e-mail, com <code>@</code> e <code>.</code> à vista.</p>
-<p>ℹ️ <strong>Dois campos lado a lado:</strong> o <code>EmailField</code> pode ser usado dentro de um <code>DoubleField</code>.</p>
-<h3>No Figma: propriedades e diferenças Desktop × Mobile</h3>
-<h4>EmailField</h4><p><strong>Figma:</strong> biblioteca Desktop › Email Field [D] · biblioteca Mobile › Email Field</p>
-<p>ℹ️ No Figma, o Email Field tem o mesmo desenho do Text Field, com um e-mail de exemplo. O que faz dele um campo de e-mail (teclado de e-mail, sugestão do navegador e a mensagem "Email incorreto") só existe no código.</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><table><thead><tr><th>Propriedade</th><th>Desktop</th><th>Mobile</th><th>Diferença</th></tr></thead><tbody>
-<tr><td>Nome da propriedade de tema</td><td><code>Theme Context</code></td><td><code>Theme context</code></td><td>Só o nome da propriedade (maiúscula)</td></tr>
-<tr><td><code>State=Focused</code> com <code>Disabled=True</code></td><td>Existe</td><td>Não existe</td><td>Só o Desktop tem um campo desabilitado com foco, que não acontece no código (campo desabilitado não recebe foco)</td></tr>
-</tbody></table>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
+<p class="resumo">O <strong>Email Field</strong> é um campo de texto para endereço de e-mail. Ele abre o teclado de e-mail no celular, aceita a sugestão do navegador e, num formulário, avisa “Email incorreto” quando o texto não tem formato de e-mail.</p>
+<div class="meta">
+<p><strong>No Figma:</strong> <code>Email Field [D]</code> na biblioteca Desktop e <code>Email Field</code> na biblioteca Mobile.<br>
+<strong>No código (nomes para o handoff):</strong> <code>EmailField</code>.<br>
+<strong>Também chamado de:</strong> campo de e-mail, input de e-mail.<br>
+<strong>Atualizado em:</strong> 02/12/2026.</p>
+<p>Legenda: 🎨 muda o visual · ♿ acessibilidade · ⚠️ ponto de atenção · ℹ️ informação.</p>
+</div>
+
+<nav class="sumario" aria-label="Nesta página">
+<h2 id="sumario">Nesta página</h2>
+<ol>
+<li><a href="#quando-usar">Quando usar o Email Field</a></li>
+<li><a href="#anatomia">Anatomia do Email Field</a></li>
+<li><a href="#comportamento">Comportamento do Email Field</a></li>
+<li><a href="#cores">Cores do Email Field</a></li>
+<li><a href="#acessibilidade">Acessibilidade do Email Field</a></li>
+<li><a href="#figma">Email Field no Figma (Desktop e Mobile)</a></li>
+<li><a href="#divergencias">Diferenças entre Figma e código (pontos de atenção no handoff)</a></li>
+<li><a href="#handoff">Handoff: o que informar para quem desenvolve</a></li>
+<li><a href="#suporte">Dúvidas reais respondidas pelo suporte</a></li>
+<li><a href="#faq">Perguntas frequentes sobre o Email Field</a></li>
+<li><a href="#historico">Histórico de mudanças do Email Field</a></li>
+</ol>
+</nav>
+
+<section id="quando-usar">
+<h2>Quando usar o Email Field</h2>
+<h3>Use o Email Field quando</h3>
+<ul>
+<li>A pessoa precisa informar um endereço de e-mail.</li>
+</ul>
+<h3>Não use o Email Field quando</h3>
+<ul>
+<li>O campo aceita e-mail ou telefone ou CPF no mesmo lugar: use o <a href="componente-text-field.html">Text Field</a>.</li>
+<li>É para buscar um contato: use o <a href="componente-search.html">Search Field</a>.</li>
+</ul>
+</section>
+
+<section id="anatomia">
+<h2>Anatomia do Email Field</h2>
+<ul>
+<li><strong>Caixa do campo</strong>: igual à do <a href="componente-text-field.html">Text Field</a>. Tem borda de 1px, raio de 16px nas duas skins e altura de 56px no Mobile e 60px no Desktop.</li>
+<li><strong>Rótulo</strong>: dentro da caixa quando o campo está vazio; sobe e diminui quando há foco ou valor. Em campo opcional, ganha “(opcional)”.</li>
+<li><strong>Valor</strong>: o e-mail digitado, numa linha.</li>
+<li><strong>Texto de ajuda</strong> (opcional): abaixo da caixa. No erro, fica vermelho e ganha um ícone de alerta.</li>
+</ul>
+</section>
+
+<section id="comportamento">
+<h2>Comportamento do Email Field</h2>
+<ul>
+<li>📱 No celular, abre o teclado de e-mail (com @ e ponto).</li>
+<li>💡 O navegador pode sugerir o e-mail salvo.</li>
+<li>✂️ Espaços no começo e no fim são removidos.</li>
+<li>⚠️ Num formulário, ao sair do campo ou enviar, mostra “Email incorreto” se o texto não tem formato de e-mail.</li>
+<li>✏️ O estado muda sozinho: vazio sem foco, com foco e preenchido sem foco.</li>
+<li>🚫 Desabilitado: 50% de opacidade e sem foco. Só leitura: fundo cinza claro e o valor pode ser copiado.</li>
+</ul>
+</section>
+
+<section id="cores">
+<h2>Cores do Email Field</h2>
+<table>
+<thead><tr><th>Elemento</th><th>Token</th><th>Skin padrão (claro · escuro)</th><th>Skin Evolution (claro · escuro)</th></tr></thead>
+<tbody>
+<tr><td>Fundo da caixa</td><td><code>backgroundContainer</code></td><td>#FFFFFF · #242424</td><td>#FFFFFF · #252233</td></tr>
+<tr><td>Borda da caixa</td><td><code>inputBorder</code></td><td>#8A8C90 · #6D7D88</td><td>#9187A8 · #665D7A</td></tr>
+<tr><td>Rótulo com foco</td><td><code>textActivated</code></td><td>#660099 · #8433AD</td><td>#660099 · #7A2FB3</td></tr>
+<tr><td>Rótulo e texto de ajuda no erro</td><td><code>textError</code></td><td>#CC1F59 · #CC1F59</td><td>#CC1F59 · #CC1F59</td></tr>
+<tr><td>Fundo só leitura</td><td><code>neutralLow</code></td><td>#F6F6F6 · #313235</td><td>#F1EFF6 · #2D2A3D</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ Desabilitado, o campo inteiro fica com 50% de opacidade.</p>
+</section>
+
+<section id="acessibilidade">
+<h2>Acessibilidade do Email Field</h2>
+<ul>
+<li>♿ Campo vazio e sem erro não é anunciado como erro pelo leitor de tela.</li>
+<li>⌨️ O preenchimento automático do navegador funciona.</li>
+<li>♿ O rótulo fica sempre visível e é lido pelo leitor de tela; o texto de ajuda e o erro também.</li>
+</ul>
+</section>
+
+<section id="figma">
+<h2>Email Field no Figma (Desktop e Mobile)</h2>
+<p>No Figma, o Email Field tem o mesmo desenho do Text Field, com um e-mail de exemplo. O teclado de e-mail, a sugestão do navegador e a mensagem “Email incorreto” só existem no código.</p>
+<h3>Propriedades no Figma e equivalente no código</h3>
+<table>
+<thead><tr><th>Propriedade no Figma</th><th>Valores</th><th>No código</th><th>Status</th><th>Observação</th></tr></thead>
+<tbody>
 <tr><td>Rótulo (camada <code>Label</code>)</td><td>texto livre</td><td><code>label</code></td><td>✅</td><td></td></tr>
 <tr><td>Valor (camada <code>Text value</code>)</td><td>texto livre</td><td><code>value</code> / <code>defaultValue</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Helper text</code> + camada <code>Helper text</code></td><td><code>True</code> · <code>False</code> + texto</td><td><code>helperText</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Error</code></td><td><code>No</code> · <code>Yes</code></td><td><code>error</code></td><td>✅</td><td>No código, o erro também aparece sozinho dentro de um <code>Form</code>: "Email incorreto" quando o texto não tem o formato de e-mail, campo obrigatório vazio ou regra do <code>validate</code>.</td></tr>
-<tr><td><code>Disabled</code></td><td><code>False</code> · <code>True</code></td><td><code>disabled</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Read only</code></td><td><code>False</code> · <code>True</code></td><td><code>readOnly</code></td><td>✅</td><td></td></tr>
-<tr><td><code>State</code></td><td><code>Inactive</code> · <code>Focused</code> · <code>Activated</code></td><td>sem prop</td><td>⚠️</td><td>No código, o estado muda sozinho: <code>Inactive</code> = vazio e sem foco, <code>Focused</code> = com foco, <code>Activated</code> = preenchido e sem foco.</td></tr>
-<tr><td><code>Theme Context</code></td><td><code>Default</code> · <code>Brand</code> · <code>Negative</code></td><td>sem prop</td><td>⚠️</td><td>No código, o campo tem sempre fundo branco; só o texto de ajuda muda de cor conforme o fundo.</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
+<tr><td><code>End icon</code></td><td>False · True</td><td>sem propriedade</td><td>⚠️</td><td>O código não tem ícone no fim do campo.</td></tr>
+<tr><td><code>Helper text</code></td><td>True · False + texto</td><td><code>helperText</code></td><td>✅</td><td></td></tr>
+<tr><td><code>Error</code></td><td>No · Yes</td><td><code>error</code></td><td>✅</td><td>No código, o erro também aparece sozinho num formulário.</td></tr>
+<tr><td><code>Disabled</code></td><td>False · True</td><td><code>disabled</code></td><td>✅</td><td></td></tr>
+<tr><td><code>Read only</code></td><td>False · True</td><td><code>readOnly</code></td><td>✅</td><td></td></tr>
+<tr><td><code>State</code></td><td>Inactive · Focused · Activated</td><td>sem propriedade</td><td>⚠️</td><td>Automático no código.</td></tr>
+<tr><td><code>Theme Context</code></td><td>Default · Brand · Negative</td><td>sem propriedade</td><td>⚠️</td><td>No código, o campo não muda de cor pelo fundo.</td></tr>
+<tr><td><code>Small</code> (só Mobile)</td><td>False · True</td><td><code>small</code></td><td>⚠️</td><td>O trecho do Dev Mode não leva o <code>small</code>.</td></tr>
+</tbody>
+</table>
+<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver <a href="#divergencias">Diferenças entre Figma e código</a>).</p>
+<h3>Diferenças entre Desktop e Mobile no Figma</h3>
+<table>
+<thead><tr><th>Tema</th><th>Desktop</th><th>Mobile</th></tr></thead>
+<tbody>
+<tr><td><code>State=Focused</code> com <code>Disabled=True</code></td><td>Existe</td><td>Não existe (no código, campo desabilitado não recebe foco)</td></tr>
+<tr><td>Nome da propriedade de tema</td><td><code>Theme Context</code></td><td><code>Theme context</code></td></tr>
+<tr><td>Variante <code>Small</code></td><td>Não existe</td><td>Existe (texto do valor menor)</td></tr>
+</tbody>
+</table>
 </section>
+
+<section id="divergencias">
+<h2>Diferenças entre Figma e código (pontos de atenção no handoff)</h2>
+<table>
+<thead><tr><th>#</th><th>Tema</th><th>No Figma</th><th>No código</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr id="dif-end-icon"><td>1</td><td>Ícone no fim</td><td>Propriedade <code>End icon</code>.</td><td>Não existe.</td><td>Não use o ícone no fim; se ele for necessário, peça uma evolução.</td></tr>
+<tr id="dif-largura"><td>2</td><td>Largura padrão no Desktop</td><td>496px.</td><td>328px se nada for definido.</td><td>Informe a largura no handoff.</td></tr>
+<tr id="dif-foco"><td>3</td><td>Foco</td><td>Borda continua <code>inputBorder</code>.</td><td>Anel de foco do navegador em volta do campo.</td><td>Sem ação.</td></tr>
+<tr id="dif-theme-context"><td>4</td><td>Cor pelo fundo</td><td><code>Theme Context</code> Brand e Negative.</td><td>O campo é igual em qualquer fundo; só o texto de ajuda muda de cor.</td><td>Use o campo sobre fundo Default ou Alternative.</td></tr>
+<tr id="dif-small"><td>5</td><td>Tamanho pequeno</td><td>Variante <code>Small</code> só no Mobile.</td><td>Opção <code>small</code> em qualquer tela; o Dev Mode não a leva.</td><td>Se usar o Small, informe no handoff.</td></tr>
+<tr id="dif-validacao"><td>6</td><td>Erro automático</td><td>Só o <code>Error</code> ligado à mão.</td><td>Num formulário, o erro aparece sozinho: campo obrigatório vazio (“Este campo é obrigatório”), “Email incorreto” ou regra própria.</td><td>Escreva no handoff as mensagens de erro.</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ Sem diferença: caixa do campo, rótulo, valor, texto de ajuda, erro, desabilitado e só leitura.</p>
+</section>
+
+<section id="handoff">
+<h2>Handoff: o que informar para quem desenvolve</h2>
+<ul>
+<li>O <strong>rótulo</strong> e o texto de ajuda.</li>
+<li>Se o campo é <strong>obrigatório</strong> ou opcional, e as mensagens de erro.</li>
+<li>A largura do campo no Desktop.</li>
+</ul>
+</section>
+
+<section id="suporte">
+<h2>Dúvidas reais respondidas pelo suporte</h2>
+<p>Ainda não há dúvidas registradas sobre o Email Field. Veja <a href="suporte-guias-e-duvidas.html">Suporte: guias e dúvidas</a>.</p>
+</section>
+
+<section id="faq">
+<h2>Perguntas frequentes sobre o Email Field</h2>
+<dl>
+<dt>O Email Field valida o e-mail?</dt>
+<dd>Sim, num formulário: mostra “Email incorreto” quando o texto não tem formato de e-mail.</dd>
+<dt>O Email Field tem ícone?</dt>
+<dd>No código, não. O <code>End icon</code> do Figma não existe no código.</dd>
+<dt>Qual teclado aparece no celular?</dt>
+<dd>O teclado de e-mail, com @ e ponto.</dd>
+<dt>E se a pessoa digitar espaço no fim?</dt>
+<dd>O espaço é removido.</dd>
+<dt>Qual a altura do campo?</dt>
+<dd>56px no Mobile e 60px no Desktop.</dd>
+</dl>
+</section>
+
+<section id="historico">
+<h2>Histórico de mudanças do Email Field</h2>
+<h3>Componente no código</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>16.45.0</td><td>Campo vazio deixa de ser anunciado como erro pelo leitor de tela.</td></tr>
+<tr><td>6.4.0</td><td>Validação de e-mail melhorada.</td></tr>
+<tr><td>4.2.0</td><td>Email Field como componente.</td></tr>
+</tbody>
+</table>
+<h3>Bibliotecas do Figma</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>20.2.0</td><td>Email Field incluído nas bibliotecas.</td></tr>
+</tbody>
+</table>
+</section>
+</article>
+</main>
 <nav class="vizinhos" aria-label="Outros componentes"><p><a href="componente-drawer.html" rel="prev">← Drawer</a> · <a href="index.html#componentes">Todos os componentes</a> · <a href="componente-empty-state.html" rel="next">Empty State →</a></p></nav>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
-</body></html>
+</body>
+</html>

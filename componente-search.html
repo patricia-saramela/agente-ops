@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Search Field, Campo de busca, Busca, Pesquisa, Search · Design System</title>
-<meta name="description" content="Search Field (campo de busca, pesquisa) no Design System: lupa, botão de limpar e sugestões enquanto digita. Regras, props no código e Figma.">
+<meta name="description" content="Search Field no Design System: campo de busca com lupa, botão de limpar, sugestões, estado vazio, cores e diferenças entre Figma e código.">
 <link rel="canonical" href="https://agente-ops.vercel.app/componente-search.html">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;color:#1a1a1a;max-width:1100px;margin:0 auto;padding:24px}
@@ -14,17 +14,24 @@ table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.92em}th,td{bo
 th{background:#f3eef7}code{background:#f2f2f2;padding:0 3px;border-radius:3px;font-size:.92em}
 blockquote{border-left:4px solid #c9b3dc;margin:.6em 0;padding:.2em 1em;background:#faf7fc}
 .cat{color:#666;margin-top:-.6em;font-size:.9em}.nota{color:#555;font-size:.9em}.meta{background:#f6f6f6;padding:10px 14px;border-radius:6px}
-nav ul{columns:3;font-size:.92em}nav li{break-inside:avoid}section.familia{border-top:4px solid #eee;margin-top:2em}
+nav.sumario ol{columns:2;font-size:.92em}nav.sumario li{break-inside:avoid}
+dt{font-weight:600;margin-top:.9em}dd{margin-left:0}
 sub{color:#777}
-.voltar{font-size:.9em}.resumo{font-size:1.08em}.desc{color:#555}</style>
+.voltar{font-size:.9em}.resumo{font-size:1.08em}</style>
 <script type="application/ld+json">
 [
  {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Search Field",
-  "description": "Search Field (campo de busca, pesquisa) no Design System: lupa, botão de limpar e sugestões enquanto digita. Regras, props no código e Figma.",
+  "description": "Search Field no Design System: campo de busca com lupa, botão de limpar, sugestões, estado vazio, cores e diferenças entre Figma e código.",
+  "keywords": "search field, campo de busca, busca, pesquisa, search, lupa, sugestões de busca, limpar busca",
+  "audience": {
+   "@type": "Audience",
+   "audienceType": "Designers de produto"
+  },
   "inLanguage": "pt-BR",
+  "dateModified": "2026-12-02",
   "url": "https://agente-ops.vercel.app/componente-search.html",
   "isPartOf": {
    "@type": "WebSite",
@@ -49,106 +56,276 @@ sub{color:#777}
     "item": "https://agente-ops.vercel.app/componente-search.html"
    }
   ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Como ter lista de sugestões (autocomplete de endereço) num Text Field?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O Text Field tem a prop de sugestões, mas não implementa o autocomplete: exige modo controlled, com todo o estado gerenciado pela squad. O Search Field já encapsula essa lógica (incluindo limpar). Recomendação: use o Search Field ou peça uma evolução do Text Field ao time global."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Search Field ou Autocomplete?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Search Field quando a pessoa pode buscar qualquer texto; Autocomplete quando o valor tem que ser uma das opções."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Dá para tirar a lupa?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim. Informe no handoff, porque o Dev Mode não leva essa opção."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Quando aparece o ✕?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Quando há texto no campo."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual o texto quando não há sugestões?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "“Sem sugestões”, se o estado vazio estiver ligado."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso usar a Predictive dropdown?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não: ela está descontinuada. Use a propriedade Suggestions."
+    }
+   }
+  ]
  }
 ]
 </script>
 </head>
 <body>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
+<main>
+<article>
 <h1>Search Field</h1>
-<p class="resumo">O Search Field é o campo de busca, com uma lupa à esquerda e um botão para apagar o texto. Use para buscar conteúdos numa página ou lista; ele pode mostrar sugestões enquanto o usuário digita. Tem o mesmo visual do Text Field.</p>
-<p class="cat">Parte 5 · Referência por componente</p><p>Cada página de componente tem: <strong>Resumo</strong>; <strong>Regras que não aparecem no Figma</strong>; <strong>Comportamento no código</strong> (o que acontece de fato na tela); <strong>No Figma</strong> (propriedades e diferenças Desktop × Mobile); e <strong>Dúvidas reais respondidas pelo suporte</strong>. Legenda: 🎨 muda o visual; ♿ acessibilidade; ⚠️ ponto de atenção; ℹ️ informação.</p><section class="familia" id="c-search">
-<p class="cat">Campos de formulário</p>
-<h3>Resumo</h3>
-<p>Campo de busca. Tem um ícone de lupa à esquerda e, quando há texto, um botão ✕ à direita que apaga a busca. Pode mostrar uma lista de sugestões enquanto o usuário digita (<code>getSuggestions</code>), com um texto para quando não há sugestões (<code>withSuggestionsEmptyCase</code>). Tem o mesmo visual do TextField e funciona sozinho ou dentro de um <code>Form</code>.</p>
-<h3>Regras que não aparecem no Figma (pontos de atenção no handoff)</h3>
-<h4>SearchField</h4><ul>
-<li>⚠️ <strong>Sugestões:</strong> diga de onde vêm as sugestões e quando aparecem (ao focar ou depois de quantas letras). No código, cada sugestão é um texto: não desenhe sugestões com ícones ou imagens no <code>Slot</code>.
-</li>
-<li>⚠️ <strong>Sem sugestões:</strong> se a lista mostra um texto quando não há sugestões, informe o texto em português (o padrão do Figma está em inglês; o do código é "Sem sugestões").
-</li>
-<li>⚠️ <strong>Busca num formulário:</strong> se a busca fica dentro de um formulário e pode ficar vazia, diga no handoff, para o campo não ser obrigatório.
-</li>
-<li>⚠️ <strong>Lista antiga:</strong> não use a <code>❗Predictive dropdown [Deprecated]</code> do Desktop. Use a propriedade <code>Suggestions</code>.
-</li>
-<li>⚠️ <strong>Dev Mode:</strong> o trecho de código segue o rótulo, o texto de ajuda, o <code>Error</code>, o <code>Disabled</code> e o <code>Read only</code> do design. O <code>name</code> é sempre <code>"search-field"</code>, e a lupa desligada e as sugestões <strong>não aparecem</strong> no trecho.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><table><thead><tr><th>Combinação</th><th>Figma</th><th>Código</th></tr></thead><tbody>
-<tr><td>Lista de sugestões sem foco</td><td>Não existe: só no <code>Focused</code></td><td>Não existe: a lista só abre com foco. Igual.</td></tr>
-<tr><td>Mais de 5 sugestões</td><td>Não existe</td><td>Existe: o código mostra todas as que o <code>getSuggestions</code> devolver. ⚠️ Diferente.</td></tr>
-<tr><td>Sugestões com ícone, imagem ou dois textos (no <code>Slot</code>)</td><td>Existe</td><td>Não existe: cada sugestão é um texto só. ⚠️ Diferente.</td></tr>
-<tr><td>Lista antiga (<code>❗Predictive dropdown [Deprecated]</code>)</td><td>Existe no Desktop</td><td>Não existe: é a lista descontinuada. ⚠️ Diferente.</td></tr>
-<tr><td>Largura do campo no desktop</td><td>496px</td><td>328px, ou a largura toda com <code>fullWidth</code>. ⚠️ Diferente.</td></tr>
-<tr><td>Versão menor do campo</td><td>Não existe</td><td>Existe (<code>small</code>). ⚠️ Diferente.</td></tr>
-</tbody></table>
-<h3>Comportamento no código (versão 18.0.0)</h3>
-<p class="nota">Tabelas de propriedades sem as props só técnicas. "Padrão" é o valor usado quando nada é informado.</p>
-<h4>SearchField</h4><h5>Quando usar</h5><ul>
-<li><strong>Use o <code>SearchField</code></strong> para buscar ou filtrar conteúdo (ex.: buscar um plano, filtrar uma lista de aparelhos, buscar uma pergunta na ajuda).
-</li>
-<li><strong>Use o <code>Autocomplete</code></strong> quando o usuário precisa escolher uma opção de uma lista para preencher um formulário.
-</li>
-<li><strong>Use o <code>TextField</code></strong> para um texto livre que não é uma busca.
-</li></ul>
-<h5>Propriedades</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>small</code></td><td>sim/não</td><td></td><td>🎨 Versão menor do campo, com o texto em <code>Text2</code>. As sugestões também ficam em <code>Text2</code>.</td></tr>
-<tr><td><code>fullWidth</code></td><td>sim/não</td><td></td><td>🎨 Ocupa toda a largura disponível. Sem ela, o campo tem 328px no desktop e a largura toda no celular e no tablet.</td></tr>
-<tr><td><code>label</code> (obrigatória)</td><td></td><td></td><td>Rótulo do campo (ex.: "Buscar").</td></tr>
-<tr><td><code>withStartIcon</code></td><td>sim/não</td><td><code>true</code></td><td>Mostra o ícone de lupa à esquerda. Com <code>false</code>, o campo fica sem ícone.</td></tr>
-<tr><td><code>value</code></td><td></td><td></td><td>Valor controlado por quem usa o campo (atualize-o no <code>onChange</code> ou no <code>onChangeValue</code>).</td></tr>
-<tr><td><code>defaultValue</code></td><td></td><td></td><td>Valor inicial, quando o campo controla o valor sozinho.</td></tr>
-<tr><td><code>onChangeValue</code></td><td></td><td></td><td>Chamada a cada mudança, com o texto digitado. Também é chamada com <code>''</code> ao tocar no ✕.</td></tr>
-<tr><td><code>onChange</code></td><td></td><td></td><td>Chamada a cada mudança, com o evento. Também é chamada ao tocar no ✕.</td></tr>
-<tr><td><code>getSuggestions</code></td><td></td><td></td><td>Mostra uma lista de sugestões a partir do texto digitado. Ao escolher uma, ela vira o texto do campo.¹</td></tr>
-<tr><td><code>shouldShowSuggestions</code></td><td><code>'focus' | number</code></td><td><code>'focus'</code></td><td>Quando mostrar as sugestões: <code>'focus'</code> ao focar o campo, ou um número para mostrar só depois de digitar essa quantidade de caracteres (ex.: <code>3</code>).</td></tr>
-<tr><td><code>withSuggestionsEmptyCase</code></td><td></td><td><code>false</code></td><td>Texto quando não há sugestões. Com <code>true</code>, mostra "Sem sugestões"; com um texto, mostra esse texto. Com <code>false</code>, a lista não aparece.</td></tr>
-<tr><td><code>validate</code></td><td></td><td></td><td>Valida o texto dentro de um <code>Form</code>: devolve a mensagem de erro, ou <code>undefined</code> se estiver certo.</td></tr>
-<tr><td><code>validateOnBlurInsideForm</code></td><td>sim/não</td><td><code>true</code></td><td>Dentro de um <code>Form</code>, valida ao perder o foco. Com <code>false</code>, só valida ao enviar.</td></tr>
-<tr><td><code>helperText</code></td><td></td><td></td><td>Texto de ajuda embaixo do campo. Quando há erro, a mensagem de erro aparece no lugar dele.</td></tr>
-<tr><td><code>error</code></td><td>sim/não</td><td></td><td>Mostra o campo com visual de erro.</td></tr>
-<tr><td><code>optional</code></td><td>sim/não</td><td></td><td>Torna o campo não obrigatório e mostra "(opcional)" depois do rótulo. Sem ela, o campo é obrigatório dentro de um <code>Form</code>.²</td></tr>
-<tr><td><code>showOptionalLabel</code></td><td>sim/não</td><td><code>true</code></td><td>Com <code>false</code>, esconde o "(opcional)" do rótulo, mesmo com <code>optional</code>.</td></tr>
-<tr><td><code>disabled</code></td><td>sim/não</td><td></td><td>Desabilita o campo. Dentro de um <code>Form</code>, também fica desabilitado durante o envio.</td></tr>
-<tr><td><code>readOnly</code></td><td>sim/não</td><td></td><td>Campo só para leitura. O fundo fica cinza claro.</td></tr>
-<tr><td><code>inputMode</code></td><td><code>'text' | 'numeric' | 'decimal' | 'tel' | 'email' | 'url' | 'search' | 'none'</code></td><td></td><td>Teclado que aparece no celular (ex.: <code>'numeric'</code> para buscar por um número). Sem ela, o celular abre o teclado de busca.</td></tr>
-<tr><td><code>maxLength</code></td><td>número</td><td></td><td>Número máximo de caracteres.</td></tr>
-<tr><td><code>placeholder</code></td><td></td><td></td><td>Texto de exemplo dentro do campo, que aparece quando o campo tem foco e está vazio (ex.: <code>"Ex.: plano controle"</code>).</td></tr>
-<tr><td><code>autoFocus</code></td><td>sim/não</td><td></td><td>Coloca o foco no campo ao abrir a tela.</td></tr>
-<tr><td><code>onFocus</code></td><td></td><td></td><td>Chamada quando o campo recebe o foco.</td></tr>
-<tr><td><code>onBlur</code></td><td></td><td></td><td>Chamada quando o campo perde o foco.</td></tr>
-<tr><td><code>autoComplete</code></td><td></td><td></td><td>Tipo de preenchimento automático do navegador. Com <code>getSuggestions</code>, fica sempre desligado.</td></tr>
-<tr><td><code>preventCopy</code></td><td>sim/não</td><td>configuração do tema</td><td>Impede copiar e recortar o texto do campo.</td></tr>
-<tr><td><code>children</code></td><td></td><td></td><td>Não aceita <code>children</code>.</td></tr>
-</tbody></table>
-<p>¹ ℹ️ <strong>Sugestões:</strong> a lista abre embaixo do campo, com a largura dele, e mostra as sugestões que o <code>getSuggestions</code> devolve para o texto digitado. Diferente do <code>TextField</code>, no <code>SearchField</code> as sugestões funcionam também com <code>defaultValue</code> ou sem valor nenhum. Para o leitor de tela, o campo é uma caixa de combinação e a lista é anunciada com o rótulo do campo.</p>
-<p>² ℹ️ <strong>Busca dentro de um <code>Form</code>:</strong> sem <code>optional</code>, o campo é obrigatório e mostra "Este campo é obrigatório" quando fica vazio. Numa busca que só filtra a tela, use o campo fora de um <code>Form</code> ou com <code>optional</code>.</p>
-<p>ℹ️ <strong>Botão de apagar:</strong> o ✕ aparece à direita quando o campo tem texto. Ao tocar nele, o texto é apagado, o foco volta para o campo e as sugestões são recarregadas. Para o leitor de tela, o botão se chama "Apagar pesquisa" (o texto vem do tema e muda com o idioma). O espaço do botão fica reservado mesmo sem texto, para o campo não mudar de tamanho.</p>
-<p>ℹ️ <strong>Ícones:</strong> a lupa e o ✕ são fixos e não podem ser trocados. A lupa pode ser escondida com <code>withStartIcon={false}</code>.</p>
-<h3>No Figma: propriedades e diferenças Desktop × Mobile</h3>
-<h4>SearchField</h4><p><strong>Figma:</strong> biblioteca Desktop › Search Field [D] · biblioteca Mobile › Search Field</p>
-<p>ℹ️ No Figma, o Search Field tem a lupa à esquerda, o botão ✕ à direita e, no estado <code>Focused</code>, uma lista de sugestões que pode ser ligada. A lista é uma instância exposta (<code>Suggestion list</code>), com as próprias propriedades.</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><table><thead><tr><th>Propriedade</th><th>Desktop</th><th>Mobile</th><th>Diferença</th></tr></thead><tbody>
-<tr><td>Nome da propriedade de tema</td><td><code>Theme Context</code></td><td><code>Theme context</code></td><td>Só o nome da propriedade (maiúscula)</td></tr>
-<tr><td>Nome da lista de sugestões</td><td><code>Suggestion list</code></td><td><code>Suggestions list</code></td><td>Só o nome da instância</td></tr>
-<tr><td><code>❗Predictive dropdown [Deprecated]</code></td><td>Existe (desligada por padrão)</td><td>Não existe</td><td>Só o Desktop tem a lista de sugestões antiga, marcada como descontinuada</td></tr>
-</tbody></table>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
+<p class="resumo">O <strong>Search Field</strong> é um campo de busca com a lupa à esquerda e um botão ✕ para apagar o texto. Pode mostrar uma lista de sugestões enquanto a pessoa digita, mas aceita qualquer texto.</p>
+<div class="meta">
+<p><strong>No Figma:</strong> <code>Search Field [D]</code> na biblioteca Desktop e <code>Search Field</code> na biblioteca Mobile.<br>
+<strong>No código (nomes para o handoff):</strong> <code>SearchField</code>.<br>
+<strong>Também chamado de:</strong> campo de busca, busca, pesquisa, barra de busca.<br>
+<strong>Atualizado em:</strong> 02/12/2026.</p>
+<p>Legenda: 🎨 muda o visual · ♿ acessibilidade · ⚠️ ponto de atenção · ℹ️ informação.</p>
+</div>
+
+<nav class="sumario" aria-label="Nesta página">
+<h2 id="sumario">Nesta página</h2>
+<ol>
+<li><a href="#quando-usar">Quando usar o Search Field</a></li>
+<li><a href="#anatomia">Anatomia do Search Field</a></li>
+<li><a href="#comportamento">Comportamento do Search Field</a></li>
+<li><a href="#cores">Cores do Search Field</a></li>
+<li><a href="#acessibilidade">Acessibilidade do Search Field</a></li>
+<li><a href="#figma">Search Field no Figma (Desktop e Mobile)</a></li>
+<li><a href="#divergencias">Diferenças entre Figma e código (pontos de atenção no handoff)</a></li>
+<li><a href="#handoff">Handoff: o que informar para quem desenvolve</a></li>
+<li><a href="#suporte">Dúvidas reais respondidas pelo suporte</a></li>
+<li><a href="#faq">Perguntas frequentes sobre o Search Field</a></li>
+<li><a href="#historico">Histórico de mudanças do Search Field</a></li>
+</ol>
+</nav>
+
+<section id="quando-usar">
+<h2>Quando usar o Search Field</h2>
+<h3>Use o Search Field quando</h3>
+<ul>
+<li>A pessoa busca um conteúdo, produto ou ajuda.</li>
+<li>Sugestões ajudam, mas a pessoa pode buscar qualquer texto.</li>
+</ul>
+<h3>Não use o Search Field quando</h3>
+<ul>
+<li>O valor tem que ser uma das opções: use o <a href="componente-autocomplete.html">Autocomplete</a>.</li>
+<li>A lista é curta: use o <a href="componente-select.html">Select</a>.</li>
+</ul>
+</section>
+
+<section id="anatomia">
+<h2>Anatomia do Search Field</h2>
+<ul>
+<li><strong>Caixa do campo</strong>: igual à do <a href="componente-text-field.html">Text Field</a>. Tem borda de 1px, raio de 16px nas duas skins e altura de 56px no Mobile e 60px no Desktop.</li>
+<li><strong>Rótulo</strong>: dentro da caixa quando o campo está vazio; sobe e diminui quando há foco ou valor. Em campo opcional, ganha “(opcional)”.</li>
+<li><strong>Lupa</strong> (20px) à esquerda, ligada por padrão.</li>
+<li><strong>Valor</strong>: o texto da busca.</li>
+<li><strong>Botão ✕</strong> à direita: aparece quando há texto.</li>
+<li><strong>Lista de sugestões</strong> (opcional): abaixo do campo, com a mesma largura. Pode ter um estado vazio, com “Sem sugestões”.</li>
+<li><strong>Texto de ajuda</strong> (opcional): abaixo da caixa. No erro, fica vermelho e ganha um ícone de alerta.</li>
+</ul>
+</section>
+
+<section id="comportamento">
+<h2>Comportamento do Search Field</h2>
+<ul>
+<li>🧹 O ✕ apaga o texto; ele aparece sem empurrar o texto do lugar.</li>
+<li>📋 As sugestões aparecem ao focar o campo ou depois de alguns caracteres, conforme definido.</li>
+<li>🖱️ A sugestão muda de fundo no hover e ao ser pressionada.</li>
+<li>✏️ O estado muda sozinho: vazio sem foco, com foco e preenchido sem foco.</li>
+<li>🚫 Desabilitado: 50% de opacidade e sem foco. Só leitura: fundo cinza claro e o valor pode ser copiado.</li>
+</ul>
+</section>
+
+<section id="cores">
+<h2>Cores do Search Field</h2>
+<table>
+<thead><tr><th>Elemento</th><th>Token</th><th>Skin padrão (claro · escuro)</th><th>Skin Evolution (claro · escuro)</th></tr></thead>
+<tbody>
+<tr><td>Fundo da caixa</td><td><code>backgroundContainer</code></td><td>#FFFFFF · #242424</td><td>#FFFFFF · #252233</td></tr>
+<tr><td>Borda da caixa</td><td><code>inputBorder</code></td><td>#8A8C90 · #6D7D88</td><td>#9187A8 · #665D7A</td></tr>
+<tr><td>Rótulo com foco</td><td><code>textActivated</code></td><td>#660099 · #8433AD</td><td>#660099 · #7A2FB3</td></tr>
+<tr><td>Rótulo e texto de ajuda no erro</td><td><code>textError</code></td><td>#CC1F59 · #CC1F59</td><td>#CC1F59 · #CC1F59</td></tr>
+<tr><td>Fundo só leitura</td><td><code>neutralLow</code></td><td>#F6F6F6 · #313235</td><td>#F1EFF6 · #2D2A3D</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ Desabilitado, o campo inteiro fica com 50% de opacidade.</p>
+</section>
+
+<section id="acessibilidade">
+<h2>Acessibilidade do Search Field</h2>
+<ul>
+<li>♿ O botão ✕ é lido como “Apagar pesquisa”.</li>
+<li>⌨️ Setas percorrem as sugestões e Enter escolhe.</li>
+<li>♿ O rótulo fica sempre visível e é lido pelo leitor de tela; o texto de ajuda e o erro também.</li>
+</ul>
+</section>
+
+<section id="figma">
+<h2>Search Field no Figma (Desktop e Mobile)</h2>
+<p>No Figma, o Search Field tem a lupa à esquerda, o botão ✕ à direita e, no estado Focused, uma lista de sugestões que pode ser ligada.</p>
+<h3>Propriedades no Figma e equivalente no código</h3>
+<table>
+<thead><tr><th>Propriedade no Figma</th><th>Valores</th><th>No código</th><th>Status</th><th>Observação</th></tr></thead>
+<tbody>
 <tr><td>Rótulo (camada <code>Label</code>)</td><td>texto livre</td><td><code>label</code></td><td>✅</td><td></td></tr>
 <tr><td>Texto (camada <code>Input Text</code>)</td><td>texto livre</td><td><code>value</code> / <code>defaultValue</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Start icon</code></td><td><code>True</code> · <code>False</code></td><td><code>withStartIcon</code></td><td>✅</td><td>O trecho do Dev Mode não leva o <code>withStartIcon</code>: com a lupa desligada no design, informe no handoff.</td></tr>
-<tr><td><code>Helper text</code> + camada <code>Helper text</code></td><td><code>True</code> · <code>False</code> + texto</td><td><code>helperText</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Suggestions</code> + lista exposta (<code>Option 1</code> a <code>Option 5</code>)</td><td><code>True</code> · <code>False</code> + até 5 opções</td><td><code>getSuggestions</code></td><td>✅</td><td>No código, as sugestões vêm do <code>getSuggestions</code>, sem limite de quantidade, e aparecem ao focar o campo ou depois de alguns caracteres (<code>shouldShowSuggestions</code>).</td></tr>
-<tr><td><code>Empty state</code> + <code>Empty default text</code> (na lista)</td><td><code>False</code> · <code>True</code> + texto</td><td><code>withSuggestionsEmptyCase</code></td><td>✅</td><td>O texto padrão é diferente: "No suggestions available" no Figma e "Sem sugestões" no código (o texto do código muda com o idioma). Dá para passar um texto próprio nos dois.</td></tr>
-<tr><td><code>Slot</code> (na lista)</td><td><code>True</code> · <code>False</code> + conteúdo livre</td><td>sem prop</td><td>⚠️</td><td>No código, a lista só mostra textos: não aceita conteúdo livre.</td></tr>
-<tr><td>Botão ✕ (instância <code>Right icon</code>)</td><td>fixo</td><td>sem prop</td><td>✅</td><td>Fixo nos dois e só com texto no campo: no Figma, fica escondido no <code>Inactive</code>; no código, aparece sozinho quando há texto.</td></tr>
-<tr><td><code>Error</code></td><td><code>No</code> · <code>Yes</code></td><td><code>error</code></td><td>✅</td><td>No código, o erro também aparece sozinho dentro de um <code>Form</code>: campo obrigatório vazio ou regra do <code>validate</code>.</td></tr>
-<tr><td><code>Disabled</code></td><td><code>False</code> · <code>True</code></td><td><code>disabled</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Read only</code></td><td><code>False</code> · <code>True</code></td><td><code>readOnly</code></td><td>✅</td><td></td></tr>
-<tr><td><code>State</code></td><td><code>Inactive</code> · <code>Focused</code> · <code>Activated</code></td><td>sem prop</td><td>⚠️</td><td>No código, o estado muda sozinho: <code>Inactive</code> = vazio e sem foco, <code>Focused</code> = com foco, <code>Activated</code> = preenchido e sem foco.</td></tr>
-<tr><td><code>Theme Context</code></td><td><code>Default</code> · <code>Brand</code> · <code>Negative</code></td><td>sem prop</td><td>⚠️</td><td>No código, o campo tem sempre fundo branco; só o texto de ajuda muda de cor conforme o fundo.</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
+<tr><td><code>Start icon</code></td><td>True · False</td><td><code>withStartIcon</code></td><td>⚠️</td><td>O trecho do Dev Mode não leva o <code>withStartIcon</code>.</td></tr>
+<tr><td><code>Suggestions</code> + lista (Option 1 a Option 5)</td><td>True · False + até 5 opções</td><td><code>getSuggestions</code></td><td>✅</td><td>No código, sem limite de opções.</td></tr>
+<tr><td><code>Empty state</code> (na lista)</td><td>False · True + texto</td><td><code>withSuggestionsEmptyCase</code></td><td>⚠️</td><td>Texto padrão diferente.</td></tr>
+<tr><td><code>Slot</code> (na lista)</td><td>True · False + conteúdo livre</td><td>sem propriedade</td><td>⚠️</td><td>No código, só textos.</td></tr>
+<tr><td>Botão ✕</td><td>fixo</td><td>sem propriedade</td><td>✅</td><td>No código, aparece quando há texto.</td></tr>
+<tr><td><code>Helper text</code></td><td>True · False + texto</td><td><code>helperText</code></td><td>✅</td><td></td></tr>
+<tr><td><code>Error</code></td><td>No · Yes</td><td><code>error</code></td><td>✅</td><td>No código, o erro também aparece sozinho num formulário.</td></tr>
+<tr><td><code>Disabled</code></td><td>False · True</td><td><code>disabled</code></td><td>✅</td><td></td></tr>
+<tr><td><code>Read only</code></td><td>False · True</td><td><code>readOnly</code></td><td>✅</td><td></td></tr>
+<tr><td><code>State</code></td><td>Inactive · Focused · Activated</td><td>sem propriedade</td><td>⚠️</td><td>Automático no código.</td></tr>
+<tr><td><code>Theme Context</code></td><td>Default · Brand · Negative</td><td>sem propriedade</td><td>⚠️</td><td>No código, o campo não muda de cor pelo fundo.</td></tr>
+<tr><td><code>Small</code> (só Mobile)</td><td>False · True</td><td><code>small</code></td><td>⚠️</td><td>O trecho do Dev Mode não leva o <code>small</code>.</td></tr>
+</tbody>
+</table>
+<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver <a href="#divergencias">Diferenças entre Figma e código</a>).</p>
+<h3>Diferenças entre Desktop e Mobile no Figma</h3>
+<table>
+<thead><tr><th>Tema</th><th>Desktop</th><th>Mobile</th></tr></thead>
+<tbody>
+<tr><td>Nome da lista de sugestões</td><td><code>Suggestion list</code></td><td><code>Suggestions list</code></td></tr>
+<tr><td><code>❗Predictive dropdown [Deprecated]</code></td><td>Existe (desligada)</td><td>Não existe</td></tr>
+<tr><td>Nome da propriedade de tema</td><td><code>Theme Context</code></td><td><code>Theme context</code></td></tr>
+<tr><td>Variante <code>Small</code></td><td>Não existe</td><td>Existe (texto do valor menor)</td></tr>
+</tbody>
+</table>
 </section>
+
+<section id="divergencias">
+<h2>Diferenças entre Figma e código (pontos de atenção no handoff)</h2>
+<table>
+<thead><tr><th>#</th><th>Tema</th><th>No Figma</th><th>No código</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr id="dif-vazio"><td>1</td><td>Texto do estado vazio</td><td>“No suggestions available”.</td><td>“Sem sugestões”.</td><td>Use o texto em português no protótipo.</td></tr>
+<tr id="dif-lupa"><td>2</td><td>Lupa desligada</td><td><code>Start icon</code> False.</td><td>Existe, mas o Dev Mode não leva.</td><td>Se tirar a lupa, informe no handoff.</td></tr>
+<tr id="dif-slot"><td>3</td><td>Conteúdo da sugestão</td><td><code>Slot</code> aceita qualquer conteúdo.</td><td>Só texto.</td><td>Não use ícones ou imagens nas sugestões.</td></tr>
+<tr id="dif-quantidade"><td>4</td><td>Quantidade de sugestões</td><td>Até 5.</td><td>Sem limite.</td><td>Informe quantas mostrar.</td></tr>
+<tr id="dif-predictive"><td>5</td><td>Lista antiga</td><td><code>❗Predictive dropdown [Deprecated]</code> no Desktop.</td><td>Não existe.</td><td>Não use; use <code>Suggestions</code>.</td></tr>
+<tr id="dif-largura"><td>6</td><td>Largura padrão no Desktop</td><td>496px.</td><td>328px se nada for definido.</td><td>Informe a largura no handoff.</td></tr>
+<tr id="dif-foco"><td>7</td><td>Foco</td><td>Borda continua <code>inputBorder</code>.</td><td>Anel de foco do navegador em volta do campo.</td><td>Sem ação.</td></tr>
+<tr id="dif-theme-context"><td>8</td><td>Cor pelo fundo</td><td><code>Theme Context</code> Brand e Negative.</td><td>O campo é igual em qualquer fundo; só o texto de ajuda muda de cor.</td><td>Use o campo sobre fundo Default ou Alternative.</td></tr>
+<tr id="dif-small"><td>9</td><td>Tamanho pequeno</td><td>Variante <code>Small</code> só no Mobile.</td><td>Opção <code>small</code> em qualquer tela; o Dev Mode não a leva.</td><td>Se usar o Small, informe no handoff.</td></tr>
+<tr id="dif-validacao"><td>10</td><td>Erro automático</td><td>Só o <code>Error</code> ligado à mão.</td><td>Num formulário, o erro aparece sozinho: campo obrigatório vazio (“Este campo é obrigatório”) ou regra própria.</td><td>Escreva no handoff as mensagens de erro.</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ Sem diferença: caixa do campo, lupa, botão ✕, rótulo, texto de ajuda, erro, desabilitado e só leitura.</p>
+</section>
+
+<section id="handoff">
+<h2>Handoff: o que informar para quem desenvolve</h2>
+<ul>
+<li>O <strong>rótulo</strong> e o texto de ajuda.</li>
+<li>Se há <strong>sugestões</strong>, de onde vêm e quando aparecem.</li>
+<li>O que acontece ao buscar (Enter ou escolher uma sugestão).</li>
+<li>Se o campo é <strong>obrigatório</strong> ou opcional, e as mensagens de erro.</li>
+<li>A largura do campo no Desktop.</li>
+</ul>
+</section>
+
+<section id="suporte">
+<h2>Dúvidas reais respondidas pelo suporte</h2>
+<dl>
+<dt>Como ter lista de sugestões (autocomplete de endereço) num Text Field?</dt>
+<dd>O Text Field tem a prop de sugestões, mas não implementa o autocomplete: exige modo controlled, com todo o estado gerenciado pela squad. O Search Field já encapsula essa lógica (incluindo limpar). Recomendação: use o Search Field ou peça uma evolução do Text Field ao time global.<br><sub>Ref. #705 · 12/2025</sub></dd>
+</dl>
+</section>
+
+<section id="faq">
+<h2>Perguntas frequentes sobre o Search Field</h2>
+<dl>
+<dt>Search Field ou Autocomplete?</dt>
+<dd>Search Field quando a pessoa pode buscar qualquer texto; Autocomplete quando o valor tem que ser uma das opções.</dd>
+<dt>Dá para tirar a lupa?</dt>
+<dd>Sim. Informe no handoff, porque o Dev Mode não leva essa opção.</dd>
+<dt>Quando aparece o ✕?</dt>
+<dd>Quando há texto no campo.</dd>
+<dt>Qual o texto quando não há sugestões?</dt>
+<dd>“Sem sugestões”, se o estado vazio estiver ligado.</dd>
+<dt>Posso usar a Predictive dropdown?</dt>
+<dd>Não: ela está descontinuada. Use a propriedade <code>Suggestions</code>.</dd>
+</dl>
+</section>
+
+<section id="historico">
+<h2>Histórico de mudanças do Search Field</h2>
+<h3>Componente no código</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>17.1.0</td><td>O ✕ aparece sem empurrar o texto.</td></tr>
+<tr><td>16.56.0</td><td>Estilo das sugestões alinhado com o Select e o Autocomplete.</td></tr>
+<tr><td>16.45.0</td><td>Estado vazio nas sugestões.</td></tr>
+<tr><td>16.32.0</td><td>Lista de sugestões com a largura do campo.</td></tr>
+<tr><td>16.19.0</td><td>Opção de esconder a lupa.</td></tr>
+<tr><td>5.2.0</td><td>Search Field como componente.</td></tr>
+</tbody>
+</table>
+<h3>Bibliotecas do Figma</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>20.6.0</td><td>Melhorias no Search Field.</td></tr>
+<tr><td>20.5.0</td><td>Correção do tamanho do botão de limpar.</td></tr>
+<tr><td>20.4.0</td><td>Melhorias no Search Field.</td></tr>
+<tr><td>7.1.0</td><td>Lista de sugestões (Predictive dropdown).</td></tr>
+</tbody>
+</table>
+</section>
+</article>
+</main>
 <nav class="vizinhos" aria-label="Outros componentes"><p><a href="componente-responsive-layout.html" rel="prev">← ResponsiveLayout</a> · <a href="index.html#componentes">Todos os componentes</a> · <a href="componente-select.html" rel="next">Select →</a></p></nav>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
-</body></html>
+</body>
+</html>
