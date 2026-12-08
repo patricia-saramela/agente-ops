@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Blocks, Blocos do Advanced Data Card · Design System</title>
-<meta name="description" content="Blocks (blocos do Advanced Data Card: Row, Simple, Information, Value, Progress) no Design System Community. Quando usar cada bloco, props e regras.">
+<meta name="description" content="Blocks (Row, Simple, Information, Highlighted Value, Value e Progress) no Design System (Comunidade): os blocos de conteúdo do Advanced Data Card, quando usar cada um, medidas, cores e diferenças entre Figma e código.">
 <link rel="canonical" href="https://agente-ops.vercel.app/componente-blocks.html">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;color:#1a1a1a;max-width:1100px;margin:0 auto;padding:24px}
@@ -14,17 +14,24 @@ table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.92em}th,td{bo
 th{background:#f3eef7}code{background:#f2f2f2;padding:0 3px;border-radius:3px;font-size:.92em}
 blockquote{border-left:4px solid #c9b3dc;margin:.6em 0;padding:.2em 1em;background:#faf7fc}
 .cat{color:#666;margin-top:-.6em;font-size:.9em}.nota{color:#555;font-size:.9em}.meta{background:#f6f6f6;padding:10px 14px;border-radius:6px}
-nav ul{columns:3;font-size:.92em}nav li{break-inside:avoid}section.familia{border-top:4px solid #eee;margin-top:2em}
+nav.sumario ol{columns:2;font-size:.92em}nav.sumario li{break-inside:avoid}
+dt{font-weight:600;margin-top:.9em}dd{margin-left:0}
 sub{color:#777}
-.voltar{font-size:.9em}.resumo{font-size:1.08em}.desc{color:#555}</style>
+.voltar{font-size:.9em}.resumo{font-size:1.08em}</style>
 <script type="application/ld+json">
 [
  {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "Blocks (Community)",
-  "description": "Blocks (blocos do Advanced Data Card: Row, Simple, Information, Value, Progress) no Design System Community. Quando usar cada bloco, props e regras.",
+  "headline": "Blocks",
+  "description": "Blocks (Row, Simple, Information, Highlighted Value, Value e Progress) no Design System (Comunidade): os blocos de conteúdo do Advanced Data Card, quando usar cada um, medidas, cores e diferenças entre Figma e código.",
+  "keywords": "blocks, blocos, row block, simple block, information block, highlighted value block, value block, progress block, advanced data card, comunidade, community",
+  "audience": {
+   "@type": "Audience",
+   "audienceType": "Designers de produto"
+  },
   "inLanguage": "pt-BR",
+  "dateModified": "2026-12-07",
   "url": "https://agente-ops.vercel.app/componente-blocks.html",
   "isPartOf": {
    "@type": "WebSite",
@@ -45,8 +52,70 @@ sub{color:#777}
    {
     "@type": "ListItem",
     "position": 2,
-    "name": "Blocks (Community)",
+    "name": "Blocks",
     "item": "https://agente-ops.vercel.app/componente-blocks.html"
+   }
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Posso usar os Blocks fora do Advanced Data Card?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não é recomendado. Eles foram feitos para a área de blocos desse card, que coloca o espaço e as linhas entre eles. Para listas, use Row ou Boxed Row."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual bloco uso para mostrar um preço?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O Highlighted Value Block para o preço em destaque de uma oferta, ou o Information Block para um valor ao lado de um título e uma descrição. Os dois aceitam um preço antigo riscado."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual bloco uso para consumo de internet?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O Progress Block: título, barra de progresso e o valor (ex.: “12 GB” e “de 20 GB”)."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "A descrição pode ter mais de duas linhas?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim. No código, a descrição aceita quantos parágrafos forem necessários. No Figma, há só duas camadas; escreva o restante no handoff."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso mudar a cor do valor?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim, no código. Informe o token da cor no handoff, porque no Figma o valor usa sempre a cor principal."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Quantos valores cabem no Highlighted Value Block?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "No Figma, até 4. No código, não há limite."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O Row Block mostra descrição e avatares juntos?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. No código, o lado direito tem a descrição ou o grupo de avatares. Desligue um deles no Figma."
+    }
    }
   ]
  }
@@ -55,213 +124,281 @@ sub{color:#777}
 </head>
 <body>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
+<main>
+<article>
 <h1>Blocks (Community)</h1>
-<p class="resumo">Os Blocks são os blocos de conteúdo da área de blocos do Advanced Data Card: linhas de texto e valor, valores em destaque, progresso e outras informações, empilhados e separados por linhas. Use-os só dentro desse card, escolhendo o bloco conforme o tipo de dado a mostrar. Fazem parte da Community, fora do núcleo do Design System.</p>
-<p class="cat">Parte 5 · Referência por componente</p><p>Cada página de componente tem: <strong>Resumo</strong>; <strong>Regras que não aparecem no Figma</strong>; <strong>Comportamento no código</strong> (o que acontece de fato na tela); <strong>No Figma</strong> (propriedades e diferenças Desktop × Mobile); e <strong>Dúvidas reais respondidas pelo suporte</strong>. Legenda: 🎨 muda o visual; ♿ acessibilidade; ⚠️ ponto de atenção; ℹ️ informação.</p><section class="familia" id="c-blocks">
-<p class="cat">Comunidade (componentes da marca no Design System)</p>
-<h3>Resumo</h3>
-<p>Blocos de conteúdo para a área de blocos (<code>slot</code>) do <code>CommunityAdvancedDataCard</code>. Cada bloco mostra um tipo de informação, e o card os empilha separados por linhas:</p>
+<p class="resumo">Os <strong>Blocks</strong> são os blocos de conteúdo da área de blocos do <a href="componente-advanced-data-card.html">Advanced Data Card</a>: linhas de texto e valor, valores em destaque, progresso e outras informações, empilhados e separados por linhas. Use-os só dentro desse card, escolhendo o bloco conforme o tipo de dado. São seis blocos, todos da Comunidade.</p>
+<div class="meta">
+<p><strong>No Figma:</strong> <code>Community/Blocks/RowBlock</code>, <code>SimpleBlock</code>, <code>InformationBlock</code>, <code>HighlightedValueBlock</code>, <code>ValueBlock</code> e <code>ProgressBlock</code>, na página Community das bibliotecas Desktop (com <code>[D]</code> no nome) e Mobile.<br>
+<strong>No código (nomes para o handoff):</strong> <code>CommunityRowBlock</code>, <code>CommunitySimpleBlock</code>, <code>CommunityInformationBlock</code>, <code>CommunityHighlightedValueBlock</code>, <code>CommunityValueBlock</code> e <code>CommunityProgressBlock</code>.<br>
+<strong>Também chamado de:</strong> blocos, blocos do Advanced Data Card.<br>
+<strong>Atualizado em:</strong> 07/12/2026.</p>
+<p>Legenda: 🎨 muda o visual · ♿ acessibilidade · ⚠️ ponto de atenção · ℹ️ informação.</p>
+</div>
+
+<nav class="sumario" aria-label="Nesta página">
+<h2 id="sumario">Nesta página</h2>
+<ol>
+<li><a href="#quando-usar">Quando usar os Blocks</a></li>
+<li><a href="#anatomia">Anatomia dos Blocks</a></li>
+<li><a href="#comportamento">Comportamento dos Blocks</a></li>
+<li><a href="#cores">Cores dos Blocks</a></li>
+<li><a href="#acessibilidade">Acessibilidade dos Blocks</a></li>
+<li><a href="#figma">Blocks no Figma (Desktop e Mobile)</a></li>
+<li><a href="#divergencias">Diferenças entre Figma e código (pontos de atenção no handoff)</a></li>
+<li><a href="#handoff">Handoff: o que informar para quem desenvolve</a></li>
+<li><a href="#suporte">Dúvidas reais respondidas pelo suporte</a></li>
+<li><a href="#faq">Perguntas frequentes sobre os Blocks</a></li>
+<li><a href="#historico">Histórico de mudanças dos Blocks</a></li>
+</ol>
+</nav>
+
+<section id="quando-usar">
+<h2>Quando usar os Blocks</h2>
+<h3>Use os Blocks quando</h3>
 <ul>
-<li><strong><code>CommunityRowBlock</code></strong>: uma linha com um texto à esquerda e um valor (ou um grupo de avatares) à direita.
-</li>
-<li><strong><code>CommunitySimpleBlock</code></strong>: uma imagem pequena, um texto e um texto de destaque à direita.
-</li>
-<li><strong><code>CommunityInformationBlock</code></strong>: título e descrição à esquerda e um valor (com um valor riscado opcional) à direita.
-</li>
-<li><strong><code>CommunityHighlightedValueBlock</code></strong>: um ou mais valores em destaque, grandes, com etiqueta, pré-título, valor riscado, título e descrição.
-</li>
-<li><strong><code>CommunityValueBlock</code></strong>: um título, um valor grande e uma descrição.
-</li>
-<li><strong><code>CommunityProgressBlock</code></strong>: um título, uma barra de progresso e um valor grande (ex.: consumo de internet).
-</li></ul>
-<p>ℹ️ <strong>Comunidade:</strong> são componentes do <strong>Design System Community</strong>: ficam no pacote do Design System para serem compartilhados entre projetos, mas não fazem parte do núcleo do design system.</p>
-<p>ℹ️ <strong>Importação:</strong> importe os blocos com o prefixo <code>Community</code> de <code>o pacote do Design System</code> (ex.: <code>CommunityValueBlock</code>). Os mesmos blocos também existem sem o prefixo (ex.: <code>ValueBlock</code>) em <code>o pacote "community" do Design System</code>, mas o próprio Design System avisa que esse caminho tem problemas com algumas versões do Next.js.</p>
-<h3>Regras que não aparecem no Figma (pontos de atenção no handoff)</h3>
-<h4>CommunityHighlightedValueBlock</h4><ul>
-<li>⚠️ <strong>Cor dos valores:</strong> se algum valor em destaque tem outra cor (ex.: a da marca), informe: no código, cada valor aceita uma cor própria (<code>valueColor</code>).
-</li>
-<li>⚠️ <strong>Dev Mode:</strong> o trecho de código é sempre <code>&lt;HighlightedValueBlock /&gt;</code>, sem nenhuma outra prop, qualquer que seja o design, e importa de <code>o pacote "community" do Design System</code> (sem o prefixo <code>Community</code>). Informe os textos e as partes ligadas no handoff, e use <code>CommunityHighlightedValueBlock</code> de <code>o pacote do Design System</code> no código.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><table><thead><tr><th>Combinação</th><th>Figma</th><th>Código</th></tr></thead><tbody>
-<tr><td>Mais de 4 valores em destaque</td><td>Não existe</td><td>Existe. ⚠️ Diferente.</td></tr>
-<tr><td>Bloco sem nenhum valor em destaque</td><td>Não existe: o primeiro aparece sempre</td><td>Existe: o <code>headings</code> é opcional. ⚠️ Diferente.</td></tr>
-</tbody></table>
-<h4>CommunityInformationBlock</h4><ul>
-<li>⚠️ <strong>Cor do valor:</strong> se o valor não usa a cor de texto principal, informe a cor.
-</li>
-<li>⚠️ <strong>Dev Mode:</strong> o trecho de código é sempre <code>&lt;InformationBlock /&gt;</code>, sem nenhuma outra prop, qualquer que seja o design, e importa de <code>o pacote "community" do Design System</code> (sem o prefixo <code>Community</code>). Informe os textos e as partes ligadas no handoff, e use <code>CommunityInformationBlock</code> de <code>o pacote do Design System</code> no código.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><table><thead><tr><th>Combinação</th><th>Figma</th><th>Código</th></tr></thead><tbody>
-<tr><td>Mais de 2 parágrafos na descrição</td><td>Não existe: o máximo é 2</td><td>Existe. ⚠️ Diferente.</td></tr>
-</tbody></table>
-<h4>CommunityProgressBlock</h4><ul>
-<li>⚠️ <strong>Progresso:</strong> informe a porcentagem da barra e o texto do valor em destaque, que precisa fazer sentido sozinho para o leitor de tela (ex.: "12 GB" e "de 20 GB").
-</li>
-<li>⚠️ <strong>Dev Mode:</strong> o trecho de código é sempre <code>&lt;ProgressBlock /&gt;</code> (com o mesmo <code>heading</code> de exemplo: <code>75%</code> e "Progress"), sem nenhuma outra prop, qualquer que seja o design, e importa de <code>o pacote "community" do Design System</code> (sem o prefixo <code>Community</code>). Informe os textos e as partes ligadas no handoff, e use <code>CommunityProgressBlock</code> de <code>o pacote do Design System</code> no código.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><p>As combinações do Figma existem no código.</p>
-<h4>CommunityRowBlock</h4><ul>
-<li>⚠️ <strong>Descrição ou avatares:</strong> à direita, use a descrição <strong>ou</strong> o grupo de avatares. No Figma, os dois vêm ligados por padrão: desligue um.
-</li>
-<li>⚠️ <strong>Dev Mode:</strong> o trecho de código é sempre <code>&lt;RowBlock /&gt;</code>, sem nenhuma outra prop, qualquer que seja o design, e importa de <code>o pacote "community" do Design System</code> (sem o prefixo <code>Community</code>). Informe os textos e as partes ligadas no handoff, e use <code>CommunityRowBlock</code> de <code>o pacote do Design System</code> no código.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><table><thead><tr><th>Combinação</th><th>Figma</th><th>Código</th></tr></thead><tbody>
-<tr><td>Descrição e grupo de avatares juntos</td><td>Existe (os dois vêm ligados por padrão)</td><td>Não existe: o código aceita <strong>um</strong> dos dois à direita. ⚠️ Diferente.</td></tr>
-</tbody></table>
-<h4>CommunitySimpleBlock</h4><ul>
-<li>⚠️ <strong>Dev Mode:</strong> o trecho de código é sempre <code>&lt;SimpleBlock /&gt;</code>, sem nenhuma outra prop, qualquer que seja o design, e importa de <code>o pacote "community" do Design System</code> (sem o prefixo <code>Community</code>). Informe os textos e as partes ligadas no handoff, e use <code>CommunitySimpleBlock</code> de <code>o pacote do Design System</code> no código.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><p>As combinações do Figma existem no código.</p>
-<h4>CommunityValueBlock</h4><ul>
-<li>⚠️ <strong>Cor do valor:</strong> se o valor não usa a cor de texto principal, informe a cor.
-</li>
-<li>⚠️ <strong>Dev Mode:</strong> o trecho de código é sempre <code>&lt;ValueBlock /&gt;</code>, sem nenhuma outra prop, qualquer que seja o design, e importa de <code>o pacote "community" do Design System</code> (sem o prefixo <code>Community</code>). Informe os textos e as partes ligadas no handoff, e use <code>CommunityValueBlock</code> de <code>o pacote do Design System</code> no código.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><table><thead><tr><th>Combinação</th><th>Figma</th><th>Código</th></tr></thead><tbody>
-<tr><td>Mais de 2 parágrafos na descrição</td><td>Não existe: o máximo é 2</td><td>Existe. ⚠️ Diferente.</td></tr>
-</tbody></table>
-<h3>Comportamento no código (versão 18.0.0)</h3>
-<p class="nota">Tabelas de propriedades sem as props só técnicas. "Padrão" é o valor usado quando nada é informado.</p>
-<h4>CommunityBlocks</h4><h5>Propriedades</h5><h6>CommunityRowBlock</h6>
-<table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>title</code></td><td></td><td></td><td>Texto à esquerda.</td></tr>
-<tr><td><code>description</code></td><td></td><td></td><td>Texto à direita, na cor secundária. Não pode ser usado junto com <code>stackingGroup</code>.</td></tr>
-<tr><td><code>stackingGroup</code></td><td></td><td></td><td>Grupo de avatares ou imagens à direita, no lugar da <code>description</code>.</td></tr>
-</tbody></table>
-<h6>CommunitySimpleBlock</h6>
-<table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>image</code></td><td></td><td></td><td>Imagem pequena à esquerda (ex.: o logo de um app), com os cantos arredondados pequenos.</td></tr>
-<tr><td><code>description</code></td><td></td><td></td><td>Texto ao lado da imagem, na cor secundária.</td></tr>
-<tr><td><code>rightText</code></td><td></td><td></td><td>Texto à direita, na cor da marca (ex.: "Incluso").</td></tr>
-</tbody></table>
-<h6>CommunityInformationBlock</h6>
-<table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>valueColor</code></td><td></td><td>cor de texto principal</td><td>🎨 Cor do <code>value</code> (ex.: <code>skinVars.colors.textBrand</code>).</td></tr>
-<tr><td><code>title</code></td><td></td><td></td><td>Título à esquerda.</td></tr>
-<tr><td><code>description</code></td><td></td><td></td><td>Texto embaixo do título, na cor secundária. Com uma lista, cada item vira um parágrafo.</td></tr>
-<tr><td><code>value</code></td><td></td><td></td><td>Valor à direita, em texto médio (<code>Text5</code>), alinhado com a última linha do lado esquerdo.</td></tr>
-<tr><td><code>secondaryValue</code></td><td></td><td></td><td>Valor riscado acima do <code>value</code> (ex.: o preço antigo).</td></tr>
-</tbody></table>
-<h6>CommunityHighlightedValueBlock</h6>
-<table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>headline</code></td><td></td><td></td><td>Etiqueta no topo (ex.: <code>&lt;Tag type="promo"&gt;Oferta&lt;/Tag&gt;</code>), com 24px de espaço até o resto.</td></tr>
-<tr><td><code>pretitle</code></td><td></td><td></td><td>Texto pequeno acima dos valores.</td></tr>
-<tr><td><code>strikedValue</code></td><td></td><td></td><td>Valor riscado acima dos valores (ex.: o preço antigo).</td></tr>
-<tr><td><code>headings</code></td><td></td><td></td><td>Valores em destaque, um por linha: cada um com o valor grande (<code>Text8</code>), um texto ao lado (ex.: "/mês") e uma cor própria opcional.</td></tr>
-<tr><td><code>title</code></td><td></td><td></td><td>Título embaixo dos valores.</td></tr>
-<tr><td><code>description</code></td><td></td><td></td><td>Texto embaixo do título, na cor secundária. Com uma lista, cada item vira um parágrafo.</td></tr>
-</tbody></table>
-<h6>CommunityValueBlock</h6>
-<table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>valueColor</code></td><td></td><td>cor de texto principal</td><td>🎨 Cor do <code>value</code>.</td></tr>
-<tr><td><code>title</code></td><td></td><td></td><td>Título acima do valor.</td></tr>
-<tr><td><code>value</code></td><td></td><td></td><td>Valor grande (<code>Text8</code>).</td></tr>
-<tr><td><code>description</code></td><td></td><td></td><td>Texto embaixo do valor, na cor secundária. Com uma lista, cada item vira um parágrafo.</td></tr>
-</tbody></table>
-<h6>CommunityProgressBlock</h6>
-<table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>reverse</code></td><td>sim/não</td><td></td><td>🎨 Barra de progresso no sentido contrário (da direita para a esquerda).</td></tr>
-<tr><td><code>heading</code> (obrigatória)</td><td></td><td></td><td>Valor grande (<code>Text8</code>) embaixo da barra, com um texto ao lado (ex.: <code>{value: '12 GB', text: 'de 20 GB'}</code>) e uma cor própria opcional.</td></tr>
-<tr><td><code>title</code></td><td></td><td></td><td>Título acima da barra.</td></tr>
-<tr><td><code>stackingGroup</code></td><td></td><td></td><td>Grupo de avatares ou imagens à direita do título.</td></tr>
-<tr><td><code>progressPercent</code></td><td>número</td><td></td><td>Quanto da barra está preenchido, de 0 a 100. Sem ele, a barra não aparece.</td></tr>
-<tr><td><code>description</code></td><td></td><td></td><td>Texto embaixo do valor, na cor secundária.</td></tr>
-</tbody></table>
-<p>¹ ⚠️ <strong><code>aria-label</code> sem efeito:</strong> os blocos colocam o <code>aria-label</code> num elemento sem papel (<code>role</code>), e a maioria dos leitores de tela ignora o <code>aria-label</code> nesse caso. Na prática, o leitor de tela lê os textos do bloco. Dentro de um <code>CommunityAdvancedDataCard</code> clicável, o card é lido de uma vez, com os textos dos blocos incluídos.</p>
-<p>ℹ️ <strong>Barra de progresso:</strong> a barra do <code>CommunityProgressBlock</code> não é lida pelo leitor de tela; o valor do <code>heading</code> é que informa o progresso. Escreva o <code>heading</code> de um jeito que faça sentido sozinho (ex.: "12 GB" e "de 20 GB").</p>
-<p>ℹ️ <strong>Onde usar:</strong> os blocos foram feitos para o <code>slot</code> do <code>CommunityAdvancedDataCard</code>, que coloca o espaço e as linhas entre eles. Fora do card, eles não têm espaço interno nem borda.</p>
-<p>ℹ️ <strong>Sem <code>testid</code>:</strong> os blocos não aceitam <code>dataAttributes</code>.</p>
-<p>ℹ️ <strong>Figma:</strong> os seis blocos ficam na página <strong>Community</strong> do biblioteca Desktop e do biblioteca Mobile, como <code>Community/Blocks/...</code> (ex.: <code>Community/Blocks/ValueBlock</code>). Comparações: RowBlock, SimpleBlock, InformationBlock, HighlightedValueBlock, ValueBlock e ProgressBlock.</p>
-<h3>No Figma: propriedades e diferenças Desktop × Mobile</h3>
-<h4>CommunityHighlightedValueBlock</h4><p><strong>Figma:</strong> biblioteca Desktop › Community/Blocks/HighlightedValueBlock [D] · biblioteca Mobile › Community/Blocks/HighlightedValueBlock</p>
-<p>ℹ️ No Figma, o bloco tem etiqueta, pré-título, valor riscado, até 4 valores em destaque, título e duas linhas de descrição, cada um com uma propriedade para ligar e desligar.</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><table><thead><tr><th>Propriedade</th><th>Desktop</th><th>Mobile</th><th>Diferença</th></tr></thead><tbody>
-<tr><td>Etiqueta (instância <code>Tag</code>)</td><td>Não exposta</td><td>Exposta</td><td>Só no Mobile as propriedades da Tag aparecem no painel do bloco</td></tr>
-</tbody></table>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td><code>Tag</code></td><td><code>True</code> · <code>False</code></td><td><code>headline</code></td><td>✅</td><td>No código, a etiqueta é uma <code>Tag</code> passada no <code>headline</code>.</td></tr>
-<tr><td><code>Pretitle</code></td><td><code>True</code> · <code>False</code></td><td><code>pretitle</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Striked value</code></td><td><code>True</code> · <code>False</code></td><td><code>strikedValue</code></td><td>✅</td><td></td></tr>
-<tr><td>Valores em destaque (o primeiro sempre visível, mais <code>Heading 02</code>, <code>Heading 03</code> e <code>Heading 04</code>)</td><td><code>True</code> · <code>False</code></td><td><code>headings</code></td><td>✅</td><td>Cada valor tem o número grande e um texto ao lado. No código, o <code>headings</code> é uma lista sem limite.</td></tr>
-<tr><td><code>Title</code></td><td><code>True</code> · <code>False</code></td><td><code>title</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Description 01</code> e <code>Description 02</code></td><td><code>True</code> · <code>False</code></td><td><code>description</code></td><td>✅</td><td>No código, o <code>description</code> aceita um texto ou uma lista de parágrafos, sem limite.</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
-<h4>CommunityInformationBlock</h4><p><strong>Figma:</strong> biblioteca Desktop › Community/Blocks/InformationBlock [D] · biblioteca Mobile › Community/Blocks/InformationBlock</p>
-<p>ℹ️ No Figma, o bloco tem título e duas linhas de descrição à esquerda e, à direita, um valor riscado e o valor principal, cada um com uma propriedade para ligar e desligar.</p>
-<p>ℹ️ O bloco tem <strong>Code Connect só no Desktop</strong>: no Mobile, o Dev Mode não mostra o trecho de código.</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><table><thead><tr><th>Propriedade</th><th>Desktop</th><th>Mobile</th><th>Diferença</th></tr></thead><tbody>
-<tr><td>Ligação de código (Code Connect)</td><td>Existe</td><td>Sem ligação de código</td><td>O Mobile não tem Code Connect: o Dev Mode não mostra o trecho de código</td></tr>
-</tbody></table>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td><code>Title</code></td><td><code>True</code> · <code>False</code></td><td><code>title</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Description 01</code> e <code>Description 02</code></td><td><code>True</code> · <code>False</code></td><td><code>description</code></td><td>✅</td><td>No código, o <code>description</code> aceita um texto ou uma lista de parágrafos, sem limite.</td></tr>
-<tr><td><code>Secondary value</code></td><td><code>True</code> · <code>False</code></td><td><code>secondaryValue</code></td><td>✅</td><td>Riscado nos dois.</td></tr>
-<tr><td><code>Main Value</code></td><td><code>True</code> · <code>False</code></td><td><code>value</code></td><td>✅</td><td></td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
-<h4>CommunityProgressBlock</h4><p><strong>Figma:</strong> biblioteca Desktop › Community/Blocks/ProgressBlock [D] · biblioteca Mobile › Community/Blocks/ProgressBlock</p>
-<p>ℹ️ No Figma, o bloco tem o cabeçalho (título e grupo de avatares), a barra de progresso, o valor em destaque e a descrição.</p>
-<p>ℹ️ O bloco tem <strong>Code Connect só no Desktop</strong>: no Mobile, o Dev Mode não mostra o trecho de código.</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><table><thead><tr><th>Propriedade</th><th>Desktop</th><th>Mobile</th><th>Diferença</th></tr></thead><tbody>
-<tr><td>Ligação de código (Code Connect)</td><td>Existe</td><td>Sem ligação de código</td><td>O Mobile não tem Code Connect: o Dev Mode não mostra o trecho de código</td></tr>
-</tbody></table>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td><code>Header</code> (camada <code>Title</code>)</td><td><code>True</code> · <code>False</code></td><td><code>title</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Stacked group</code></td><td><code>True</code> · <code>False</code></td><td><code>stackingGroup</code></td><td>✅</td><td></td></tr>
-<tr><td><code>ProgressBar</code></td><td><code>True</code> · <code>False</code></td><td><code>progressPercent</code></td><td>✅</td><td>No código, a barra aparece quando há <code>progressPercent</code>.</td></tr>
-<tr><td>Valor em destaque (camadas <code>Value</code> e <code>Support Text</code>)</td><td>sempre visível</td><td><code>heading</code></td><td>✅</td><td>Obrigatório nos dois.</td></tr>
-<tr><td><code>Description</code></td><td><code>True</code> · <code>False</code></td><td><code>description</code></td><td>✅</td><td></td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
-<h4>CommunityRowBlock</h4><p><strong>Figma:</strong> biblioteca Desktop › Community/Blocks/RowBlock [D] · biblioteca Mobile › Community/Blocks/RowBlock</p>
-<p>ℹ️ No Figma, o bloco tem um título à esquerda e, à direita, uma descrição e um grupo de avatares, cada um com uma propriedade para ligar e desligar.</p>
-<p>ℹ️ O bloco tem <strong>Code Connect só no Desktop</strong>: no Mobile, o Dev Mode não mostra o trecho de código.</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><table><thead><tr><th>Propriedade</th><th>Desktop</th><th>Mobile</th><th>Diferença</th></tr></thead><tbody>
-<tr><td>Ligação de código (Code Connect)</td><td>Existe</td><td>Sem ligação de código</td><td>O Mobile não tem Code Connect: o Dev Mode não mostra o trecho de código</td></tr>
-</tbody></table>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td><code>Title</code></td><td><code>True</code> · <code>False</code></td><td><code>title</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Description</code></td><td><code>True</code> · <code>False</code></td><td><code>description</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Stacked group</code></td><td><code>True</code> · <code>False</code></td><td><code>stackingGroup</code></td><td>✅</td><td></td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
-<h4>CommunitySimpleBlock</h4><p><strong>Figma:</strong> biblioteca Desktop › Community/Blocks/SimpleBlock [D] · biblioteca Mobile › Community/Blocks/SimpleBlock</p>
-<p>ℹ️ No Figma, o bloco tem uma imagem pequena, uma descrição e um texto à direita, cada um com uma propriedade para ligar e desligar.</p>
-<p>ℹ️ O bloco tem <strong>Code Connect só no Desktop</strong>: no Mobile, o Dev Mode não mostra o trecho de código.</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><table><thead><tr><th>Propriedade</th><th>Desktop</th><th>Mobile</th><th>Diferença</th></tr></thead><tbody>
-<tr><td>Ligação de código (Code Connect)</td><td>Existe</td><td>Sem ligação de código</td><td>O Mobile não tem Code Connect: o Dev Mode não mostra o trecho de código</td></tr>
-</tbody></table>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td><code>Image</code></td><td><code>True</code> · <code>False</code></td><td><code>image</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Description</code></td><td><code>True</code> · <code>False</code></td><td><code>description</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Right text</code></td><td><code>True</code> · <code>False</code></td><td><code>rightText</code></td><td>✅</td><td>Desligado por padrão no Figma.</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
-<h4>CommunityValueBlock</h4><p><strong>Figma:</strong> biblioteca Desktop › Community/Blocks/ValueBlock [D] · biblioteca Mobile › Community/Blocks/ValueBlock</p>
-<p>ℹ️ No Figma, o bloco tem título, valor grande e duas linhas de descrição, cada um com uma propriedade para ligar e desligar.</p>
-<p>ℹ️ O bloco tem <strong>Code Connect só no Desktop</strong>: no Mobile, o Dev Mode não mostra o trecho de código.</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><table><thead><tr><th>Propriedade</th><th>Desktop</th><th>Mobile</th><th>Diferença</th></tr></thead><tbody>
-<tr><td>Ligação de código (Code Connect)</td><td>Existe</td><td>Sem ligação de código</td><td>O Mobile não tem Code Connect: o Dev Mode não mostra o trecho de código</td></tr>
-</tbody></table>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td><code>Title</code></td><td><code>True</code> · <code>False</code></td><td><code>title</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Value</code></td><td><code>True</code> · <code>False</code></td><td><code>value</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Description 01</code> e <code>Description 02</code></td><td><code>True</code> · <code>False</code></td><td><code>description</code></td><td>✅</td><td>No código, o <code>description</code> aceita um texto ou uma lista de parágrafos, sem limite.</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
-<h3>Dúvidas reais respondidas pelo suporte</h3>
-<p><strong>Dúvida:</strong> O Information Block aceita duas descriptions? <strong>Resposta:</strong> Há um exemplo de aplicação no Playroom mostrando como fazer.</p>
-<p><sub>Ref. #129 · 01/2025</sub></p>
-<p><strong>Dúvida:</strong> No Highlighted Value Block [D] dentro do Advanced Data Card, o valor (Text Preset 8) quebra em telas de 1024–1366px. Posso usar Preset 7? <strong>Resposta:</strong> Faz sentido como melhoria, mas não altere o preset por conta própria: o tema foi encaminhado a Pesquisa e Evolução para avaliação.</p>
-<p><sub>Ref. #503 · 09/2025 · ⚠️ limitação atual</sub></p>
-<p><strong>Dúvida:</strong> Posso usar os Blocks (de Community) para montar listas menores e mais compactas? <strong>Resposta:</strong> <strong>Não.</strong> Os Blocks foram feitos para uso quase exclusivo no <strong>Advanced Data Card</strong>. Para listas, use <strong>Row</strong> ou <strong>Boxed Row</strong> com os espaçamentos do Design System.</p>
-<p><sub>Ref. #1071 · 06/2026</sub></p>
-<p><strong>Dúvida:</strong> Ao usar o tamanho Snap no Cover Card, o Highlighted Value Block do slot não ajusta os textos. <strong>Resposta:</strong> A variação <strong>snap</strong> não muda o conteúdo de um slot. Monte o bloco de forma <strong>atômica</strong> (ou com base no Highlighted Value Block) e coloque no slot. Na nova versão do app, os blocks serão atômicos. Mudanças muito fora do comum devem ser apresentadas a Pesquisa e Evolução.</p>
-<p><sub>Ref. #1194 · 07/2026</sub></p>
-<p><strong>Dúvida:</strong> O texto do Progress Block é grande demais. Posso diminuir? <strong>Resposta:</strong> O Progress Block é uma <strong>construção atômica</strong>, então dá para reduzir. Mas mantenha <strong>coerência</strong>: se outros cards do mesmo contexto (ex.: assinaturas) usam Progress Bar ou outro tamanho, siga o mesmo padrão em todos os lugares, para não criar vários padrões para o mesmo fluxo.</p>
-<p><sub>Ref. #1258 · 08/2026</sub></p>
+<li>Monta a área de blocos de um <a href="componente-advanced-data-card.html">Advanced Data Card</a>. Escolha o bloco pelo tipo de dado:
+<ul>
+<li><strong>Row Block</strong>: um rótulo e um valor curto, ou um grupo de avatares (ex.: “Apps incluídos” + logos).</li>
+<li><strong>Simple Block</strong>: uma imagem pequena, um texto e um destaque à direita (ex.: um app + “Incluso”).</li>
+<li><strong>Information Block</strong>: título e descrição com um valor à direita, com preço antigo opcional.</li>
+<li><strong>Highlighted Value Block</strong>: um ou mais valores grandes, como o preço de uma oferta.</li>
+<li><strong>Value Block</strong>: um único valor grande com título e descrição.</li>
+<li><strong>Progress Block</strong>: consumo ou progresso, com barra (ex.: “12 GB de 20 GB”).</li>
+</ul></li>
+</ul>
+<h3>Não use os Blocks quando</h3>
+<ul>
+<li>Monta uma lista, mesmo compacta: use <a href="componente-list.html">Row ou Boxed Row</a> (Ref. #1071).</li>
+<li>Está fora do Advanced Data Card: fora dele, os blocos não têm espaço interno nem linhas entre si.</li>
+<li>O card é o <a href="componente-card.html">Data Card</a> ou outro card do núcleo: hoje a orientação é preferir o Data Card ao Advanced Data Card.</li>
+</ul>
 </section>
+
+<section id="anatomia">
+<h2>Anatomia dos Blocks</h2>
+<p>Medidas do código. Text2 é 14/20 no Mobile e 16/24 no Desktop; Text3 é 16/24 e 18/24; Text5 é 20/24 e 24/32; Text8 é 32/40 e 40/48.</p>
+<h3>Row Block</h3>
+<ul>
+<li><strong>Título</strong> à esquerda (Text2, cor principal), com pelo menos 32px até o lado direito.</li>
+<li>À direita, <strong>descrição</strong> (Text2, cor secundária, alinhada à direita) <strong>ou</strong> <strong>grupo de avatares</strong> (<a href="componente-avatar.html">Stacking Group</a>), nunca os dois.</li>
+<li>Os dois lados ficam centralizados na altura.</li>
+</ul>
+<h3>Simple Block</h3>
+<ul>
+<li><strong>Imagem</strong> pequena à esquerda (40 × 40px no Figma), com cantos arredondados pequenos.</li>
+<li><strong>Descrição</strong> (Text2, cor secundária), 16px depois da imagem.</li>
+<li><strong>Texto à direita</strong> (opcional, Text2, cor da marca), com pelo menos 32px de distância.</li>
+</ul>
+<h3>Information Block</h3>
+<ul>
+<li>À esquerda: <strong>título</strong> (Text3) e <strong>descrição</strong> (Text2, cor secundária; um ou mais parágrafos).</li>
+<li>À direita, com pelo menos 32px de distância: <strong>valor riscado</strong> (Text2, cor secundária) e <strong>valor</strong> (Text5).</li>
+<li>Os dois lados se alinham pela base: o valor fica na altura da última linha da descrição.</li>
+</ul>
+<h3>Highlighted Value Block</h3>
+<ul>
+<li><strong>Etiqueta</strong> (opcional, uma <a href="componente-tag.html">Tag</a>), com 24px até o resto.</li>
+<li><strong>Pré-título</strong> (Text2) e <strong>valor riscado</strong> (Text2, cor secundária).</li>
+<li><strong>Valores em destaque</strong>, um por linha: o valor grande (Text8) e um texto ao lado (Text2, cor secundária, ex.: “/mês”), 8px depois.</li>
+<li><strong>Título</strong> (Text3) e <strong>descrição</strong> (Text2, cor secundária), 8px abaixo dos valores.</li>
+</ul>
+<h3>Value Block</h3>
+<ul>
+<li><strong>Título</strong> (Text2), <strong>valor</strong> grande (Text8) e <strong>descrição</strong> (Text2, cor secundária), empilhados sem espaço entre si.</li>
+</ul>
+<h3>Progress Block</h3>
+<ul>
+<li><strong>Título</strong> (Text2) à esquerda e <strong>grupo de avatares</strong> opcional à direita.</li>
+<li><strong>Barra de progresso</strong> (opcional, 4px de altura).</li>
+<li><strong>Valor</strong> grande (Text8) com um texto ao lado (Text2, cor secundária, ex.: “de 20 GB”). É obrigatório.</li>
+<li><strong>Descrição</strong> (opcional, Text2, cor secundária).</li>
+<li>8px entre cada parte.</li>
+</ul>
+</section>
+
+<section id="comportamento">
+<h2>Comportamento dos Blocks</h2>
+<ul>
+<li>📦 <strong>Dentro do card:</strong> o Advanced Data Card coloca o espaço interno e as linhas entre os blocos. O bloco em si não tem fundo, borda nem espaço interno.</li>
+<li>📝 <strong>Descrição com vários parágrafos:</strong> no Information, Highlighted Value e Value Block, a descrição pode ter quantos parágrafos forem necessários.</li>
+<li>🎨 <strong>Cor do valor:</strong> no Information Block, no Value Block e em cada valor do Highlighted Value e do Progress Block, o valor pode ter outra cor (ex.: a da marca).</li>
+<li>🔁 <strong>Barra invertida:</strong> no Progress Block, a barra pode encher da direita para a esquerda.</li>
+<li>📊 A barra aparece só quando há uma porcentagem (0 a 100). Com 0, ela aparece vazia.</li>
+<li>↔️ Textos longos quebram em várias linhas; o lado direito mantém a distância mínima de 32px.</li>
+<li>🚫 Os blocos não são clicáveis: quem é clicável é o card.</li>
+</ul>
+</section>
+
+<section id="cores">
+<h2>Cores dos Blocks</h2>
+<table>
+<thead><tr><th>Elemento</th><th>Token</th><th>Skin padrão (claro · escuro)</th><th>Skin Evolution (claro · escuro)</th></tr></thead>
+<tbody>
+<tr><td>Títulos, valores e pré-título</td><td><code>textPrimary</code></td><td>#000000 · #EEEEEE</td><td>#0E0C14 · #EAE6F0</td></tr>
+<tr><td>Descrições, valor riscado, textos ao lado dos valores</td><td><code>textSecondary</code></td><td>#666666 · #DDDDDD</td><td>#665D7A · #DCD8E5</td></tr>
+<tr><td>Texto à direita do Simple Block</td><td><code>textBrand</code></td><td>#660099 · #8433AD</td><td>#660099 · #7A2FB3</td></tr>
+<tr><td>Barra de progresso (preenchida)</td><td><code>controlActivated</code></td><td>#660099 · #8433AD</td><td>#660099 · #7A2FB3</td></tr>
+<tr><td>Barra de progresso (trilho)</td><td><code>barTrack</code></td><td>#DDDDDD · #313235</td><td>#DCD8E5 · #2D2A3D</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ A etiqueta do Highlighted Value Block segue as cores da <a href="componente-tag.html">Tag</a> escolhida (no Figma, o padrão é a Tag promo).</p>
+</section>
+
+<section id="acessibilidade">
+<h2>Acessibilidade dos Blocks</h2>
+<ul>
+<li>♿ O leitor de tela lê os textos do bloco na ordem em que aparecem. Dentro de um Advanced Data Card clicável, o card é lido de uma vez, com os textos dos blocos.</li>
+<li>♿ A barra do Progress Block não é lida: quem informa o progresso é o valor. Escreva o valor e o texto ao lado de um jeito que façam sentido sozinhos (ex.: “12 GB” e “de 20 GB”).</li>
+<li>♿ O valor riscado é lido como texto comum, sem dizer que está riscado. Se for um preço antigo, deixe isso claro no texto ao redor (ex.: “de R$ 99,90 por”).</li>
+<li>⚠️ Um rótulo de acessibilidade colocado no bloco não tem efeito na maioria dos leitores de tela: o que vale são os textos visíveis.</li>
+</ul>
+</section>
+
+<section id="figma">
+<h2>Blocks no Figma (Desktop e Mobile)</h2>
+<p>Os seis blocos estão na página Community das duas bibliotecas. Cada parte do bloco tem uma propriedade para ligar e desligar.</p>
+<h3>Propriedades no Figma e equivalente no código</h3>
+<table>
+<thead><tr><th>Bloco</th><th>Propriedade no Figma</th><th>Valores</th><th>No código</th><th>Status</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td>Row</td><td><code>Title</code></td><td>True · False</td><td><code>title</code></td><td>✅</td><td></td></tr>
+<tr><td>Row</td><td><code>Description</code></td><td>True · False</td><td><code>description</code></td><td>⚠️</td><td>Vem ligado junto com o grupo de avatares; no código, é um ou outro.</td></tr>
+<tr><td>Row</td><td><code>Stacked group</code></td><td>True · False</td><td><code>stackingGroup</code></td><td>⚠️</td><td>Idem.</td></tr>
+<tr><td>Simple</td><td><code>Image</code></td><td>True · False</td><td><code>image</code></td><td>✅</td><td></td></tr>
+<tr><td>Simple</td><td><code>Description</code></td><td>True · False</td><td><code>description</code></td><td>✅</td><td></td></tr>
+<tr><td>Simple</td><td><code>Right text</code></td><td>True · False (padrão False)</td><td><code>rightText</code></td><td>✅</td><td></td></tr>
+<tr><td>Information</td><td><code>Title</code></td><td>True · False</td><td><code>title</code></td><td>✅</td><td></td></tr>
+<tr><td>Information</td><td><code>Description 01</code>, <code>Description 02</code></td><td>True · False</td><td><code>description</code></td><td>⚠️</td><td>No código, sem limite de parágrafos.</td></tr>
+<tr><td>Information</td><td><code>Secondary value</code></td><td>True · False</td><td><code>secondaryValue</code></td><td>✅</td><td>Riscado nos dois.</td></tr>
+<tr><td>Information</td><td><code>Main Value</code></td><td>True · False</td><td><code>value</code></td><td>✅</td><td>A cor (<code>valueColor</code>) só existe no código.</td></tr>
+<tr><td>Highlighted Value</td><td><code>Tag</code></td><td>True · False</td><td><code>headline</code></td><td>✅</td><td>Uma Tag.</td></tr>
+<tr><td>Highlighted Value</td><td><code>Pretitle</code></td><td>True · False</td><td><code>pretitle</code></td><td>✅</td><td></td></tr>
+<tr><td>Highlighted Value</td><td><code>Striked value</code></td><td>True · False</td><td><code>strikedValue</code></td><td>✅</td><td></td></tr>
+<tr><td>Highlighted Value</td><td>1º valor (sempre visível), <code>Heading 02</code>, <code>Heading 03</code>, <code>Heading 04</code></td><td>True · False</td><td><code>headings</code></td><td>⚠️</td><td>No código, sem limite, opcional e com cor própria por valor.</td></tr>
+<tr><td>Highlighted Value</td><td><code>Title</code></td><td>True · False</td><td><code>title</code></td><td>✅</td><td></td></tr>
+<tr><td>Highlighted Value</td><td><code>Description 01</code>, <code>Description 02</code></td><td>True · False</td><td><code>description</code></td><td>⚠️</td><td>No código, sem limite de parágrafos.</td></tr>
+<tr><td>Value</td><td><code>Title</code>, <code>Value</code></td><td>True · False</td><td><code>title</code>, <code>value</code></td><td>✅</td><td>A cor do valor só existe no código.</td></tr>
+<tr><td>Value</td><td><code>Description 01</code>, <code>Description 02</code></td><td>True · False</td><td><code>description</code></td><td>⚠️</td><td>No código, sem limite de parágrafos.</td></tr>
+<tr><td>Progress</td><td><code>Header</code></td><td>True · False</td><td><code>title</code></td><td>✅</td><td></td></tr>
+<tr><td>Progress</td><td><code>Stacked group</code></td><td>True · False</td><td><code>stackingGroup</code></td><td>✅</td><td></td></tr>
+<tr><td>Progress</td><td><code>ProgressBar</code></td><td>True · False</td><td><code>progressPercent</code></td><td>✅</td><td>No código, a barra aparece quando há porcentagem.</td></tr>
+<tr><td>Progress</td><td>Valor (sempre visível)</td><td></td><td><code>heading</code></td><td>✅</td><td>Obrigatório nos dois.</td></tr>
+<tr><td>Progress</td><td><code>Description</code></td><td>True · False</td><td><code>description</code></td><td>✅</td><td></td></tr>
+<tr><td>Progress</td><td>Não existe</td><td></td><td><code>reverse</code></td><td>⚠️</td><td>Barra invertida, só no código.</td></tr>
+</tbody>
+</table>
+<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver <a href="#divergencias">Diferenças entre Figma e código</a>).</p>
+<h3>Diferenças entre Desktop e Mobile no Figma</h3>
+<table>
+<thead><tr><th>Ponto</th><th>Desktop</th><th>Mobile</th></tr></thead>
+<tbody>
+<tr><td>Tamanho dos textos</td><td>Presets do Desktop (ex.: valor de 40px)</td><td>Presets do Mobile (ex.: valor de 32px)</td></tr>
+<tr><td>Espaços do Highlighted Value Block</td><td>8px entre pré-título, valor riscado, valores e título</td><td>2px entre todas as partes</td></tr>
+<tr><td>Ligação de código (Dev Mode)</td><td>Os seis blocos</td><td>Só o Highlighted Value Block</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="divergencias">
+<h2>Diferenças entre Figma e código (pontos de atenção no handoff)</h2>
+<table>
+<thead><tr><th>#</th><th>Tema</th><th>No Figma</th><th>No código</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr id="dif-row-espaco"><td>1</td><td>Row Block: espaço entre os lados</td><td>16px.</td><td>Pelo menos 32px depois do título.</td><td>Sem ação: o código usa 32px. Considere esse espaço com textos longos.</td></tr>
+<tr id="dif-row-direita"><td>2</td><td>Row Block: descrição e avatares</td><td>Os dois vêm ligados por padrão.</td><td>Um ou outro.</td><td>Desligue um dos dois no Figma.</td></tr>
+<tr id="dif-value-espaco"><td>3</td><td>Value Block: espaço entre título, valor e descrição</td><td>4px.</td><td>Sem espaço (0).</td><td>Sem ação: o código fica mais junto.</td></tr>
+<tr id="dif-descricao-espaco"><td>4</td><td>Information e Highlighted Value: espaço entre título e descrição</td><td>2px.</td><td>Sem espaço (0).</td><td>Sem ação.</td></tr>
+<tr id="dif-hvb-espacos"><td>5</td><td>Highlighted Value Block: espaços internos</td><td>Desktop: 8px entre as partes. Mobile: 2px.</td><td>2px entre pré-título e valor riscado, 0 até os valores, 2px entre valores e 8px até o título.</td><td>Sem ação: o código segue o próprio espaçamento nas duas plataformas.</td></tr>
+<tr id="dif-hvb-valores"><td>6</td><td>Highlighted Value Block: quantidade de valores</td><td>De 1 a 4; o primeiro está sempre visível.</td><td>Sem limite, e pode não ter nenhum.</td><td>Mais de 4 valores ou bloco sem valor: informe no handoff.</td></tr>
+<tr id="dif-paragrafos"><td>7</td><td>Parágrafos da descrição</td><td>No máximo 2 (Information, Highlighted Value, Value).</td><td>Sem limite.</td><td>Mais de 2: escreva todos no handoff.</td></tr>
+<tr id="dif-cor-valor"><td>8</td><td>Cor dos valores</td><td>Sempre a cor principal.</td><td>Cada valor pode ter outra cor.</td><td>Se o valor tiver outra cor (ex.: a da marca), informe o token.</td></tr>
+<tr id="dif-reverse"><td>9</td><td>Progress Block: barra invertida</td><td>Não existe.</td><td>Existe.</td><td>Se a barra encher da direita para a esquerda, informe.</td></tr>
+<tr id="dif-devmode"><td>10</td><td>Dev Mode</td><td>O trecho de código é sempre o mesmo, sem nenhuma propriedade (só o Progress Block traz um valor de exemplo), e usa o nome sem o prefixo Community. No Mobile, só o Highlighted Value Block tem trecho.</td><td>Os nomes com prefixo (ex.: <code>CommunityValueBlock</code>).</td><td>Não confie no Dev Mode: escreva os textos e as partes ligadas no handoff.</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ Sem diferença: estilos de texto, cores, espaço entre imagem e texto no Simple Block (16px), distância mínima de 32px no Simple, Information e Progress Block, 8px entre as partes do Progress Block e 24px abaixo da etiqueta do Highlighted Value Block.</p>
+</section>
+
+<section id="handoff">
+<h2>Handoff: o que informar para quem desenvolve</h2>
+<ul>
+<li>Qual bloco é cada parte do card, na ordem, com o nome com prefixo (ex.: <code>CommunityInformationBlock</code>).</li>
+<li>Todos os textos, incluindo cada parágrafo da descrição.</li>
+<li>Cores diferentes da principal nos valores.</li>
+<li>No Progress Block: a porcentagem da barra, se ela é invertida e o texto do valor.</li>
+<li>No Highlighted Value Block: a Tag da etiqueta e cada valor com seu texto ao lado.</li>
+</ul>
+</section>
+
+<section id="suporte">
+<h2>Dúvidas reais respondidas pelo suporte</h2>
+<dl>
+<dt>O Information Block aceita duas descrições?</dt>
+<dd>Sim. Há um exemplo de aplicação mostrando como fazer.<br><sub>Ref. #129 · 01/2025</sub></dd>
+<dt>No Highlighted Value Block [D] dentro do Advanced Data Card, o valor (Text Preset 8) quebra em telas de 1024 a 1366px. Posso usar o Preset 7?</dt>
+<dd>Faz sentido como melhoria, mas não altere o preset por conta própria: o tema foi encaminhado a Pesquisa e Evolução para avaliação. ⚠️ Limitação atual.<br><sub>Ref. #503 · 09/2025</sub></dd>
+<dt>Posso usar os Blocks para montar listas menores e mais compactas?</dt>
+<dd>Não. Os Blocks foram feitos para uso quase exclusivo no Advanced Data Card. Para listas, use Row ou Boxed Row com os espaçamentos do Design System.<br><sub>Ref. #1071 · 06/2026</sub></dd>
+<dt>Ao usar o tamanho Snap no Cover Card, o Highlighted Value Block do slot não ajusta os textos.</dt>
+<dd>A variação Snap não muda o conteúdo de um slot. Monte o bloco de forma atômica (ou com base no Highlighted Value Block) e coloque no slot. Na nova versão do app, os blocos serão atômicos. Mudanças muito fora do comum devem ser apresentadas a Pesquisa e Evolução.<br><sub>Ref. #1194 · 07/2026</sub></dd>
+<dt>O texto do Progress Block é grande demais. Posso diminuir?</dt>
+<dd>O Progress Block é uma construção atômica, então dá para reduzir. Mas mantenha a coerência: se outros cards do mesmo contexto (ex.: assinaturas) usam Progress Bar ou outro tamanho, siga o mesmo padrão em todos os lugares, para não criar vários padrões para o mesmo fluxo.<br><sub>Ref. #1258 · 08/2026</sub></dd>
+</dl>
+</section>
+
+<section id="faq">
+<h2>Perguntas frequentes sobre os Blocks</h2>
+<dl>
+<dt>Posso usar os Blocks fora do Advanced Data Card?</dt>
+<dd>Não é recomendado. Eles foram feitos para a área de blocos desse card, que coloca o espaço e as linhas entre eles. Para listas, use Row ou Boxed Row.</dd>
+<dt>Qual bloco uso para mostrar um preço?</dt>
+<dd>O Highlighted Value Block para o preço em destaque de uma oferta, ou o Information Block para um valor ao lado de um título e uma descrição. Os dois aceitam um preço antigo riscado.</dd>
+<dt>Qual bloco uso para consumo de internet?</dt>
+<dd>O Progress Block: título, barra de progresso e o valor (ex.: “12 GB” e “de 20 GB”).</dd>
+<dt>A descrição pode ter mais de duas linhas?</dt>
+<dd>Sim. No código, a descrição aceita quantos parágrafos forem necessários. No Figma, há só duas camadas; escreva o restante no handoff.</dd>
+<dt>Posso mudar a cor do valor?</dt>
+<dd>Sim, no código. Informe o token da cor no handoff, porque no Figma o valor usa sempre a cor principal.</dd>
+<dt>Quantos valores cabem no Highlighted Value Block?</dt>
+<dd>No Figma, até 4. No código, não há limite.</dd>
+<dt>O Row Block mostra descrição e avatares juntos?</dt>
+<dd>Não. No código, o lado direito tem a descrição ou o grupo de avatares. Desligue um deles no Figma.</dd>
+</dl>
+</section>
+
+<section id="historico">
+<h2>Histórico de mudanças dos Blocks</h2>
+<h3>Componente no código</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>16.19.0</td><td>Highlighted Value Block ganha pré-título e valor riscado.</td></tr>
+<tr><td>16.11.1</td><td>Simple Block: corrige o espaço à direita quando não há texto à direita.</td></tr>
+<tr><td>16.9.0</td><td>Simple Block ganha o texto à direita.</td></tr>
+<tr><td>16.0.0</td><td>Highlighted Value Block passa a usar só a lista de valores em destaque (com cor por valor).</td></tr>
+<tr><td>15.16.0</td><td>Ajustes no Highlighted Value Block junto com o Advanced Data Card.</td></tr>
+<tr><td>15.4.0</td><td>Row Block: descrição alinhada à direita.</td></tr>
+<tr><td>14.22.0</td><td>Progress Block: corrige a barra com 0%.</td></tr>
+<tr><td>14.18.0</td><td>Blocks como componentes da Comunidade.</td></tr>
+</tbody>
+</table>
+<h3>Bibliotecas do Figma</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>19.1.0</td><td>Highlighted Value Block [D]: corrige os valores que apareciam em negrito por engano.</td></tr>
+<tr><td>19.0.0</td><td>Highlighted Value Block: corrige a fonte fixa do pré-título.</td></tr>
+<tr><td>17.1.0</td><td>Highlighted Value Block ganha texto novo e pré-título.</td></tr>
+<tr><td>17.0.0</td><td>Highlighted Value Block: correção.</td></tr>
+<tr><td>16.1.0</td><td>Simple Block ganha a propriedade de texto à direita.</td></tr>
+<tr><td>14.3.0</td><td>Row Block: correção junto com o Advanced Data Card.</td></tr>
+</tbody>
+</table>
+</section>
+</article>
+</main>
 <nav class="vizinhos" aria-label="Outros componentes"><p><a href="componente-badge.html" rel="prev">← Badge</a> · <a href="index.html#componentes">Todos os componentes</a> · <a href="componente-box.html" rel="next">Box →</a></p></nav>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
-</body></html>
+</body>
+</html>

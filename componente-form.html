@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Form, Formulário, Validação, Campos de formulário · Design System</title>
-<meta name="description" content="Form (formulário, validação de campos) no Design System: junta os campos, guarda os valores, valida ao enviar e mostra erros. Regras e props.">
+<title>Form, Formulário · Design System</title>
+<meta name="description" content="Form no Design System: o formulário que junta os campos, valida ao enviar, mostra os erros, desabilita os campos e mostra o spinner no botão durante o envio; o que desenhar e o que informar no handoff.">
 <link rel="canonical" href="https://agente-ops.vercel.app/componente-form.html">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;color:#1a1a1a;max-width:1100px;margin:0 auto;padding:24px}
@@ -14,17 +14,24 @@ table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.92em}th,td{bo
 th{background:#f3eef7}code{background:#f2f2f2;padding:0 3px;border-radius:3px;font-size:.92em}
 blockquote{border-left:4px solid #c9b3dc;margin:.6em 0;padding:.2em 1em;background:#faf7fc}
 .cat{color:#666;margin-top:-.6em;font-size:.9em}.nota{color:#555;font-size:.9em}.meta{background:#f6f6f6;padding:10px 14px;border-radius:6px}
-nav ul{columns:3;font-size:.92em}nav li{break-inside:avoid}section.familia{border-top:4px solid #eee;margin-top:2em}
+nav.sumario ol{columns:2;font-size:.92em}nav.sumario li{break-inside:avoid}
+dt{font-weight:600;margin-top:.9em}dd{margin-left:0}
 sub{color:#777}
-.voltar{font-size:.9em}.resumo{font-size:1.08em}.desc{color:#555}</style>
+.voltar{font-size:.9em}.resumo{font-size:1.08em}</style>
 <script type="application/ld+json">
 [
  {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Form",
-  "description": "Form (formulário, validação de campos) no Design System: junta os campos, guarda os valores, valida ao enviar e mostra erros. Regras e props.",
+  "description": "Form no Design System: o formulário que junta os campos, valida ao enviar, mostra os erros, desabilita os campos e mostra o spinner no botão durante o envio; o que desenhar e o que informar no handoff.",
+  "keywords": "form, formulário, validação, campo obrigatório, campo opcional, mensagem de erro, enviar, botão de enviar, spinner",
+  "audience": {
+   "@type": "Audience",
+   "audienceType": "Designers de produto"
+  },
   "inLanguage": "pt-BR",
+  "dateModified": "2026-12-07",
   "url": "https://agente-ops.vercel.app/componente-form.html",
   "isPartOf": {
    "@type": "WebSite",
@@ -49,59 +56,241 @@ sub{color:#777}
     "item": "https://agente-ops.vercel.app/componente-form.html"
    }
   ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Existe componente Form no Figma?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. No Figma, monte o formulário com os campos e os botões e descreva o comportamento no handoff."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Preciso marcar os campos obrigatórios com asterisco?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. Dentro do Form, todo campo é obrigatório; só os opcionais são marcados, com “(opcional)” depois do rótulo."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual a mensagem de campo obrigatório vazio?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "“Este campo é obrigatório”."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O botão de enviar fica desabilitado enquanto o formulário não está completo?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não por padrão. O botão fica habilitado e, ao enviar, os erros aparecem nos campos. Durante o envio, ele mostra um spinner."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O que acontece quando há erro ao enviar?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O envio para, o primeiro campo com erro recebe o foco e a página rola até ele."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual o espaço entre os campos do formulário?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O Form não define espaço: informe no handoff o espaço do seu layout."
+    }
+   }
+  ]
  }
 ]
 </script>
 </head>
 <body>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
+<main>
+<article>
 <h1>Form</h1>
-<p class="resumo">O Form é o formulário que junta os campos do Design System, guarda o valor de cada um, valida tudo ao enviar e mostra os erros embaixo de cada campo. Use sempre que uma tela pede dados ao usuário e tem um botão de enviar; durante o envio, ele desabilita os campos e mostra um spinner no botão.</p>
-<p class="cat">Parte 5 · Referência por componente</p><p>Cada página de componente tem: <strong>Resumo</strong>; <strong>Regras que não aparecem no Figma</strong>; <strong>Comportamento no código</strong> (o que acontece de fato na tela); <strong>No Figma</strong> (propriedades e diferenças Desktop × Mobile); e <strong>Dúvidas reais respondidas pelo suporte</strong>. Legenda: 🎨 muda o visual; ♿ acessibilidade; ⚠️ ponto de atenção; ℹ️ informação.</p><section class="familia" id="c-form">
-<p class="cat">Padrões de tela</p>
-<h3>Resumo</h3>
-<p>Formulário que junta os campos do Design System (<code>TextField</code>, <code>EmailField</code>, <code>Select</code>, <code>Checkbox</code>, <code>Switch</code> etc.), guarda os valores de cada um pelo <code>name</code>, valida tudo ao enviar e mostra os erros embaixo de cada campo. Enquanto o envio acontece, os campos ficam desabilitados e o botão de enviar mostra um spinner. Para criar um campo próprio ou ler o estado do formulário, veja os hooks do Form.</p>
-<h3>Comportamento no código (versão 18.0.0)</h3>
-<p class="nota">Tabelas de propriedades sem as props só técnicas. "Padrão" é o valor usado quando nada é informado.</p>
-<h4>Form</h4><h5>Propriedades</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>onSubmit</code> (obrigatória)</td><td></td><td></td><td>Chamada ao enviar, se todos os campos estiverem válidos, com os valores de cada campo pelo <code>name</code>.¹</td></tr>
-<tr><td><code>children</code> (obrigatória)</td><td></td><td></td><td>Os campos e os botões do formulário.</td></tr>
-<tr><td><code>initialValues</code></td><td></td><td><code>{}</code></td><td>Valores iniciais dos campos, pelo <code>name</code> (ex.: <code>{email: 'ana@empresa.com.br', aceito: true}</code>).</td></tr>
-<tr><td><code>autoJump</code></td><td>sim/não</td><td><code>false</code></td><td>Passa o foco para o próximo campo quando um campo de cartão (<code>CreditCardNumberField</code>, <code>CreditCardExpirationField</code> ou <code>CvvField</code>) é preenchido por completo.</td></tr>
-<tr><td><code>onValidationErrors</code></td><td></td><td></td><td>Chamada ao tentar enviar com erros, com a mensagem de erro de cada campo pelo <code>name</code> (ex.: para analytics).</td></tr>
-<tr><td><code>getErrorMessageForScreenReader</code></td><td></td><td></td><td>♿ Texto lido pelo leitor de tela quando há mais de um campo com erro.²</td></tr>
-</tbody></table>
-<p>¹ ℹ️ <strong>Valores:</strong></p>
-<ul>
-<li><code>values</code> traz o valor tratado de cada campo (ex.: o número do cartão sem espaços, um número como <code>number</code>, um checkbox como <code>true</code>/<code>false</code>).
-</li>
-<li><code>rawValues</code> traz o valor exatamente como foi digitado.
-</li>
-<li>Campos desabilitados ficam de fora dos dois.
-</li>
-<li>Se <code>onSubmit</code> devolver uma <code>Promise</code>, o formulário fica no estado de envio até ela terminar.
-</li></ul>
-<p>² ℹ️ <strong>Erros para o leitor de tela:</strong> com mais de um campo com erro, o leitor de tela anuncia "Confira os seguintes erros:" seguido do nome (<code>label</code>) dos campos com erro. O <code>getErrorMessageForScreenReader</code> troca esse texto. Com um erro só, o leitor de tela lê o erro do próprio campo, que recebe o foco.</p>
-<p>ℹ️ <strong>Ao enviar:</strong></p>
+<p class="resumo">O <strong>Form</strong> é o formulário que junta os campos do Design System. Ele guarda o valor de cada campo, valida tudo ao enviar e mostra os erros embaixo de cada campo. Durante o envio, desabilita os campos e mostra um spinner no botão de enviar. Não tem aparência própria e não existe no Figma.</p>
+<div class="meta">
+<p><strong>No Figma:</strong> não existe componente. Monte o formulário com os campos, os controles e os botões das bibliotecas Desktop e Mobile.<br>
+<strong>No código (nomes para o handoff):</strong> <code>Form</code>.<br>
+<strong>Também chamado de:</strong> formulário.<br>
+<strong>Atualizado em:</strong> 07/12/2026.</p>
+<p>Legenda: 🎨 muda o visual · ♿ acessibilidade · ⚠️ ponto de atenção · ℹ️ informação.</p>
+</div>
+
+<nav class="sumario" aria-label="Nesta página">
+<h2 id="sumario">Nesta página</h2>
 <ol>
-<li>Cada campo é validado: campo obrigatório vazio mostra "Este campo é obrigatório", e o <code>validate</code> de cada campo roda para os preenchidos. Campos desabilitados não são validados.
-</li>
-<li>Com erro, o envio para: o primeiro campo com erro recebe o foco e a página rola até ele, e o <code>onValidationErrors</code> é chamado.
-</li>
-<li>Sem erro, o <code>onSubmit</code> é chamado. Enquanto ele não termina, todos os campos, os checkboxes, os switches e os links de texto ficam desabilitados, e o botão com <code>submit</code> mostra o spinner.
-</li></ol>
-<p>ℹ️ <strong>Campos obrigatórios:</strong> dentro do Form, todo campo é obrigatório, a menos que tenha <code>optional</code>. Os campos também são validados ao perder o foco.</p>
-<p>ℹ️ <strong>Botão de enviar:</strong> use um botão com a prop <code>submit</code> (ex.: <code>&lt;ButtonPrimary submit&gt;</code>). Ele envia o formulário ao ser clicado, e a tecla Enter num campo também envia.</p>
-<p>⚠️ <strong>iOS:</strong> no iPhone e no iPad, quando o primeiro erro é numa lista (<code>Select</code>) ou num campo de data ou hora, o campo não recebe o foco (para não abrir o seletor do sistema sozinho), só a página rola até ele.</p>
-<p>ℹ️ <strong>Aparência:</strong> o Form não tem aparência própria: o <code>&lt;form&gt;</code> só ocupa a largura toda, sem margem, espaçamento ou fundo. O espaço entre os campos vem de quem monta o formulário (ex.: um <code>Stack</code>). O que muda na tela durante o uso é o visual dos próprios campos e botões: o estado de erro, o desabilitado durante o envio e o spinner do botão de enviar.</p>
-<p>⚠️ <strong>Validação do navegador:</strong> o Form desliga a validação própria do navegador (<code>noValidate</code>). Toda validação é a do Design System.</p>
-<h5>Diferença entre o Form e os hooks</h5><table><thead><tr><th></th><th><code>Form</code></th><th><code>useForm</code> / <code>useFieldProps</code></th></tr></thead><tbody>
-<tr><td><strong>O que é</strong></td><td>Componente que envolve os campos</td><td>Funções para usar dentro de um <code>Form</code></td></tr>
-<tr><td><strong>Para que serve</strong></td><td>Guardar os valores, validar e enviar</td><td>Ler o estado do formulário (<code>useForm</code>) ou criar um campo próprio que funcione com o Form (<code>useFieldProps</code>)</td></tr>
-<tr><td><strong>Quando usar</strong></td><td>Sempre que houver um formulário</td><td>Só em casos avançados, como um botão que envia por fora ou um campo que não existe no Design System</td></tr>
-</tbody></table>
-<p>ℹ️ <strong>Funcionam juntos:</strong> os hooks só funcionam dentro de um <code>Form</code>. Cada um tem seu próprio arquivo.</p>
+<li><a href="#quando-usar">Quando usar o Form</a></li>
+<li><a href="#anatomia">Anatomia do Form</a></li>
+<li><a href="#comportamento">Comportamento do Form</a></li>
+<li><a href="#cores">Cores do Form</a></li>
+<li><a href="#acessibilidade">Acessibilidade do Form</a></li>
+<li><a href="#figma">Form no Figma (Desktop e Mobile)</a></li>
+<li><a href="#divergencias">Diferenças entre Figma e código (pontos de atenção no handoff)</a></li>
+<li><a href="#handoff">Handoff: o que informar para quem desenvolve</a></li>
+<li><a href="#suporte">Dúvidas reais respondidas pelo suporte</a></li>
+<li><a href="#faq">Perguntas frequentes sobre o Form</a></li>
+<li><a href="#historico">Histórico de mudanças do Form</a></li>
+</ol>
+</nav>
+
+<section id="quando-usar">
+<h2>Quando usar o Form</h2>
+<h3>Use o Form quando</h3>
+<ul>
+<li>A tela pede dados à pessoa e tem um botão de enviar (cadastro, login, endereço, pagamento).</li>
+<li>Os campos precisam de validação: obrigatório, formato, regra própria.</li>
+</ul>
+<h3>Não use o Form quando</h3>
+<ul>
+<li>A tela tem só um controle que age na hora, sem botão de enviar (ex.: um Switch que liga uma função).</li>
+<li>É uma busca: o <a href="componente-search.html">Search Field</a> funciona sozinho.</li>
+</ul>
 </section>
+
+<section id="anatomia">
+<h2>Anatomia do Form</h2>
+<p>O Form não tem aparência: ocupa a largura toda, sem margem, espaço interno ou fundo. O que aparece na tela são as peças de dentro dele:</p>
+<ul>
+<li><strong>Campos</strong>: <a href="componente-text-field.html">Text Field</a>, <a href="componente-email.html">Email Field</a>, <a href="componente-password.html">Password Field</a>, <a href="componente-select.html">Select</a>, <a href="componente-date.html">Date Field</a> e os outros campos.</li>
+<li><strong>Controles</strong>: <a href="componente-checkbox.html">Checkbox</a>, <a href="componente-radio-button.html">Radio Button</a> e <a href="componente-switch.html">Switch</a>.</li>
+<li><strong>Botão de enviar</strong>: um <a href="componente-button.html">Button</a>, normalmente o primário, no fim do formulário ou no rodapé fixo (<a href="componente-buttons-layout.html">Buttons layout</a>).</li>
+<li><strong>Espaço entre os campos</strong>: definido por quem monta a tela (ex.: com um <a href="componente-stack.html">Stack</a>). O Form não coloca espaço.</li>
+</ul>
+</section>
+
+<section id="comportamento">
+<h2>Comportamento do Form</h2>
+<ul>
+<li>⭐ <strong>Obrigatório por padrão:</strong> dentro do Form, todo campo é obrigatório. Os campos opcionais mostram “(opcional)” depois do rótulo.</li>
+<li>✅ <strong>Validação ao sair do campo:</strong> cada campo é validado quando perde o foco. Quem desenvolve pode deixar a validação só para o envio.</li>
+<li>📤 <strong>Ao enviar:</strong> todos os campos são validados. Campo obrigatório vazio mostra “Este campo é obrigatório”; campos preenchidos passam pelas regras de cada um (ex.: “Email incorreto”).</li>
+<li>🎯 <strong>Com erro:</strong> o envio para, o primeiro campo com erro recebe o foco e a página rola até ele, no meio da tela.</li>
+<li>⏳ <strong>Durante o envio:</strong> os campos, os controles, as listas e os links de texto ficam desabilitados, e o botão de enviar mostra um spinner (com um texto de carregamento, se houver).</li>
+<li>⌨️ <strong>Enter envia:</strong> a tecla Enter num campo envia o formulário.</li>
+<li>💳 <strong>Pular para o próximo campo:</strong> com essa opção ligada, ao completar um campo de cartão (número, validade ou código de segurança), o foco passa sozinho para o próximo.</li>
+<li>🚫 Campos desabilitados não são validados e ficam de fora dos dados enviados.</li>
+<li>📱 <strong>iPhone e iPad:</strong> quando o primeiro erro está numa lista (Select) ou num campo de data ou hora, o campo não recebe o foco (para não abrir o seletor do sistema sozinho); a página só rola até ele.</li>
+</ul>
+</section>
+
+<section id="cores">
+<h2>Cores do Form</h2>
+<p>O Form não tem cores próprias. As cores de erro, de desabilitado e do spinner são as dos próprios campos e botões (ver <a href="componente-text-field.html#cores">cores do Text Field</a> e <a href="componente-button.html">Button</a>).</p>
+</section>
+
+<section id="acessibilidade">
+<h2>Acessibilidade do Form</h2>
+<ul>
+<li>♿ Com um erro só, o campo com erro recebe o foco e o leitor de tela lê a mensagem dele.</li>
+<li>♿ Com mais de um erro, o leitor de tela anuncia “Confira os seguintes erros:” seguido dos rótulos dos campos com erro. Quem desenvolve pode trocar esse texto.</li>
+<li>♿ As mensagens de erro são anunciadas na hora em que aparecem.</li>
+<li>♿ A validação própria do navegador fica desligada: todas as mensagens são as do Design System, no idioma do produto.</li>
+<li>♿ Escreva mensagens de erro que digam como corrigir (“Digite os 8 números do CEP”), não só o que está errado.</li>
+</ul>
+</section>
+
+<section id="figma">
+<h2>Form no Figma (Desktop e Mobile)</h2>
+<p>Não existe componente Form nas bibliotecas Desktop e Mobile. No Figma, o formulário é montado com os campos, os controles e os botões, um embaixo do outro. O comportamento do Form (validar, mostrar erros, desabilitar, spinner) só existe no código: por isso, desenhe os estados que importam e descreva o resto no handoff.</p>
+<h3>Estados para desenhar</h3>
+<table>
+<thead><tr><th>Estado</th><th>Como mostrar no Figma</th></tr></thead>
+<tbody>
+<tr><td>Preenchendo</td><td>Campos com <code>State</code> Inactive, Focused ou Activated.</td></tr>
+<tr><td>Erro</td><td>Campo com <code>Error=Yes</code> e a mensagem no texto de ajuda.</td></tr>
+<tr><td>Enviando</td><td>Campos com <code>Disabled=True</code> e o botão de enviar com <code>State=Loading</code>.</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="divergencias">
+<h2>Diferenças entre Figma e código (pontos de atenção no handoff)</h2>
+<table>
+<thead><tr><th>#</th><th>Tema</th><th>No Figma</th><th>No código</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr id="dif-componente"><td>1</td><td>Componente</td><td>Não existe.</td><td>Envolve os campos e cuida de valores, validação e envio.</td><td>Diga no handoff quais campos fazem parte do formulário.</td></tr>
+<tr id="dif-obrigatorio"><td>2</td><td>Obrigatório ou opcional</td><td>Os campos não mostram “(opcional)”.</td><td>Todo campo é obrigatório, a menos que seja marcado como opcional; os opcionais mostram “(opcional)”.</td><td>Diga quais campos são opcionais.</td></tr>
+<tr id="dif-erros"><td>3</td><td>Mensagens de erro</td><td>Só o <code>Error</code> ligado à mão, com o texto que você escrever.</td><td>Os erros aparecem sozinhos. Campo obrigatório vazio: “Este campo é obrigatório”. Outros erros: regras de cada campo ou criadas por quem desenvolve.</td><td>Escreva no handoff as regras de validação e o texto de cada erro.</td></tr>
+<tr id="dif-envio"><td>4</td><td>Estado de envio</td><td>Não existe.</td><td>Campos desabilitados e spinner no botão de enviar até a resposta chegar.</td><td>Diga se o botão mostra um texto durante o envio (ex.: “Enviando”).</td></tr>
+<tr id="dif-foco"><td>5</td><td>Foco no primeiro erro</td><td>Não existe.</td><td>O primeiro campo com erro recebe o foco e a página rola até ele.</td><td>Sem ação.</td></tr>
+<tr id="dif-espaco"><td>6</td><td>Espaço entre os campos</td><td>Medido no layout.</td><td>O Form não coloca espaço.</td><td>Informe o espaço entre os campos no handoff.</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="handoff">
+<h2>Handoff: o que informar para quem desenvolve</h2>
+<ul>
+<li>Os campos do formulário, na ordem, e o tipo de cada um.</li>
+<li>Quais campos são <strong>opcionais</strong> (os outros são obrigatórios).</li>
+<li>As <strong>regras de validação</strong> e o texto de cada mensagem de erro.</li>
+<li>Se a validação acontece ao sair do campo (padrão) ou só ao enviar.</li>
+<li>Qual é o botão de enviar e se ele mostra um texto durante o envio.</li>
+<li>O que acontece depois do envio: tela de <a href="componente-feedback.html">Feedback</a>, <a href="componente-snackbar.html">Snackbar</a> ou outra tela.</li>
+<li>Nos campos de cartão, se o foco pula sozinho para o próximo campo.</li>
+</ul>
+</section>
+
+<section id="suporte">
+<h2>Dúvidas reais respondidas pelo suporte</h2>
+<dl>
+<dt>Na tela de login do Desktop com imagem de fundo, o formulário maior faz a imagem distorcer ou sobrar espaço. O que fazer?</dt>
+<dd>É questão de layout da tela, não do Design System: alinhe com quem desenvolve (reduzir a área ou a ilustração) ou proponha um novo fundo junto ao time do app.<br><sub>Ref. #967 · 04/2026</sub></dd>
+<dt>Na nova versão do app, em que margem alinho o Checkbox com texto num formulário?</dt>
+<dd>Use 24px (documentado no guia).<br><sub>Ref. #1179 · 07/2026</sub></dd>
+<dt>Como avisar que o aceite dos termos é obrigatório? Posso usar Popover?</dt>
+<dd>O ideal seria a Snackbar. Como alternativa, um texto de erro com ícone (o padrão de erro) é adequado. Avalie o gatilho: se o botão fica desabilitado sem o aceite, o erro pode nem ser necessário.<br><sub>Ref. #1181 · 07/2026</sub></dd>
+</dl>
+</section>
+
+<section id="faq">
+<h2>Perguntas frequentes sobre o Form</h2>
+<dl>
+<dt>Existe componente Form no Figma?</dt>
+<dd>Não. No Figma, monte o formulário com os campos e os botões e descreva o comportamento no handoff.</dd>
+<dt>Preciso marcar os campos obrigatórios com asterisco?</dt>
+<dd>Não. Dentro do Form, todo campo é obrigatório; só os opcionais são marcados, com “(opcional)” depois do rótulo.</dd>
+<dt>Qual a mensagem de campo obrigatório vazio?</dt>
+<dd>“Este campo é obrigatório”.</dd>
+<dt>O botão de enviar fica desabilitado enquanto o formulário não está completo?</dt>
+<dd>Não por padrão. O botão fica habilitado e, ao enviar, os erros aparecem nos campos. Durante o envio, ele mostra um spinner.</dd>
+<dt>O que acontece quando há erro ao enviar?</dt>
+<dd>O envio para, o primeiro campo com erro recebe o foco e a página rola até ele.</dd>
+<dt>Qual o espaço entre os campos do formulário?</dt>
+<dd>O Form não define espaço: informe no handoff o espaço do seu layout.</dd>
+</dl>
+</section>
+
+<section id="historico">
+<h2>Histórico de mudanças do Form</h2>
+<h3>Componente no código</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>16.19.0</td><td>Dá para validar só ao enviar e esconder o “(opcional)”.</td></tr>
+<tr><td>16.9.0</td><td>No iPhone e no iPad, listas e campos de data não recebem o foco no erro.</td></tr>
+<tr><td>14.48.0</td><td>Campo desabilitado perde o estado de erro.</td></tr>
+<tr><td>10.16.0</td><td>Campos próprios podem funcionar dentro do Form.</td></tr>
+</tbody>
+</table>
+<h3>Bibliotecas do Figma</h3>
+<p>Não há componente Form nas bibliotecas do Figma.</p>
+</section>
+</article>
+</main>
 <nav class="vizinhos" aria-label="Outros componentes"><p><a href="componente-file-upload.html" rel="prev">← File Upload</a> · <a href="index.html#componentes">Todos os componentes</a> · <a href="componente-grid.html" rel="next">Grid →</a></p></nav>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
-</body></html>
+</body>
+</html>

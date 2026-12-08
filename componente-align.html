@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Align, Alinhamento, Centralizar, Layout · Design System</title>
-<meta name="description" content="Align (alinhamento, centralizar conteúdo) no Design System: posiciona o conteúdo na horizontal e na vertical dentro de um espaço. Props e regras.">
+<title>Align, Alinhar conteúdo · Design System</title>
+<meta name="description" content="Align no Design System: bloco de layout que posiciona o conteúdo numa área (esquerda, centro, direita; topo, meio, base), equivalente ao alinhamento do auto layout no Figma, com regras de altura e handoff.">
 <link rel="canonical" href="https://agente-ops.vercel.app/componente-align.html">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;color:#1a1a1a;max-width:1100px;margin:0 auto;padding:24px}
@@ -14,17 +14,24 @@ table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.92em}th,td{bo
 th{background:#f3eef7}code{background:#f2f2f2;padding:0 3px;border-radius:3px;font-size:.92em}
 blockquote{border-left:4px solid #c9b3dc;margin:.6em 0;padding:.2em 1em;background:#faf7fc}
 .cat{color:#666;margin-top:-.6em;font-size:.9em}.nota{color:#555;font-size:.9em}.meta{background:#f6f6f6;padding:10px 14px;border-radius:6px}
-nav ul{columns:3;font-size:.92em}nav li{break-inside:avoid}section.familia{border-top:4px solid #eee;margin-top:2em}
+nav.sumario ol{columns:2;font-size:.92em}nav.sumario li{break-inside:avoid}
+dt{font-weight:600;margin-top:.9em}dd{margin-left:0}
 sub{color:#777}
-.voltar{font-size:.9em}.resumo{font-size:1.08em}.desc{color:#555}</style>
+.voltar{font-size:.9em}.resumo{font-size:1.08em}</style>
 <script type="application/ld+json">
 [
  {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Align",
-  "description": "Align (alinhamento, centralizar conteúdo) no Design System: posiciona o conteúdo na horizontal e na vertical dentro de um espaço. Props e regras.",
+  "description": "Align no Design System: bloco de layout que posiciona o conteúdo numa área (esquerda, centro, direita; topo, meio, base), equivalente ao alinhamento do auto layout no Figma, com regras de altura e handoff.",
+  "keywords": "align, alinhar, alinhamento, centralizar, layout, posicionar conteúdo, auto layout, centro, vertical, horizontal",
+  "audience": {
+   "@type": "Audience",
+   "audienceType": "Designers de produto"
+  },
   "inLanguage": "pt-BR",
+  "dateModified": "2026-12-07",
   "url": "https://agente-ops.vercel.app/componente-align.html",
   "isPartOf": {
    "@type": "WebSite",
@@ -49,32 +56,215 @@ sub{color:#777}
     "item": "https://agente-ops.vercel.app/componente-align.html"
    }
   ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Existe o Align no Figma?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. No design, use o alinhamento do auto layout do frame em volta do conteúdo. No código, isso vira o Align."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Por que o conteúdo não centraliza na vertical?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Porque a área não tem altura definida e fica da altura do conteúdo. Defina a altura da área (ex.: 200px ou a altura da tela)."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Como centralizo um grupo de elementos?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Coloque os elementos num Stack (empilhados) ou num Inline (lado a lado), e o grupo dentro do Align."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual é o alinhamento padrão?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Começo e começo: no topo à esquerda (em idiomas da esquerda para a direita)."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O Align muda a ordem de leitura?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. O leitor de tela lê o conteúdo na ordem do layout, independente da posição na tela."
+    }
+   }
+  ]
  }
 ]
 </script>
 </head>
 <body>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
+<main>
+<article>
 <h1>Align</h1>
-<p class="resumo">O Align é um bloco de layout que posiciona o conteúdo dentro de um espaço, na horizontal (esquerda, centro, direita) e na vertical (topo, meio, base). Use para centralizar algo numa área, como um ícone no meio de uma caixa ou um texto no meio de uma tela vazia.</p>
-<p class="cat">Parte 5 · Referência por componente</p><p>Cada página de componente tem: <strong>Resumo</strong>; <strong>Regras que não aparecem no Figma</strong>; <strong>Comportamento no código</strong> (o que acontece de fato na tela); <strong>No Figma</strong> (propriedades e diferenças Desktop × Mobile); e <strong>Dúvidas reais respondidas pelo suporte</strong>. Legenda: 🎨 muda o visual; ♿ acessibilidade; ⚠️ ponto de atenção; ℹ️ informação.</p><section class="familia" id="c-align">
-<p class="cat">Layout</p>
-<h3>Resumo</h3>
-<p>Bloco de layout que posiciona o conteúdo dentro de um espaço: à esquerda, no centro ou à direita (<code>x</code>), e em cima, no meio ou embaixo (<code>y</code>). Por padrão, ocupa toda a largura e a altura do espaço onde está. Use para centralizar um conteúdo numa área (ex.: um ícone no meio de uma caixa, um texto no meio de uma tela vazia).</p>
-<h3>Comportamento no código (versão 18.0.0)</h3>
-<p class="nota">Tabelas de propriedades sem as props só técnicas. "Padrão" é o valor usado quando nada é informado.</p>
-<h4>Align</h4><h5>Propriedades</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>x</code></td><td><code>'start' | 'center' | 'end'</code></td><td><code>'start'</code></td><td>🎨 Posição na horizontal: no começo (à esquerda), no centro ou no fim (à direita).</td></tr>
-<tr><td><code>y</code></td><td><code>'start' | 'center' | 'end'</code></td><td><code>'start'</code></td><td>🎨 Posição na vertical: em cima, no meio ou embaixo.¹</td></tr>
-<tr><td><code>width</code></td><td></td><td><code>'100%'</code></td><td>🎨 Largura do bloco (ex.: <code>200</code> ou <code>'50%'</code>).</td></tr>
-<tr><td><code>height</code></td><td></td><td><code>'100%'</code></td><td>🎨 Altura do bloco (ex.: <code>200</code> ou <code>'50vh'</code>).¹</td></tr>
-<tr><td><code>children</code></td><td></td><td></td><td>Conteúdo posicionado.</td></tr>
-</tbody></table>
-<p>¹ ⚠️ <strong>Alinhamento vertical precisa de altura:</strong> com o padrão <code>height: '100%'</code>, o bloco tem a altura do espaço onde está. Se esse espaço não tem uma altura definida, o bloco fica da altura do conteúdo e o <code>y</code> não tem efeito. Para centralizar na vertical, dê uma <code>height</code> ao <code>Align</code> ou ao espaço em volta.</p>
-<p>ℹ️ <strong>Vários filhos:</strong> com mais de um elemento dentro, cada um fica numa linha, um embaixo do outro, e todos seguem o mesmo <code>x</code>. A altura é dividida entre as linhas, então o <code>y</code> vale para cada elemento dentro da sua linha. Para alinhar um grupo, coloque os elementos dentro de um <code>Stack</code> ou <code>Inline</code> e o grupo dentro do <code>Align</code>.</p>
-<p>ℹ️ <strong>Figma:</strong> o <code>Align</code> não existe no Figma. No design, o mesmo resultado é feito com o <strong>auto layout</strong> do frame em volta do conteúdo: a opção de alinhamento do auto layout (os 9 pontos) equivale ao <code>x</code> e ao <code>y</code> (ex.: o ponto do meio é <code>x="center"</code> e <code>y="center"</code>), e o tamanho fixo do frame equivale ao <code>width</code> e ao <code>height</code>. No handoff, diga o alinhamento e o tamanho da área.</p>
-<p>ℹ️ <strong>Direção da escrita:</strong> <code>start</code> e <code>end</code> seguem a direção do texto. Em idiomas escritos da direita para a esquerda (ex.: árabe), <code>start</code> fica à direita.</p>
+<p class="resumo">O <strong>Align</strong> é um bloco de layout que posiciona o conteúdo dentro de uma área, na horizontal (esquerda, centro, direita) e na vertical (topo, meio, base). Use para centralizar algo numa área, como um ícone no meio de uma caixa ou um texto no meio de uma tela vazia. Ele não tem visual próprio.</p>
+<div class="meta">
+<p><strong>No Figma:</strong> não existe componente. O equivalente é o alinhamento do auto layout do frame em volta do conteúdo.<br>
+<strong>No código (nomes para o handoff):</strong> <code>Align</code>.<br>
+<strong>Também chamado de:</strong> alinhar, centralizar, posicionar conteúdo.<br>
+<strong>Atualizado em:</strong> 07/12/2026.</p>
+<p>Legenda: 🎨 muda o visual · ♿ acessibilidade · ⚠️ ponto de atenção · ℹ️ informação.</p>
+</div>
+
+<nav class="sumario" aria-label="Nesta página">
+<h2 id="sumario">Nesta página</h2>
+<ol>
+<li><a href="#quando-usar">Quando usar o Align</a></li>
+<li><a href="#anatomia">Anatomia do Align</a></li>
+<li><a href="#comportamento">Comportamento do Align</a></li>
+<li><a href="#cores">Cores do Align</a></li>
+<li><a href="#acessibilidade">Acessibilidade do Align</a></li>
+<li><a href="#figma">Align no Figma (Desktop e Mobile)</a></li>
+<li><a href="#divergencias">Diferenças entre Figma e código (pontos de atenção no handoff)</a></li>
+<li><a href="#handoff">Handoff: o que informar para quem desenvolve</a></li>
+<li><a href="#suporte">Dúvidas reais respondidas pelo suporte</a></li>
+<li><a href="#faq">Perguntas frequentes sobre o Align</a></li>
+<li><a href="#historico">Histórico de mudanças do Align</a></li>
+</ol>
+</nav>
+
+<section id="quando-usar">
+<h2>Quando usar o Align</h2>
+<h3>Use o Align quando</h3>
+<ul>
+<li>Um conteúdo precisa ficar numa posição dentro de uma área maior (ex.: centralizado numa caixa, no canto inferior direito de um banner, no meio de uma tela vazia).</li>
+</ul>
+<h3>Não use o Align quando</h3>
+<ul>
+<li>Precisa empilhar elementos com espaço entre eles: use o <a href="componente-stack.html">Stack</a>.</li>
+<li>Precisa colocar elementos lado a lado: use o <a href="componente-inline.html">Inline</a>.</li>
+<li>Precisa de espaço interno ou fundo: use o <a href="componente-box.html">Box</a> ou o <a href="componente-boxed.html">Boxed</a>.</li>
+<li>Só quer alinhar um texto: o próprio texto tem alinhamento (esquerda, centro, direita).</li>
+</ul>
 </section>
+
+<section id="anatomia">
+<h2>Anatomia do Align</h2>
+<ul>
+<li><strong>Área</strong>: invisível, sem fundo, borda nem espaço interno. Por padrão, ocupa toda a largura e toda a altura do espaço onde está.</li>
+<li><strong>Conteúdo</strong>: o que é posicionado dentro da área.</li>
+</ul>
+<h3>Opções</h3>
+<table>
+<thead><tr><th>Opção</th><th>Valores</th><th>Padrão</th><th>O que faz</th></tr></thead>
+<tbody>
+<tr><td>Horizontal (<code>x</code>)</td><td>começo · centro · fim</td><td>começo</td><td>🎨 Esquerda, centro ou direita.</td></tr>
+<tr><td>Vertical (<code>y</code>)</td><td>começo · centro · fim</td><td>começo</td><td>🎨 Topo, meio ou base.</td></tr>
+<tr><td>Largura (<code>width</code>)</td><td>pixels ou porcentagem</td><td>100%</td><td>🎨 Largura da área.</td></tr>
+<tr><td>Altura (<code>height</code>)</td><td>pixels, porcentagem ou altura da tela</td><td>100%</td><td>🎨 Altura da área.</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="comportamento">
+<h2>Comportamento do Align</h2>
+<ul>
+<li>⚠️ <strong>O alinhamento vertical precisa de altura:</strong> com o padrão (100%), a área tem a altura do espaço em volta. Se esse espaço não tem uma altura definida, a área fica da altura do conteúdo e o alinhamento vertical não tem efeito. Para centralizar na vertical, defina a altura da área (ex.: 200px ou a altura da tela).</li>
+<li>📚 <strong>Vários elementos:</strong> cada um fica numa linha, um embaixo do outro, e todos seguem o mesmo alinhamento horizontal. A altura é dividida entre as linhas, então o alinhamento vertical vale para cada elemento dentro da sua linha. Para alinhar um grupo, coloque os elementos num <a href="componente-stack.html">Stack</a> ou <a href="componente-inline.html">Inline</a> e o grupo dentro do Align.</li>
+<li>🌐 <strong>Direção da escrita:</strong> “começo” e “fim” seguem a direção do texto. Em idiomas escritos da direita para a esquerda (ex.: árabe), “começo” fica à direita.</li>
+</ul>
+</section>
+
+<section id="cores">
+<h2>Cores do Align</h2>
+<p>O Align não tem cores: é uma área invisível. A cor vem do conteúdo ou do espaço em volta.</p>
+</section>
+
+<section id="acessibilidade">
+<h2>Acessibilidade do Align</h2>
+<ul>
+<li>♿ O Align não é lido pelo leitor de tela e não muda a ordem de leitura: o conteúdo é lido na ordem em que está no layout.</li>
+<li>♿ Por isso, não use o alinhamento para mudar a ordem visual dos elementos: a ordem lida continua a mesma.</li>
+</ul>
+</section>
+
+<section id="figma">
+<h2>Align no Figma (Desktop e Mobile)</h2>
+<p>O Align não existe nas bibliotecas Desktop e Mobile. No design, o mesmo resultado vem do auto layout do frame em volta do conteúdo:</p>
+<table>
+<thead><tr><th>No Figma</th><th>No código</th><th>Status</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td>Alinhamento do auto layout (os 9 pontos)</td><td><code>x</code> e <code>y</code></td><td>✅</td><td>O ponto do meio equivale a centro e centro; o ponto de baixo à direita, a fim e fim.</td></tr>
+<tr><td>Largura e altura fixas do frame</td><td><code>width</code> e <code>height</code></td><td>✅</td><td>Fill container equivale a 100%.</td></tr>
+<tr><td>Hug contents na altura</td><td>Altura do conteúdo</td><td>⚠️</td><td>O alinhamento vertical não tem efeito.</td></tr>
+<tr><td>Direção do auto layout (vertical, horizontal)</td><td>Não existe</td><td>⚠️</td><td>No Align, vários elementos ficam sempre um embaixo do outro.</td></tr>
+</tbody>
+</table>
+<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver <a href="#divergencias">Diferenças entre Figma e código</a>).</p>
+</section>
+
+<section id="divergencias">
+<h2>Diferenças entre Figma e código (pontos de atenção no handoff)</h2>
+<table>
+<thead><tr><th>#</th><th>Tema</th><th>No Figma</th><th>No código</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr id="dif-componente"><td>1</td><td>Componente</td><td>Não existe: é o auto layout do frame.</td><td>Existe o <code>Align</code>.</td><td>No handoff, diga o alinhamento e o tamanho da área.</td></tr>
+<tr id="dif-varios"><td>2</td><td>Vários elementos</td><td>O auto layout os mantém juntos e alinha o grupo, lado a lado ou empilhados.</td><td>Cada elemento ocupa uma linha, e a altura é dividida entre eles.</td><td>Para alinhar um grupo, indique que ele vai num Stack ou Inline dentro do Align.</td></tr>
+<tr id="dif-espaco"><td>3</td><td>Espaço entre elementos e espaço interno</td><td>O auto layout tem gap e padding.</td><td>O Align não tem nenhum dos dois.</td><td>Informe o espaço: ele vem de um Stack, Inline ou Box.</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ Sem diferença: as 9 posições de alinhamento e o tamanho fixo ou 100% da área.</p>
+</section>
+
+<section id="handoff">
+<h2>Handoff: o que informar para quem desenvolve</h2>
+<ul>
+<li>O alinhamento: horizontal (esquerda, centro, direita) e vertical (topo, meio, base).</li>
+<li>O tamanho da área, principalmente a altura, se o conteúdo for centralizado na vertical (ex.: “altura da tela” ou “200px”).</li>
+<li>Se há um grupo de elementos, o espaço entre eles.</li>
+</ul>
+</section>
+
+<section id="suporte">
+<h2>Dúvidas reais respondidas pelo suporte</h2>
+<p>Ainda não há dúvidas registradas sobre o Align. Veja <a href="suporte-guias-e-duvidas.html">Suporte: guias e dúvidas</a>.</p>
+</section>
+
+<section id="faq">
+<h2>Perguntas frequentes sobre o Align</h2>
+<dl>
+<dt>Existe o Align no Figma?</dt>
+<dd>Não. No design, use o alinhamento do auto layout do frame em volta do conteúdo. No código, isso vira o Align.</dd>
+<dt>Por que o conteúdo não centraliza na vertical?</dt>
+<dd>Porque a área não tem altura definida e fica da altura do conteúdo. Defina a altura da área (ex.: 200px ou a altura da tela).</dd>
+<dt>Como centralizo um grupo de elementos?</dt>
+<dd>Coloque os elementos num Stack (empilhados) ou num Inline (lado a lado), e o grupo dentro do Align.</dd>
+<dt>Qual é o alinhamento padrão?</dt>
+<dd>Começo e começo: no topo à esquerda (em idiomas da esquerda para a direita).</dd>
+<dt>O Align muda a ordem de leitura?</dt>
+<dd>Não. O leitor de tela lê o conteúdo na ordem do layout, independente da posição na tela.</dd>
+</dl>
+</section>
+
+<section id="historico">
+<h2>Histórico de mudanças do Align</h2>
+<h3>Componente no código</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>16.2.0</td><td>Align criado.</td></tr>
+</tbody>
+</table>
+<h3>Bibliotecas do Figma</h3>
+<p>O Align não existe nas bibliotecas do Figma.</p>
+</section>
+</article>
+</main>
 <nav class="vizinhos" aria-label="Outros componentes"><p><a href="componente-ai-card.html" rel="prev">← AI Card</a> · <a href="index.html#componentes">Todos os componentes</a> · <a href="componente-autocomplete.html" rel="next">Autocomplete →</a></p></nav>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
-</body></html>
+</body>
+</html>

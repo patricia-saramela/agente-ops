@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Advanced Data Card, Card de dados avançado · Design System</title>
-<meta name="description" content="Advanced Data Card (Community Advanced Data Card, card de dados avançado) no Design System: card com blocos de valores e rodapé. Regras, props e Figma.">
+<meta name="description" content="Advanced Data Card no Design System (Comunidade): card de dados com textos, área de blocos (valores, progresso, linhas) e rodapé com botão e link; orientação atual, medidas, cores e diferenças entre Figma e código.">
 <link rel="canonical" href="https://agente-ops.vercel.app/componente-advanced-data-card.html">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;color:#1a1a1a;max-width:1100px;margin:0 auto;padding:24px}
@@ -14,17 +14,24 @@ table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.92em}th,td{bo
 th{background:#f3eef7}code{background:#f2f2f2;padding:0 3px;border-radius:3px;font-size:.92em}
 blockquote{border-left:4px solid #c9b3dc;margin:.6em 0;padding:.2em 1em;background:#faf7fc}
 .cat{color:#666;margin-top:-.6em;font-size:.9em}.nota{color:#555;font-size:.9em}.meta{background:#f6f6f6;padding:10px 14px;border-radius:6px}
-nav ul{columns:3;font-size:.92em}nav li{break-inside:avoid}section.familia{border-top:4px solid #eee;margin-top:2em}
+nav.sumario ol{columns:2;font-size:.92em}nav.sumario li{break-inside:avoid}
+dt{font-weight:600;margin-top:.9em}dd{margin-left:0}
 sub{color:#777}
-.voltar{font-size:.9em}.resumo{font-size:1.08em}.desc{color:#555}</style>
+.voltar{font-size:.9em}.resumo{font-size:1.08em}</style>
 <script type="application/ld+json">
 [
  {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "Advanced Data Card (Community)",
-  "description": "Advanced Data Card (Community Advanced Data Card, card de dados avançado) no Design System: card com blocos de valores e rodapé. Regras, props e Figma.",
+  "headline": "Advanced Data Card",
+  "description": "Advanced Data Card no Design System (Comunidade): card de dados com textos, área de blocos (valores, progresso, linhas) e rodapé com botão e link; orientação atual, medidas, cores e diferenças entre Figma e código.",
+  "keywords": "advanced data card, card de dados avançado, data card, blocos, slot, rodapé, comunidade, community",
+  "audience": {
+   "@type": "Audience",
+   "audienceType": "Designers de produto"
+  },
   "inLanguage": "pt-BR",
+  "dateModified": "2026-12-07",
   "url": "https://agente-ops.vercel.app/componente-advanced-data-card.html",
   "isPartOf": {
    "@type": "WebSite",
@@ -45,8 +52,62 @@ sub{color:#777}
    {
     "@type": "ListItem",
     "position": 2,
-    "name": "Advanced Data Card (Community)",
+    "name": "Advanced Data Card",
     "item": "https://agente-ops.vercel.app/componente-advanced-data-card.html"
+   }
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Ainda posso usar o Advanced Data Card?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Em telas que já o usam, sim. Em jornadas novas, a orientação é usar o Data Card."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual a altura mínima do Advanced Data Card?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "216px, quando não há blocos nem rodapé."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Quantos blocos cabem no card?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "No Figma, até 3. No código, não há limite."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Que blocos posso usar?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Os Blocks (Highlighted Value, Information, Progress, Row, Simple e Value) e o Stacking Group."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O card pode ser clicável?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim, no código. Diga no handoff para onde ele leva."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual a diferença para o Data Card?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O Advanced Data Card tem área de blocos separados por linhas e um rodapé com botão e link. O Data Card é o card padrão do Design System, com slot livre, e é o recomendado hoje."
+    }
    }
   ]
  }
@@ -55,107 +116,237 @@ sub{color:#777}
 </head>
 <body>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
+<main>
+<article>
 <h1>Advanced Data Card (Community)</h1>
-<p class="resumo">O Advanced Data Card é um card de dados mais estruturado que o DataCard: além de título e textos, tem uma área de blocos para valores, progresso e informações separadas por linhas, e um rodapé com botão e link. Use quando o card precisa resumir vários dados de um produto ou conta, como o consumo e o valor de um plano. É um componente da Community, fora do núcleo do Design System.</p>
-<p class="cat">Parte 5 · Referência por componente</p><p>Cada página de componente tem: <strong>Resumo</strong>; <strong>Regras que não aparecem no Figma</strong>; <strong>Comportamento no código</strong> (o que acontece de fato na tela); <strong>No Figma</strong> (propriedades e diferenças Desktop × Mobile); e <strong>Dúvidas reais respondidas pelo suporte</strong>. Legenda: 🎨 muda o visual; ♿ acessibilidade; ⚠️ ponto de atenção; ℹ️ informação.</p><section class="familia" id="c-advanced-data-card">
-<p class="cat">Comunidade (componentes da marca no Design System)</p>
-<h3>Resumo</h3>
-<p>Card de dados com mais estrutura que o <code>DataCard</code>: além dos textos (chamada, pré-título, título, subtítulo e descrição), tem uma área de <strong>blocos</strong> (<code>slot</code>) para mostrar valores, progresso e informações em seções separadas por linhas, e um <strong>rodapé</strong> com botão, imagem pequena, texto e link. Pode ser clicável, selecionável (checkbox, switch ou radio) e ter botões de ícone no canto superior direito.</p>
-<p>ℹ️ <strong>Comunidade:</strong> é um componente do <strong>Design System Community</strong>: fica no pacote do Design System para ser compartilhado entre projetos, mas não faz parte do núcleo do design system (atende a necessidades de um produto específico ou testa outra abordagem para um componente que já existe). No Figma, é mantido pela equipe Design Ops.</p>
-<p>ℹ️ <strong>Importação:</strong> importe <code>CommunityAdvancedDataCard</code> de <code>o pacote do Design System</code>. O mesmo componente também existe como <code>AdvancedDataCard</code> em <code>o pacote "community" do Design System</code> (é o que aparece no Dev Mode), mas o próprio Design System avisa que esse caminho tem problemas com algumas versões do Next.js.</p>
-<h3>Regras que não aparecem no Figma (pontos de atenção no handoff)</h3>
-<h4>CommunityAdvancedDataCard</h4><ul>
-<li>⚠️ <strong>Espaço entre os blocos:</strong> o <code>Spacer larger</code> tem só duas opções. Informe o espaço em pixels (8, 16 ou 24) quando não for o padrão.
-</li>
-<li>⚠️ <strong>Rodapé:</strong> se o rodapé tiver uma combinação diferente das três do Figma (ex.: só o botão), desenhe à parte e informe.
-</li>
-<li>⚠️ <strong>Clique:</strong> diga se o card inteiro é clicável e para onde leva.
-</li>
-<li>⚠️ <strong>Dev Mode:</strong> o trecho de código só segue <code>Title</code>, <code>Subtitle</code>, <code>Pretitle</code> e <code>Description</code>, sempre com textos de exemplo ("Title", "Subtitle"…). Ele não leva a tag, os blocos, o rodapé nem as ações do topo: informe tudo no handoff.
-</li>
-<li>⚠️ <strong>Nome e importação no Dev Mode:</strong> o trecho usa <code>AdvancedDataCard</code>, importado de <code>o pacote "community" do Design System</code>. Esse caminho existe, mas o próprio Design System avisa que ele tem problemas com algumas versões do Next.js. O jeito garantido é <code>CommunityAdvancedDataCard</code>, importado de <code>o pacote do Design System</code>.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><table><thead><tr><th>Combinação</th><th>Figma</th><th>Código</th></tr></thead><tbody>
-<tr><td>Mais de 3 blocos</td><td>Não existe: o máximo é 3</td><td>Existe: o <code>slot</code> aceita quantos blocos forem passados. ⚠️ Diferente.</td></tr>
-<tr><td>Rodapé só com botão, ou com botão, imagem, texto e link juntos</td><td>Não existe: só as 3 combinações da <code>Variant</code></td><td>Existe. ⚠️ Diferente.</td></tr>
-<tr><td>Card selecionável (checkbox, switch ou radio no canto)</td><td>Não existe</td><td>Existe, com <code>checkbox</code>, <code>switch</code> ou <code>radioValue</code>. ⚠️ Diferente.</td></tr>
-<tr><td>Card com contorno de selecionado</td><td>Não existe</td><td>Existe, com <code>selected</code> ou no modo selecionável. ⚠️ Diferente.</td></tr>
-<tr><td>Mais de 2 ações no topo</td><td>Não existe</td><td>Existe: o <code>actions</code> é uma lista. ⚠️ Diferente.</td></tr>
-</tbody></table>
-<h3>Comportamento no código (versão 18.0.0)</h3>
-<p class="nota">Tabelas de propriedades sem as props só técnicas. "Padrão" é o valor usado quando nada é informado.</p>
-<h4>CommunityAdvancedDataCard</h4><h5>Propriedades</h5><h6>Conteúdo</h6>
-<table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>slot</code></td><td></td><td></td><td>🎨 Lista de blocos mostrados embaixo dos textos, um embaixo do outro, separados por linhas.¹</td></tr>
-<tr><td><code>slotDividerPadding</code></td><td></td><td><code>24</code></td><td>🎨 Espaço acima e abaixo da linha entre os blocos.</td></tr>
-<tr><td><code>noSlotDivider</code></td><td>sim/não</td><td><code>false</code></td><td>🎨 Tira as linhas entre os blocos (o espaço continua).</td></tr>
-<tr><td><code>stackingGroup</code></td><td></td><td></td><td>Grupo de avatares ou imagens sobrepostos, no topo do card.</td></tr>
-<tr><td><code>headline</code></td><td></td><td></td><td>Etiqueta acima do título (ex.: <code>&lt;Tag type="promo"&gt;Novo&lt;/Tag&gt;</code>).</td></tr>
-<tr><td><code>pretitle</code></td><td></td><td></td><td>Texto pequeno acima do título.</td></tr>
-<tr><td><code>pretitleAs</code></td><td></td><td></td><td>Nível do pré-título para o leitor de tela.</td></tr>
-<tr><td><code>pretitleLinesMax</code></td><td>número</td><td></td><td>Número máximo de linhas do pré-título; o resto é cortado com reticências.</td></tr>
-<tr><td><code>title</code></td><td></td><td></td><td>Título do card.</td></tr>
-<tr><td><code>titleAs</code></td><td></td><td><code>'h3'</code></td><td>Nível do título para o leitor de tela. Não muda a aparência.²</td></tr>
-<tr><td><code>titleLinesMax</code></td><td>número</td><td></td><td>Número máximo de linhas do título.</td></tr>
-<tr><td><code>subtitle</code></td><td></td><td></td><td>Texto embaixo do título.</td></tr>
-<tr><td><code>subtitleLinesMax</code></td><td>número</td><td></td><td>Número máximo de linhas do subtítulo.</td></tr>
-<tr><td><code>description</code></td><td></td><td></td><td>Texto embaixo do subtítulo, na cor secundária.</td></tr>
-<tr><td><code>descriptionLinesMax</code></td><td>número</td><td></td><td>Número máximo de linhas da descrição.</td></tr>
-</tbody></table>
-<h6>Rodapé</h6>
-<table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>button</code></td><td></td><td></td><td>Botão primário do rodapé.³</td></tr>
-<tr><td><code>footerImage</code></td><td></td><td></td><td>Imagem pequena no rodapé (ex.: o logo de um parceiro), com os cantos arredondados pequenos.³</td></tr>
-<tr><td><code>footerText</code></td><td></td><td></td><td>Texto do rodapé.³</td></tr>
-<tr><td><code>footerTextLinesMax</code></td><td>número</td><td></td><td>Número máximo de linhas do texto do rodapé.</td></tr>
-<tr><td><code>buttonLink</code></td><td></td><td></td><td>Link do rodapé.³</td></tr>
-</tbody></table>
-<h6>Clique e ações</h6>
-<table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>onPress</code> (obrigatória)</td><td></td><td></td><td>Função executada no clique no card.</td></tr>
-<tr><td><code>href</code> (obrigatória)</td><td></td><td></td><td>Endereço para onde o clique no card leva.</td></tr>
-<tr><td><code>to</code> (obrigatória)</td><td></td><td></td><td>Caminho interno do app, aberto pelo roteador.</td></tr>
-<tr><td><code>newTab</code></td><td>sim/não</td><td></td><td>Com <code>href</code> ou <code>to</code>, abre em outra aba.</td></tr>
-<tr><td><code>fullPageOnWebView</code></td><td>sim/não</td><td></td><td>Com <code>to</code>, dentro do app nativo, abre como uma página nova.</td></tr>
-<tr><td><code>selected</code></td><td>sim/não</td><td></td><td>Mostra o contorno de selecionado (sem controle).</td></tr>
-<tr><td><code>checkbox</code> (obrigatória)</td><td></td><td></td><td>O card funciona como um checkbox. <code>value</code> + <code>onChange</code> para modo controlado, <code>defaultValue</code> para não controlado.</td></tr>
-<tr><td><code>switch</code> (obrigatória)</td><td></td><td></td><td>O card funciona como um switch. Mesmos campos do <code>checkbox</code>.</td></tr>
-<tr><td><code>radioValue</code> (obrigatória)</td><td></td><td></td><td>O card funciona como uma opção de radio, com este valor. Precisa estar dentro de um <code>RadioGroup</code>.</td></tr>
-<tr><td><code>actions</code></td><td></td><td></td><td>Botões de ícone no canto superior direito. Ver card-actions.</td></tr>
-<tr><td><code>onClose</code></td><td></td><td></td><td>Mostra um botão de fechar (✕) no canto superior direito e é chamada no clique.</td></tr>
-</tbody></table>
-<p>¹ ℹ️ <strong>Blocos aceitos no <code>slot</code></strong> (ver CommunityBlocks): <code>CommunityRowBlock</code>, <code>CommunitySimpleBlock</code>, <code>CommunityInformationBlock</code>, <code>CommunityHighlightedValueBlock</code>, <code>CommunityValueBlock</code>, <code>CommunityProgressBlock</code> e <code>StackingGroup</code>. Os blocos ficam embaixo dos textos, encostados no fim do card.</p>
-<p>² ℹ️ <strong>Ordem para o leitor de tela:</strong> se o título tem um nível maior que o pré-título (ex.: título <code>h2</code> e pré-título sem nível), o leitor de tela lê o título primeiro, mesmo com o pré-título aparecendo acima. No card clicável, o card inteiro é lido de uma vez, com o <code>aria-label</code> (ou os textos do card).</p>
-<p>³ ℹ️ <strong>Rodapé:</strong> aparece quando há pelo menos um entre <code>button</code>, <code>footerImage</code>, <code>footerText</code> e <code>buttonLink</code>, separado do resto por uma linha. Com tudo junto, o botão fica à esquerda, a imagem e o texto no meio e o link à direita (no celular, o botão fica em cima). Com o link e sem todos os itens, o texto do rodapé tem no máximo 178px de largura.</p>
-<p>⁴ ℹ️ <strong>Ação:</strong> use uma, e só uma, entre <code>onPress</code>, <code>to</code> e <code>href</code>. Sem nenhuma, o card não é clicável.</p>
-<p>⁵ ℹ️ <strong>Controle:</strong> use uma, e só uma, entre <code>checkbox</code>, <code>switch</code> e <code>radioValue</code>. O controle aparece no canto superior direito e o card mostra o contorno de selecionado quando está marcado.</p>
-<p>⚠️ <strong>Modo selecionável:</strong> com <code>checkbox</code>, <code>switch</code> ou <code>radioValue</code>, o card <strong>não aceita</strong> <code>actions</code>, <code>onClose</code> nem <code>selected</code>, nem as props de clique.</p>
-<p>⚠️ <strong><code>actions</code>, não <code>topActions</code>:</strong> nos cards do núcleo do Design System (<code>DataCard</code>, <code>MediaCard</code> etc.), os botões do canto se chamam <code>topActions</code>. Aqui, o nome é <code>actions</code>.</p>
-<p>ℹ️ <strong>Tamanho:</strong> o card ocupa a largura e a altura do espaço onde está, com no mínimo 216px de altura.</p>
-<h3>No Figma: propriedades e diferenças Desktop × Mobile</h3>
-<h4>CommunityAdvancedDataCard</h4><p><strong>Figma:</strong> biblioteca Desktop › Community/AdvancedDataCard [D] · biblioteca Mobile › Community/AdvancedDataCard</p>
-<p>ℹ️ No Figma, o card tem uma propriedade para ligar e desligar cada parte (tag, textos, grupo de avatares, três blocos, linhas, rodapé e ações do topo). A tag, as ações do topo e o rodapé são instâncias expostas, com as próprias propriedades. A descrição do componente diz: "Part of Design System Community package", da equipe Design Ops.</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><table><thead><tr><th>Propriedade</th><th>Desktop</th><th>Mobile</th><th>Diferença</th></tr></thead><tbody>
-<tr><td><code>Action 1 checked</code> e <code>Action 2 checked</code> (ações do topo)</td><td>Existem</td><td>Não existem</td><td>Só o Desktop mostra o estado ligado de uma ação de liga e desliga</td></tr>
-<tr><td><code>Theme variant</code> (ações do topo)</td><td><code>Default</code> · <code>Brand</code> · <code>Over image</code> · <code>Negative</code></td><td>Não existe</td><td>Só o Desktop muda as cores das ações do topo</td></tr>
-<tr><td>Propriedades do grupo de avatares (<code>Asset type</code>)</td><td>Expostas (<code>Type</code>, <code>Stacked</code>, <code>More items</code>…)</td><td>Não expostas</td><td>Só o Desktop deixa mudar o grupo de avatares pelo painel</td></tr>
-</tbody></table>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td><code>Stacked group</code></td><td><code>True</code> · <code>False</code></td><td><code>stackingGroup</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Tag</code> + instância <code>Tag</code></td><td><code>True</code> · <code>False</code> + propriedades da Tag</td><td><code>headline</code></td><td>✅</td><td>No código, a etiqueta é uma <code>Tag</code> passada no <code>headline</code>.</td></tr>
-<tr><td><code>Pretitle</code></td><td><code>True</code> · <code>False</code></td><td><code>pretitle</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Title</code></td><td><code>True</code> · <code>False</code></td><td><code>title</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Subtitle</code></td><td><code>True</code> · <code>False</code></td><td><code>subtitle</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Description</code></td><td><code>True</code> · <code>False</code></td><td><code>description</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Slot 01</code>, <code>Slot 02</code> e <code>Slot 03</code> + <code>🔄 Replace slot</code></td><td><code>True</code> · <code>False</code> + bloco</td><td><code>slot</code></td><td>✅</td><td>No código, o <code>slot</code> é uma lista sem limite de blocos. Os blocos aceitos são os da Comunidade e o <code>StackingGroup</code>.</td></tr>
-<tr><td><code>Dividers</code></td><td><code>True</code> · <code>False</code></td><td><code>noSlotDivider</code></td><td>✅</td><td>Ao contrário: <code>Dividers=False</code> é <code>noSlotDivider</code>.</td></tr>
-<tr><td><code>Spacer larger</code></td><td><code>True</code> · <code>False</code></td><td><code>slotDividerPadding</code></td><td>⚠️</td><td>O Figma tem dois espaços entre os blocos (maior ou menor). O código tem três: <code>8</code>, <code>16</code> e <code>24</code> (padrão).</td></tr>
-<tr><td><code>Footer</code> + instância do rodapé (<code>Variant</code>)</td><td><code>True</code> · <code>False</code> + <code>Img + text + link</code> · <code>button + link</code> · <code>Text + link</code></td><td><code>button</code>, <code>footerImage</code>, <code>footerText</code> e <code>buttonLink</code></td><td>✅</td><td>O código monta o rodapé com qualquer combinação dos quatro (ver Combinações).</td></tr>
-<tr><td><code>Top actions</code> + instância (<code>Actions</code>, <code>Dismissable</code>)</td><td><code>True</code> · <code>False</code> + <code>None</code> · <code>1</code> · <code>2</code> + <code>True</code> · <code>False</code></td><td><code>actions</code> e <code>onClose</code></td><td>✅</td><td><code>Dismissable</code> é o botão de fechar (<code>onClose</code>). Os ícones das ações vêm de <code>Action 1 icon</code> e <code>Action 2 icon</code>.</td></tr>
-<tr><td><code>Theme variant</code> (ações do topo, só Desktop)</td><td><code>Default</code> · <code>Brand</code> · <code>Over image</code> · <code>Negative</code></td><td>sem prop</td><td>⚠️</td><td>No código, as cores das ações vêm do card.</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
+<p class="resumo">O <strong>Advanced Data Card</strong> é um card de dados com mais estrutura que o Data Card: além dos textos, tem uma área de <a href="componente-blocks.html">Blocks</a> (valores, progresso, informações) separados por linhas e um rodapé com botão, imagem, texto e link. É um componente da Comunidade. ⚠️ A orientação atual é preferir o <a href="componente-card.html">Data Card</a>.</p>
+<div class="meta">
+<p><strong>No Figma:</strong> <code>Community/AdvancedDataCard [D]</code> na biblioteca Desktop e <code>Community/AdvancedDataCard</code> na biblioteca Mobile.<br>
+<strong>No código (nomes para o handoff):</strong> <code>CommunityAdvancedDataCard</code> (o Dev Mode mostra <code>AdvancedDataCard</code>).<br>
+<strong>Também chamado de:</strong> card de dados avançado, data card avançado.<br>
+<strong>Atualizado em:</strong> 07/12/2026.</p>
+<p>Legenda: 🎨 muda o visual · ♿ acessibilidade · ⚠️ ponto de atenção · ℹ️ informação.</p>
+</div>
+
+<nav class="sumario" aria-label="Nesta página">
+<h2 id="sumario">Nesta página</h2>
+<ol>
+<li><a href="#quando-usar">Quando usar o Advanced Data Card</a></li>
+<li><a href="#anatomia">Anatomia do Advanced Data Card</a></li>
+<li><a href="#comportamento">Comportamento do Advanced Data Card</a></li>
+<li><a href="#cores">Cores do Advanced Data Card</a></li>
+<li><a href="#acessibilidade">Acessibilidade do Advanced Data Card</a></li>
+<li><a href="#figma">Advanced Data Card no Figma (Desktop e Mobile)</a></li>
+<li><a href="#divergencias">Diferenças entre Figma e código (pontos de atenção no handoff)</a></li>
+<li><a href="#handoff">Handoff: o que informar para quem desenvolve</a></li>
+<li><a href="#suporte">Dúvidas reais respondidas pelo suporte</a></li>
+<li><a href="#faq">Perguntas frequentes sobre o Advanced Data Card</a></li>
+<li><a href="#historico">Histórico de mudanças do Advanced Data Card</a></li>
+</ol>
+</nav>
+
+<section id="quando-usar">
+<h2>Quando usar o Advanced Data Card</h2>
+<p>⚠️ <strong>Orientação atual:</strong> prefira o <a href="componente-card.html">Data Card</a>. O Advanced Data Card não está mais sendo usado nas jornadas novas (ver <a href="#suporte">suporte</a>).</p>
+<h3>Use o Advanced Data Card quando</h3>
+<ul>
+<li>Uma tela existente já usa o Advanced Data Card e precisa ser mantida.</li>
+<li>O card resume vários dados de um produto ou conta em seções, como o consumo e o valor de um plano, e o Data Card não comporta.</li>
+</ul>
+<h3>Não use o Advanced Data Card quando</h3>
+<ul>
+<li>É uma jornada nova: use o <a href="componente-card.html">Data Card</a>, com conteúdo no slot.</li>
+<li>O card tem só título, texto e uma ação: use o <a href="componente-card.html">Data Card</a>.</li>
+</ul>
 </section>
+
+<section id="anatomia">
+<h2>Anatomia do Advanced Data Card</h2>
+<ul>
+<li><strong>Card</strong>: fundo de contêiner, raio de 24px, borda de 1px (ver <a href="#comportamento">quando a borda aparece</a>) e altura mínima de 216px.</li>
+<li><strong>Grupo empilhado</strong> (opcional): avatares ou imagens sobrepostos (<a href="componente-stacking-group.html">Stacking Group</a>), no topo.</li>
+<li><strong>Tag</strong> (opcional): uma <a href="componente-tag.html">Tag</a> acima dos textos.</li>
+<li><strong>Pré-título</strong> (opcional): Text2 regular.</li>
+<li><strong>Título</strong> (opcional): Text4 (18/24 no Mobile e 24/28 no Desktop), peso medium.</li>
+<li><strong>Subtítulo</strong> (opcional): Text2 regular.</li>
+<li><strong>Descrição</strong> (opcional): Text2 regular, na cor secundária.</li>
+<li><strong>Espaços entre os textos</strong>: 4px. Entre o grupo empilhado e os textos, 8px.</li>
+<li><strong>Área de blocos</strong> (opcional): <a href="componente-blocks.html">Blocks</a> um embaixo do outro, separados por uma linha com 24px de espaço acima e abaixo (ou 8px ou 16px).</li>
+<li><strong>Rodapé</strong> (opcional): uma linha na largura toda e, abaixo, botão primário pequeno, imagem pequena, texto e link pequeno.</li>
+<li><strong>Ações do topo</strong> (opcional): botões de ícone e o fechar, no canto de cima à direita.</li>
+</ul>
+<h3>Espaços internos</h3>
+<table>
+<thead><tr><th>Medida</th><th>Mobile</th><th>Desktop</th></tr></thead>
+<tbody>
+<tr><td>Laterais</td><td>16px</td><td>24px</td></tr>
+<tr><td>Acima dos textos</td><td>16px</td><td>40px</td></tr>
+<tr><td>Abaixo dos textos</td><td>24px</td><td>32px</td></tr>
+<tr><td>Área de blocos</td><td colspan="2">16px em cima e 24px embaixo</td></tr>
+<tr><td>Rodapé</td><td colspan="2">16px acima do conteúdo e 24px abaixo</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="comportamento">
+<h2>Comportamento do Advanced Data Card</h2>
+<ul>
+<li>👆 <strong>Clicável:</strong> o card inteiro pode levar a outra tela. No hover e ao pressionar, o fundo escurece de leve.</li>
+<li>☑️ <strong>Selecionável:</strong> o card pode ter um Checkbox, um Switch ou um Radio Button no canto. Selecionado, ganha um contorno na cor de destaque.</li>
+<li>🔘 <strong>Rodapé:</strong> o botão, a imagem com o texto e o link ficam na mesma linha. No celular, com os quatro juntos, eles se empilham. Com link e mais um item, o texto fica com no máximo 178px.</li>
+<li>📦 <strong>Blocos:</strong> a área aceita quantos blocos forem necessários. A linha entre eles pode ser tirada; o espaço continua.</li>
+<li>📏 <strong>Altura:</strong> sem blocos e sem rodapé, o card tem no mínimo 216px. Os textos podem ser limitados a um número de linhas, com reticências.</li>
+<li>🔲 <strong>Borda:</strong> aparece sobre fundo Default nas duas skins. Sobre fundo Alternative, aparece na skin padrão e não aparece na skin Evolution.</li>
+</ul>
+</section>
+
+<section id="cores">
+<h2>Cores do Advanced Data Card</h2>
+<table>
+<thead><tr><th>Elemento</th><th>Token</th><th>Skin padrão (claro · escuro)</th><th>Skin Evolution (claro · escuro)</th></tr></thead>
+<tbody>
+<tr><td>Fundo do card</td><td><code>backgroundContainer</code></td><td>#FFFFFF · #242424</td><td>#FFFFFF · #252233</td></tr>
+<tr><td>Borda do card</td><td><code>border</code></td><td>#DDDDDD · #242424</td><td>#DCD8E5 · #252233</td></tr>
+<tr><td>Pré-título, título e subtítulo</td><td><code>textPrimary</code></td><td>#000000 · #EEEEEE</td><td>#0E0C14 · #EAE6F0</td></tr>
+<tr><td>Descrição</td><td><code>textSecondary</code></td><td>#666666 · #DDDDDD</td><td>#665D7A · #DCD8E5</td></tr>
+<tr><td>Fundo no hover (card clicável)</td><td><code>backgroundContainerHover</code></td><td>#191919 5% · #FFFFFF 5%</td><td>#16131E 5% · #FFFFFF 5%</td></tr>
+<tr><td>Fundo pressionado (card clicável)</td><td><code>backgroundContainerPressed</code></td><td>#191919 8% · #FFFFFF 8%</td><td>#16131E 8% · #FFFFFF 8%</td></tr>
+<tr><td>Contorno de selecionado</td><td><code>controlActivated</code></td><td>#660099 · #8433AD</td><td>#660099 · #7A2FB3</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="acessibilidade">
+<h2>Acessibilidade do Advanced Data Card</h2>
+<ul>
+<li>♿ O título é um título de nível 3 por padrão. Se a hierarquia da página pedir outro nível, diga no handoff.</li>
+<li>♿ No card clicável ou selecionável, o leitor de tela lê o card inteiro de uma vez: pré-título, tag, título, subtítulo, descrição e o texto dos blocos.</li>
+<li>♿ Não coloque links ou botões dentro dos blocos de um card clicável: a interação é o card inteiro.</li>
+</ul>
+</section>
+
+<section id="figma">
+<h2>Advanced Data Card no Figma (Desktop e Mobile)</h2>
+<p>No Figma, o Advanced Data Card é um componente só, com propriedades para ligar cada parte. A área de blocos tem até três espaços (<code>Slot 01</code> a <code>Slot 03</code>), cada um com uma instância para trocar pelo bloco. O rodapé é uma instância com três combinações.</p>
+<h3>Propriedades no Figma e equivalente no código</h3>
+<table>
+<thead><tr><th>Propriedade no Figma</th><th>Valores</th><th>No código</th><th>Status</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td><code>Stacked group</code></td><td>True · False</td><td><code>stackingGroup</code></td><td>✅</td><td></td></tr>
+<tr><td><code>Tag</code></td><td>True · False</td><td><code>headline</code></td><td>✅</td><td></td></tr>
+<tr><td><code>Pretitle</code>, <code>Title</code>, <code>Subtitle</code>, <code>Description</code></td><td>True · False + texto</td><td><code>pretitle</code>, <code>title</code>, <code>subtitle</code>, <code>description</code></td><td>✅</td><td></td></tr>
+<tr><td><code>Slot 01</code> a <code>Slot 03</code> + <code>Replace slot</code></td><td>True · False + bloco</td><td><code>slot</code></td><td>⚠️</td><td>No código, sem limite de blocos.</td></tr>
+<tr><td><code>Dividers</code></td><td>True · False</td><td><code>noSlotDivider</code></td><td>✅</td><td></td></tr>
+<tr><td><code>Spacer larger</code></td><td>True · False</td><td><code>slotDividerPadding</code></td><td>⚠️</td><td>No Figma, 24px ou 8px; no código, 8, 16 ou 24px.</td></tr>
+<tr><td><code>Footer</code> + <code>Variant</code> do rodapé</td><td>Img + text + link · button + link · Text + link</td><td><code>button</code>, <code>footerImage</code>, <code>footerText</code>, <code>buttonLink</code></td><td>⚠️</td><td>No código, qualquer combinação.</td></tr>
+<tr><td><code>Top actions</code></td><td>True · False</td><td><code>actions</code> e <code>onClose</code></td><td>✅</td><td></td></tr>
+<tr><td>Não existe</td><td></td><td><code>checkbox</code>, <code>switch</code>, <code>radioValue</code></td><td>⚠️</td><td>Card selecionável, só no código.</td></tr>
+<tr><td>Não existe</td><td></td><td><code>href</code>, <code>onPress</code></td><td>⚠️</td><td>Card clicável, só no código.</td></tr>
+</tbody>
+</table>
+<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver <a href="#divergencias">Diferenças entre Figma e código</a>).</p>
+<h3>Diferenças entre Desktop e Mobile no Figma</h3>
+<table>
+<thead><tr><th>Tema</th><th>Desktop</th><th>Mobile</th></tr></thead>
+<tbody>
+<tr><td>Laterais</td><td>24px</td><td>16px</td></tr>
+<tr><td>Acima dos textos</td><td>40px</td><td>24px</td></tr>
+<tr><td>Abaixo dos textos</td><td>28px</td><td>24px</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="divergencias">
+<h2>Diferenças entre Figma e código (pontos de atenção no handoff)</h2>
+<table>
+<thead><tr><th>#</th><th>Tema</th><th>No Figma</th><th>No código</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr id="dif-espaco-topo"><td>1</td><td>Espaço acima dos textos no Mobile</td><td>24px.</td><td>16px.</td><td>Sem ação: o código usa 16px.</td></tr>
+<tr id="dif-espaco-baixo"><td>2</td><td>Espaço abaixo dos textos no Desktop</td><td>28px.</td><td>32px.</td><td>Sem ação: o código usa 32px.</td></tr>
+<tr id="dif-tag"><td>3</td><td>Espaço entre a tag e os textos</td><td>8px.</td><td>4px.</td><td>Sem ação: o código usa 4px.</td></tr>
+<tr id="dif-blocos"><td>4</td><td>Mais de 3 blocos</td><td>Máximo de 3.</td><td>Sem limite.</td><td>Se precisar de mais, desenhe e informe.</td></tr>
+<tr id="dif-espaco-blocos"><td>5</td><td>Espaço em volta da linha entre blocos</td><td>24px ou 8px (<code>Spacer larger</code>).</td><td>8, 16 ou 24px.</td><td>Informe o espaço quando não for 24px.</td></tr>
+<tr id="dif-rodape"><td>6</td><td>Combinações do rodapé</td><td>Só três (imagem + texto + link; botão + link; texto + link).</td><td>Qualquer combinação, inclusive só o botão ou os quatro juntos.</td><td>Se usar outra combinação, desenhe à parte e informe.</td></tr>
+<tr id="dif-selecao"><td>7</td><td>Card selecionável e contorno de selecionado</td><td>Não existem.</td><td>Checkbox, Switch ou Radio Button no canto, e contorno de selecionado.</td><td>Desenhe à parte e informe.</td></tr>
+<tr id="dif-clique"><td>8</td><td>Card clicável</td><td>Não existe.</td><td>O card inteiro pode levar a outra tela, com hover e pressionado.</td><td>Diga se o card é clicável e para onde leva.</td></tr>
+<tr id="dif-devmode"><td>9</td><td>Trecho do Dev Mode</td><td>Leva só pré-título, título, subtítulo e descrição, com textos de exemplo.</td><td>Não leva a tag, os blocos, o rodapé nem as ações do topo; usa o nome <code>AdvancedDataCard</code>.</td><td>Informe tudo no handoff. O nome garantido no código é <code>CommunityAdvancedDataCard</code>.</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ Sem diferença: laterais (16px e 24px), espaço acima dos textos no Desktop (40px), abaixo dos textos no Mobile (24px), área de blocos (16px em cima e 24px embaixo), rodapé, altura mínima (216px) e espaço de 4px entre os textos.</p>
+</section>
+
+<section id="handoff">
+<h2>Handoff: o que informar para quem desenvolve</h2>
+<ul>
+<li>Os textos (pré-título, título, subtítulo, descrição) e a tag.</li>
+<li>Os blocos, na ordem, com o conteúdo de cada um, e o espaço entre eles.</li>
+<li>O rodapé: botão, imagem, texto e link.</li>
+<li>Se o card é clicável (e para onde leva) ou selecionável (com qual controle).</li>
+<li>As ações do topo, se houver.</li>
+</ul>
+</section>
+
+<section id="suporte">
+<h2>Dúvidas reais respondidas pelo suporte</h2>
+<dl>
+<dt>No Advanced Data Card do Desktop, o espaço à direita do título parece desalinhado. É bug?</dt>
+<dd>O espaço do Advanced Data Card ficou em investigação. O bug do Highlighted Value Block (texto de apoio em negrito e desalinhado), relatado junto, foi corrigido: atualize o componente.<br><sub>Ref. #461 · 08/2025</sub></dd>
+<dt>Como compor um card de score de crédito?</dt>
+<dd>Construção atômica: o componente Meter com auto layout, transformado em componente e colocado no slot do Advanced Data Card. A orientação mais recente é usar o Data Card no lugar do Advanced Data Card.<br><sub>Ref. #848 · 02/2026</sub></dd>
+<dt>Posso usar um Advanced Data Card (benefícios e logos) no slot da Info Feedback Screen?</dt>
+<dd>Pode, desde que o card não tenha ação.<br><sub>Ref. #1076 · 06/2026</sub></dd>
+<dt>O Advanced Data Card será migrado para a nova versão do app?</dt>
+<dd>A orientação é usar o Data Card do Design System no lugar do Advanced Data Card.<br><sub>Ref. #1166 · 07/2026</sub></dd>
+</dl>
+</section>
+
+<section id="faq">
+<h2>Perguntas frequentes sobre o Advanced Data Card</h2>
+<dl>
+<dt>Ainda posso usar o Advanced Data Card?</dt>
+<dd>Em telas que já o usam, sim. Em jornadas novas, a orientação é usar o Data Card.</dd>
+<dt>Qual a altura mínima do Advanced Data Card?</dt>
+<dd>216px, quando não há blocos nem rodapé.</dd>
+<dt>Quantos blocos cabem no card?</dt>
+<dd>No Figma, até 3. No código, não há limite.</dd>
+<dt>Que blocos posso usar?</dt>
+<dd>Os <a href="componente-blocks.html">Blocks</a> (Highlighted Value, Information, Progress, Row, Simple e Value) e o Stacking Group.</dd>
+<dt>O card pode ser clicável?</dt>
+<dd>Sim, no código. Diga no handoff para onde ele leva.</dd>
+<dt>Qual a diferença para o Data Card?</dt>
+<dd>O Advanced Data Card tem área de blocos separados por linhas e um rodapé com botão e link. O Data Card é o card padrão do Design System, com slot livre, e é o recomendado hoje.</dd>
+</dl>
+</section>
+
+<section id="historico">
+<h2>Histórico de mudanças do Advanced Data Card</h2>
+<h3>Componente no código</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>16.43.0</td><td>Estilos de texto corrigidos.</td></tr>
+<tr><td>16.41.0</td><td>Leitura do card clicável corrigida no leitor de tela.</td></tr>
+<tr><td>16.3.1</td><td>Área de blocos na largura toda do card.</td></tr>
+<tr><td>15.16.0</td><td>Espaço entre os blocos e novo Highlighted Value Block.</td></tr>
+<tr><td>14.32.0</td><td>Card clicável com link.</td></tr>
+<tr><td>14.18.0</td><td>Advanced Data Card como componente da Comunidade.</td></tr>
+</tbody>
+</table>
+<h3>Bibliotecas do Figma</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>17.4.0</td><td>Correções no componente do Desktop.</td></tr>
+<tr><td>16.0.0</td><td>Rodapé do Mobile.</td></tr>
+<tr><td>15.0.0</td><td>Linha entre os blocos e novo Button Link.</td></tr>
+<tr><td>12.0.0</td><td>Valor secundário riscado.</td></tr>
+<tr><td>11.0.0</td><td>Novo Stacking Group.</td></tr>
+</tbody>
+</table>
+</section>
+</article>
+</main>
 <nav class="vizinhos" aria-label="Outros componentes"><p><a href="componente-accordion.html" rel="prev">← Accordion</a> · <a href="index.html#componentes">Todos os componentes</a> · <a href="componente-ai-card.html" rel="next">AI Card →</a></p></nav>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
-</body></html>
+</body>
+</html>

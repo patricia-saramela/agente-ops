@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Card, Card de IA, Community AI Card · Design System</title>
-<meta name="description" content="AI Card (Community AI Card, card de IA) no Design System: cartão com palavras digitadas em sequência, como sugestão de assistente. Regras, props e Figma.">
+<meta name="description" content="AI Card no Design System (Comunidade): card de uma linha com texto fixo e palavras que aparecem sendo digitadas, como sugestão de um assistente de IA; animação, medidas, cores e diferenças entre Figma e código.">
 <link rel="canonical" href="https://agente-ops.vercel.app/componente-ai-card.html">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;color:#1a1a1a;max-width:1100px;margin:0 auto;padding:24px}
@@ -14,17 +14,24 @@ table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.92em}th,td{bo
 th{background:#f3eef7}code{background:#f2f2f2;padding:0 3px;border-radius:3px;font-size:.92em}
 blockquote{border-left:4px solid #c9b3dc;margin:.6em 0;padding:.2em 1em;background:#faf7fc}
 .cat{color:#666;margin-top:-.6em;font-size:.9em}.nota{color:#555;font-size:.9em}.meta{background:#f6f6f6;padding:10px 14px;border-radius:6px}
-nav ul{columns:3;font-size:.92em}nav li{break-inside:avoid}section.familia{border-top:4px solid #eee;margin-top:2em}
+nav.sumario ol{columns:2;font-size:.92em}nav.sumario li{break-inside:avoid}
+dt{font-weight:600;margin-top:.9em}dd{margin-left:0}
 sub{color:#777}
-.voltar{font-size:.9em}.resumo{font-size:1.08em}.desc{color:#555}</style>
+.voltar{font-size:.9em}.resumo{font-size:1.08em}</style>
 <script type="application/ld+json">
 [
  {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "AI Card (Community)",
-  "description": "AI Card (Community AI Card, card de IA) no Design System: cartão com palavras digitadas em sequência, como sugestão de assistente. Regras, props e Figma.",
+  "headline": "AI Card",
+  "description": "AI Card no Design System (Comunidade): card de uma linha com texto fixo e palavras que aparecem sendo digitadas, como sugestão de um assistente de IA; animação, medidas, cores e diferenças entre Figma e código.",
+  "keywords": "ai card, card de ia, assistente, inteligência artificial, texto digitado, sugestão, entrada do assistente, comunidade, community",
+  "audience": {
+   "@type": "Audience",
+   "audienceType": "Designers de produto"
+  },
   "inLanguage": "pt-BR",
+  "dateModified": "2026-12-07",
   "url": "https://agente-ops.vercel.app/componente-ai-card.html",
   "isPartOf": {
    "@type": "WebSite",
@@ -45,8 +52,62 @@ sub{color:#777}
    {
     "@type": "ListItem",
     "position": 2,
-    "name": "AI Card (Community)",
+    "name": "AI Card",
     "item": "https://agente-ops.vercel.app/componente-ai-card.html"
+   }
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Quantas palavras animadas o AI Card aceita?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "No máximo 4. As que passarem disso são ignoradas."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Quanto tempo cada palavra fica na tela?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "2 segundos, antes de ser apagada. A última fica."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Preciso escrever o “|” do cursor?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. No código, o cursor aparece sozinho."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "A animação se repete?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. Ela passa pelas palavras uma vez e para na última."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual o tamanho do texto do AI Card?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Text2: 14/20 no Mobile e 16/24 no Desktop."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "A borda pode ser colorida?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim. No código, a borda aceita uma cor ou um degradê."
+    }
    }
   ]
  }
@@ -55,66 +116,183 @@ sub{color:#777}
 </head>
 <body>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
+<main>
+<article>
 <h1>AI Card (Community)</h1>
-<p class="resumo">O AI Card é um cartão de uma linha com um texto fixo seguido de palavras que aparecem sendo digitadas, uma de cada vez, como numa sugestão de um assistente de IA. Use como ponto de entrada clicável para a conversa com o assistente (ex.: "Pergunte sobre sua fatura"). É um componente da Community, fora do núcleo do Design System.</p>
-<p class="cat">Parte 5 · Referência por componente</p><p>Cada página de componente tem: <strong>Resumo</strong>; <strong>Regras que não aparecem no Figma</strong>; <strong>Comportamento no código</strong> (o que acontece de fato na tela); <strong>No Figma</strong> (propriedades e diferenças Desktop × Mobile); e <strong>Dúvidas reais respondidas pelo suporte</strong>. Legenda: 🎨 muda o visual; ♿ acessibilidade; ⚠️ ponto de atenção; ℹ️ informação.</p><section class="familia" id="c-ai-card">
-<p class="cat">Comunidade (componentes da marca no Design System)</p>
-<h3>Resumo</h3>
-<p>Cartão de uma linha com um texto fixo seguido de <strong>palavras que aparecem sendo digitadas</strong>, uma de cada vez, como numa sugestão de um assistente de IA (ex.: "Pergunte sobre " + "sua fatura", "seu plano", "roaming"). Cada palavra é digitada, fica um tempo na tela e é apagada para dar lugar à próxima; a última fica. Tem um ícone opcional à esquerda e uma borda que aceita cor ou degradê. Costuma ser clicável e levar à conversa com o assistente.</p>
-<p>ℹ️ <strong>Comunidade:</strong> é um componente do <strong>Design System Community</strong>: fica no pacote do Design System para ser compartilhado entre projetos, mas não faz parte do núcleo do design system.</p>
-<p>ℹ️ <strong>Importação:</strong> importe <code>CommunityAiCard</code> de <code>o pacote do Design System</code>. O mesmo componente também existe como <code>AiCard</code> em <code>o pacote "community" do Design System</code>, mas o próprio Design System avisa que esse caminho tem problemas com algumas versões do Next.js.</p>
-<h3>Regras que não aparecem no Figma (pontos de atenção no handoff)</h3>
-<h4>CommunityAiCard</h4><ul>
-<li>⚠️ <strong>Texto e palavras:</strong> separe no handoff o texto fixo (ex.: "Pergunte sobre ") das palavras animadas (ex.: "sua fatura", "seu plano", "roaming"), no máximo 4. Diga qual palavra fica no fim. Não é preciso escrever o <code>|</code> do cursor: ele aparece sozinho.
-</li>
-<li>⚠️ <strong>Ícone:</strong> para trocar o raio, entre nas camadas do cartão e troque a instância do ícone (ele não aparece no painel de propriedades). Se a tela não tem ícone, informe no handoff.
-</li>
-<li>⚠️ <strong>Borda:</strong> se a borda for um degradê, informe as cores (o Figma só tem a cor sólida).
-</li>
-<li>⚠️ <strong>Clique:</strong> diga para onde o cartão leva.
-</li>
-<li>⚠️ <strong>Sem Code Connect:</strong> o Dev Mode não mostra o código do <code>CommunityAiCard</code>. Informe tudo no handoff.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><table><thead><tr><th>Combinação</th><th>Figma</th><th>Código</th></tr></thead><tbody>
-<tr><td>Borda em degradê</td><td>Não existe</td><td>Existe, com <code>borderColor</code>. ⚠️ Diferente.</td></tr>
-<tr><td>Animação das palavras (digitar, parar, apagar)</td><td>Não existe: o cartão é parado</td><td>Existe, com <code>words</code>. ⚠️ Diferente.</td></tr>
-<tr><td>Hover, pressionado e foco</td><td>Não existe</td><td>Existe no cartão clicável. ⚠️ Diferente.</td></tr>
-<tr><td>Texto em duas linhas</td><td>Não existe</td><td>Existe, com <code>lineBreakAtChars</code> ou em telas estreitas. ⚠️ Diferente.</td></tr>
-</tbody></table>
-<h3>Comportamento no código (versão 18.0.0)</h3>
-<p class="nota">Tabelas de propriedades sem as props só técnicas. "Padrão" é o valor usado quando nada é informado.</p>
-<h4>CommunityAiCard</h4><h5>Propriedades</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>borderColor</code></td><td></td><td>cor de borda do tema</td><td>🎨 Cor da borda. Aceita qualquer cor do CSS ou um degradê (ex.: <code>'linear-gradient(90deg, #660099, #EB3C7D)'</code>).</td></tr>
-<tr><td><code>lineBreakAtChars</code></td><td>número</td><td></td><td>🎨 Largura máxima do texto, em caracteres: o texto quebra linha depois desse tamanho (ex.: <code>24</code>).</td></tr>
-<tr><td><code>text</code> (obrigatória)</td><td></td><td></td><td>Texto fixo, mostrado antes das palavras animadas (ex.: <code>'Pergunte sobre '</code>). Termine com um espaço, se as palavras devem vir separadas.</td></tr>
-<tr><td><code>words</code></td><td></td><td><code>[]</code></td><td>Palavras animadas, na ordem: cada uma é digitada, fica 2 segundos e é apagada; a última fica na tela. <strong>No máximo 4</strong>: as outras são ignoradas.¹</td></tr>
-<tr><td><code>deleteChars</code></td><td>número</td><td></td><td>Quantos caracteres do começo de cada palavra ficam ao apagar (ex.: com <code>3</code>, "sua fatura" é apagada até "sua"). Sem ela, a palavra é apagada inteira.²</td></tr>
-<tr><td><code>asset</code></td><td></td><td></td><td>Ícone ou elemento à esquerda do texto (ex.: um ícone de IA). O leitor de tela não o lê.</td></tr>
-<tr><td><code>onPress</code> (obrigatória)</td><td></td><td></td><td>Função executada no clique no cartão.</td></tr>
-<tr><td><code>href</code> (obrigatória)</td><td></td><td></td><td>Endereço para onde o clique leva.</td></tr>
-<tr><td><code>to</code> (obrigatória)</td><td></td><td></td><td>Caminho interno do app, aberto pelo roteador.</td></tr>
-<tr><td><code>newTab</code></td><td>sim/não</td><td></td><td>Com <code>href</code> ou <code>to</code>, abre em outra aba.</td></tr>
-</tbody></table>
-<p>¹ ℹ️ <strong>Animação:</strong> as letras são digitadas em velocidades que variam um pouco, para parecer natural, com um cursor (<code>|</code>) no fim; o cursor pisca enquanto a palavra fica parada e some quando a última palavra termina. A animação só roda enquanto o cartão está visível na tela. Espaços nas pontas das palavras e palavras vazias são ignorados.</p>
-<p>² ℹ️ <strong>Apagar só o necessário:</strong> mesmo sem <code>deleteChars</code>, se a próxima palavra começa com a mesma letra, a primeira letra fica; e, ao digitar a próxima, o que as duas palavras têm em comum no começo não é digitado de novo.</p>
-<p>³ ℹ️ <strong>Ação:</strong> use uma, e só uma, entre <code>onPress</code>, <code>to</code> e <code>href</code>. Sem nenhuma, o cartão não é clicável (sem hover nem estado pressionado). Também aceita as outras props de link do <code>Touchable</code> (<code>loadOnTop</code>, <code>onNavigate</code>, <code>fullPageOnWebView</code>, <code>replace</code>).</p>
-<p>⁴ ℹ️ <strong>Leitor de tela:</strong> o texto animado não é lido (para não ser anunciado letra por letra). O cartão é lido de uma vez, com o <code>aria-label</code>, que, por padrão, é o <code>text</code> seguido da última palavra (ex.: "Pergunte sobre roaming").</p>
-<p>ℹ️ <strong>Movimento reduzido:</strong> quando o aparelho está configurado para reduzir animações, o cartão mostra direto a última palavra, sem digitação nem cursor.</p>
-<p>ℹ️ <strong>Tamanho:</strong> o cartão ocupa a largura do espaço onde está, com no mínimo 288px de largura e 64px de altura, 16px de espaço interno e 8px entre o ícone e o texto. O espaço da palavra mais longa fica reservado, então o cartão não muda de tamanho durante a animação.</p>
-<p>ℹ️ <strong>Clicável:</strong> com uma ação, o fundo muda no hover e ao pressionar, e aparece um contorno ao receber o foco pelo teclado.</p>
-<p>ℹ️ <strong>Figma:</strong> no Figma, o componente se chama <strong>AI Card</strong> (sem o prefixo <code>Community/</code> dos outros) e fica na página <strong>Community</strong> do biblioteca Desktop e do biblioteca Mobile. Não tem Code Connect: o Dev Mode não mostra o trecho de código dele. Ver a comparação em figma-ai-card.</p>
-<h3>No Figma: propriedades e diferenças Desktop × Mobile</h3>
-<h4>CommunityAiCard</h4><p><strong>Figma:</strong> biblioteca Desktop › AI Card [D] · biblioteca Mobile › AI Card</p>
-<p>ℹ️ No Figma, o AI Card é o cartão parado: um ícone de raio, um texto com o cursor (<code>|</code>) escrito no fim e uma borda de cor sólida. A descrição do componente diz que ele é "um componente clicável com animação visual, que atua como entry point para a interação com funcionalidades de IA", usado no <strong>Pra Você</strong>, e aponta para o arquivo de specs. O nome não tem o prefixo <code>Community/</code> dos outros componentes da página.</p>
-<p>ℹ️ O AI Card <strong>não tem Code Connect</strong> no Desktop nem no Mobile: o Dev Mode não mostra o trecho de código do <code>CommunityAiCard</code>.</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><p>Desktop e Mobile têm as mesmas propriedades e valores.</p>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td><code>Text</code></td><td>texto livre (com o <code>|</code> do cursor no fim)</td><td><code>text</code> e <code>words</code></td><td>⚠️</td><td>No Figma, é um texto só. No código, o texto é dividido em duas partes: o fixo (<code>text</code>) e as palavras animadas (<code>words</code>), e o cursor aparece sozinho durante a animação.</td></tr>
-<tr><td>Ícone (raio por padrão)</td><td>trocável entrando nas camadas (não aparece no painel)</td><td><code>asset</code></td><td>✅</td><td>Nos dois dá para usar outro ícone: no Figma, selecionando o ícone dentro do cartão e trocando a instância; no código, com o <code>asset</code>. No código, o <code>asset</code> também é opcional (cartão sem ícone).</td></tr>
-<tr><td>Borda</td><td>cor sólida do tema</td><td><code>borderColor</code></td><td>✅</td><td>O padrão é a cor de borda do tema nos dois.</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
+<p class="resumo">O <strong>AI Card</strong> é um card de uma linha com um texto fixo seguido de palavras que aparecem sendo digitadas, uma de cada vez, como numa sugestão de um assistente de IA (ex.: “Pergunte sobre ” + “sua fatura”, “seu plano”, “roaming”). Costuma ser clicável e levar à conversa com o assistente. É um componente da Comunidade.</p>
+<div class="meta">
+<p><strong>No Figma:</strong> <code>AI Card [D]</code> na biblioteca Desktop e <code>AI Card</code> na biblioteca Mobile, na página Community.<br>
+<strong>No código (nomes para o handoff):</strong> <code>CommunityAiCard</code>.<br>
+<strong>Também chamado de:</strong> card de IA, card do assistente, entrada do assistente.<br>
+<strong>Atualizado em:</strong> 07/12/2026.</p>
+<p>Legenda: 🎨 muda o visual · ♿ acessibilidade · ⚠️ ponto de atenção · ℹ️ informação.</p>
+</div>
+
+<nav class="sumario" aria-label="Nesta página">
+<h2 id="sumario">Nesta página</h2>
+<ol>
+<li><a href="#quando-usar">Quando usar o AI Card</a></li>
+<li><a href="#anatomia">Anatomia do AI Card</a></li>
+<li><a href="#comportamento">Comportamento do AI Card</a></li>
+<li><a href="#cores">Cores do AI Card</a></li>
+<li><a href="#acessibilidade">Acessibilidade do AI Card</a></li>
+<li><a href="#figma">AI Card no Figma (Desktop e Mobile)</a></li>
+<li><a href="#divergencias">Diferenças entre Figma e código (pontos de atenção no handoff)</a></li>
+<li><a href="#handoff">Handoff: o que informar para quem desenvolve</a></li>
+<li><a href="#suporte">Dúvidas reais respondidas pelo suporte</a></li>
+<li><a href="#faq">Perguntas frequentes sobre o AI Card</a></li>
+<li><a href="#historico">Histórico de mudanças do AI Card</a></li>
+</ol>
+</nav>
+
+<section id="quando-usar">
+<h2>Quando usar o AI Card</h2>
+<h3>Use o AI Card quando</h3>
+<ul>
+<li>É a entrada para a conversa com um assistente de IA e vale mostrar exemplos do que perguntar.</li>
+</ul>
+<h3>Não use o AI Card quando</h3>
+<ul>
+<li>O texto não muda: use um <a href="componente-card.html">Card</a> ou uma <a href="componente-list.html">Row</a>.</li>
+<li>É um campo para digitar a pergunta: use um campo de texto, como o <a href="componente-search.html">Search Field</a>.</li>
+<li>A informação é importante para a tarefa: o texto animado é decorativo e muda o tempo todo.</li>
+</ul>
 </section>
+
+<section id="anatomia">
+<h2>Anatomia do AI Card</h2>
+<ul>
+<li><strong>Card</strong>: fundo de contêiner, borda de 1px, raio de 24px, 16px de espaço interno, altura mínima de 64px e largura mínima de 288px.</li>
+<li><strong>Ícone</strong> (opcional): à esquerda, 8px antes do texto (ex.: um ícone de IA de 24px).</li>
+<li><strong>Texto fixo</strong>: o começo da frase (ex.: “Pergunte sobre ”). Text2 regular: 14/20 no Mobile e 16/24 no Desktop.</li>
+<li><strong>Palavras animadas</strong>: até 4, digitadas logo depois do texto fixo, no mesmo estilo.</li>
+<li><strong>Cursor</strong>: um “|” na cor da marca, que pisca enquanto a palavra fica na tela.</li>
+<li><strong>Borda</strong>: cor padrão de borda, ou outra cor ou um degradê.</li>
+</ul>
+</section>
+
+<section id="comportamento">
+<h2>Comportamento do AI Card</h2>
+<ul>
+<li>⌨️ <strong>Digitação:</strong> cada palavra é digitada letra a letra (em velocidade variada, como uma pessoa digitando), fica 2 segundos na tela e é apagada para dar lugar à próxima. A última palavra fica, e o cursor some.</li>
+<li>✂️ <strong>Apagar só o fim:</strong> quem desenvolve pode manter as primeiras letras ao apagar. Se a próxima palavra começa igual, as letras em comum também ficam.</li>
+<li>👀 A animação só roda quando o card está visível na tela.</li>
+<li>🐢 Com a opção de reduzir movimento ligada no celular ou no computador, não há animação: aparece direto a última palavra, sem cursor.</li>
+<li>📏 O card não muda de tamanho durante a animação: o espaço é reservado para a palavra mais longa.</li>
+<li>↩️ <strong>Quebra de linha:</strong> o texto quebra no fim da largura, ou depois de um número de caracteres definido.</li>
+<li>👆 <strong>Clicável:</strong> o card pode levar a outra tela. No hover e ao pressionar, o fundo ganha uma camada sutil (mais escura no modo claro, mais clara no escuro); com o teclado, ganha um contorno de foco.</li>
+</ul>
+</section>
+
+<section id="cores">
+<h2>Cores do AI Card</h2>
+<table>
+<thead><tr><th>Elemento</th><th>Token</th><th>Skin padrão (claro · escuro)</th><th>Skin Evolution (claro · escuro)</th></tr></thead>
+<tbody>
+<tr><td>Fundo</td><td><code>backgroundContainer</code></td><td>#FFFFFF · #242424</td><td>#FFFFFF · #252233</td></tr>
+<tr><td>Borda (padrão)</td><td><code>border</code></td><td>#DDDDDD · #242424</td><td>#DCD8E5 · #252233</td></tr>
+<tr><td>Texto</td><td><code>textPrimary</code></td><td>#000000 · #EEEEEE</td><td>#0E0C14 · #EAE6F0</td></tr>
+<tr><td>Cursor</td><td><code>textBrand</code></td><td>#660099 · #8433AD</td><td>#660099 · #7A2FB3</td></tr>
+<tr><td>Fundo no hover</td><td><code>backgroundContainerHover</code></td><td>#191919 5% · #FFFFFF 5%</td><td>#16131E 5% · #FFFFFF 5%</td></tr>
+<tr><td>Fundo pressionado</td><td><code>backgroundContainerPressed</code></td><td>#191919 8% · #FFFFFF 8%</td><td>#16131E 8% · #FFFFFF 8%</td></tr>
+<tr><td>Contorno de foco</td><td><code>borderSelected</code></td><td>#660099 · #660099</td><td>#660099 · #660099</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="acessibilidade">
+<h2>Acessibilidade do AI Card</h2>
+<ul>
+<li>♿ O leitor de tela não lê a animação: lê a frase completa com a última palavra (ex.: “Pergunte sobre roaming”). Quem desenvolve pode trocar esse texto.</li>
+<li>♿ O ícone é decorativo e não é lido.</li>
+<li>♿ Quem prefere menos movimento vê só a frase final, sem animação.</li>
+<li>♿ A frase com a última palavra precisa fazer sentido sozinha, porque é ela que fica na tela e é lida.</li>
+</ul>
+</section>
+
+<section id="figma">
+<h2>AI Card no Figma (Desktop e Mobile)</h2>
+<p>No Figma, o AI Card é um componente simples com uma propriedade de texto (<code>Text</code>), que leva a frase inteira com o cursor “|” no fim, e um ícone à esquerda. A animação e as palavras só existem no código.</p>
+<h3>Propriedades no Figma e equivalente no código</h3>
+<table>
+<thead><tr><th>Propriedade no Figma</th><th>Valores</th><th>No código</th><th>Status</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td><code>Text</code></td><td>texto livre (com “|” no fim)</td><td><code>text</code> + <code>words</code></td><td>⚠️</td><td>No código, o texto fixo e as palavras animadas são separados; o cursor aparece sozinho.</td></tr>
+<tr><td>Ícone (instância <code>resources/Zone A - Assets</code>)</td><td>ícone ou imagem</td><td><code>asset</code></td><td>✅</td><td>No código, é opcional.</td></tr>
+<tr><td>Borda</td><td>cor <code>border</code></td><td><code>borderColor</code></td><td>⚠️</td><td>No código, aceita outra cor ou um degradê.</td></tr>
+<tr><td>Não existe</td><td></td><td><code>deleteChars</code></td><td>⚠️</td><td>Quantas letras ficam ao apagar, só no código.</td></tr>
+<tr><td>Não existe</td><td></td><td><code>lineBreakAtChars</code></td><td>⚠️</td><td>Quebra de linha depois de N caracteres, só no código.</td></tr>
+<tr><td>Não existe</td><td></td><td><code>href</code>, <code>onPress</code></td><td>⚠️</td><td>Card clicável, só no código.</td></tr>
+</tbody>
+</table>
+<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver <a href="#divergencias">Diferenças entre Figma e código</a>).</p>
+<h3>Diferenças entre Desktop e Mobile no Figma</h3>
+<p>Os dois componentes são iguais (343 × 64px, 16px de espaço interno, raio de 24px e ícone de 24px), só com o tamanho do texto de cada plataforma.</p>
+</section>
+
+<section id="divergencias">
+<h2>Diferenças entre Figma e código (pontos de atenção no handoff)</h2>
+<table>
+<thead><tr><th>#</th><th>Tema</th><th>No Figma</th><th>No código</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr id="dif-texto"><td>1</td><td>Tamanho do texto</td><td>Text3: 16/24 no Mobile e 18/24 no Desktop.</td><td>Text2: 14/20 no Mobile e 16/24 no Desktop.</td><td>Sem ação: o código usa Text2. Considere o texto menor no layout.</td></tr>
+<tr id="dif-palavras"><td>2</td><td>Palavras animadas</td><td>Uma frase fixa, com “|” no fim.</td><td>Texto fixo + até 4 palavras digitadas e apagadas; o cursor aparece sozinho.</td><td>Escreva no handoff o texto fixo e as palavras, na ordem.</td></tr>
+<tr id="dif-borda"><td>3</td><td>Borda em degradê</td><td>Só a cor sólida de borda.</td><td>Aceita cor ou degradê.</td><td>Se a borda for um degradê, informe as cores.</td></tr>
+<tr id="dif-clique"><td>4</td><td>Card clicável</td><td>Não existe.</td><td>O card pode levar a outra tela, com hover, pressionado e foco.</td><td>Diga para onde o card leva.</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ Sem diferença: espaço interno (16px), espaço entre o ícone e o texto (8px), raio (24px), altura mínima (64px), fundo e cor da borda padrão.</p>
+</section>
+
+<section id="handoff">
+<h2>Handoff: o que informar para quem desenvolve</h2>
+<ul>
+<li>O <strong>texto fixo</strong> (ex.: “Pergunte sobre ”) e as <strong>palavras animadas</strong>, na ordem (no máximo 4). A última é a que fica.</li>
+<li>O ícone, se houver.</li>
+<li>A cor ou o degradê da borda, se não for o padrão.</li>
+<li>Para onde o card leva ao ser tocado.</li>
+</ul>
+</section>
+
+<section id="suporte">
+<h2>Dúvidas reais respondidas pelo suporte</h2>
+<p>Ainda não há dúvidas registradas sobre o AI Card. Veja <a href="suporte-guias-e-duvidas.html">Suporte: guias e dúvidas</a>.</p>
+</section>
+
+<section id="faq">
+<h2>Perguntas frequentes sobre o AI Card</h2>
+<dl>
+<dt>Quantas palavras animadas o AI Card aceita?</dt>
+<dd>No máximo 4. As que passarem disso são ignoradas.</dd>
+<dt>Quanto tempo cada palavra fica na tela?</dt>
+<dd>2 segundos, antes de ser apagada. A última fica.</dd>
+<dt>Preciso escrever o “|” do cursor?</dt>
+<dd>Não. No código, o cursor aparece sozinho.</dd>
+<dt>A animação se repete?</dt>
+<dd>Não. Ela passa pelas palavras uma vez e para na última.</dd>
+<dt>Qual o tamanho do texto do AI Card?</dt>
+<dd>Text2: 14/20 no Mobile e 16/24 no Desktop.</dd>
+<dt>A borda pode ser colorida?</dt>
+<dd>Sim. No código, a borda aceita uma cor ou um degradê.</dd>
+</dl>
+</section>
+
+<section id="historico">
+<h2>Histórico de mudanças do AI Card</h2>
+<h3>Componente no código</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>17.6.0</td><td>Texto passa de Text3 para Text2.</td></tr>
+<tr><td>16.62.0</td><td>AI Card como componente da Comunidade.</td></tr>
+</tbody>
+</table>
+<h3>Bibliotecas do Figma</h3>
+<p>Não há mudanças registradas do AI Card no histórico das bibliotecas.</p>
+</section>
+</article>
+</main>
 <nav class="vizinhos" aria-label="Outros componentes"><p><a href="componente-advanced-data-card.html" rel="prev">← Advanced Data Card</a> · <a href="index.html#componentes">Todos os componentes</a> · <a href="componente-align.html" rel="next">Align →</a></p></nav>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
-</body></html>
+</body>
+</html>

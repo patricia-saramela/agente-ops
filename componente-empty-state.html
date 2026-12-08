@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Empty State, Estado vazio, Tela vazia, Sem resultados · Design System</title>
-<meta name="description" content="Empty State (estado vazio, tela vazia, sem resultados) no Design System: o que mostrar quando não há conteúdo. Regras, props no código e Figma.">
+<title>Empty State, Estado vazio, Tela vazia · Design System</title>
+<meta name="description" content="Empty State no Design System: tela ou seção de estado vazio com imagem grande, imagem pequena ou ícone, título, descrição e botões; medidas, cores e diferenças entre Figma e código.">
 <link rel="canonical" href="https://agente-ops.vercel.app/componente-empty-state.html">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;color:#1a1a1a;max-width:1100px;margin:0 auto;padding:24px}
@@ -14,17 +14,24 @@ table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.92em}th,td{bo
 th{background:#f3eef7}code{background:#f2f2f2;padding:0 3px;border-radius:3px;font-size:.92em}
 blockquote{border-left:4px solid #c9b3dc;margin:.6em 0;padding:.2em 1em;background:#faf7fc}
 .cat{color:#666;margin-top:-.6em;font-size:.9em}.nota{color:#555;font-size:.9em}.meta{background:#f6f6f6;padding:10px 14px;border-radius:6px}
-nav ul{columns:3;font-size:.92em}nav li{break-inside:avoid}section.familia{border-top:4px solid #eee;margin-top:2em}
+nav.sumario ol{columns:2;font-size:.92em}nav.sumario li{break-inside:avoid}
+dt{font-weight:600;margin-top:.9em}dd{margin-left:0}
 sub{color:#777}
-.voltar{font-size:.9em}.resumo{font-size:1.08em}.desc{color:#555}</style>
+.voltar{font-size:.9em}.resumo{font-size:1.08em}</style>
 <script type="application/ld+json">
 [
  {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Empty State",
-  "description": "Empty State (estado vazio, tela vazia, sem resultados) no Design System: o que mostrar quando não há conteúdo. Regras, props no código e Figma.",
+  "description": "Empty State no Design System: tela ou seção de estado vazio com imagem grande, imagem pequena ou ícone, título, descrição e botões; medidas, cores e diferenças entre Figma e código.",
+  "keywords": "empty state, estado vazio, tela vazia, sem conteúdo, nenhum resultado, carrinho vazio, lista vazia",
+  "audience": {
+   "@type": "Audience",
+   "audienceType": "Designers de produto"
+  },
   "inLanguage": "pt-BR",
+  "dateModified": "2026-12-07",
   "url": "https://agente-ops.vercel.app/componente-empty-state.html",
   "isPartOf": {
    "@type": "WebSite",
@@ -49,87 +56,279 @@ sub{color:#777}
     "item": "https://agente-ops.vercel.app/componente-empty-state.html"
    }
   ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Qual a diferença entre o Empty State e o Empty State Card?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O Empty State é para a tela inteira ou uma seção grande, com título grande (Text6). O Empty State Card fica dentro de um card, no meio de outros conteúdos, com título menor e até dois botões."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O Empty State aceita dois botões?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. Aceita um botão (primário ou secundário) e um link. Para dois botões, use o Empty State Card."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual o tamanho da imagem pequena?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "112px de altura no Mobile e 128px no Desktop."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual o tamanho do ícone?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "64 × 64px no Mobile e 80 × 80px no Desktop."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O Empty State tem borda no Mobile?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. A caixa com borda existe só no Desktop."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "A descrição é obrigatória?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. No código, ela é opcional; no Figma, aparece sempre."
+    }
+   }
+  ]
  }
 ]
 </script>
 </head>
 <body>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
+<main>
+<article>
 <h1>Empty State</h1>
-<p class="resumo">O Empty State é a tela ou seção de estado vazio, que aparece quando não há conteúdo para mostrar (ex.: nenhuma fatura, nenhum resultado na busca, carrinho vazio). Tem imagem ou ícone, título, descrição e, se houver, um botão para o próximo passo. Use-o para explicar a ausência de conteúdo e orientar o usuário.</p>
-<p class="cat">Parte 5 · Referência por componente</p><p>Cada página de componente tem: <strong>Resumo</strong>; <strong>Regras que não aparecem no Figma</strong>; <strong>Comportamento no código</strong> (o que acontece de fato na tela); <strong>No Figma</strong> (propriedades e diferenças Desktop × Mobile); e <strong>Dúvidas reais respondidas pelo suporte</strong>. Legenda: 🎨 muda o visual; ♿ acessibilidade; ⚠️ ponto de atenção; ℹ️ informação.</p><section class="familia" id="c-empty-state">
-<p class="cat">Padrões de tela</p>
-<h3>Resumo</h3>
-<p>Tela ou seção de <strong>estado vazio</strong>: aparece quando não há conteúdo para mostrar (ex.: nenhuma fatura ainda, nenhum resultado na busca, carrinho vazio). Mostra uma imagem ou ícone, um título, uma descrição e, se houver, um botão para o próximo passo. No desktop, é uma caixa com borda, com o texto à esquerda e a imagem grande (quando há) à direita. No celular e no tablet, fica sem borda, com a imagem em cima e o texto embaixo.</p>
-<h3>Regras que não aparecem no Figma (pontos de atenção no handoff)</h3>
-<h4>EmptyState</h4><ul>
-<li>⚠️ <strong>Botões:</strong> use um botão (primário <strong>ou</strong> secundário) e, se quiser, um link. Para dois botões, o componente certo é o Empty State Card.
-</li>
-<li>⚠️ <strong>Alinhamento dos botões:</strong> não use <code>Alignment=Space between</code>: no código, os botões ficam sempre à esquerda.
-</li>
-<li>⚠️ <strong>Descrição:</strong> se a tela não tem descrição, diga no handoff (no Figma, a camada aparece sempre).
-</li>
-<li>⚠️ <strong>Título:</strong> diga se o Empty State é a tela inteira (título <code>h1</code>) ou uma seção de uma página que já tem título.
-</li>
-<li>⚠️ <strong>Dev Mode:</strong> o trecho de código é sempre o mesmo exemplo fixo (<code>title="Title"</code>, <code>description="Description"</code> e uma imagem pequena), qualquer que seja o design. Ele não leva o tipo de imagem, os textos nem os botões: informe tudo no handoff.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><table><thead><tr><th>Combinação</th><th>Figma</th><th>Código</th></tr></thead><tbody>
-<tr><td>Botão primário e secundário juntos</td><td>Existe (<code>Primary+Secondary</code>)</td><td>Não existe: use o <code>EmptyStateCard</code> ou só um dos dois. ⚠️ Diferente.</td></tr>
-<tr><td>Botões espalhados (<code>Space between</code>)</td><td>Existe</td><td>Não existe. ⚠️ Diferente.</td></tr>
-<tr><td>Sem descrição</td><td>Não existe: a descrição aparece sempre</td><td>Existe: o <code>description</code> é opcional. ⚠️ Diferente.</td></tr>
-<tr><td>Imagem grande no desktop</td><td>Imagem de 600 × 232 ao lado do texto</td><td>Ocupa a metade direita da caixa, encostada no canto de baixo e sem cortar. Igual.</td></tr>
-<tr><td>Caixa sobre fundo de cor</td><td>Não existe</td><td>Existe: a caixa fica transparente e a borda fica clara. ⚠️ Diferente.</td></tr>
-</tbody></table>
-<h3>Comportamento no código (versão 18.0.0)</h3>
-<p class="nota">Tabelas de propriedades sem as props só técnicas. "Padrão" é o valor usado quando nada é informado.</p>
-<h4>EmptyState</h4><h5>Propriedades</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>title</code> (obrigatória)</td><td></td><td></td><td>Título (ex.: "Você ainda não tem faturas").</td></tr>
-<tr><td><code>titleAs</code></td><td></td><td><code>'h1'</code></td><td>Nível do título para o leitor de tela e a estrutura da página (<code>'h1'</code> a <code>'h6'</code> ou <code>'span'</code>). Não muda a aparência.¹</td></tr>
-<tr><td><code>description</code></td><td></td><td></td><td>Texto embaixo do título, na cor secundária.</td></tr>
-<tr><td><code>largeImageUrl</code> (obrigatória)</td><td></td><td></td><td>Imagem grande: no desktop, ocupa a metade direita da caixa, encostada no canto de baixo; no celular e no tablet, fica em cima do texto, na largura toda (proporção 16:9).</td></tr>
-<tr><td><code>imageUrl</code> (obrigatória)</td><td></td><td></td><td>Imagem pequena em cima do título (ex.: uma ilustração), com 112px de altura no celular e no tablet e 128px no desktop.</td></tr>
-<tr><td><code>asset</code> (obrigatória)</td><td></td><td></td><td>Ícone ou elemento em cima do título (ex.: um ícone dentro de um <code>Circle</code>), num espaço de 64 × 64px no celular e no tablet e 80 × 80px no desktop.</td></tr>
-<tr><td><code>button</code></td><td></td><td></td><td>Botão de ação (ex.: "Contratar um plano").</td></tr>
-<tr><td><code>buttonLink</code></td><td></td><td></td><td>Link ao lado do botão (ex.: "Saiba mais").</td></tr>
-<tr><td><code>children</code></td><td></td><td></td><td>Não aceita <code>children</code>.</td></tr>
-</tbody></table>
-<p>¹ ℹ️ <strong>Título e leitor de tela:</strong> o título é um <code>h1</code> por padrão, porque o <code>EmptyState</code> costuma ser o conteúdo principal da tela. Se ele for uma seção dentro de uma página que já tem um <code>h1</code>, use <code>titleAs="h2"</code> (ou o nível certo). O <code>aria-label</code> dá nome à região; sem ele, o leitor de tela anuncia só "região".</p>
-<p>² ℹ️ <strong>Imagem:</strong> use <strong>uma</strong>, e só uma, entre <code>largeImageUrl</code>, <code>imageUrl</code> e <code>asset</code>. As imagens são decorativas: o leitor de tela não as lê.</p>
-<p>ℹ️ <strong>Botões:</strong> o <code>button</code> pode ser um <code>ButtonPrimary</code> ou um <code>ButtonSecondary</code>; o <code>buttonLink</code>, um <code>ButtonLink</code>. Os dois ficam lado a lado (ou um embaixo do outro, se não couberem), na mesma organização do <code>ButtonGroup</code>.</p>
-<p>ℹ️ <strong>Fundo:</strong> no desktop, a caixa tem o fundo de contêiner do tema e borda. Sobre um fundo <code>brand</code>, <code>negative</code> ou <code>media</code>, a caixa fica transparente (no modo escuro, mantém o fundo) e a borda fica clara. No celular e no tablet, não há caixa nem borda, e o conteúdo tem no máximo 368px de largura.</p>
-<h5>Diferença entre EmptyState e EmptyStateCard</h5><table><thead><tr><th></th><th><code>EmptyState</code></th><th><code>EmptyStateCard</code></th></tr></thead><tbody>
-<tr><td><strong>Onde usar</strong></td><td>Na tela inteira ou numa seção grande</td><td>Dentro de um card, no meio de outros conteúdos</td></tr>
-<tr><td><strong>Título</strong></td><td>Grande (<code>Text6</code>), <code>h1</code> por padrão</td><td>Menor, <code>h3</code> por padrão</td></tr>
-<tr><td><strong>Imagem</strong></td><td>Grande (<code>largeImageUrl</code>), pequena (<code>imageUrl</code>) ou ícone (<code>asset</code>)</td><td>Pequena (<code>imageUrl</code>) ou ícone (<code>asset</code>)</td></tr>
-<tr><td><strong>Botões</strong></td><td>Um botão (primário <strong>ou</strong> secundário) e um link</td><td>Botão primário, botão secundário e link, todos pequenos</td></tr>
-<tr><td><strong>Aparência no desktop</strong></td><td>Caixa com borda, texto à esquerda e imagem grande à direita</td><td>Card com o conteúdo empilhado</td></tr>
-</tbody></table>
-<p>ℹ️ <strong>Componentes irmãos:</strong> os dois mostram um estado vazio, com props parecidas, mas em tamanhos e lugares diferentes. Cada um tem seu próprio arquivo.</p>
-<h3>No Figma: propriedades e diferenças Desktop × Mobile</h3>
-<h4>EmptyState</h4><p><strong>Figma:</strong> biblioteca Desktop › Empty State [D] · biblioteca Mobile › Empty State</p>
-<p>ℹ️ No Figma, o Empty State tem três tipos de imagem (<code>Asset type</code>), título, descrição e os botões, que são um <strong>Button Group</strong> exposto, com as próprias propriedades.</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><table><thead><tr><th>Propriedade</th><th>Desktop</th><th>Mobile</th><th>Diferença</th></tr></thead><tbody>
-<tr><td>Nome do valor de link no Button Group (<code>Variant</code>)</td><td><code>Link</code>, <code>Primary+Link</code>, <code>Secondary+Link</code></td><td><code>ButtonLink</code>, <code>Primary+ButtonLink</code>, <code>Secondary+ButtonLink</code></td><td>Só o nome dos valores</td></tr>
-<tr><td>Nome do valor de alinhamento no Button Group (<code>Alignment</code>)</td><td><code>Space between</code></td><td><code>Space-between</code></td><td>Só o nome do valor (hífen)</td></tr>
-<tr><td><code>Variant=Primary+Secondary+Link</code> no Button Group</td><td>Existe</td><td>Não existe</td><td>Só o Desktop tem os três botões juntos</td></tr>
-<tr><td>Valor padrão do Button Group (<code>Variant</code>)</td><td><code>Primary+Link</code></td><td><code>Primary</code></td><td>Muda o design: o Desktop já vem com o link</td></tr>
-</tbody></table>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td><code>Asset type</code></td><td><code>Large</code> · <code>Small</code> · <code>Icon</code></td><td><code>largeImageUrl</code> · <code>imageUrl</code> · <code>asset</code></td><td>✅</td><td>Tamanhos iguais: imagem pequena com 128px de altura no desktop e 112px no celular.</td></tr>
-<tr><td><code>Choose asset</code></td><td>ícone</td><td><code>asset</code></td><td>✅</td><td>Só no <code>Asset type=Icon</code>.</td></tr>
-<tr><td>Título (camada <code>Title</code>)</td><td>texto livre</td><td><code>title</code></td><td>✅</td><td></td></tr>
-<tr><td>Descrição (camada <code>Description</code>)</td><td>texto livre</td><td><code>description</code></td><td>✅</td><td></td></tr>
-<tr><td><code>Actions</code></td><td><code>True</code> · <code>False</code></td><td><code>button</code> e <code>buttonLink</code></td><td>✅</td><td>Sem <code>Actions</code>, nem <code>button</code> nem <code>buttonLink</code>.</td></tr>
-<tr><td><code>Variant</code> (Button Group)</td><td><code>Primary</code> · <code>Secondary</code> · <code>Link</code> e combinações</td><td><code>button</code> (primário ou secundário) e <code>buttonLink</code></td><td>⚠️</td><td>O código aceita <strong>um</strong> botão (primário <strong>ou</strong> secundário) e um link. <code>Primary+Secondary</code> e <code>Primary+Secondary+Link</code> não existem no <code>EmptyState</code>.</td></tr>
-<tr><td><code>Small</code> (Button Group)</td><td><code>False</code> · <code>True</code></td><td><code>small</code> de cada botão</td><td>✅</td><td>No código, o tamanho é escolhido em cada botão passado.</td></tr>
-<tr><td><code>Alignment</code> (Button Group)</td><td><code>Left</code> · <code>Space between</code></td><td>sem prop</td><td>⚠️</td><td>No código, os botões ficam sempre alinhados à esquerda.</td></tr>
-<tr><td><code>Theme context</code> (Button Group)</td><td><code>Default</code> · <code>Brand</code> · <code>Negative</code> · <code>Media</code></td><td>sem prop</td><td>⚠️</td><td>No código, as cores dos botões vêm do fundo onde o <code>EmptyState</code> está.</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
-<h3>Dúvidas reais respondidas pelo suporte</h3>
-<p><strong>Dúvida:</strong> Para telas de erro e empty state da nova versão do app, sigo o conceito ou a biblioteca Modules? <strong>Resposta:</strong> Os materiais estavam sendo atualizados na biblioteca <strong>Modules</strong>: espere a atualização e use a Modules. A versão desktop dependia de definições de Pesquisa e Evolução.</p>
-<p><sub>Ref. #1373 · 11/2026</sub></p>
+<p class="resumo">O <strong>Empty State</strong> é a tela ou seção de estado vazio. Aparece quando não há conteúdo para mostrar, como nenhuma fatura, nenhum resultado de busca ou o carrinho vazio. Tem uma imagem ou um ícone, um título, uma descrição e, se houver, um botão e um link para o próximo passo.</p>
+<div class="meta">
+<p><strong>No Figma:</strong> <code>Empty State [D]</code> na biblioteca Desktop e <code>Empty State</code> na biblioteca Mobile.<br>
+<strong>No código (nomes para o handoff):</strong> <code>EmptyState</code>.<br>
+<strong>Também chamado de:</strong> estado vazio, tela vazia, sem conteúdo.<br>
+<strong>Atualizado em:</strong> 07/12/2026.</p>
+<p>Legenda: 🎨 muda o visual · ♿ acessibilidade · ⚠️ ponto de atenção · ℹ️ informação.</p>
+</div>
+
+<nav class="sumario" aria-label="Nesta página">
+<h2 id="sumario">Nesta página</h2>
+<ol>
+<li><a href="#quando-usar">Quando usar o Empty State</a></li>
+<li><a href="#anatomia">Anatomia do Empty State</a></li>
+<li><a href="#comportamento">Comportamento do Empty State</a></li>
+<li><a href="#cores">Cores do Empty State</a></li>
+<li><a href="#acessibilidade">Acessibilidade do Empty State</a></li>
+<li><a href="#figma">Empty State no Figma (Desktop e Mobile)</a></li>
+<li><a href="#divergencias">Diferenças entre Figma e código (pontos de atenção no handoff)</a></li>
+<li><a href="#handoff">Handoff: o que informar para quem desenvolve</a></li>
+<li><a href="#suporte">Dúvidas reais respondidas pelo suporte</a></li>
+<li><a href="#faq">Perguntas frequentes sobre o Empty State</a></li>
+<li><a href="#historico">Histórico de mudanças do Empty State</a></li>
+</ol>
+</nav>
+
+<section id="quando-usar">
+<h2>Quando usar o Empty State</h2>
+<h3>Use o Empty State quando</h3>
+<ul>
+<li>Uma tela ou uma seção grande não tem conteúdo e é preciso explicar por quê e o que fazer.</li>
+<li>Exemplos: nenhuma fatura ainda, nenhum resultado na busca, carrinho vazio, nenhum pedido.</li>
+</ul>
+<h3>Não use o Empty State quando</h3>
+<ul>
+<li>O estado vazio fica dentro de um card, no meio de outros conteúdos: use o <a href="componente-empty-state-card.html">Empty State Card</a>.</li>
+<li>Precisa de dois botões (primário e secundário): use o <a href="componente-empty-state-card.html">Empty State Card</a>.</li>
+<li>É o fim de um fluxo com sucesso ou erro: use o <a href="componente-feedback.html">Feedback</a>.</li>
+<li>O conteúdo ainda está carregando: use o <a href="componente-skeletons.html">Skeleton</a> ou o <a href="componente-spinner.html">Spinner</a>.</li>
+</ul>
 </section>
+
+<section id="anatomia">
+<h2>Anatomia do Empty State</h2>
+<ul>
+<li><strong>Imagem ou ícone</strong> (escolha um dos três):
+<ul>
+<li><strong>Imagem grande</strong>: no Desktop, ocupa a metade direita da caixa, encostada no canto de baixo e sem cortar. No Mobile, fica em cima do texto, na largura toda, na proporção 16:9.</li>
+<li><strong>Imagem pequena</strong>: em cima do título, com 112px de altura no Mobile e 128px no Desktop.</li>
+<li><strong>Ícone</strong>: em cima do título, com 64 × 64px no Mobile e 80 × 80px no Desktop.</li>
+</ul></li>
+<li><strong>Título</strong>: Text6 (24/32 no Mobile e 32/40 no Desktop), peso medium.</li>
+<li><strong>Descrição</strong> (opcional): Text3 regular (16/24 no Mobile e 18/24 no Desktop), na cor secundária, 16px abaixo do título.</li>
+<li><strong>Botões</strong> (opcional): um botão (primário ou secundário) e um link, lado a lado.</li>
+<li><strong>Espaços</strong>: 24px entre a imagem, o texto e os botões.</li>
+<li><strong>Caixa</strong> (só no Desktop): borda de 1px, raio de 24px e 64px de espaço interno em volta do texto.</li>
+</ul>
+</section>
+
+<section id="comportamento">
+<h2>Comportamento do Empty State</h2>
+<ul>
+<li>🖥️ <strong>Desktop:</strong> é uma caixa com borda, com o texto à esquerda e, se houver, a imagem grande à direita. Cada lado ocupa metade da largura.</li>
+<li>📱 <strong>Mobile e tablet:</strong> não há caixa nem borda. O conteúdo fica empilhado, com no máximo 368px de largura, e a imagem grande fica em cima.</li>
+<li>🎨 <strong>Sobre fundo Brand ou Negative:</strong> no Desktop, a caixa fica transparente e a borda fica clara. No modo escuro, a caixa mantém o fundo.</li>
+<li>🔘 Os botões ficam sempre alinhados à esquerda. Se não couberem lado a lado, ficam um embaixo do outro.</li>
+<li>🖼️ A imagem pequena mantém a proporção do arquivo; só a altura é fixa.</li>
+</ul>
+</section>
+
+<section id="cores">
+<h2>Cores do Empty State</h2>
+<table>
+<thead><tr><th>Elemento</th><th>Token</th><th>Skin padrão (claro · escuro)</th><th>Skin Evolution (claro · escuro)</th></tr></thead>
+<tbody>
+<tr><td>Fundo da caixa (Desktop)</td><td><code>backgroundContainer</code></td><td>#FFFFFF · #242424</td><td>#FFFFFF · #252233</td></tr>
+<tr><td>Borda da caixa (Desktop)</td><td><code>border</code></td><td>#DDDDDD · #242424</td><td>#DCD8E5 · #252233</td></tr>
+<tr><td>Título</td><td><code>textPrimary</code></td><td>#000000 · #EEEEEE</td><td>#0E0C14 · #EAE6F0</td></tr>
+<tr><td>Descrição</td><td><code>textSecondary</code></td><td>#666666 · #DDDDDD</td><td>#665D7A · #DCD8E5</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ Sobre fundo Brand ou Negative, a borda usa a cor <code>backgroundContainer</code> e a caixa fica transparente no modo claro.</p>
+</section>
+
+<section id="acessibilidade">
+<h2>Acessibilidade do Empty State</h2>
+<ul>
+<li>♿ O título é um título de nível 1 por padrão, porque o Empty State costuma ser o conteúdo principal da tela. Se ele for uma seção de uma página que já tem título principal, diga no handoff o nível certo (por exemplo, nível 2).</li>
+<li>♿ O Empty State é uma região da página. Dê um nome a ela no handoff (ex.: “Faturas”); sem nome, o leitor de tela anuncia só “região”.</li>
+<li>♿ As imagens e o ícone são decorativos: o leitor de tela não os lê. Coloque toda a informação no título e na descrição.</li>
+</ul>
+</section>
+
+<section id="figma">
+<h2>Empty State no Figma (Desktop e Mobile)</h2>
+<p>No Figma, o Empty State tem uma variante para cada tipo de imagem (<code>Asset type</code>), o título, a descrição e os botões. Os botões são um Button Group, com propriedades próprias.</p>
+<h3>Propriedades no Figma e equivalente no código</h3>
+<table>
+<thead><tr><th>Propriedade no Figma</th><th>Valores</th><th>No código</th><th>Status</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td><code>Asset type</code></td><td>Large · Small · Icon</td><td><code>largeImageUrl</code> · <code>imageUrl</code> · <code>asset</code></td><td>✅</td><td>Mesmos tamanhos de imagem e de ícone.</td></tr>
+<tr><td><code>Choose asset</code></td><td>ícone</td><td><code>asset</code></td><td>✅</td><td>Só com <code>Asset type=Icon</code>.</td></tr>
+<tr><td>Título (camada <code>Title</code>)</td><td>texto livre</td><td><code>title</code></td><td>✅</td><td></td></tr>
+<tr><td>Descrição (camada <code>Description</code>)</td><td>texto livre</td><td><code>description</code></td><td>⚠️</td><td>No Figma, sempre visível; no código, opcional.</td></tr>
+<tr><td><code>Actions</code></td><td>True · False</td><td><code>button</code> e <code>buttonLink</code></td><td>✅</td><td>Sem <code>Actions</code>, nem botão nem link.</td></tr>
+<tr><td><code>Variant</code> (Button Group)</td><td>Primary · Secondary · Link e combinações</td><td><code>button</code> (primário ou secundário) e <code>buttonLink</code></td><td>⚠️</td><td>Primário e secundário juntos não existem no código.</td></tr>
+<tr><td><code>Small</code> (Button Group)</td><td>False · True</td><td>tamanho de cada botão</td><td>✅</td><td></td></tr>
+<tr><td><code>Alignment</code> (Button Group)</td><td>Left · Space between</td><td>sem propriedade</td><td>⚠️</td><td>No código, os botões ficam sempre à esquerda.</td></tr>
+<tr><td><code>Theme context</code> (Button Group)</td><td>Default · Brand · Negative · Media</td><td>sem propriedade</td><td>⚠️</td><td>No código, as cores dos botões vêm do fundo.</td></tr>
+<tr><td>Não existe</td><td></td><td><code>titleAs</code></td><td>⚠️</td><td>Nível do título para o leitor de tela, só no código.</td></tr>
+</tbody>
+</table>
+<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver <a href="#divergencias">Diferenças entre Figma e código</a>).</p>
+<h3>Diferenças entre Desktop e Mobile no Figma</h3>
+<table>
+<thead><tr><th>Tema</th><th>Desktop</th><th>Mobile</th></tr></thead>
+<tbody>
+<tr><td>Caixa</td><td>Com borda, raio de 24px e 64px de espaço interno</td><td>Sem caixa e sem borda</td></tr>
+<tr><td>Largura do componente</td><td>1416px</td><td>375px</td></tr>
+<tr><td>Botões padrão (<code>Variant</code>)</td><td>Primary+Link</td><td>Primary</td></tr>
+<tr><td>Nome do valor de link</td><td><code>Link</code>, <code>Primary+Link</code>, <code>Secondary+Link</code></td><td><code>ButtonLink</code>, <code>Primary+ButtonLink</code>, <code>Secondary+ButtonLink</code></td></tr>
+<tr><td>Nome do valor de alinhamento</td><td><code>Space between</code></td><td><code>Space-between</code></td></tr>
+<tr><td><code>Variant=Primary+Secondary+Link</code></td><td>Existe</td><td>Não existe</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="divergencias">
+<h2>Diferenças entre Figma e código (pontos de atenção no handoff)</h2>
+<table>
+<thead><tr><th>#</th><th>Tema</th><th>No Figma</th><th>No código</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr id="dif-espaco-botoes"><td>1</td><td>Espaço entre o texto e os botões no Desktop</td><td>32px.</td><td>24px, igual ao Mobile.</td><td>Sem ação: o código usa 24px.</td></tr>
+<tr id="dif-raio-imagem"><td>2</td><td>Cantos das imagens</td><td>Imagem grande (Mobile) e imagem pequena com cantos arredondados.</td><td>Imagens sem cantos arredondados.</td><td>Se os cantos forem necessários, peça na própria imagem ou peça uma evolução.</td></tr>
+<tr id="dif-imagem-pequena"><td>3</td><td>Formato da imagem pequena</td><td>Quadrada (1:1), 112px ou 128px.</td><td>Só a altura é fixa; a largura segue a proporção do arquivo.</td><td>Entregue a imagem no formato final.</td></tr>
+<tr id="dif-imagem-grande"><td>4</td><td>Imagem grande no Desktop</td><td>600 × 232px, a 64px do texto.</td><td>Metade da largura da caixa, encostada no canto de baixo à direita, sem cortar.</td><td>Sem ação.</td></tr>
+<tr id="dif-largura-mobile"><td>5</td><td>Largura no Mobile</td><td>375px (a largura do componente).</td><td>No máximo 368px.</td><td>Sem ação.</td></tr>
+<tr id="dif-botoes"><td>6</td><td>Botão primário e secundário juntos</td><td>Existem (<code>Primary+Secondary</code>).</td><td>Não existem: um botão (primário ou secundário) e um link.</td><td>Para dois botões, use o <a href="componente-empty-state-card.html">Empty State Card</a>.</td></tr>
+<tr id="dif-alinhamento"><td>7</td><td>Botões espalhados</td><td><code>Alignment=Space between</code>.</td><td>Botões sempre à esquerda.</td><td>Não use <code>Space between</code>.</td></tr>
+<tr id="dif-descricao"><td>8</td><td>Sem descrição</td><td>A descrição aparece sempre.</td><td>A descrição é opcional.</td><td>Se a tela não tem descrição, diga no handoff.</td></tr>
+<tr id="dif-fundo"><td>9</td><td>Sobre fundo de cor</td><td>Não existe.</td><td>A caixa fica transparente e a borda fica clara.</td><td>Sem ação.</td></tr>
+<tr id="dif-devmode"><td>10</td><td>Trecho do Dev Mode</td><td>Sempre o mesmo exemplo fixo (título, descrição e imagem pequena).</td><td>Não leva o tipo de imagem, os textos nem os botões.</td><td>Informe tudo no handoff.</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ Sem diferença: tamanhos da imagem pequena e do ícone, título, descrição, espaço de 16px entre eles, caixa do Desktop (borda, raio de 24px e 64px de espaço interno).</p>
+</section>
+
+<section id="handoff">
+<h2>Handoff: o que informar para quem desenvolve</h2>
+<ul>
+<li>O tipo de imagem (grande, pequena ou ícone) e o arquivo ou o nome do ícone.</li>
+<li>O título, a descrição (ou que não há descrição) e os textos dos botões.</li>
+<li>Se o botão é primário ou secundário, e se há link.</li>
+<li>Se o Empty State é a tela inteira ou uma seção, e o nível do título.</li>
+<li>O nome da região para o leitor de tela.</li>
+</ul>
+</section>
+
+<section id="suporte">
+<h2>Dúvidas reais respondidas pelo suporte</h2>
+<dl>
+<dt>Para telas de erro e Empty State da nova versão do app, sigo o conceito ou a biblioteca Modules?</dt>
+<dd>Os materiais estavam sendo atualizados na biblioteca Modules: espere a atualização e use a Modules. A versão Desktop dependia de definições de Pesquisa e Evolução.<br><sub>Ref. #1373 · 11/2026</sub></dd>
+</dl>
+</section>
+
+<section id="faq">
+<h2>Perguntas frequentes sobre o Empty State</h2>
+<dl>
+<dt>Qual a diferença entre o Empty State e o Empty State Card?</dt>
+<dd>O Empty State é para a tela inteira ou uma seção grande, com título grande (Text6). O Empty State Card fica dentro de um card, no meio de outros conteúdos, com título menor e até dois botões.</dd>
+<dt>O Empty State aceita dois botões?</dt>
+<dd>Não. Aceita um botão (primário ou secundário) e um link. Para dois botões, use o Empty State Card.</dd>
+<dt>Qual o tamanho da imagem pequena?</dt>
+<dd>112px de altura no Mobile e 128px no Desktop.</dd>
+<dt>Qual o tamanho do ícone?</dt>
+<dd>64 × 64px no Mobile e 80 × 80px no Desktop.</dd>
+<dt>O Empty State tem borda no Mobile?</dt>
+<dd>Não. A caixa com borda existe só no Desktop.</dd>
+<dt>A descrição é obrigatória?</dt>
+<dd>Não. No código, ela é opcional; no Figma, aparece sempre.</dd>
+</dl>
+</section>
+
+<section id="historico">
+<h2>Histórico de mudanças do Empty State</h2>
+<h3>Componente no código</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>16.0.0</td><td>Ícone passa a ser só pelo <code>asset</code>.</td></tr>
+<tr><td>15.11.0</td><td>Dá para usar só o link, sem botão.</td></tr>
+<tr><td>15.1.0</td><td>Nível do título configurável.</td></tr>
+<tr><td>10.0.0</td><td>Empty State como componente.</td></tr>
+</tbody>
+</table>
+<h3>Bibliotecas do Figma</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>21.0.0</td><td>Anatomia do Empty State do Mobile corrigida.</td></tr>
+<tr><td>14.1.0</td><td>Espaço lateral do Empty State de 24px para 16px.</td></tr>
+<tr><td>11.0.0</td><td>Itens obrigatórios alinhados com o código.</td></tr>
+<tr><td>5.1.0</td><td>Novo tamanho da descrição.</td></tr>
+</tbody>
+</table>
+</section>
+</article>
+</main>
 <nav class="vizinhos" aria-label="Outros componentes"><p><a href="componente-email.html" rel="prev">← Email Field</a> · <a href="index.html#componentes">Todos os componentes</a> · <a href="componente-empty-state-card.html" rel="next">Empty State Card →</a></p></nav>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
-</body></html>
+</body>
+</html>

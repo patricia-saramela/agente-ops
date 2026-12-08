@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Feedback Screen, Tela de sucesso, Tela de erro · Design System</title>
-<meta name="description" content="Feedback (Feedback Screen: tela de sucesso, tela de erro, tela de informação) no Design System: resultado depois de uma ação. Regras, props e Figma.">
+<meta name="description" content="Feedback no Design System: telas de sucesso, erro e informação de fim de fluxo (Success, Error e Info Feedback Screen) e o Success Feedback dentro da página; animação, medidas, cores e diferenças entre Figma e código.">
 <link rel="canonical" href="https://agente-ops.vercel.app/componente-feedback.html">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;color:#1a1a1a;max-width:1100px;margin:0 auto;padding:24px}
@@ -14,17 +14,24 @@ table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.92em}th,td{bo
 th{background:#f3eef7}code{background:#f2f2f2;padding:0 3px;border-radius:3px;font-size:.92em}
 blockquote{border-left:4px solid #c9b3dc;margin:.6em 0;padding:.2em 1em;background:#faf7fc}
 .cat{color:#666;margin-top:-.6em;font-size:.9em}.nota{color:#555;font-size:.9em}.meta{background:#f6f6f6;padding:10px 14px;border-radius:6px}
-nav ul{columns:3;font-size:.92em}nav li{break-inside:avoid}section.familia{border-top:4px solid #eee;margin-top:2em}
+nav.sumario ol{columns:2;font-size:.92em}nav.sumario li{break-inside:avoid}
+dt{font-weight:600;margin-top:.9em}dd{margin-left:0}
 sub{color:#777}
-.voltar{font-size:.9em}.resumo{font-size:1.08em}.desc{color:#555}</style>
+.voltar{font-size:.9em}.resumo{font-size:1.08em}</style>
 <script type="application/ld+json">
 [
  {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Feedback (telas de sucesso, erro e informação)",
-  "description": "Feedback (Feedback Screen: tela de sucesso, tela de erro, tela de informação) no Design System: resultado depois de uma ação. Regras, props e Figma.",
+  "description": "Feedback no Design System: telas de sucesso, erro e informação de fim de fluxo (Success, Error e Info Feedback Screen) e o Success Feedback dentro da página; animação, medidas, cores e diferenças entre Figma e código.",
+  "keywords": "feedback screen, tela de sucesso, tela de erro, tela de informação, success feedback screen, error feedback screen, info feedback screen, success feedback, fim de fluxo, código de erro",
+  "audience": {
+   "@type": "Audience",
+   "audienceType": "Designers de produto"
+  },
   "inLanguage": "pt-BR",
+  "dateModified": "2026-12-07",
   "url": "https://agente-ops.vercel.app/componente-feedback.html",
   "isPartOf": {
    "@type": "WebSite",
@@ -49,138 +56,335 @@ sub{color:#777}
     "item": "https://agente-ops.vercel.app/componente-feedback.html"
    }
   ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Qual a diferença entre a Success Feedback Screen e o Success Feedback?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "A Success Feedback Screen ocupa a tela inteira, com botões fixos no rodapé no Mobile. O Success Feedback fica dentro de uma página, com os botões logo abaixo do conteúdo."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso tirar o ícone da tela de erro?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. O ícone faz parte da tela de erro."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso trocar o ícone da Info Feedback Screen?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim. O padrão é o ícone de informação, mas dá para usar outro ícone; ele fica na cor da marca."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso trocar o ícone da tela de sucesso ou de erro?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. Esses ícones vêm da skin e são animados."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "As telas de Feedback precisam de botão?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim. Mantenha pelo menos um botão, para a pessoa não ficar sem saída."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual o tamanho do ícone?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "48 × 48px no Mobile e no Desktop."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "A tela de sucesso pode ter fundo branco?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. No código, o sucesso tem sempre fundo de marca. A tela intermediária de fundo branco é exceção só do fluxo de biometria."
+    }
+   }
+  ]
  }
 ]
 </script>
 </head>
 <body>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
+<main>
+<article>
 <h1>Feedback (telas de sucesso, erro e informação)</h1>
-<p class="resumo">As telas de Feedback mostram o resultado de uma ação, como "Pagamento confirmado" ou "Algo deu errado", com ícone, título, descrição e botões. Há versões de sucesso, erro e informação, além de uma genérica. Use ao fim de um fluxo para confirmar o que aconteceu e indicar o próximo passo.</p>
-<p class="cat">Parte 5 · Referência por componente</p><p>Cada página de componente tem: <strong>Resumo</strong>; <strong>Regras que não aparecem no Figma</strong>; <strong>Comportamento no código</strong> (o que acontece de fato na tela); <strong>No Figma</strong> (propriedades e diferenças Desktop × Mobile); e <strong>Dúvidas reais respondidas pelo suporte</strong>. Legenda: 🎨 muda o visual; ♿ acessibilidade; ⚠️ ponto de atenção; ℹ️ informação.</p><section class="familia" id="c-feedback">
-<p class="cat">Padrões de tela</p>
-<h3>Resumo</h3>
-<p>Telas de resultado depois de uma ação (ex.: "Pagamento confirmado", "Algo deu errado"), com ícone, título, descrição e botões. No mobile, a tela ocupa a página toda e os botões ficam fixos no rodapé. No desktop, o conteúdo fica dentro de uma caixa, com os botões abaixo do texto e, opcionalmente, uma imagem à direita.</p>
+<p class="resumo">As telas de <strong>Feedback</strong> mostram o resultado de um fluxo: <strong>sucesso</strong>, <strong>erro</strong> ou uma <strong>informação</strong> importante. Têm um ícone, um título, uma descrição, um espaço livre (slot) e botões. A tela de sucesso tem fundo de cor da marca; as de erro e informação, fundo claro.</p>
+<div class="meta">
+<p><strong>No Figma:</strong> <code>Success Feedback Screen [D]</code>, <code>Success Feedback [D]</code>, <code>Error Feedback Screen [D]</code> e <code>Info Feedback Screen [D]</code> na biblioteca Desktop; os mesmos nomes, sem “[D]”, na biblioteca Mobile.<br>
+<strong>No código (nomes para o handoff):</strong> <code>SuccessFeedbackScreen</code>, <code>SuccessFeedback</code>, <code>ErrorFeedbackScreen</code>, <code>InfoFeedbackScreen</code> e <code>FeedbackScreen</code> (genérica).<br>
+<strong>Também chamado de:</strong> tela de sucesso, tela de erro, tela de informação, tela de fim de fluxo, feedback screen.<br>
+<strong>Atualizado em:</strong> 07/12/2026.</p>
+<p>Legenda: 🎨 muda o visual · ♿ acessibilidade · ⚠️ ponto de atenção · ℹ️ informação.</p>
+</div>
+
+<nav class="sumario" aria-label="Nesta página">
+<h2 id="sumario">Nesta página</h2>
+<ol>
+<li><a href="#quando-usar">Quando usar cada tela de Feedback</a></li>
+<li><a href="#anatomia">Anatomia das telas de Feedback</a></li>
+<li><a href="#comportamento">Comportamento das telas de Feedback</a></li>
+<li><a href="#cores">Cores das telas de Feedback</a></li>
+<li><a href="#acessibilidade">Acessibilidade das telas de Feedback</a></li>
+<li><a href="#figma">Feedback no Figma (Desktop e Mobile)</a></li>
+<li><a href="#divergencias">Diferenças entre Figma e código (pontos de atenção no handoff)</a></li>
+<li><a href="#handoff">Handoff: o que informar para quem desenvolve</a></li>
+<li><a href="#suporte">Dúvidas reais respondidas pelo suporte</a></li>
+<li><a href="#faq">Perguntas frequentes sobre as telas de Feedback</a></li>
+<li><a href="#historico">Histórico de mudanças das telas de Feedback</a></li>
+</ol>
+</nav>
+
+<section id="quando-usar">
+<h2>Quando usar cada tela de Feedback</h2>
+<table>
+<thead><tr><th>Tela</th><th>Quando usar</th><th>Fundo</th><th>Ícone</th></tr></thead>
+<tbody>
+<tr><td><strong>Success Feedback Screen</strong></td><td>Fim de um fluxo que deu certo (compra, contratação, pagamento).</td><td>Cor da marca</td><td>Check, animado</td></tr>
+<tr><td><strong>Error Feedback Screen</strong></td><td>Fim de um fluxo que deu errado, com uma saída (tentar de novo, voltar ao início).</td><td>Claro</td><td>Alerta, animado</td></tr>
+<tr><td><strong>Info Feedback Screen</strong></td><td>Informação importante que interrompe o fluxo, sem ser sucesso nem erro (ex.: pedido em análise).</td><td>Claro</td><td>Informação, estático (pode trocar)</td></tr>
+<tr><td><strong>Success Feedback</strong></td><td>Sucesso mostrado dentro de uma página, e não como tela inteira.</td><td>Cor da marca</td><td>Check, animado</td></tr>
+</tbody>
+</table>
+<h3>Não use as telas de Feedback quando</h3>
 <ul>
-<li><strong><code>SuccessFeedbackScreen</code></strong>: sucesso. Ícone de sucesso, fundo de marca na skin padrão da marca e vibração de sucesso no celular.
-</li>
-<li><strong><code>ErrorFeedbackScreen</code></strong>: erro. Ícone de erro, vibração de erro e um código de referência opcional.
-</li>
-<li><strong><code>InfoFeedbackScreen</code></strong>: informação. Ícone de informação na cor da marca (ou outro ícone).
-</li>
-<li><strong><code>FeedbackScreen</code></strong>: tela genérica, com ícone, fundo e vibração escolhidos.
-</li>
-<li><strong><code>SuccessFeedback</code></strong>: sucesso dentro da página, sem botões fixos no rodapé, para usar no meio de um fluxo.
-</li></ul>
-<h3>Regras que não aparecem no Figma (pontos de atenção no handoff)</h3>
-<h4>Feedback</h4><ul>
-<li>⚠️ <strong>Fundo da tela de sucesso:</strong> no Figma, o <code>Theme variant</code> está na instância interna e pode ser trocado. No código, o fundo vem do tema (na skin padrão da marca, sempre de marca). Se a tela precisar do fundo <code>default</code>, avise no handoff: o desenvolvimento vai ter que usar o <code>FeedbackScreen</code> genérico.
-</li>
-<li>⚠️ <strong>Código de referência do erro:</strong> se a tela de erro não tiver código de referência, esconda a camada <code>Error Reference</code> e avise no handoff.
-</li>
-<li>⚠️ <strong>Botões:</strong> só três botões são possíveis (principal, secundário e link). Tamanho e alinhamento não mudam no código.
-</li>
-<li>⚠️ <strong>Imagem:</strong> só aparece no desktop. Informe se a imagem deve aparecer inteira (<code>fit</code>) ou preencher o espaço (<code>fill</code>).
-</li>
-<li>⚠️ <strong>Dev Mode:</strong> o trecho de código mostra só <code>title</code> e <code>description</code>, sem botões, slot ou imagem. No Mobile, só o Error Feedback Screen mostra o trecho.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><table><thead><tr><th>Combinação</th><th>Figma</th><th>Código</th></tr></thead><tbody>
-<tr><td>Error Feedback Screen sem código de referência</td><td>Não existe: é preciso esconder a camada <code>Error Reference</code> à mão</td><td>Basta não passar <code>errorReference</code>. ⚠️ Diferente.</td></tr>
-<tr><td>Sucesso com <code>Theme variant=default</code> na skin padrão da marca</td><td>Existe</td><td>O <code>SuccessFeedbackScreen</code> e o <code>SuccessFeedback</code> sempre usam o fundo de marca na skin padrão da marca. Só dá com o <code>FeedbackScreen</code> genérico (<code>variant="default"</code>) ou mudando o tema do app inteiro. ⚠️ Diferente.</td></tr>
-<tr><td>Error ou Info com fundo de marca</td><td>Não existe</td><td>Não existe: o <code>ErrorFeedbackScreen</code> e o <code>InfoFeedbackScreen</code> sempre usam o fundo padrão. ✅ Igual.</td></tr>
-<tr><td>Fundo <code>alternative</code></td><td>Não existe</td><td>Não existe em nenhum componente de Feedback. ✅ Igual.</td></tr>
-</tbody></table>
-<h3>Comportamento no código (versão 18.0.0)</h3>
-<p class="nota">Tabelas de propriedades sem as props só técnicas. "Padrão" é o valor usado quando nada é informado.</p>
-<h4>Feedback (FeedbackScreen / SuccessFeedbackScreen / ErrorFeedbackScreen / InfoFeedbackScreen / SuccessFeedback)</h4><h5>Propriedades</h5><h6>Comuns a todos</h6>
-<table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>title</code> (obrigatória)</td><td></td><td></td><td>Título.</td></tr>
-<tr><td><code>description</code></td><td></td><td></td><td>Descrição. Com uma lista, cada item vira um parágrafo.</td></tr>
-<tr><td><code>slot</code></td><td></td><td></td><td>Conteúdo extra abaixo da descrição.</td></tr>
-<tr><td><code>primaryButton</code></td><td></td><td></td><td>Botão principal.</td></tr>
-<tr><td><code>secondaryButton</code></td><td></td><td></td><td>Botão secundário.</td></tr>
-<tr><td><code>link</code></td><td></td><td></td><td>Link.</td></tr>
-</tbody></table>
-<h6>Específicas</h6>
-<table><thead><tr><th>Componente</th><th>Prop</th><th>Tipo</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>FeedbackScreen</code></td><td><code>variant</code></td><td><code>'default' | 'brand'</code></td><td><code>'default'</code></td><td>🎨 Fundo padrão ou de marca.</td></tr>
-<tr><td><code>FeedbackScreen</code>, <code>SuccessFeedbackScreen</code>, <code>SuccessFeedback</code></td><td><code>imageFit</code></td><td><code>'fit' | 'fill'</code></td><td><code>'fill'</code></td><td>🎨 Como a imagem ocupa o espaço: inteira, alinhada embaixo à direita (<code>'fit'</code>), ou preenchendo o espaço (<code>'fill'</code>).</td></tr>
-<tr><td><code>FeedbackScreen</code>, <code>SuccessFeedbackScreen</code>, <code>SuccessFeedback</code></td><td><code>imageUrl</code></td><td><code>string</code></td><td></td><td>Imagem à direita do conteúdo. Só aparece no desktop.</td></tr>
-<tr><td><code>FeedbackScreen</code></td><td><code>asset</code></td><td><code>React.ReactNode</code></td><td></td><td>Ícone ou imagem acima do título.</td></tr>
-<tr><td><code>FeedbackScreen</code></td><td><code>animateText</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Anima a entrada do texto.</td></tr>
-<tr><td><code>ErrorFeedbackScreen</code></td><td><code>errorReference</code></td><td><code>string</code></td><td></td><td>Código de referência do erro, em cor secundária, abaixo do slot (ex.: "Erro 1234").</td></tr>
-<tr><td><code>InfoFeedbackScreen</code></td><td><code>Icon</code></td><td><code>(props: IconProps) =&gt; JSX.Element</code></td><td>ícone de informação</td><td>Ícone no lugar do padrão.</td></tr>
-<tr><td><code>FeedbackScreen</code></td><td><code>hapticFeedback</code></td><td><code>'success' | 'error'</code></td><td></td><td>🔧 Vibração no celular ao abrir a tela.</td></tr>
-</tbody></table>
-<p>ℹ️ <strong>Ícones e vibração prontos:</strong> o <code>SuccessFeedbackScreen</code> e o <code>SuccessFeedback</code> usam o ícone de sucesso e vibram ao abrir. O <code>ErrorFeedbackScreen</code> usa o ícone de erro e vibra. O <code>InfoFeedbackScreen</code> não vibra. Nesses componentes, ícone e vibração não podem ser trocados (só o ícone do <code>InfoFeedbackScreen</code>).</p>
-<p>ℹ️ <strong>Ícones por tema:</strong> os ícones de sucesso, erro e informação vêm do tema. A skin padrão e a skin Evolution têm ícones próprios. Na skin padrão, os ícones são animados; na skin Evolution, são <strong>estáticos</strong> (sem animação).</p>
-<p>ℹ️ <strong>Textos e espaços:</strong> o tamanho e o peso do título e da descrição vêm do tema (na skin padrão, título de 24px no celular e 32px no desktop; descrição de 16px no celular e 18px no desktop). Há 40px entre o ícone e o título.</p>
-<p>ℹ️ <strong>Fundo de marca:</strong> na skin padrão da marca, o <code>SuccessFeedbackScreen</code> e o <code>SuccessFeedback</code> usam o fundo de marca. Os demais usam o fundo padrão (no <code>FeedbackScreen</code>, escolha com <code>variant</code>).</p>
-<p>ℹ️ A prop <code>unstable_inlineInDesktop</code> é experimental e não foi documentada.</p>
-<h3>No Figma: propriedades e diferenças Desktop × Mobile</h3>
-<h4>Feedback</h4><p><strong>Figma:</strong></p>
-<ul>
-<li>Success Feedback Screen: biblioteca Desktop › Success Feedback Screen [D] · biblioteca Mobile › Success Feedback Screen
-</li>
-<li>Error Feedback Screen: biblioteca Desktop › Error Feedback Screen [D] · biblioteca Mobile › Error Feedback Screen
-</li>
-<li>Info Feedback Screen: biblioteca Desktop › Info Feedback Screen [D] · biblioteca Mobile › Info Feedback Screen
-</li>
-<li>Success Feedback: biblioteca Desktop › Success Feedback [D] · biblioteca Mobile › Success Feedback
-</li></ul>
-<p>ℹ️ No Figma, o <strong>Success Feedback Screen</strong> e o <strong>Success Feedback</strong> não têm propriedades no painel principal: tudo fica na instância interna <strong>.resources/success-feedback-screen</strong> (Desktop) ou <strong>.resources/Success feedback variants</strong> e <strong>.resources/Success Feedback</strong> (Mobile). Para trocar o <code>Theme variant</code>, o slot ou a imagem, selecione essa instância interna. Os botões ficam na instância <strong>Button Group (internal use) [D]</strong> (Desktop) ou <strong>Button Fixed Footer Layout</strong> (Mobile), e o ícone na instância <strong>Asset</strong>.</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><table><thead><tr><th>Propriedade</th><th>Desktop</th><th>Mobile</th><th>Diferença</th></tr></thead><tbody>
-<tr><td>Botões (telas)</td><td><code>Button Group (internal use) [D]</code>, com <code>Variant</code>, <code>Small</code> e <code>Alignment</code></td><td><code>Button Fixed Footer Layout</code>, com <code>Secondary</code>, <code>Add link</code> e <code>Shadow</code></td><td>Muda o design: no Mobile os botões ficam fixos no rodapé da tela, como no código</td></tr>
-<tr><td><code>Show Image</code> (Success Feedback Screen)</td><td>Existe</td><td>Não existe</td><td>Só no Desktop. No código a imagem também só aparece no desktop</td></tr>
-<tr><td><code>Slot</code> e <code>Show Image</code> (Success Feedback)</td><td>Existem</td><td>Não existem</td><td>O Success Feedback do Mobile não tem slot nem imagem; no código os dois existem</td></tr>
-<tr><td><code>Slot →</code> (troca do conteúdo do slot)</td><td>Não existe: troque a camada <code>REPLACE ME!</code> à mão</td><td>Existe no Info Feedback Screen e no Success Feedback Screen</td><td>Muda só a forma de preencher o slot no painel</td></tr>
-<tr><td>Info Feedback Screen, Success Feedback Screen e Success Feedback</td><td>Existem</td><td>Sem ligação de código</td><td>No Mobile, só o Error Feedback Screen está ligado ao código</td></tr>
-</tbody></table>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td>Título (camada <code>Title</code>)</td><td>texto livre</td><td><code>title</code></td><td>✅</td><td>Obrigatório no código.</td></tr>
-<tr><td>Descrição (camada <code>Description</code>)</td><td>texto livre</td><td><code>description</code></td><td>✅</td><td>No código, uma lista de textos vira vários parágrafos.</td></tr>
-<tr><td><code>Slot</code></td><td><code>True</code> · <code>False</code></td><td><code>slot</code></td><td>✅</td><td>Conteúdo extra abaixo da descrição.</td></tr>
-<tr><td><code>Variant</code> (Button Group) / <code>Secondary</code> + <code>Add link</code> (Button Fixed Footer Layout)</td><td><code>Primary</code>, <code>Secondary</code>, <code>Link</code> e combinações</td><td><code>primaryButton</code>, <code>secondaryButton</code>, <code>link</code></td><td>✅</td><td>Cada botão vira uma prop. Sem a prop, o botão não aparece.</td></tr>
-<tr><td><code>Small</code>, <code>Alignment</code> e <code>Theme context</code> (Button Group)</td><td><code>True</code> · <code>False</code> / <code>Left</code> · <code>Space between</code> / <code>Default</code> · <code>Brand</code> · <code>Negative</code> · <code>Media</code></td><td>sem prop</td><td>⚠️</td><td>No código não dá para escolher: os botões têm tamanho e alinhamento fixos, e a cor acompanha o fundo da tela.</td></tr>
-<tr><td><code>Choose icon</code> (Info Feedback Screen)</td><td>ícone</td><td><code>Icon</code></td><td>✅</td><td>O ícone fica na cor da marca nos dois.</td></tr>
-<tr><td><code>Brand</code> (instância <code>Asset</code>)</td><td>marca do ícone</td><td>sem prop</td><td>⚠️</td><td>No código o ícone vem da marca do tema: a skin padrão e a skin Evolution têm ícones próprios de sucesso, erro e informação (na skin Evolution, sem animação). Escolha no Figma a marca do produto.</td></tr>
-<tr><td><code>Error Reference</code> (camada, Error Feedback Screen)</td><td>texto livre</td><td><code>errorReference</code></td><td>⚠️</td><td>No Figma a camada está sempre visível. No código ela é opcional: sem <code>errorReference</code>, o texto não aparece.</td></tr>
-<tr><td><code>Theme variant</code> (Success Feedback Screen e Success Feedback)</td><td><code>inverse</code> · <code>default</code></td><td>sem prop</td><td>⚠️</td><td>No código não é uma prop: o fundo vem do tema. Na skin padrão da marca é sempre o fundo de marca (<code>inverse</code>). Para ter o fundo <code>default</code> numa tela de sucesso, o código precisa usar o <code>FeedbackScreen</code> genérico com <code>variant="default"</code>. Não existe <code>alternative</code>.</td></tr>
-<tr><td><code>Show Image</code> (Success Feedback Screen)</td><td><code>True</code> · <code>False</code></td><td><code>imageUrl</code></td><td>✅</td><td>Imagem à direita do conteúdo, só no desktop.</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
-<h3>Dúvidas reais respondidas pelo suporte</h3>
-<p><strong>Dúvida:</strong> Na tela de Error Feedback, posso manter o header com Progress Bar e o footer da tela anterior? <strong>Resposta:</strong> É uma decisão de padrão de jornada (lead + time de Pesquisa e Evolução). No caso relatado, ficou definido manter header e footer só no MVP e, como evolução, <strong>remover o Progress Bar do header e o footer</strong>, para ficar consistente com as outras telas de Feedback.</p>
-<p><sub>Ref. #118 · 01/2025</sub></p>
-<p><strong>Dúvida:</strong> Como montar a tela de Feedback Screen (Success, Info, Error) no desktop? Mantém o header? <strong>Resposta:</strong> Há exemplos no <strong>Playroom</strong> em 360, 768 e 1024px. O posicionamento e o header fazem parte da composição da tela: alinhe com o lead e use os arquivos de referência do conceito.</p>
-<p><sub>Ref. #119 · 01/2025</sub></p>
-<p><strong>Dúvida:</strong> Onde está a tela de sucesso intermediária (fundo branco) para jornadas secundárias (biometria, eSIM, cartão)? <strong>Resposta:</strong> Essa tela intermediária é uma <strong>exceção só do fluxo de biometria</strong>; o Master documenta o uso fora disso como <strong>incorreto</strong>. Para outros casos, alinhe com Pesquisa e Evolução (responsáveis pelo Master).</p>
-<p><sub>Ref. #392 · 07/2025</sub></p>
-<p><strong>Dúvida:</strong> De onde vem o ícone de check redondo usado numa tela de sucesso? <strong>Resposta:</strong> Ele vem por padrão nas telas de Sucesso da marca. As telas de sucesso intermediárias (fundo branco) são exceção do fluxo de biometria. No caso relatado, a orientação foi usar o <strong>ícone padrão da tela de Info</strong>.</p>
-<p><sub>Ref. #413 · 07/2025</sub></p>
-<p><strong>Dúvida:</strong> Telas de erro do portal podem ter conteúdo em bullets e passar do limite de caracteres? <strong>Resposta:</strong> <strong>Não.</strong> O limite de caracteres e a proibição de bullets nas telas de erro são diretrizes do time de conteúdo e <strong>valem também para o portal</strong>.</p>
-<p><sub>Ref. #429 · 07/2025</sub></p>
-<p><strong>Dúvida:</strong> Posso usar Info Feedback Screen sem nenhum botão? <strong>Resposta:</strong> <strong>Não.</strong> As ações nas telas de Info Feedback são <strong>obrigatórias</strong>, e não é recomendado deixar a pessoa sem saída (parece que algo travou). Use o texto e o CTA para reforçar o aviso; o time de conteúdo pode ajudar com o texto.</p>
-<p><sub>Ref. #432 · 08/2025</sub></p>
-<p><strong>Dúvida:</strong> Telas de feedback finais de fluxo devem ter botão voltar? <strong>Resposta:</strong> O Master não prevê <strong>voltar</strong> como parte da estrutura das telas de feedback. Para exceções, consulte Pesquisa e Evolução.</p>
-<p><sub>Ref. #536 · 09/2025</sub></p>
-<p><strong>Dúvida:</strong> O ícone da Info Feedback é estático? <strong>Resposta:</strong> <strong>Sim.</strong> Só as telas de <strong>Error</strong> e <strong>Success</strong> Feedback têm animação.</p>
-<p><sub>Ref. #760 · 01/2026</sub></p>
-<p><strong>Dúvida:</strong> Posso pôr um Data Card no slot da Info Feedback Screen? <strong>Resposta:</strong> Sim, desde que o card <strong>não seja interativo</strong>: a interação fica só nos botões da tela.</p>
-<p><sub>Ref. #1046 · 05/2026</sub></p>
-<p><strong>Dúvida:</strong> Posso usar um Advanced Data Card (benefícios e logos) no slot da Info Feedback Screen? <strong>Resposta:</strong> Pode, desde que o card <strong>não tenha ação</strong>.</p>
-<p><sub>Ref. #1076 · 06/2026</sub></p>
-<p><strong>Dúvida:</strong> Na tela de erro, há regra de número de tentativas? Posso deixar só o botão primário? <strong>Resposta:</strong> O número de tentativas é <strong>regra de negócio/produto</strong>. Pode tirar o botão secundário, principalmente se o primário for "Tentar de novo" com boa chance de sucesso. ⚠️ O <strong>ícone de erro não pode ser retirado</strong>.</p>
-<p><sub>Ref. #1125 · 06/2026</sub></p>
-<p><strong>Dúvida:</strong> A Information Screen no desktop ocupa toda a área do grid. Está certo? <strong>Resposta:</strong> Sim, ela segue a largura do container.</p>
-<p><sub>Ref. #1191 · 07/2026</sub></p>
-<p><strong>Dúvida:</strong> Que template usar para a tela de permissões do primeiro acesso ao app, na nova versão? <strong>Resposta:</strong> Mantenha o <strong>design atual</strong>, só adaptando à nova versão. Mudanças de design dessa tela-chave passam por Pesquisa e Evolução. Use as <strong>Rows do Design System</strong> (não as do conceito), respeitando tokens e estrutura, com título e descrição distintos.</p>
-<p><sub>Ref. #1288 · 09/2026</sub></p>
-<p><strong>Dúvida:</strong> Telas de resumo e conclusão seguindo o padrão da nova versão do app: com boxes ou com dividers? <strong>Resposta:</strong> Questão de padrão de produto, encaminhada a Pesquisa e Evolução. No caso, seguiu-se o padrão já entregue em outras telas do mesmo fluxo, ajustando depois se necessário.</p>
-<p><sub>Ref. #1294 · 09/2026</sub></p>
-<p><strong>Dúvida:</strong> Na nova tela de feedback, a description fica abaixo do título ou embaixo, como antes? <strong>Resposta:</strong> Sempre consulte o <strong>Guia de Padrões</strong> da nova versão do app (não bibliotecas marcadas como "não usar"). O documentado é a <strong>description logo abaixo do Title</strong>. Antes, o texto era adicionado via slot e a description do componente ficava vazia. A biblioteca Modules seria ajustada.</p>
-<p><sub>Ref. #1393 · 11/2026</sub></p>
+<li>O aviso é rápido e não interrompe a tarefa: use a <a href="componente-snackbar.html">Snackbar</a>.</li>
+<li>É um aviso dentro da página, que a pessoa pode ignorar: use o <a href="componente-callout.html">Callout</a>.</li>
+<li>A tela não tem conteúdo para mostrar: use o <a href="componente-empty-state.html">Empty State</a>.</li>
+<li>É preciso confirmar uma ação antes de seguir: use um <a href="componente-modals.html">Modal</a>.</li>
+<li>É um erro de fim de fluxo: use a Error Feedback Screen, e não a Info Feedback Screen.</li>
+</ul>
 </section>
+
+<section id="anatomia">
+<h2>Anatomia das telas de Feedback</h2>
+<ul>
+<li><strong>Ícone</strong>: 48 × 48px, no topo.</li>
+<li><strong>Título</strong>: 40px abaixo do ícone, peso medium. Skin padrão: 24/32 no Mobile e 32/40 no Desktop. Skin Evolution: 20/24 no Mobile e 28/32 no Desktop.</li>
+<li><strong>Descrição</strong> (opcional): 16px abaixo do título, regular, na cor secundária. Skin padrão: 16/24 no Mobile e 18/24 no Desktop. Skin Evolution: 14/20 no Mobile e 16/24 no Desktop. Pode ter mais de um parágrafo, com 16px entre eles.</li>
+<li><strong>Slot</strong> (opcional): espaço livre 16px abaixo da descrição, para um conteúdo extra (ex.: um card sem ação).</li>
+<li><strong>Código do erro</strong> (só na Error Feedback Screen, opcional): texto em Text2, na cor secundária, no fim do conteúdo.</li>
+<li><strong>Largura do texto</strong>: no máximo 496px.</li>
+<li><strong>Botões</strong> (opcional): botão primário, botão secundário e link.</li>
+<li><strong>Imagem</strong> (opcional, só na Success Feedback Screen e no Success Feedback, só no Desktop): à direita do conteúdo, com até 600px de largura.</li>
+</ul>
+<h3>Espaços nas telas inteiras</h3>
+<table>
+<thead><tr><th>Medida</th><th>Mobile</th><th>Desktop</th></tr></thead>
+<tbody>
+<tr><td>Espaço acima do ícone</td><td>64px</td><td>64px dentro da caixa, que fica 64px abaixo do topo</td></tr>
+<tr><td>Espaço dos lados</td><td>16px</td><td>64px dentro da caixa</td></tr>
+<tr><td>Espaço entre o conteúdo e os botões</td><td>Botões fixos no rodapé</td><td>32px</td></tr>
+<tr><td>Caixa</td><td>Sem caixa: ocupa a tela</td><td>Raio de 24px; o conteúdo ocupa a metade esquerda</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="comportamento">
+<h2>Comportamento das telas de Feedback</h2>
+<ul>
+<li>📱 <strong>Mobile:</strong> a tela ocupa a tela inteira e os botões ficam fixos no rodapé.</li>
+<li>🖥️ <strong>Desktop:</strong> o conteúdo fica numa caixa com cantos arredondados, na metade esquerda. Os botões ficam logo abaixo do conteúdo, sem rodapé fixo.</li>
+<li>✨ <strong>Animação (sucesso e erro):</strong> o ícone se desenha (sucesso) ou treme (erro), e o título, a descrição e o slot sobem e aparecem em sequência, com 0,6s, 0,8s e 1s de atraso. A Info Feedback Screen não tem animação.</li>
+<li>📳 <strong>Vibração no app:</strong> o celular vibra na tela de sucesso (depois de 0,7s) e na de erro (depois de 1s). Na web, não há vibração.</li>
+<li>🎨 <strong>Sucesso com fundo de marca:</strong> a Success Feedback Screen e o Success Feedback usam o fundo da marca nas duas skins. Ao puxar a tela para baixo no celular, a área que aparece em cima também fica na cor da marca.</li>
+<li>🖼️ <strong>Imagem do sucesso no Desktop:</strong> pode preencher a área à direita (cortando as bordas) ou aparecer inteira, encostada no canto de baixo à direita. No Mobile, a imagem não aparece.</li>
+<li>🔁 O Success Feedback (dentro da página) tem a mesma anatomia, mas os botões ficam logo abaixo do conteúdo, sem rodapé fixo.</li>
+</ul>
+</section>
+
+<section id="cores">
+<h2>Cores das telas de Feedback</h2>
+<table>
+<thead><tr><th>Elemento</th><th>Token</th><th>Skin padrão (claro · escuro)</th><th>Skin Evolution (claro · escuro)</th></tr></thead>
+<tbody>
+<tr><td>Fundo do sucesso</td><td><code>backgroundBrand</code></td><td>#660099 · #191919</td><td>#660099 · #16131E</td></tr>
+<tr><td>Fundo do erro e da informação (Mobile)</td><td><code>background</code></td><td>#FFFFFF · #191919</td><td>#FFFFFF · #16131E</td></tr>
+<tr><td>Caixa do erro e da informação (Desktop)</td><td><code>backgroundContainer</code></td><td>#FFFFFF · #242424</td><td>#FFFFFF · #252233</td></tr>
+<tr><td>Título (erro e informação)</td><td><code>textPrimary</code></td><td>#000000 · #EEEEEE</td><td>#0E0C14 · #EAE6F0</td></tr>
+<tr><td>Descrição e código do erro</td><td><code>textSecondary</code></td><td>#666666 · #DDDDDD</td><td>#665D7A · #DCD8E5</td></tr>
+<tr><td>Ícone da informação</td><td><code>brand</code></td><td>#660099 · #8433AD</td><td>#660099 · #7A2FB3</td></tr>
+<tr><td>Ícone do erro</td><td><code>error</code></td><td>#CC1F59 · #CC1F59</td><td>#CC1F59 · #CC1F59</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ No sucesso, o título e a descrição usam as cores de texto sobre fundo de marca (branco e lilás claro), e os botões usam as versões para fundo Brand.</p>
+</section>
+
+<section id="acessibilidade">
+<h2>Acessibilidade das telas de Feedback</h2>
+<ul>
+<li>♿ O título é o título principal (nível 1) da tela.</li>
+<li>♿ O ícone não é lido pelo leitor de tela: o título precisa dizer sozinho se deu certo ou errado (“Pagamento confirmado”, “Não foi possível concluir”).</li>
+<li>♿ Mantenha sempre uma saída: as telas de Feedback precisam de pelo menos um botão.</li>
+</ul>
+</section>
+
+<section id="figma">
+<h2>Feedback no Figma (Desktop e Mobile)</h2>
+<p>No Figma, cada tela é um componente próprio, com poucas propriedades. O ícone é uma instância (<code>Asset</code>) com a propriedade <code>Brand</code>: <strong>escolha a marca do produto</strong>, porque o padrão do componente é outra marca. A Success Feedback Screen e o Success Feedback guardam as opções (slot, imagem, fundo) numa instância interna.</p>
+<h3>Propriedades no Figma e equivalente no código</h3>
+<table>
+<thead><tr><th>Propriedade no Figma</th><th>Valores</th><th>No código</th><th>Status</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td>Título (camada <code>Title</code>)</td><td>texto livre</td><td><code>title</code></td><td>✅</td><td></td></tr>
+<tr><td>Descrição (camada <code>Description</code>)</td><td>texto livre</td><td><code>description</code></td><td>✅</td><td>No código, pode ter mais de um parágrafo.</td></tr>
+<tr><td><code>Slot</code></td><td>False · True</td><td><code>slot</code></td><td>✅</td><td>Troque a instância <code>REPLACE ME!</code> pelo conteúdo.</td></tr>
+<tr><td>Código do erro (camada <code>Error Reference</code>, só no erro)</td><td>texto livre</td><td><code>errorReference</code></td><td>⚠️</td><td>No Figma, sempre visível; no código, opcional.</td></tr>
+<tr><td><code>Brand</code> (na instância <code>Asset</code>)</td><td>lista de marcas</td><td>sem propriedade</td><td>⚠️</td><td>Escolha a marca do produto. No código, o ícone vem da skin.</td></tr>
+<tr><td><code>Choose icon</code> (só na informação)</td><td>ícone</td><td><code>Icon</code></td><td>✅</td><td>Padrão: ícone de informação.</td></tr>
+<tr><td><code>Show Image</code> (na instância interna do sucesso)</td><td>False · True</td><td><code>imageUrl</code></td><td>✅</td><td>Só no Desktop.</td></tr>
+<tr><td><code>Theme variant</code> (na instância interna do sucesso)</td><td>inverse · default</td><td>sem propriedade</td><td>⚠️</td><td>No código, o sucesso tem sempre fundo de marca.</td></tr>
+<tr><td>Botões (Button Group ou Button Fixed Footer Layout)</td><td>Primary · Secondary · Link e combinações</td><td><code>primaryButton</code>, <code>secondaryButton</code> e <code>link</code></td><td>✅</td><td></td></tr>
+<tr><td>Não existe</td><td></td><td><code>imageFit</code></td><td>⚠️</td><td>Imagem preenchendo a área ou inteira no canto; só no código.</td></tr>
+</tbody>
+</table>
+<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver <a href="#divergencias">Diferenças entre Figma e código</a>).</p>
+<h3>Diferenças entre Desktop e Mobile no Figma</h3>
+<table>
+<thead><tr><th>Tema</th><th>Desktop</th><th>Mobile</th></tr></thead>
+<tbody>
+<tr><td>Formato</td><td>Caixa com raio de 24px e 64px de espaço interno</td><td>Tela inteira (375 × 667px)</td></tr>
+<tr><td>Botões</td><td>Button Group abaixo do conteúdo</td><td>Button Fixed Footer Layout no rodapé</td></tr>
+<tr><td>Imagem do sucesso</td><td>Existe (<code>Show Image</code>)</td><td>Não existe</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="divergencias">
+<h2>Diferenças entre Figma e código (pontos de atenção no handoff)</h2>
+<table>
+<thead><tr><th>#</th><th>Tema</th><th>No Figma</th><th>No código</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr id="dif-marca-icone"><td>1</td><td>Marca do ícone</td><td>Propriedade <code>Brand</code> na instância do ícone, com outra marca por padrão.</td><td>O ícone vem da skin do produto.</td><td>Escolha a marca do produto no Figma para ver o ícone certo.</td></tr>
+<tr id="dif-sucesso-claro"><td>2</td><td>Sucesso com fundo claro</td><td><code>Theme variant=default</code> na instância interna do sucesso.</td><td>O sucesso tem sempre fundo de marca nas duas skins.</td><td>Não use o sucesso com fundo claro (ver <a href="#suporte">suporte</a>).</td></tr>
+<tr id="dif-codigo-erro"><td>3</td><td>Código do erro</td><td>Texto sempre visível.</td><td>Opcional.</td><td>Diga no handoff se há código do erro e de onde ele vem.</td></tr>
+<tr id="dif-animacao"><td>4</td><td>Animação e vibração</td><td>Estáticas.</td><td>Ícone e textos animados (sucesso e erro) e vibração no app.</td><td>Sem ação.</td></tr>
+<tr id="dif-descricao"><td>5</td><td>Vários parágrafos na descrição</td><td>Um texto só.</td><td>Aceita vários parágrafos, com 16px entre eles.</td><td>Se usar mais de um parágrafo, indique no handoff.</td></tr>
+<tr id="dif-imagem"><td>6</td><td>Ajuste da imagem do sucesso</td><td>Imagem livre.</td><td>Preencher a área (corta as bordas) ou aparecer inteira no canto de baixo.</td><td>Diga no handoff qual dos dois usar.</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ Sem diferença: tamanho do ícone (48px), espaços (40px, 16px e 32px), largura máxima do texto (496px), tamanhos de texto das duas skins, espaço interno (64px em cima; 16px dos lados no Mobile e 64px no Desktop) e raio da caixa no Desktop (24px).</p>
+</section>
+
+<section id="handoff">
+<h2>Handoff: o que informar para quem desenvolve</h2>
+<ul>
+<li>Qual tela: sucesso, erro ou informação.</li>
+<li>O título, a descrição e os textos dos botões.</li>
+<li>O conteúdo do slot, se houver.</li>
+<li>No erro, se há código do erro.</li>
+<li>Na informação, se o ícone é outro.</li>
+<li>No sucesso, se há imagem no Desktop e como ela se ajusta.</li>
+</ul>
+</section>
+
+<section id="suporte">
+<h2>Dúvidas reais respondidas pelo suporte</h2>
+<dl>
+<dt>Na Error Feedback Screen, posso manter o header com Progress Bar e o footer da tela anterior?</dt>
+<dd>É uma decisão de padrão de jornada (lead e time de Pesquisa e Evolução). No caso relatado, ficou definido manter header e footer só no MVP e, como evolução, tirar o Progress Bar do header e o footer, para ficar igual às outras telas de Feedback.<br><sub>Ref. #118 · 01/2025</sub></dd>
+<dt>Como montar a tela de Feedback (Success, Info, Error) no Desktop? Mantém o header?</dt>
+<dd>Há exemplos no Playroom em 360, 768 e 1024px. O posicionamento e o header fazem parte da composição da tela: alinhe com o lead e use os arquivos de referência do conceito.<br><sub>Ref. #119 · 01/2025</sub></dd>
+<dt>Onde está a tela de sucesso intermediária (fundo branco) para jornadas secundárias (biometria, eSIM, cartão)?</dt>
+<dd>Essa tela intermediária é uma exceção só do fluxo de biometria; usá-la fora disso é considerado incorreto. Para outros casos, alinhe com Pesquisa e Evolução.<br><sub>Ref. #392 · 07/2025</sub></dd>
+<dt>De onde vem o ícone de check redondo usado numa tela de sucesso?</dt>
+<dd>Ele vem por padrão nas telas de sucesso da marca. As telas de sucesso intermediárias (fundo branco) são exceção do fluxo de biometria. No caso relatado, a orientação foi usar o ícone padrão da tela de informação.<br><sub>Ref. #413 · 07/2025</sub></dd>
+<dt>Telas de erro do portal podem ter conteúdo em bullets e passar do limite de caracteres?</dt>
+<dd>Não. O limite de caracteres e a proibição de bullets nas telas de erro são diretrizes do time de conteúdo e valem também para o portal.<br><sub>Ref. #429 · 07/2025</sub></dd>
+<dt>Posso usar a Info Feedback Screen sem nenhum botão?</dt>
+<dd>Não. As ações são obrigatórias, e não é recomendado deixar a pessoa sem saída (parece que algo travou). Use o texto e o botão para reforçar o aviso; o time de conteúdo pode ajudar com o texto.<br><sub>Ref. #432 · 08/2025</sub></dd>
+<dt>Telas de Feedback de fim de fluxo devem ter botão voltar?</dt>
+<dd>O padrão não prevê voltar como parte da estrutura das telas de Feedback. Para exceções, consulte Pesquisa e Evolução.<br><sub>Ref. #536 · 09/2025</sub></dd>
+<dt>Qual a cor de fundo da Success Feedback?</dt>
+<dd>As telas de sucesso de fim de fluxo (Success Feedback e Success Feedback Screen) usam a cor da marca de fundo, e não <code>background</code> ou <code>backgroundAlternative</code>.<br><sub>Ref. #603 · 10/2025</sub></dd>
+<dt>O ícone da Info Feedback Screen é estático?</dt>
+<dd>Sim. Só as telas de erro e de sucesso têm animação.<br><sub>Ref. #760 · 01/2026</sub></dd>
+<dt>Os textos da Success Feedback vêm com peso 500 no código, mas 400 no Figma. Por quê?</dt>
+<dd>Em produção está igual ao Figma. Provavelmente a fonte da marca não estava carregando, ou é a renderização. Use o estilo de texto indicado no Figma, em vez de definir tamanho e peso à mão.<br><sub>Ref. #878 · 03/2026</sub></dd>
+<dt>Posso pôr um Data Card no slot da Info Feedback Screen?</dt>
+<dd>Sim, desde que o card não seja interativo: a interação fica só nos botões da tela.<br><sub>Ref. #1046 · 05/2026</sub></dd>
+<dt>Posso usar um Advanced Data Card (benefícios e logos) no slot da Info Feedback Screen?</dt>
+<dd>Pode, desde que o card não tenha ação.<br><sub>Ref. #1076 · 06/2026</sub></dd>
+<dt>Na tela de erro, há regra de número de tentativas? Posso deixar só o botão primário?</dt>
+<dd>O número de tentativas é regra de negócio. Pode tirar o botão secundário, principalmente se o primário for “Tentar de novo” com boa chance de dar certo. ⚠️ O ícone de erro não pode ser retirado.<br><sub>Ref. #1125 · 06/2026</sub></dd>
+<dt>A Info Feedback Screen no Desktop ocupa toda a área do grid. Está certo?</dt>
+<dd>Sim, ela segue a largura do container.<br><sub>Ref. #1191 · 07/2026</sub></dd>
+<dt>Que modelo usar para a tela de permissões do primeiro acesso ao app, na nova versão?</dt>
+<dd>Mantenha o design atual, só adaptando à nova versão. Mudanças nessa tela passam por Pesquisa e Evolução. Use as Rows do Design System, respeitando tokens e estrutura, com título e descrição distintos.<br><sub>Ref. #1288 · 09/2026</sub></dd>
+<dt>Telas de resumo e conclusão no padrão da nova versão do app: com caixas ou com divisores?</dt>
+<dd>É uma questão de padrão de produto, encaminhada a Pesquisa e Evolução. No caso, seguiu-se o padrão já entregue em outras telas do mesmo fluxo, ajustando depois se necessário.<br><sub>Ref. #1294 · 09/2026</sub></dd>
+<dt>Na nova tela de Feedback, a descrição fica logo abaixo do título?</dt>
+<dd>Sim. Consulte sempre o Guia de Padrões da nova versão do app (não bibliotecas marcadas como “não usar”). Antes, o texto era colocado no slot e a descrição ficava vazia; o certo é a descrição logo abaixo do título.<br><sub>Ref. #1393 · 11/2026</sub></dd>
+</dl>
+</section>
+
+<section id="faq">
+<h2>Perguntas frequentes sobre as telas de Feedback</h2>
+<dl>
+<dt>Qual a diferença entre a Success Feedback Screen e o Success Feedback?</dt>
+<dd>A Success Feedback Screen ocupa a tela inteira, com botões fixos no rodapé no Mobile. O Success Feedback fica dentro de uma página, com os botões logo abaixo do conteúdo.</dd>
+<dt>Posso tirar o ícone da tela de erro?</dt>
+<dd>Não. O ícone faz parte da tela de erro.</dd>
+<dt>Posso trocar o ícone da Info Feedback Screen?</dt>
+<dd>Sim. O padrão é o ícone de informação, mas dá para usar outro ícone; ele fica na cor da marca.</dd>
+<dt>Posso trocar o ícone da tela de sucesso ou de erro?</dt>
+<dd>Não. Esses ícones vêm da skin e são animados.</dd>
+<dt>As telas de Feedback precisam de botão?</dt>
+<dd>Sim. Mantenha pelo menos um botão, para a pessoa não ficar sem saída.</dd>
+<dt>Qual o tamanho do ícone?</dt>
+<dd>48 × 48px no Mobile e no Desktop.</dd>
+<dt>A tela de sucesso pode ter fundo branco?</dt>
+<dd>Não. No código, o sucesso tem sempre fundo de marca. A tela intermediária de fundo branco é exceção só do fluxo de biometria.</dd>
+</dl>
+</section>
+
+<section id="historico">
+<h2>Histórico de mudanças das telas de Feedback</h2>
+<h3>Componente no código</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>17.9.0</td><td>Novos ícones estáticos, espaços e estilos de texto.</td></tr>
+<tr><td>16.43.0</td><td>Error Feedback Screen com espaço extra (slot).</td></tr>
+<tr><td>16.42.0</td><td>Novos ícones animados.</td></tr>
+<tr><td>16.0.0</td><td>Ícone passa a ser só pelo <code>asset</code>; conteúdo extra só pelo slot.</td></tr>
+<tr><td>14.42.1</td><td>Fundo e cor da área de rolagem do sucesso corrigidos.</td></tr>
+</tbody>
+</table>
+<h3>Bibliotecas do Figma</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>20.6.0</td><td>Novas variáveis de espaço interno das telas de Feedback; espaço do sucesso alinhado com o código.</td></tr>
+<tr><td>20.3.0</td><td>Slot na Error Feedback Screen.</td></tr>
+<tr><td>18.0.0</td><td>Barra de navegação e barra de status removidas das telas de Feedback.</td></tr>
+<tr><td>16.2.0</td><td>Tamanho do ícone e espaços do Success Feedback.</td></tr>
+<tr><td>16.0.0</td><td>Ícone e animação da Error Feedback Screen.</td></tr>
+<tr><td>15.0.0</td><td>Ícones do sucesso por marca.</td></tr>
+</tbody>
+</table>
+</section>
+</article>
+</main>
 <nav class="vizinhos" aria-label="Outros componentes"><p><a href="componente-empty-state-card.html" rel="prev">← Empty State Card</a> · <a href="index.html#componentes">Todos os componentes</a> · <a href="componente-file-upload.html" rel="next">File Upload →</a></p></nav>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
-</body></html>
+</body>
+</html>
