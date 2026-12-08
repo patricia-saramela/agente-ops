@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ResponsiveLayout, Layout responsivo, Margens · Design System</title>
-<meta name="description" content="ResponsiveLayout (responsive layout, margens da página) no Design System: margens laterais por tamanho de tela e fundos de faixa. Props e regras.">
+<title>ResponsiveLayout, Margens da página · Design System</title>
+<meta name="description" content="Responsive Layout no Design System: margens laterais da página por tamanho de tela (16, 32, 48 e 64px, e conteúdo centralizado em telas extragrandes), faixas com fundo da marca, frames do Figma e dúvidas do suporte sobre breakpoints.">
 <link rel="canonical" href="https://agente-ops.vercel.app/componente-responsive-layout.html">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;color:#1a1a1a;max-width:1100px;margin:0 auto;padding:24px}
@@ -14,17 +14,24 @@ table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.92em}th,td{bo
 th{background:#f3eef7}code{background:#f2f2f2;padding:0 3px;border-radius:3px;font-size:.92em}
 blockquote{border-left:4px solid #c9b3dc;margin:.6em 0;padding:.2em 1em;background:#faf7fc}
 .cat{color:#666;margin-top:-.6em;font-size:.9em}.nota{color:#555;font-size:.9em}.meta{background:#f6f6f6;padding:10px 14px;border-radius:6px}
-nav ul{columns:3;font-size:.92em}nav li{break-inside:avoid}section.familia{border-top:4px solid #eee;margin-top:2em}
+nav.sumario ol{columns:2;font-size:.92em}nav.sumario li{break-inside:avoid}
+dt{font-weight:600;margin-top:.9em}dd{margin-left:0}
 sub{color:#777}
-.voltar{font-size:.9em}.resumo{font-size:1.08em}.desc{color:#555}</style>
+.voltar{font-size:.9em}.resumo{font-size:1.08em}</style>
 <script type="application/ld+json">
 [
  {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "ResponsiveLayout",
-  "description": "ResponsiveLayout (responsive layout, margens da página) no Design System: margens laterais por tamanho de tela e fundos de faixa. Props e regras.",
+  "headline": "Responsive Layout",
+  "description": "Responsive Layout no Design System: margens laterais da página por tamanho de tela (16, 32, 48 e 64px, e conteúdo centralizado em telas extragrandes), faixas com fundo da marca, frames do Figma e dúvidas do suporte sobre breakpoints.",
+  "keywords": "responsive layout, responsivelayout, margens da página, margem lateral, breakpoint, tamanho de tela, faixa com fundo, fundo da marca, largura máxima, layout, tablet, desktop",
+  "audience": {
+   "@type": "Audience",
+   "audienceType": "Designers de produto"
+  },
   "inLanguage": "pt-BR",
+  "dateModified": "2026-12-08",
   "url": "https://agente-ops.vercel.app/componente-responsive-layout.html",
   "isPartOf": {
    "@type": "WebSite",
@@ -45,8 +52,54 @@ sub{color:#777}
    {
     "@type": "ListItem",
     "position": 2,
-    "name": "ResponsiveLayout",
+    "name": "Responsive Layout",
     "item": "https://agente-ops.vercel.app/componente-responsive-layout.html"
+   }
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Quais são as margens laterais da página?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "16px no celular, 32px no tablet, 48px no desktop e 64px no desktop grande. A partir de 1832px, o conteúdo fica centralizado com no máximo 1704px."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "As margens mudam entre a skin padrão e a Evolution?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. São as mesmas nas duas."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Como faço uma faixa colorida de ponta a ponta?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Use um Responsive Layout com fundo de faixa. Dentro de outro, ele avança até as bordas e mantém o conteúdo alinhado."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Por que os textos não mudaram de cor no meu fundo escuro?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Porque a cor de fundo própria só pinta o fundo. Combine com o fundo de faixa escuro para os componentes usarem as cores certas."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O que define se a tela é de celular, tablet ou desktop?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "A largura da tela em pixel lógico: até 767px é celular, de 768 a 1023px é tablet e a partir de 1024px é desktop."
+    }
    }
   ]
  }
@@ -55,35 +108,198 @@ sub{color:#777}
 </head>
 <body>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
-<h1>ResponsiveLayout</h1>
-<p class="resumo">O ResponsiveLayout dá as margens laterais da página, que mudam com o tamanho da tela, e centraliza o conteúdo em telas largas. Use como o primeiro componente de cada seção da tela, com o GridLayout e os outros dentro; ele também pode pintar uma faixa com o fundo da marca.</p>
-<p class="cat">Parte 5 · Referência por componente</p><p>Cada página de componente tem: <strong>Resumo</strong>; <strong>Regras que não aparecem no Figma</strong>; <strong>Comportamento no código</strong> (o que acontece de fato na tela); <strong>No Figma</strong> (propriedades e diferenças Desktop × Mobile); e <strong>Dúvidas reais respondidas pelo suporte</strong>. Legenda: 🎨 muda o visual; ♿ acessibilidade; ⚠️ ponto de atenção; ℹ️ informação.</p><section class="familia" id="c-responsive-layout">
-<p class="cat">Layout</p>
-<h3>Resumo</h3>
-<p>Dá as <strong>margens laterais da página</strong>, que mudam com o tamanho da tela: o conteúdo nunca encosta nas bordas e, em telas muito largas, fica centralizado com uma largura máxima. Também pode pintar uma faixa da página com o fundo da marca, negativo ou alternativo (<code>variant</code>), e os componentes dentro dela se ajustam às cores desse fundo. Costuma ser o primeiro componente de cada seção da tela, com o <code>GridLayout</code>, o <code>Stack</code> e os outros dentro.</p>
-<p>ℹ️ <strong>Tipo de layout:</strong> o Design System tem dois tipos de componentes de layout. Os <strong>orientados à página</strong> (<code>ResponsiveLayout</code> e <code>GridLayout</code>) montam a estrutura da tela: margens e colunas da página. Os <strong>orientados a componentes</strong> (<code>Grid</code> e <code>HorizontalScroll</code>) organizam um grupo de itens dentro dessa estrutura. O <code>ResponsiveLayout</code> é do primeiro tipo.</p>
-<h3>Comportamento no código (versão 18.0.0)</h3>
-<p class="nota">Tabelas de propriedades sem as props só técnicas. "Padrão" é o valor usado quando nada é informado.</p>
-<h4>ResponsiveLayout</h4><h5>Margens laterais</h5><table><thead><tr><th>Tela</th><th>Margem de cada lado</th></tr></thead><tbody>
-<tr><td>Celular</td><td>16px</td></tr>
-<tr><td>Tablet</td><td>32px</td></tr>
-<tr><td>Desktop</td><td>48px</td></tr>
-<tr><td>Desktop grande</td><td>64px</td></tr>
-<tr><td>Desktop extragrande</td><td>O conteúdo tem no máximo 1704px de largura e fica centralizado</td></tr>
-</tbody></table>
-<p>Os valores são os mesmos em todas as marcas. Ver os limites de cada tela em Tamanhos de tela.</p>
-<h5>Propriedades</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>variant</code></td><td><code>'default' | 'brand' | 'negative' | 'alternative' | 'media' | 'inverse'</code></td><td></td><td>🎨 Fundo da faixa: <code>'brand'</code> (cor da marca), <code>'negative'</code> (escuro), <code>'alternative'</code> (cinza claro) ou <code>'media'</code> (transparente, para ficar sobre uma imagem ou vídeo). Os componentes dentro usam as cores certas para esse fundo. Sem <code>variant</code>, a faixa não tem fundo e segue o fundo de onde está. O <code>'inverse'</code> está descontinuado: use <code>'brand'</code>.¹</td></tr>
-<tr><td><code>backgroundColor</code></td><td></td><td></td><td>🎨 Cor ou fundo próprio da faixa (ex.: um degradê). Só muda o fundo: os componentes dentro não ajustam as cores.¹</td></tr>
-<tr><td><code>fullWidth</code></td><td>sim/não</td><td></td><td>🎨 Tira as margens laterais: o conteúdo vai de uma borda à outra da tela.</td></tr>
-<tr><td><code>children</code> (obrigatória)</td><td></td><td></td><td>Conteúdo da faixa.</td></tr>
-</tbody></table>
-<p>¹ ⚠️ <strong><code>variant</code> × <code>backgroundColor</code>:</strong> o <code>variant</code> muda o fundo <strong>e</strong> avisa os componentes de dentro (textos, botões, ícones) para usarem as cores daquele fundo. O <code>backgroundColor</code> só pinta o fundo: com uma cor escura, por exemplo, os textos continuam escuros. Para um fundo próprio escuro, use o <code>backgroundColor</code> junto com o <code>variant</code> certo (ex.: <code>variant="negative"</code>).</p>
-<p>ℹ️ <strong>Faixas de ponta a ponta:</strong> um <code>ResponsiveLayout</code> dentro de outro não soma as margens. O de dentro avança até as bordas da tela, para o fundo (<code>variant</code> ou <code>backgroundColor</code>) ir de ponta a ponta, e põe de novo as mesmas margens no conteúdo. Assim, dá para ter uma página com várias faixas coloridas e o conteúdo sempre alinhado.</p>
-<p>ℹ️ <strong>Telas com recorte:</strong> em celulares com recorte na tela (notch), o conteúdo ganha o espaço extra necessário dos lados, para não ficar escondido, também com <code>fullWidth</code>.</p>
-<p>ℹ️ <strong>Sem <code>testid</code> padrão:</strong> o <code>ResponsiveLayout</code> não tem <code>testid</code> padrão.</p>
-<p>ℹ️ <strong>Figma:</strong> o <code>ResponsiveLayout</code> não existe como componente no Figma. No design, as margens são as da <strong>layout grid</strong> dos frames de tela: os frames de referência da página <strong>Layouts</strong> do biblioteca Desktop têm exatamente as mesmas margens do código (16px no Mobile, 32px no Tablet 768px, 48px no Desktop 1024px, 64px no Large Desktop 1512px e 12 colunas centralizadas no Extra Large Desktop 1832px). No handoff, diga quais faixas têm fundo de cor (e qual) e quais vão de uma borda à outra (<code>fullWidth</code>).</p>
+<main>
+<article>
+<h1>Responsive Layout</h1>
+<p class="resumo">O <strong>Responsive Layout</strong> dá as margens laterais da página, que mudam com o tamanho da tela, e centraliza o conteúdo em telas muito largas. Também pode pintar uma faixa com o fundo da marca, e os componentes dentro dela se ajustam a esse fundo. Costuma ser o primeiro componente de cada seção da tela, com o <a href="componente-grid-layout.html">Grid Layout</a> e os outros dentro.</p>
+<div class="meta">
+<p><strong>No Figma:</strong> não existe componente. As margens são as da layout grid dos frames de tela da página Layouts da biblioteca Desktop.<br>
+<strong>No código (nomes para o handoff):</strong> <code>ResponsiveLayout</code>.<br>
+<strong>Também chamado de:</strong> margens da página, container, faixa.<br>
+<strong>Atualizado em:</strong> 08/12/2026.</p>
+<p>Legenda: 🎨 muda o visual · ♿ acessibilidade · ⚠️ ponto de atenção · ℹ️ informação.</p>
+</div>
+
+<nav class="sumario" aria-label="Nesta página">
+<h2 id="sumario">Nesta página</h2>
+<ol>
+<li><a href="#quando-usar">Quando usar o Responsive Layout</a></li>
+<li><a href="#anatomia">Anatomia do Responsive Layout</a></li>
+<li><a href="#comportamento">Comportamento do Responsive Layout</a></li>
+<li><a href="#cores">Cores do Responsive Layout</a></li>
+<li><a href="#acessibilidade">Acessibilidade do Responsive Layout</a></li>
+<li><a href="#figma">Responsive Layout no Figma (Desktop e Mobile)</a></li>
+<li><a href="#divergencias">Diferenças entre Figma e código (pontos de atenção no handoff)</a></li>
+<li><a href="#handoff">Handoff: o que informar para quem desenvolve</a></li>
+<li><a href="#suporte">Dúvidas reais respondidas pelo suporte</a></li>
+<li><a href="#faq">Perguntas frequentes sobre o Responsive Layout</a></li>
+<li><a href="#historico">Histórico de mudanças do Responsive Layout</a></li>
+</ol>
+</nav>
+
+<section id="quando-usar">
+<h2>Quando usar o Responsive Layout</h2>
+<h3>Use o Responsive Layout quando</h3>
+<ul>
+<li>Monta qualquer seção de página: ele garante as margens certas em cada tela.</li>
+<li>Uma faixa da página tem fundo da marca, escuro ou alternativo, de ponta a ponta.</li>
+</ul>
+<h3>Não use o Responsive Layout quando</h3>
+<ul>
+<li>Está dentro de um componente que já tem as margens (ex.: <a href="componente-master-detail-layout.html">Master Detail Layout</a>).</li>
+<li>Precisa só de espaço interno num bloco: use o <a href="componente-box.html">Box</a>.</li>
+</ul>
 </section>
+
+<section id="anatomia">
+<h2>Anatomia do Responsive Layout</h2>
+<h3>Margens laterais</h3>
+<table>
+<thead><tr><th>Tela</th><th>Largura</th><th>Margem de cada lado</th></tr></thead>
+<tbody>
+<tr><td>Celular</td><td>até 767px</td><td>16px</td></tr>
+<tr><td>Tablet</td><td>768 a 1023px</td><td>32px</td></tr>
+<tr><td>Desktop</td><td>1024 a 1511px</td><td>48px</td></tr>
+<tr><td>Desktop grande</td><td>1512 a 1831px</td><td>64px</td></tr>
+<tr><td>Desktop extragrande</td><td>1832px ou mais</td><td>O conteúdo tem no máximo 1704px e fica centralizado; as margens crescem</td></tr>
+</tbody>
+</table>
+<p>Os valores são os mesmos nas duas skins.</p>
+<h3>Opções</h3>
+<ul>
+<li><strong>Fundo da faixa</strong>: nenhum (padrão), marca, escuro (negative), alternativo ou mídia (transparente, sobre imagem ou vídeo).</li>
+<li><strong>Cor de fundo própria</strong>: qualquer cor ou degradê.</li>
+<li><strong>Largura toda</strong>: tira as margens; o conteúdo vai de uma borda à outra.</li>
+</ul>
+</section>
+
+<section id="comportamento">
+<h2>Comportamento do Responsive Layout</h2>
+<ul>
+<li>🎨 <strong>Fundo e componentes:</strong> com um fundo de faixa (marca, escuro, alternativo), os componentes dentro usam as cores certas para aquele fundo (ex.: texto branco sobre a marca).</li>
+<li>⚠️ <strong>Cor de fundo própria</strong> só pinta o fundo: os componentes não mudam de cor. Para um fundo escuro próprio, combine com o fundo de faixa certo (ex.: escuro), para os textos ficarem claros.</li>
+<li>🧱 <strong>Faixas de ponta a ponta:</strong> um Responsive Layout dentro de outro não soma as margens. O de dentro avança até as bordas da tela, para o fundo ir de ponta a ponta, e põe as mesmas margens no conteúdo.</li>
+<li>📱 <strong>Telas com recorte</strong> (notch): o conteúdo ganha espaço extra dos lados para não ficar escondido, também com largura toda.</li>
+<li>📏 O tamanho de tela é a largura da janela (pixel lógico), não a resolução do aparelho.</li>
+</ul>
+</section>
+
+<section id="cores">
+<h2>Cores do Responsive Layout</h2>
+<table>
+<thead><tr><th>Fundo da faixa</th><th>Token</th><th>Skin padrão (claro · escuro)</th><th>Skin Evolution (claro · escuro)</th></tr></thead>
+<tbody>
+<tr><td>Marca</td><td><code>backgroundBrand</code></td><td>#660099 · #191919</td><td>#660099 · #16131E</td></tr>
+<tr><td>Escuro (negative)</td><td><code>backgroundNegative</code></td><td>#461E5F · #191919</td><td>#380057 · #16131E</td></tr>
+<tr><td>Alternativo</td><td><code>backgroundAlternative</code></td><td>#F6F6F6 · #191919</td><td>#F1EFF6 · #16131E</td></tr>
+<tr><td>Mídia</td><td>transparente</td><td>—</td><td>—</td></tr>
+<tr><td>Nenhum (padrão)</td><td>o fundo de onde está</td><td>—</td><td>—</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="acessibilidade">
+<h2>Acessibilidade do Responsive Layout</h2>
+<ul>
+<li>♿ O Responsive Layout não é lido pelo leitor de tela e não muda a ordem de leitura.</li>
+<li>♿ Com cor de fundo própria, confira o contraste: os componentes não ajustam as cores sozinhos.</li>
+</ul>
+</section>
+
+<section id="figma">
+<h2>Responsive Layout no Figma (Desktop e Mobile)</h2>
+<p>O Responsive Layout não existe como componente. As margens são as da layout grid dos frames de referência da página Layouts da biblioteca Desktop:</p>
+<table>
+<thead><tr><th>Frame no Figma</th><th>Margem no Figma</th><th>No código</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Mobile &lt;576px (360px)</td><td>16px</td><td>16px (até 767px)</td><td>✅</td></tr>
+<tr><td>Tablet 768px</td><td>32px</td><td>32px</td><td>✅</td></tr>
+<tr><td>Desktop 1024px</td><td>48px</td><td>48px</td><td>✅</td></tr>
+<tr><td>Large Desktop 1512px</td><td>64px</td><td>64px</td><td>✅</td></tr>
+<tr><td>Extra Large Desktop 1832px</td><td>12 colunas centralizadas</td><td>Conteúdo de até 1704px, centralizado</td><td>✅</td></tr>
+</tbody>
+</table>
+<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver <a href="#divergencias">Diferenças entre Figma e código</a>).</p>
+</section>
+
+<section id="divergencias">
+<h2>Diferenças entre Figma e código (pontos de atenção no handoff)</h2>
+<table>
+<thead><tr><th>#</th><th>Tema</th><th>No Figma</th><th>No código</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr id="dif-componente"><td>1</td><td>Componente</td><td>Não existe: são as margens da layout grid do frame.</td><td>Existe o <code>ResponsiveLayout</code>.</td><td>No handoff, diga quais faixas têm fundo e quais vão de ponta a ponta.</td></tr>
+<tr id="dif-mobile"><td>2</td><td>Limite do celular</td><td>O frame se chama “Mobile &lt;576px”.</td><td>O celular vai até 767px.</td><td>Sem ação: considere 16px de margem até 767px.</td></tr>
+<tr id="dif-fundo"><td>3</td><td>Fundo da faixa</td><td>Uma cor no frame.</td><td>Um fundo de faixa, que também muda as cores dos componentes.</td><td>Diga o fundo pelo nome (marca, escuro, alternativo), não só pela cor.</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ Sem diferença: as margens de cada tamanho de tela e o conteúdo centralizado no Extra Large Desktop.</p>
+</section>
+
+<section id="handoff">
+<h2>Handoff: o que informar para quem desenvolve</h2>
+<ul>
+<li>As faixas da página e o fundo de cada uma (marca, escuro, alternativo, mídia ou nenhum).</li>
+<li>Quais faixas vão de uma borda à outra, sem margens.</li>
+<li>Se alguma faixa usa cor ou degradê próprio, e o fundo de faixa que combina com ela.</li>
+</ul>
+</section>
+
+<section id="suporte">
+<h2>Dúvidas reais respondidas pelo suporte</h2>
+<dl>
+<dt>No desktop (1368px, margens laterais de 72px), quando a tela fica mais larga, o conteúdo fica fixo em 1224px e as margens crescem?</dt>
+<dd>Sim: o conteúdo tem grid fixo ao centro e as margens aumentam. Botões flutuantes ficam fixos no canto; como não existem na biblioteca, o time pode definir o espaço deles.<br><sub>Ref. #27 · 07/2024</sub></dd>
+<dt>Um tablet com resolução 1600×2560 deve usar o grid de tablet ou de desktop? O que define o breakpoint?</dt>
+<dd>O que define o breakpoint é a largura da tela em pixel lógico, não a resolução do aparelho. A resolução física é 2, 3 ou 4 vezes maior, conforme a densidade da tela. Esse tablet tem densidade 2, então a tela tem 800px de largura: breakpoint de tablet. Não se desenha para aparelhos específicos.<br><sub>Ref. #37 · 10/2024</sub></dd>
+<dt>Um tablet com altura de tela acima de 1024px, usado na horizontal, mostra o layout de desktop?</dt>
+<dd>Sim. Na horizontal, vale o breakpoint da nova largura.<br><sub>Ref. #69 · 11/2024</sub></dd>
+<dt>Em monitores muito grandes, o conteúdo vai para o centro com margens grandes. É bug?</dt>
+<dd>Não, é o comportamento esperado. A partir de certa largura, as margens crescem para manter o conteúdo centralizado. Mas todos os elementos devem respeitar as margens: no caso relatado, uma imagem cortada na borda estava errada.<br><sub>Ref. #238 · 04/2025</sub></dd>
+<dt>Os Layout guides do Figma não batem com a documentação.</dt>
+<dd>As specs de Layout e o Figma estavam iguais: a documentação é que estava errada, e foi corrigida (08/2025). Siga os Layout guides do Figma. Hoje, os frames da página Layouts têm as mesmas margens do código.<br><sub>Ref. #441 · 08/2025</sub></dd>
+</dl>
+</section>
+
+<section id="faq">
+<h2>Perguntas frequentes sobre o Responsive Layout</h2>
+<dl>
+<dt>Quais são as margens laterais da página?</dt>
+<dd>16px no celular, 32px no tablet, 48px no desktop e 64px no desktop grande. A partir de 1832px, o conteúdo fica centralizado com no máximo 1704px.</dd>
+<dt>As margens mudam entre a skin padrão e a Evolution?</dt>
+<dd>Não. São as mesmas nas duas.</dd>
+<dt>Como faço uma faixa colorida de ponta a ponta?</dt>
+<dd>Use um Responsive Layout com fundo de faixa. Dentro de outro, ele avança até as bordas e mantém o conteúdo alinhado.</dd>
+<dt>Por que os textos não mudaram de cor no meu fundo escuro?</dt>
+<dd>Porque a cor de fundo própria só pinta o fundo. Combine com o fundo de faixa escuro para os componentes usarem as cores certas.</dd>
+<dt>O que define se a tela é de celular, tablet ou desktop?</dt>
+<dd>A largura da tela em pixel lógico: até 767px é celular, de 768 a 1023px é tablet e a partir de 1024px é desktop.</dd>
+</dl>
+</section>
+
+<section id="historico">
+<h2>Histórico de mudanças do Responsive Layout</h2>
+<h3>Componente no código</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>15.5.0</td><td>Revisão interna, junto com Hero e Slideshow.</td></tr>
+<tr><td>14.28.0</td><td>O fundo da faixa de dentro tem prioridade.</td></tr>
+<tr><td>14.5.0</td><td>Responsive Layouts um dentro do outro não somam margens.</td></tr>
+<tr><td>12.12.0</td><td>Cor de fundo própria.</td></tr>
+<tr><td>11.6.0</td><td>Espaço extra em telas com recorte (notch).</td></tr>
+</tbody>
+</table>
+<h3>Bibliotecas do Figma</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>19.0.0</td><td>Corrige a margem dos grids de desktop.</td></tr>
+</tbody>
+</table>
+</section>
+</article>
+</main>
 <nav class="vizinhos" aria-label="Outros componentes"><p><a href="componente-rating.html" rel="prev">← Rating</a> · <a href="index.html#componentes">Todos os componentes</a> · <a href="componente-search.html" rel="next">Search Field →</a></p></nav>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
-</body></html>
+</body>
+</html>

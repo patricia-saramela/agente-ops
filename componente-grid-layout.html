@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GridLayout, Grid Layout, Grade de 12 colunas · Design System</title>
-<meta name="description" content="GridLayout (grid layout, grade de 12 colunas) no Design System: divide a página em uma ou duas colunas, como 8+4. Templates, props e regras.">
+<title>GridLayout, Grade da página · Design System</title>
+<meta name="description" content="Grid Layout no Design System: grade de 12 colunas da página com modelos prontos (6+6, 8+4, 7+5, 4+6, 5+4, 3+9, 10 e 8), espaços entre colunas, comportamento no tablet e no celular, frames do Figma e dúvidas do suporte.">
 <link rel="canonical" href="https://agente-ops.vercel.app/componente-grid-layout.html">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;color:#1a1a1a;max-width:1100px;margin:0 auto;padding:24px}
@@ -14,17 +14,24 @@ table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.92em}th,td{bo
 th{background:#f3eef7}code{background:#f2f2f2;padding:0 3px;border-radius:3px;font-size:.92em}
 blockquote{border-left:4px solid #c9b3dc;margin:.6em 0;padding:.2em 1em;background:#faf7fc}
 .cat{color:#666;margin-top:-.6em;font-size:.9em}.nota{color:#555;font-size:.9em}.meta{background:#f6f6f6;padding:10px 14px;border-radius:6px}
-nav ul{columns:3;font-size:.92em}nav li{break-inside:avoid}section.familia{border-top:4px solid #eee;margin-top:2em}
+nav.sumario ol{columns:2;font-size:.92em}nav.sumario li{break-inside:avoid}
+dt{font-weight:600;margin-top:.9em}dd{margin-left:0}
 sub{color:#777}
-.voltar{font-size:.9em}.resumo{font-size:1.08em}.desc{color:#555}</style>
+.voltar{font-size:.9em}.resumo{font-size:1.08em}</style>
 <script type="application/ld+json">
 [
  {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "GridLayout",
-  "description": "GridLayout (grid layout, grade de 12 colunas) no Design System: divide a página em uma ou duas colunas, como 8+4. Templates, props e regras.",
+  "headline": "Grid Layout",
+  "description": "Grid Layout no Design System: grade de 12 colunas da página com modelos prontos (6+6, 8+4, 7+5, 4+6, 5+4, 3+9, 10 e 8), espaços entre colunas, comportamento no tablet e no celular, frames do Figma e dúvidas do suporte.",
+  "keywords": "grid layout, gridlayout, grade, grid da página, 12 colunas, 8+4, 6+6, 4+6, 5+4, 3+9, 7+5, template, colunas, layout, breakpoint",
+  "audience": {
+   "@type": "Audience",
+   "audienceType": "Designers de produto"
+  },
   "inLanguage": "pt-BR",
+  "dateModified": "2026-12-08",
   "url": "https://agente-ops.vercel.app/componente-grid-layout.html",
   "isPartOf": {
    "@type": "WebSite",
@@ -45,8 +52,62 @@ sub{color:#777}
    {
     "@type": "ListItem",
     "position": 2,
-    "name": "GridLayout",
+    "name": "Grid Layout",
     "item": "https://agente-ops.vercel.app/componente-grid-layout.html"
+   }
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Quantas colunas tem a grade da página?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "12 no desktop. No celular, e por padrão no tablet, vira uma coluna só."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual é o espaço entre as colunas?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "24px no desktop e 16px no tablet."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Os modelos são obrigatórios?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não, mas são recomendados. Sem modelo, cada item ocupa uma coluna; para outros tamanhos, use o Grid."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual modelo uso para um formulário no desktop?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O 8, uma coluna centralizada, ou o 8+4 se houver um resumo ao lado."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "No celular, qual coluna fica em cima?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "A da esquerda. A da direita vai para baixo."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual a diferença entre Grid Layout e Grid?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O Grid Layout divide a página em colunas com modelos prontos. O Grid organiza itens em linhas e colunas livres, como uma vitrine, e costuma ficar dentro de uma coluna do Grid Layout."
+    }
    }
   ]
  }
@@ -55,50 +116,210 @@ sub{color:#777}
 </head>
 <body>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
-<h1>GridLayout</h1>
-<p class="resumo">O GridLayout é a grade de 12 colunas da página, usada para dividir a tela em uma ou duas colunas de conteúdo com modelos prontos, como 8+4 (conteúdo e coluna lateral). Use para montar a estrutura da página, normalmente dentro de um ResponsiveLayout; no celular, as colunas viram uma só.</p>
-<p class="cat">Parte 5 · Referência por componente</p><p>Cada página de componente tem: <strong>Resumo</strong>; <strong>Regras que não aparecem no Figma</strong>; <strong>Comportamento no código</strong> (o que acontece de fato na tela); <strong>No Figma</strong> (propriedades e diferenças Desktop × Mobile); e <strong>Dúvidas reais respondidas pelo suporte</strong>. Legenda: 🎨 muda o visual; ♿ acessibilidade; ⚠️ ponto de atenção; ℹ️ informação.</p><section class="familia" id="c-grid-layout">
-<p class="cat">Layout</p>
-<h3>Resumo</h3>
-<p>Grade de 12 colunas da página, usada para dividir uma tela em uma ou duas colunas de conteúdo. Tem modelos prontos (<code>template</code>), como <code>'8+4'</code> (conteúdo principal e uma coluna lateral) ou <code>'8'</code> (uma coluna central mais estreita). No celular, e por padrão também no tablet, as colunas viram uma só e o conteúdo fica empilhado. Costuma ser usado dentro de um <code>ResponsiveLayout</code>, que dá as margens laterais da página.</p>
-<p>ℹ️ <strong>Tipo de layout:</strong> o Design System tem dois tipos de componentes de layout. Os <strong>orientados à página</strong> (<code>ResponsiveLayout</code> e <code>GridLayout</code>) montam a estrutura da tela: margens e colunas da página. Os <strong>orientados a componentes</strong> (<code>Grid</code> e <code>HorizontalScroll</code>) organizam um grupo de itens dentro dessa estrutura. O <code>GridLayout</code> é do primeiro tipo.</p>
-<h3>Comportamento no código (versão 18.0.0)</h3>
-<p class="nota">Tabelas de propriedades sem as props só técnicas. "Padrão" é o valor usado quando nada é informado.</p>
-<h4>GridLayout</h4><h5>Modelos</h5><table><thead><tr><th><code>template</code></th><th>Desktop</th><th>Uso comum</th></tr></thead><tbody>
-<tr><td><code>'6+6'</code></td><td>Duas colunas iguais (6 + 6)</td><td>Conteúdo dividido ao meio (ex.: texto e imagem)</td></tr>
-<tr><td><code>'8+4'</code></td><td>Principal de 8 colunas + lateral de 4</td><td>Conteúdo com uma coluna lateral (ex.: resumo do pedido)</td></tr>
-<tr><td><code>'7+5'</code></td><td>Principal de 7 colunas + lateral de 5</td><td>Como o <code>'8+4'</code>, mas com a coluna lateral mais larga</td></tr>
-<tr><td><code>'4+6'</code></td><td>Lateral de 4 + 1 vazia + principal de 6 + 1 vazia</td><td>Menu ou filtros à esquerda e conteúdo à direita</td></tr>
-<tr><td><code>'5+4'</code></td><td>1 vazia + 5 + 1 vazia + 4 + 1 vazia</td><td>Dois blocos centralizados, com respiro dos lados</td></tr>
-<tr><td><code>'3+9'</code></td><td>Lateral de 3 + principal de 9</td><td>Navegação lateral estreita e conteúdo largo</td></tr>
-<tr><td><code>'10'</code></td><td>Uma coluna de 10, centralizada (1 vazia de cada lado)</td><td>Conteúdo largo com respiro</td></tr>
-<tr><td><code>'8'</code></td><td>Uma coluna de 8, centralizada (2 vazias de cada lado)</td><td>Formulários e textos, mais fáceis de ler</td></tr>
-</tbody></table>
-<h5>Propriedades</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>template</code></td><td><code>'6+6' | '8+4' | '7+5' | '4+6' | '5+4' | '3+9' | '10' | '8'</code></td><td></td><td>🎨 Modelo de divisão da página (ver a tabela acima). Sem ele, o <code>children</code> vai direto para a grade de 12 colunas.¹</td></tr>
-<tr><td><code>collapseBreakpoint</code></td><td><code>'tablet' | 'mobile'</code></td><td><code>'tablet'</code></td><td>🎨 Até que tamanho de tela as colunas viram uma só: com <code>'tablet'</code>, no celular e no tablet; com <code>'mobile'</code>, só no celular (no tablet, mantém as 12 colunas).</td></tr>
-<tr><td><code>verticalSpace</code></td><td></td><td><code>0</code></td><td>🎨 Espaço vertical, em pixels, entre os blocos empilhados quando as colunas viram uma só. Não tem efeito com as colunas lado a lado.</td></tr>
-<tr><td><code>left</code> (obrigatória)</td><td></td><td></td><td>Conteúdo da coluna da esquerda. Só nos modelos de duas colunas (<code>'6+6'</code>, <code>'8+4'</code>, <code>'7+5'</code>, <code>'4+6'</code>, <code>'5+4'</code> e <code>'3+9'</code>).</td></tr>
-<tr><td><code>right</code> (obrigatória)</td><td></td><td></td><td>Conteúdo da coluna da direita. Só nos modelos de duas colunas.</td></tr>
-<tr><td><code>children</code> (obrigatória)</td><td></td><td></td><td>Conteúdo da coluna única (<code>'10'</code> e <code>'8'</code>) ou, sem <code>template</code>, os itens da grade.</td></tr>
-</tbody></table>
-<p>¹ ⚠️ <strong>Sem <code>template</code>:</strong> cada item do <code>children</code> ocupa <strong>uma</strong> das 12 colunas no desktop. Para montar colunas de outros tamanhos, prefira os modelos ou o <code>Grid</code>.</p>
-<p>² ℹ️ <strong>Conteúdo por modelo:</strong> nos modelos de duas colunas, use <code>left</code> e <code>right</code> (os dois são obrigatórios). Nos modelos <code>'10'</code> e <code>'8'</code>, e sem <code>template</code>, use <code>children</code>.</p>
-<p>ℹ️ <strong>Espaços:</strong> entre as colunas, 24px no desktop e 16px no tablet. As colunas vazias dos modelos <code>'4+6'</code>, <code>'5+4'</code>, <code>'10'</code> e <code>'8'</code> só existem com as colunas lado a lado; empilhado, o conteúdo ocupa a largura toda.</p>
-<p>ℹ️ <strong>Ordem empilhada:</strong> quando as colunas viram uma só, o <code>left</code> fica em cima e o <code>right</code> embaixo.</p>
-<p>ℹ️ <strong>Figma:</strong> o <code>GridLayout</code> não existe como componente no Figma. No design, o equivalente é a <strong>layout grid</strong> de 12 colunas aplicada ao frame da tela: o conteúdo é encaixado nas colunas, com 24px entre elas no desktop e 16px no tablet. No handoff, diga o modelo usado (ex.: <code>8+4</code>) e se, no tablet, as colunas ficam lado a lado ou empilhadas.</p>
-<p>ℹ️ <strong>Frames de referência no Figma:</strong> a página <strong>Layouts</strong> do biblioteca Desktop tem frames com a layout grid de cada modelo, em cinco tamanhos de tela (Mobile, Tablet 768px, Desktop 1024px, Large Desktop 1512px e Extra Large Desktop 1832px): 12 colunas, <code>4 + 6</code>, <code>5 + 4</code> (marcado como "Funnel usage"), <code>8 + 4</code>, <code>3 + 9</code> e <code>6 + 6</code>. Os modelos <code>'10'</code> e <code>'8'</code> não têm frame. O frame de celular se chama "Mobile &lt;576px", mas no código o celular vai até 767px (ver Tamanhos de tela).</p>
-<p>ℹ️ <strong>Carrossel na coluna:</strong> dentro do <code>GridLayout</code>, o <code>Carousel</code> mostra, no desktop, 1 item por página nas colunas pequenas (até 5 colunas), 2 nas médias (6 a 9) e 3 nas grandes (10 ou mais), a menos que o <code>itemsPerPage</code> diga outra coisa.</p>
-<h5>Diferença entre GridLayout e Grid</h5><table><thead><tr><th></th><th><code>GridLayout</code></th><th><code>Grid</code></th></tr></thead><tbody>
-<tr><td><strong>Tipo de layout</strong></td><td>Orientado à página (como o <code>ResponsiveLayout</code>)</td><td>Orientado a componentes (como o <code>HorizontalScroll</code>)</td></tr>
-<tr><td><strong>Para que serve</strong></td><td>Dividir a <strong>página</strong> em uma ou duas colunas</td><td>Organizar <strong>itens</strong> em linhas e colunas (ex.: uma vitrine)</td></tr>
-<tr><td><strong>Colunas</strong></td><td>Sempre 12, com modelos prontos (<code>template</code>)</td><td>Livres: de 1 a 12 colunas, ou colunas automáticas por tamanho</td></tr>
-<tr><td><strong>No celular</strong></td><td>As colunas viram uma só, sozinhas</td><td>Mantém as colunas definidas (ou se ajustam, com colunas automáticas)</td></tr>
-<tr><td><strong>Espaço entre colunas</strong></td><td>Fixo: 24px no desktop e 16px no tablet</td><td>Escolhido com o <code>gap</code></td></tr>
-<tr><td><strong>Quando usar</strong></td><td>Estrutura da tela</td><td>Listas e grupos de conteúdo dentro da tela</td></tr>
-</tbody></table>
-<p>ℹ️ <strong>Componentes diferentes:</strong> os dois montam grades, mas para fins diferentes, e as props não se parecem. Cada um tem seu próprio arquivo. É comum usar um <code>Grid</code> dentro de uma coluna do <code>GridLayout</code>.</p>
+<main>
+<article>
+<h1>Grid Layout</h1>
+<p class="resumo">O <strong>Grid Layout</strong> é a grade de 12 colunas da página, usada para dividir a tela em uma ou duas colunas de conteúdo com modelos prontos, como 8+4 (conteúdo e coluna lateral). Use para montar a estrutura da página, normalmente dentro de um <a href="componente-responsive-layout.html">Responsive Layout</a>. No celular, as colunas viram uma só.</p>
+<div class="meta">
+<p><strong>No Figma:</strong> não existe componente. O equivalente é a layout grid dos frames de tela da página Layouts da biblioteca Desktop.<br>
+<strong>No código (nomes para o handoff):</strong> <code>GridLayout</code>.<br>
+<strong>Também chamado de:</strong> grade, grid da página, template de colunas.<br>
+<strong>Atualizado em:</strong> 08/12/2026.</p>
+<p>Legenda: 🎨 muda o visual · ♿ acessibilidade · ⚠️ ponto de atenção · ℹ️ informação.</p>
+</div>
+
+<nav class="sumario" aria-label="Nesta página">
+<h2 id="sumario">Nesta página</h2>
+<ol>
+<li><a href="#quando-usar">Quando usar o Grid Layout</a></li>
+<li><a href="#anatomia">Anatomia do Grid Layout</a></li>
+<li><a href="#comportamento">Comportamento do Grid Layout</a></li>
+<li><a href="#cores">Cores do Grid Layout</a></li>
+<li><a href="#acessibilidade">Acessibilidade do Grid Layout</a></li>
+<li><a href="#figma">Grid Layout no Figma (Desktop e Mobile)</a></li>
+<li><a href="#divergencias">Diferenças entre Figma e código (pontos de atenção no handoff)</a></li>
+<li><a href="#handoff">Handoff: o que informar para quem desenvolve</a></li>
+<li><a href="#suporte">Dúvidas reais respondidas pelo suporte</a></li>
+<li><a href="#faq">Perguntas frequentes sobre o Grid Layout</a></li>
+<li><a href="#historico">Histórico de mudanças do Grid Layout</a></li>
+</ol>
+</nav>
+
+<section id="quando-usar">
+<h2>Quando usar o Grid Layout</h2>
+<h3>Use o Grid Layout quando</h3>
+<ul>
+<li>Monta a estrutura da página no desktop: uma coluna central ou duas colunas (ex.: conteúdo e resumo do pedido).</li>
+</ul>
+<h3>Não use o Grid Layout quando</h3>
+<ul>
+<li>Organiza um grupo de itens em linhas e colunas, como uma vitrine: use o <a href="componente-grid.html">Grid</a>.</li>
+<li>Monta uma tela de lista e detalhe: use o <a href="componente-master-detail-layout.html">Master Detail Layout</a>.</li>
+<li>Precisa só das margens da página: use o <a href="componente-responsive-layout.html">Responsive Layout</a>.</li>
+</ul>
+<h3>Grid Layout ou Grid?</h3>
+<table>
+<thead><tr><th></th><th>Grid Layout</th><th>Grid</th></tr></thead>
+<tbody>
+<tr><td>Para que serve</td><td>Dividir a página em uma ou duas colunas</td><td>Organizar itens em linhas e colunas (ex.: uma vitrine)</td></tr>
+<tr><td>Colunas</td><td>Sempre 12, com modelos prontos</td><td>Livres: de 1 a 12, ou automáticas por tamanho</td></tr>
+<tr><td>No celular</td><td>Viram uma coluna só, sozinhas</td><td>Mantêm as colunas definidas</td></tr>
+<tr><td>Espaço entre colunas</td><td>Fixo: 24px no desktop e 16px no tablet</td><td>Escolhido no projeto</td></tr>
+</tbody>
+</table>
+<p>É comum usar um Grid dentro de uma coluna do Grid Layout.</p>
 </section>
+
+<section id="anatomia">
+<h2>Anatomia do Grid Layout</h2>
+<h3>Modelos</h3>
+<table>
+<thead><tr><th>Modelo</th><th>No desktop</th><th>Uso comum</th></tr></thead>
+<tbody>
+<tr><td>6+6</td><td>Duas colunas iguais</td><td>Conteúdo dividido ao meio (ex.: texto e imagem)</td></tr>
+<tr><td>8+4</td><td>Principal de 8 colunas + lateral de 4</td><td>Conteúdo com coluna lateral (ex.: resumo do pedido)</td></tr>
+<tr><td>7+5</td><td>Principal de 7 + lateral de 5</td><td>Como o 8+4, com a lateral mais larga</td></tr>
+<tr><td>4+6</td><td>Lateral de 4 + 1 vazia + principal de 6 + 1 vazia</td><td>Menu ou filtros à esquerda e conteúdo à direita</td></tr>
+<tr><td>5+4</td><td>1 vazia + 5 + 1 vazia + 4 + 1 vazia</td><td>Dois blocos centralizados, com respiro dos lados</td></tr>
+<tr><td>3+9</td><td>Lateral de 3 + principal de 9</td><td>Navegação lateral estreita e conteúdo largo</td></tr>
+<tr><td>10</td><td>Uma coluna de 10, centralizada</td><td>Conteúdo largo com respiro</td></tr>
+<tr><td>8</td><td>Uma coluna de 8, centralizada</td><td>Formulários e textos, mais fáceis de ler</td></tr>
+</tbody>
+</table>
+<h3>Espaços</h3>
+<ul>
+<li><strong>Entre as colunas:</strong> 24px no desktop (1024px ou mais) e 16px no tablet (768 a 1023px).</li>
+<li><strong>Margens laterais:</strong> vêm do <a href="componente-responsive-layout.html">Responsive Layout</a> em volta.</li>
+<li><strong>Entre os blocos empilhados</strong> (quando viram uma coluna): 0 por padrão; pode ser 2, 4, 8, 12, 16, 24, 32, 40, 48, 56, 64, 72 ou 80px.</li>
+</ul>
+</section>
+
+<section id="comportamento">
+<h2>Comportamento do Grid Layout</h2>
+<ul>
+<li>📱 <strong>No celular</strong> (até 767px), as colunas viram uma só e o conteúdo fica empilhado: a coluna da esquerda em cima, a da direita embaixo.</li>
+<li>📲 <strong>No tablet</strong> (768 a 1023px), por padrão as colunas também viram uma só. Quem desenvolve pode manter as colunas lado a lado no tablet.</li>
+<li>🖥️ <strong>No desktop</strong> (1024px ou mais), as colunas ficam lado a lado.</li>
+<li>⬜ As colunas vazias dos modelos 4+6, 5+4, 10 e 8 só existem lado a lado. Empilhado, o conteúdo ocupa a largura toda.</li>
+<li>🎠 Dentro de uma coluna, o <a href="componente-carousel.html">Carousel</a> mostra por padrão 1 item por página nas colunas pequenas (até 5 colunas), 2 nas médias (6 a 9) e 3 nas grandes (10 ou mais).</li>
+<li>⚠️ Sem modelo, cada item ocupa uma das 12 colunas no desktop. Para colunas de outros tamanhos, prefira os modelos ou o Grid.</li>
+</ul>
+</section>
+
+<section id="cores">
+<h2>Cores do Grid Layout</h2>
+<p>O Grid Layout não tem cores: é uma grade invisível. Para uma faixa com fundo, use o <a href="componente-responsive-layout.html#cores">Responsive Layout</a>.</p>
+</section>
+
+<section id="acessibilidade">
+<h2>Acessibilidade do Grid Layout</h2>
+<ul>
+<li>♿ O leitor de tela e o teclado seguem a ordem do conteúdo: primeiro a coluna da esquerda, depois a da direita, que é também a ordem empilhada no celular.</li>
+<li>♿ Coloque na coluna da esquerda o que deve ser lido primeiro.</li>
+</ul>
+</section>
+
+<section id="figma">
+<h2>Grid Layout no Figma (Desktop e Mobile)</h2>
+<p>O Grid Layout não existe como componente. A página Layouts da biblioteca Desktop tem frames de referência com a layout grid de cada modelo: <strong>12 col, 4 + 6, 5 + 4 (Funnel usage), 8 + 4, 3 + 9, 6 + 6 e 7 + 5</strong>, em cinco tamanhos de tela.</p>
+<table>
+<thead><tr><th>Frame no Figma</th><th>Colunas</th><th>Margem</th><th>No código</th></tr></thead>
+<tbody>
+<tr><td>Mobile &lt;576px (360px)</td><td>1</td><td>16px</td><td>1 coluna, 16px de margem (até 767px)</td></tr>
+<tr><td>Tablet 768px</td><td>1</td><td>32px</td><td>1 coluna por padrão, 32px de margem</td></tr>
+<tr><td>Desktop 1024px</td><td>12</td><td>48px</td><td>12 colunas, 24px entre elas, 48px de margem</td></tr>
+<tr><td>Large Desktop 1512px</td><td>12</td><td>64px</td><td>12 colunas, 24px entre elas, 64px de margem</td></tr>
+<tr><td>Extra Large Desktop 1832px</td><td>12, centralizadas</td><td>cresce com a tela</td><td>Conteúdo de no máximo 1704px, centralizado</td></tr>
+</tbody>
+</table>
+<p>No design, encaixe o conteúdo nas colunas do frame do modelo escolhido.</p>
+</section>
+
+<section id="divergencias">
+<h2>Diferenças entre Figma e código (pontos de atenção no handoff)</h2>
+<table>
+<thead><tr><th>#</th><th>Tema</th><th>No Figma</th><th>No código</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr id="dif-componente"><td>1</td><td>Componente</td><td>Não existe: é a layout grid do frame.</td><td>Existe o <code>GridLayout</code>.</td><td>No handoff, diga o modelo de cada seção.</td></tr>
+<tr id="dif-gutter-1024"><td>2</td><td>Espaço entre colunas no Desktop 1024px</td><td>Na maioria dos frames de modelo de 1024px, a grade de 12 colunas tem 16px entre colunas (o frame 12 col e o 4 + 6 têm 24px).</td><td>24px em todo o desktop.</td><td>Sem ação: o código usa 24px.</td></tr>
+<tr id="dif-modelos"><td>3</td><td>Modelos 10 e 8</td><td>Não há frame.</td><td>Existem.</td><td>Se usar, diga o modelo no handoff.</td></tr>
+<tr id="dif-mobile"><td>4</td><td>Nome do frame de celular</td><td>“Mobile &lt;576px”.</td><td>O celular vai até 767px.</td><td>Sem ação: considere o layout de celular até 767px.</td></tr>
+<tr id="dif-tablet"><td>5</td><td>Tablet</td><td>Os frames mostram 1 coluna.</td><td>1 coluna por padrão, ou as colunas lado a lado, se quem desenvolve escolher.</td><td>Diga se, no tablet, as colunas ficam lado a lado ou empilhadas.</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ Sem diferença: as margens de cada tamanho de tela, as 12 colunas do desktop, a divisão de cada modelo e o conteúdo centralizado no Extra Large Desktop.</p>
+</section>
+
+<section id="handoff">
+<h2>Handoff: o que informar para quem desenvolve</h2>
+<ul>
+<li>O modelo de cada seção (ex.: 8+4).</li>
+<li>No tablet, se as colunas ficam lado a lado ou empilhadas.</li>
+<li>O espaço entre os blocos quando empilhados.</li>
+<li>O que vai em cada coluna.</li>
+</ul>
+</section>
+
+<section id="suporte">
+<h2>Dúvidas reais respondidas pelo suporte</h2>
+<dl>
+<dt>Um tablet de 768×1024 na horizontal (1024px de largura) deve usar o layout de tablet ou de desktop?</dt>
+<dd>Na horizontal, o tablet assume a largura de 1024px e passa a se comportar como desktop: grid de desktop e componentes de desktop.<br><sub>Ref. #12 · 05/2024</sub></dd>
+<dt>Inputs têm largura máxima? Posso usar o grid 8+4 no pós-carrinho com mini cart?</dt>
+<dd>Componentes como o Input têm largura mínima, mas não têm máxima fixa: escalam conforme as colunas do grid. Faz sentido usar o 8+4 no pós-carrinho, com o mini cart como resumo.<br><sub>Ref. #983 · 04/2026</sub></dd>
+<dt>No guide 8+4, um gutter tem 28px em vez de 24px. É erro?</dt>
+<dd>Não. No 8+4, as 8 colunas são fixas e as 4 são “móveis”, por isso o espaço entre a 8ª coluna e a 1ª da direita varia com a largura da tela. As duas zonas são independentes, com alturas determinadas pelo próprio conteúdo.<br><sub>Ref. #1013 · 05/2026</sub></dd>
+<dt>No desktop, até onde a lista (Row e Boxed Row) estica?</dt>
+<dd>No desktop, Row e Boxed Row ocupam 8 colunas do grid de 12. Use o modelo de 12 colunas ou o 8+4.<br><sub>Ref. #1052 · 05/2026</sub></dd>
+<dt>No grid 8+4 sem mini cart, posso usar inputs em 8 colunas?</dt>
+<dd>O Input pode ocupar 6 ou 8 colunas: é responsivo e não tem largura máxima fixa. Mudar a largura do conteúdo conforme a presença do mini cart é decisão de produto: alinhe e documente com Pesquisa e Evolução.<br><sub>Ref. #1201 · 08/2026</sub></dd>
+</dl>
+</section>
+
+<section id="faq">
+<h2>Perguntas frequentes sobre o Grid Layout</h2>
+<dl>
+<dt>Quantas colunas tem a grade da página?</dt>
+<dd>12 no desktop. No celular, e por padrão no tablet, vira uma coluna só.</dd>
+<dt>Qual é o espaço entre as colunas?</dt>
+<dd>24px no desktop e 16px no tablet.</dd>
+<dt>Os modelos são obrigatórios?</dt>
+<dd>Não, mas são recomendados. Sem modelo, cada item ocupa uma coluna; para outros tamanhos, use o Grid.</dd>
+<dt>Qual modelo uso para um formulário no desktop?</dt>
+<dd>O 8, uma coluna centralizada, ou o 8+4 se houver um resumo ao lado.</dd>
+<dt>No celular, qual coluna fica em cima?</dt>
+<dd>A da esquerda. A da direita vai para baixo.</dd>
+<dt>Qual a diferença entre Grid Layout e Grid?</dt>
+<dd>O Grid Layout divide a página em colunas com modelos prontos. O Grid organiza itens em linhas e colunas livres, como uma vitrine, e costuma ficar dentro de uma coluna do Grid Layout.</dd>
+</dl>
+</section>
+
+<section id="historico">
+<h2>Histórico de mudanças do Grid Layout</h2>
+<h3>Componente no código</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>17.11.0</td><td>Novo modelo 7+5.</td></tr>
+<tr><td>12.2.0</td><td>Espaço entre os blocos empilhados.</td></tr>
+<tr><td>12.0.0</td><td>Novo modelo 3+9.</td></tr>
+<tr><td>10.0.0</td><td>Novo modelo 5+4; sai o 6+4.</td></tr>
+</tbody>
+</table>
+<h3>Bibliotecas do Figma</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>19.0.0</td><td>Corrige a margem dos grids de desktop.</td></tr>
+<tr><td>15.0.0</td><td>Ajuste no grid de 1024px.</td></tr>
+<tr><td>14.0.0</td><td>O tablet pode se comportar como desktop ou como celular.</td></tr>
+<tr><td>11.3.0</td><td>Corrige os grids do Extra Large Desktop.</td></tr>
+</tbody>
+</table>
+</section>
+</article>
+</main>
 <nav class="vizinhos" aria-label="Outros componentes"><p><a href="componente-grid.html" rel="prev">← Grid</a> · <a href="index.html#componentes">Todos os componentes</a> · <a href="componente-header.html" rel="next">Header →</a></p></nav>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
-</body></html>
+</body>
+</html>

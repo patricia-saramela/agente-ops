@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stack, Empilhar, Espaçamento vertical, Column layout · Design System</title>
-<meta name="description" content="Stack (empilhar, espaçamento vertical) no Design System: elementos um embaixo do outro com espaço fixo. Props e regras de espaçamento.">
+<title>Stack, Elementos empilhados · Design System</title>
+<meta name="description" content="Stack no Design System: empilha elementos na vertical com um espaço fixo entre eles, o jeito padrão de espaçar conteúdo; valores de espaço, distribuição pela altura e o equivalente no auto layout vertical do Figma.">
 <link rel="canonical" href="https://agente-ops.vercel.app/componente-stack.html">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;color:#1a1a1a;max-width:1100px;margin:0 auto;padding:24px}
@@ -14,17 +14,24 @@ table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.92em}th,td{bo
 th{background:#f3eef7}code{background:#f2f2f2;padding:0 3px;border-radius:3px;font-size:.92em}
 blockquote{border-left:4px solid #c9b3dc;margin:.6em 0;padding:.2em 1em;background:#faf7fc}
 .cat{color:#666;margin-top:-.6em;font-size:.9em}.nota{color:#555;font-size:.9em}.meta{background:#f6f6f6;padding:10px 14px;border-radius:6px}
-nav ul{columns:3;font-size:.92em}nav li{break-inside:avoid}section.familia{border-top:4px solid #eee;margin-top:2em}
+nav.sumario ol{columns:2;font-size:.92em}nav.sumario li{break-inside:avoid}
+dt{font-weight:600;margin-top:.9em}dd{margin-left:0}
 sub{color:#777}
-.voltar{font-size:.9em}.resumo{font-size:1.08em}.desc{color:#555}</style>
+.voltar{font-size:.9em}.resumo{font-size:1.08em}</style>
 <script type="application/ld+json">
 [
  {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Stack",
-  "description": "Stack (empilhar, espaçamento vertical) no Design System: elementos um embaixo do outro com espaço fixo. Props e regras de espaçamento.",
+  "description": "Stack no Design System: empilha elementos na vertical com um espaço fixo entre eles, o jeito padrão de espaçar conteúdo; valores de espaço, distribuição pela altura e o equivalente no auto layout vertical do Figma.",
+  "keywords": "stack, empilhar, espaço vertical, espaçamento, auto layout vertical, space between, layout, espaço entre elementos",
+  "audience": {
+   "@type": "Audience",
+   "audienceType": "Designers de produto"
+  },
   "inLanguage": "pt-BR",
+  "dateModified": "2026-12-08",
   "url": "https://agente-ops.vercel.app/componente-stack.html",
   "isPartOf": {
    "@type": "WebSite",
@@ -49,31 +56,211 @@ sub{color:#777}
     "item": "https://agente-ops.vercel.app/componente-stack.html"
    }
   ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Quais espaços posso usar no Stack?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "0, 2, 4, 8, 12, 16, 24, 32, 40, 48, 56, 64, 72 ou 80px, ou distribuído pela altura."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual a diferença entre Stack e Stacking Group?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O Stack empilha elementos na vertical com espaço entre eles. O Stacking Group é um grupo de avatares ou imagens sobrepostos."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O Stack aceita espaço negativo?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. Só o Inline aceita."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso ter espaços diferentes entre os elementos?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Num Stack, o espaço é o mesmo entre todos. Para espaços diferentes, use Stacks um dentro do outro."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Um elemento escondido deixa buraco?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. Elementos que não aparecem não ganham espaço."
+    }
+   }
+  ]
  }
 ]
 </script>
 </head>
 <body>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
+<main>
+<article>
 <h1>Stack</h1>
-<p class="resumo">O Stack empilha elementos na vertical, um embaixo do outro, com um espaço fixo entre eles. Use como o jeito padrão de espaçar conteúdo no Design System, no lugar de margens em cada elemento. É o par vertical do Inline.</p>
-<p class="cat">Parte 5 · Referência por componente</p><p>Cada página de componente tem: <strong>Resumo</strong>; <strong>Regras que não aparecem no Figma</strong>; <strong>Comportamento no código</strong> (o que acontece de fato na tela); <strong>No Figma</strong> (propriedades e diferenças Desktop × Mobile); e <strong>Dúvidas reais respondidas pelo suporte</strong>. Legenda: 🎨 muda o visual; ♿ acessibilidade; ⚠️ ponto de atenção; ℹ️ informação.</p><section class="familia" id="c-stack">
-<p class="cat">Layout</p>
-<h3>Resumo</h3>
-<p>Empilha elementos na vertical, um embaixo do outro, com um espaço fixo entre eles (ex.: um título, um texto e um botão). Também pode distribuir os elementos pela altura toda (<code>space="between"</code>). É o par vertical do <code>Inline</code>, que coloca lado a lado, e é o jeito padrão de espaçar conteúdo no Design System: no lugar de margens em cada elemento, o espaço fica no <code>Stack</code>.</p>
-<p>ℹ️ <strong>Tipo de layout:</strong> o Design System tem dois tipos de componentes de layout. Os <strong>orientados à página</strong> (<code>ResponsiveLayout</code> e <code>GridLayout</code>) montam a estrutura da tela. Os <strong>orientados a componentes</strong> (<code>Grid</code> e <code>HorizontalScroll</code>) organizam um grupo de itens dentro dessa estrutura. O <code>Stack</code>, assim como o <code>Inline</code>, é uma peça de espaçamento ainda mais básica, usada dentro de qualquer um deles.</p>
-<h3>Comportamento no código (versão 18.0.0)</h3>
-<p class="nota">Tabelas de propriedades sem as props só técnicas. "Padrão" é o valor usado quando nada é informado.</p>
-<h4>Stack</h4><h5>Propriedades</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>space</code> (obrigatória)</td><td><code>0 | 2 | 4 | 8 | 12 | 16 | 24 | 32 | 40 | 48 | 56 | 64 | 72 | 80</code> | <code>{mobile, tablet, desktop}</code> | <code>'between' | 'around' | 'evenly'</code></td><td></td><td>🎨 Espaço entre os elementos, em pixels (pode mudar por tamanho de tela), ou um jeito de distribuir os elementos pela altura toda.¹</td></tr>
-<tr><td><code>children</code> (obrigatória)</td><td></td><td></td><td>Elementos empilhados.²</td></tr>
-</tbody></table>
-<p>¹ ℹ️ <strong>Espaço por texto:</strong> com <code>'between'</code>, o primeiro elemento fica em cima, o último embaixo e os outros se espalham com espaços iguais; com <code>'around'</code>, cada elemento tem o mesmo espaço em cima e embaixo; com <code>'evenly'</code>, todos os espaços (inclusive os das pontas) são iguais. Nesses três, o <code>Stack</code> ocupa a altura toda do espaço onde está: se esse espaço não tem altura definida, não há o que distribuir. Com números, o espaço pode mudar por tamanho de tela: <code>{mobile: 16, desktop: 24}</code> (sem <code>tablet</code>, o tablet usa o valor do celular).</p>
-<p>² ℹ️ <strong>Elementos vazios:</strong> elementos que não aparecem (<code>null</code>, <code>false</code> ou um componente que não mostra nada) não ganham espaço, então não sobram buracos.</p>
-<p>ℹ️ <strong>Sem espaço negativo:</strong> diferente do <code>Inline</code>, o <code>Stack</code> não aceita valores negativos.</p>
-<p>ℹ️ <strong>Sem <code>testid</code> padrão:</strong> o <code>Stack</code> não tem <code>testid</code> padrão.</p>
-<p>ℹ️ <strong>Figma:</strong> o <code>Stack</code> não existe no Figma. No design, o equivalente é um frame com <strong>auto layout vertical</strong>: o espaçamento do auto layout corresponde ao <code>space</code> (o "Auto" corresponde ao <code>'between'</code>). Não confunda com o <strong>Stacking Group</strong> do Figma, que é outro componente (<code>StackingGroup</code>, para avatares ou imagens sobrepostos).</p>
+<p class="resumo">O <strong>Stack</strong> empilha elementos na vertical, um embaixo do outro, com um espaço fixo entre eles. É o jeito padrão de espaçar conteúdo no Design System: o espaço fica no Stack, não em margens de cada elemento. É o par vertical do <a href="componente-inline.html">Inline</a>.</p>
+<div class="meta">
+<p><strong>No Figma:</strong> não existe componente. O equivalente é um frame com auto layout vertical.<br>
+<strong>No código (nomes para o handoff):</strong> <code>Stack</code>.<br>
+<strong>Também chamado de:</strong> pilha, empilhar, espaçamento vertical.<br>
+<strong>Atualizado em:</strong> 08/12/2026.</p>
+<p>Legenda: 🎨 muda o visual · ♿ acessibilidade · ⚠️ ponto de atenção · ℹ️ informação.</p>
+</div>
+
+<nav class="sumario" aria-label="Nesta página">
+<h2 id="sumario">Nesta página</h2>
+<ol>
+<li><a href="#quando-usar">Quando usar o Stack</a></li>
+<li><a href="#anatomia">Anatomia do Stack</a></li>
+<li><a href="#comportamento">Comportamento do Stack</a></li>
+<li><a href="#cores">Cores do Stack</a></li>
+<li><a href="#acessibilidade">Acessibilidade do Stack</a></li>
+<li><a href="#figma">Stack no Figma (Desktop e Mobile)</a></li>
+<li><a href="#divergencias">Diferenças entre Figma e código (pontos de atenção no handoff)</a></li>
+<li><a href="#handoff">Handoff: o que informar para quem desenvolve</a></li>
+<li><a href="#suporte">Dúvidas reais respondidas pelo suporte</a></li>
+<li><a href="#faq">Perguntas frequentes sobre o Stack</a></li>
+<li><a href="#historico">Histórico de mudanças do Stack</a></li>
+</ol>
+</nav>
+
+<section id="quando-usar">
+<h2>Quando usar o Stack</h2>
+<h3>Use o Stack quando</h3>
+<ul>
+<li>Elementos ficam um embaixo do outro com espaço entre eles (ex.: título, texto e botão; campos de um formulário).</li>
+</ul>
+<h3>Não use o Stack quando</h3>
+<ul>
+<li>Os elementos ficam lado a lado: use o <a href="componente-inline.html">Inline</a>.</li>
+<li>Precisa de espaço interno em volta do conteúdo: use o <a href="componente-box.html">Box</a>.</li>
+<li>Procura avatares sobrepostos: isso é o <a href="componente-stacking-group.html">Stacking Group</a>, outro componente.</li>
+</ul>
 </section>
+
+<section id="anatomia">
+<h2>Anatomia do Stack</h2>
+<table>
+<thead><tr><th>Opção</th><th>Valores</th><th>O que faz</th></tr></thead>
+<tbody>
+<tr><td>Espaço</td><td>0, 2, 4, 8, 12, 16, 24, 32, 40, 48, 56, 64, 72 ou 80px, ou distribuído (entre, em volta, por igual)</td><td>🎨 Espaço entre os elementos. Pode mudar por tamanho de tela.</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="comportamento">
+<h2>Comportamento do Stack</h2>
+<ul>
+<li>↕️ <strong>Distribuído:</strong> “entre” põe o primeiro em cima, o último embaixo e espalha os outros; “em volta” dá o mesmo espaço em cima e embaixo de cada um; “por igual” deixa todos os espaços iguais, inclusive nas pontas.</li>
+<li>⚠️ Com espaço distribuído, o Stack ocupa a altura do espaço onde está. Se esse espaço não tem altura definida, não há o que distribuir.</li>
+<li>🚫 Elementos que não aparecem não ganham espaço, então não sobram buracos.</li>
+<li>📱 O espaço pode mudar por tamanho de tela (ex.: 16px no celular e 24px no desktop). Sem valor para o tablet, ele usa o do celular.</li>
+<li>ℹ️ Diferente do Inline, o Stack não aceita espaço negativo.</li>
+</ul>
+</section>
+
+<section id="cores">
+<h2>Cores do Stack</h2>
+<p>O Stack não tem cores: é um espaçamento invisível.</p>
+</section>
+
+<section id="acessibilidade">
+<h2>Acessibilidade do Stack</h2>
+<ul>
+<li>♿ O leitor de tela lê os elementos de cima para baixo, na ordem do conteúdo.</li>
+<li>♿ Um grupo de itens parecidos pode ser marcado como lista, e um trecho que muda pode ser anunciado ao mudar (ex.: um resultado de busca).</li>
+</ul>
+</section>
+
+<section id="figma">
+<h2>Stack no Figma (Desktop e Mobile)</h2>
+<p>O Stack não existe nas bibliotecas Desktop e Mobile. No design, o equivalente é um frame com auto layout vertical:</p>
+<table>
+<thead><tr><th>No Figma</th><th>No código</th><th>Status</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td>Espaçamento entre itens</td><td>Espaço</td><td>✅</td><td>Use um dos valores aceitos.</td></tr>
+<tr><td>Espaçamento “Auto”</td><td>Distribuído “entre”</td><td>✅</td><td>O frame precisa de altura fixa.</td></tr>
+<tr><td>Espaçamento negativo</td><td>Não existe</td><td>⚠️</td><td>Só no Inline.</td></tr>
+<tr><td>Padding do frame</td><td>Box</td><td>⚠️</td><td>O Stack não tem espaço interno.</td></tr>
+</tbody>
+</table>
+<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver <a href="#divergencias">Diferenças entre Figma e código</a>).</p>
+</section>
+
+<section id="divergencias">
+<h2>Diferenças entre Figma e código (pontos de atenção no handoff)</h2>
+<table>
+<thead><tr><th>#</th><th>Tema</th><th>No Figma</th><th>No código</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr id="dif-componente"><td>1</td><td>Componente</td><td>Não existe: é o auto layout vertical.</td><td>Existe o <code>Stack</code>.</td><td>No handoff, informe o espaço entre os elementos.</td></tr>
+<tr id="dif-valores"><td>2</td><td>Valores de espaço</td><td>Qualquer valor.</td><td>Só os da tabela; não há 20px nem acima de 80px.</td><td>Use um dos valores aceitos.</td></tr>
+<tr id="dif-padding"><td>3</td><td>Espaço interno</td><td>O auto layout tem padding.</td><td>O Stack não tem; o espaço interno vem de um Box.</td><td>Informe o padding separado do espaço entre elementos.</td></tr>
+<tr id="dif-nome"><td>4</td><td>Nome</td><td>“Stacking Group” é um componente de avatares.</td><td>O Stack é o espaçamento vertical.</td><td>Não confunda os dois no handoff.</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ Sem diferença: espaço entre elementos e distribuição “entre” com altura definida.</p>
+</section>
+
+<section id="handoff">
+<h2>Handoff: o que informar para quem desenvolve</h2>
+<ul>
+<li>O espaço entre os elementos, em cada tamanho de tela se mudar.</li>
+<li>Se o espaço é distribuído pela altura, e qual é essa altura.</li>
+<li>Espaços diferentes dentro do mesmo grupo: indique Stacks separados (ex.: 8px entre título e texto, 24px até o botão).</li>
+</ul>
+</section>
+
+<section id="suporte">
+<h2>Dúvidas reais respondidas pelo suporte</h2>
+<p>Ainda não há dúvidas registradas sobre o Stack. Veja <a href="suporte-guias-e-duvidas.html">Suporte: guias e dúvidas</a>.</p>
+</section>
+
+<section id="faq">
+<h2>Perguntas frequentes sobre o Stack</h2>
+<dl>
+<dt>Quais espaços posso usar no Stack?</dt>
+<dd>0, 2, 4, 8, 12, 16, 24, 32, 40, 48, 56, 64, 72 ou 80px, ou distribuído pela altura.</dd>
+<dt>Qual a diferença entre Stack e Stacking Group?</dt>
+<dd>O Stack empilha elementos na vertical com espaço entre eles. O Stacking Group é um grupo de avatares ou imagens sobrepostos.</dd>
+<dt>O Stack aceita espaço negativo?</dt>
+<dd>Não. Só o Inline aceita.</dd>
+<dt>Posso ter espaços diferentes entre os elementos?</dt>
+<dd>Num Stack, o espaço é o mesmo entre todos. Para espaços diferentes, use Stacks um dentro do outro.</dd>
+<dt>Um elemento escondido deixa buraco?</dt>
+<dd>Não. Elementos que não aparecem não ganham espaço.</dd>
+</dl>
+</section>
+
+<section id="historico">
+<h2>Histórico de mudanças do Stack</h2>
+<h3>Componente no código</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>16.26.0</td><td>Pode anunciar ao leitor de tela quando o conteúdo muda.</td></tr>
+<tr><td>9.10.0</td><td>Espaço distribuído (entre, em volta, por igual).</td></tr>
+<tr><td>7.3.0</td><td>Espaços de 72 e 80px.</td></tr>
+</tbody>
+</table>
+<h3>Bibliotecas do Figma</h3>
+<p>O Stack não existe nas bibliotecas do Figma.</p>
+</section>
+</article>
+</main>
 <nav class="vizinhos" aria-label="Outros componentes"><p><a href="componente-square.html" rel="prev">← Square</a> · <a href="index.html#componentes">Todos os componentes</a> · <a href="componente-stacking-group.html" rel="next">Stacking Group →</a></p></nav>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
-</body></html>
+</body>
+</html>

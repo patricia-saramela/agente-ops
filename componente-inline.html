@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Inline, Lado a lado, Espaçamento horizontal · Design System</title>
-<meta name="description" content="Inline (elementos lado a lado, espaçamento horizontal) no Design System: alinha itens na mesma linha com espaço fixo. Props e regras de uso.">
+<title>Inline, Elementos lado a lado · Design System</title>
+<meta name="description" content="Inline no Design System: coloca elementos lado a lado com espaço fixo, distribui pela largura, quebra linha ou expande um item; valores de espaço, alinhamento e o equivalente no auto layout horizontal do Figma.">
 <link rel="canonical" href="https://agente-ops.vercel.app/componente-inline.html">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;color:#1a1a1a;max-width:1100px;margin:0 auto;padding:24px}
@@ -14,17 +14,24 @@ table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.92em}th,td{bo
 th{background:#f3eef7}code{background:#f2f2f2;padding:0 3px;border-radius:3px;font-size:.92em}
 blockquote{border-left:4px solid #c9b3dc;margin:.6em 0;padding:.2em 1em;background:#faf7fc}
 .cat{color:#666;margin-top:-.6em;font-size:.9em}.nota{color:#555;font-size:.9em}.meta{background:#f6f6f6;padding:10px 14px;border-radius:6px}
-nav ul{columns:3;font-size:.92em}nav li{break-inside:avoid}section.familia{border-top:4px solid #eee;margin-top:2em}
+nav.sumario ol{columns:2;font-size:.92em}nav.sumario li{break-inside:avoid}
+dt{font-weight:600;margin-top:.9em}dd{margin-left:0}
 sub{color:#777}
-.voltar{font-size:.9em}.resumo{font-size:1.08em}.desc{color:#555}</style>
+.voltar{font-size:.9em}.resumo{font-size:1.08em}</style>
 <script type="application/ld+json">
 [
  {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Inline",
-  "description": "Inline (elementos lado a lado, espaçamento horizontal) no Design System: alinha itens na mesma linha com espaço fixo. Props e regras de uso.",
+  "description": "Inline no Design System: coloca elementos lado a lado com espaço fixo, distribui pela largura, quebra linha ou expande um item; valores de espaço, alinhamento e o equivalente no auto layout horizontal do Figma.",
+  "keywords": "inline, lado a lado, espaço horizontal, espaçamento, auto layout horizontal, space between, wrap, quebra de linha, expand, layout",
+  "audience": {
+   "@type": "Audience",
+   "audienceType": "Designers de produto"
+  },
   "inLanguage": "pt-BR",
+  "dateModified": "2026-12-08",
   "url": "https://agente-ops.vercel.app/componente-inline.html",
   "isPartOf": {
    "@type": "WebSite",
@@ -49,36 +56,228 @@ sub{color:#777}
     "item": "https://agente-ops.vercel.app/componente-inline.html"
    }
   ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Qual a diferença entre Inline e Stack?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O Inline coloca lado a lado; o Stack empilha um embaixo do outro. Os dois definem o espaço entre os elementos."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Quais espaços posso usar no Inline?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "-16, -12, -8, -4, -2, 0, 2, 4, 8, 12, 16, 24, 32, 40, 48, 56 ou 64px, ou distribuído pela largura."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Como espalho os elementos pela largura?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Use o espaço “entre” (o “Auto” do auto layout): o primeiro vai para o começo e o último para o fim."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Os elementos quebram linha?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Só com a quebra de linha ligada. Sem ela, ficam numa linha só, mesmo que passem da largura."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Como sobreponho avatares?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Com espaço negativo (ex.: -8px). Para avatares, também há o Stacking Group."
+    }
+   }
+  ]
  }
 ]
 </script>
 </head>
 <body>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
+<main>
+<article>
 <h1>Inline</h1>
-<p class="resumo">O Inline coloca elementos lado a lado, na mesma linha, com um espaço fixo entre eles, e pode distribuí-los, quebrar linha ou expandir um item. Use para alinhar botões, chips ou um ícone e um texto. É o par horizontal do Stack, que empilha na vertical.</p>
-<p class="cat">Parte 5 · Referência por componente</p><p>Cada página de componente tem: <strong>Resumo</strong>; <strong>Regras que não aparecem no Figma</strong>; <strong>Comportamento no código</strong> (o que acontece de fato na tela); <strong>No Figma</strong> (propriedades e diferenças Desktop × Mobile); e <strong>Dúvidas reais respondidas pelo suporte</strong>. Legenda: 🎨 muda o visual; ♿ acessibilidade; ⚠️ ponto de atenção; ℹ️ informação.</p><section class="familia" id="c-inline">
-<p class="cat">Layout</p>
-<h3>Resumo</h3>
-<p>Coloca elementos lado a lado, na mesma linha, com um espaço fixo entre eles (ex.: botões, chips, um ícone e um texto). Também pode distribuir os elementos pela largura toda (<code>space="between"</code>), quebrar em várias linhas quando não couberem (<code>wrap</code>) ou fazer um dos elementos crescer para ocupar o espaço que sobra (<code>expand</code>). É o par horizontal do <code>Stack</code>, que empilha na vertical.</p>
-<p>ℹ️ <strong>Tipo de layout:</strong> o Design System tem dois tipos de componentes de layout. Os <strong>orientados à página</strong> (<code>ResponsiveLayout</code> e <code>GridLayout</code>) montam a estrutura da tela. Os <strong>orientados a componentes</strong> (<code>Grid</code> e <code>HorizontalScroll</code>) organizam um grupo de itens dentro dessa estrutura. O <code>Inline</code>, assim como o <code>Stack</code>, é uma peça de espaçamento ainda mais básica, usada dentro de qualquer um deles.</p>
-<h3>Comportamento no código (versão 18.0.0)</h3>
-<p class="nota">Tabelas de propriedades sem as props só técnicas. "Padrão" é o valor usado quando nada é informado.</p>
-<h4>Inline</h4><h5>Propriedades</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>space</code> (obrigatória)</td><td><code>-16 | -12 | -8 | -4 | -2 | 0 | 2 | 4 | 8 | 12 | 16 | 24 | 32 | 40 | 48 | 56 | 64</code> | <code>{mobile, tablet, desktop}</code> | <code>'between' | 'around' | 'evenly'</code></td><td></td><td>🎨 Espaço entre os elementos, em pixels (pode mudar por tamanho de tela), ou um jeito de distribuir os elementos pela largura toda.¹</td></tr>
-<tr><td><code>verticalSpace</code></td><td></td><td>valor do <code>space</code></td><td>🎨 Espaço entre as linhas, quando os elementos quebram linha (<code>wrap</code>).</td></tr>
-<tr><td><code>alignItems</code></td><td><code>'flex-start' | 'flex-end' | 'center' | 'stretch' | 'baseline'</code></td><td><code>'stretch'</code></td><td>🎨 Alinhamento vertical dos elementos entre si: em cima, embaixo, no meio, esticados até a altura do maior, ou pela linha de base do texto.</td></tr>
-<tr><td><code>fullWidth</code></td><td>sim/não</td><td></td><td>🎨 Ocupa toda a largura disponível. Sem ela, o <code>Inline</code> fica da largura do conteúdo.²</td></tr>
-<tr><td><code>wrap</code></td><td>sim/não</td><td></td><td>🎨 Quebra os elementos em várias linhas quando não cabem na largura. Sem ela, ficam todos numa linha só, mesmo que passem da largura.</td></tr>
-<tr><td><code>expand</code></td><td></td><td></td><td>🎨 Posição (começando em <code>0</code>) do elemento, ou dos elementos, que cresce para ocupar o espaço que sobra na linha. Liga o <code>fullWidth</code> sozinho. Não tem efeito com <code>wrap</code>.³</td></tr>
-<tr><td><code>children</code> (obrigatória)</td><td></td><td></td><td>Elementos postos lado a lado. <code>null</code>, <code>undefined</code> e <code>false</code> são ignorados.</td></tr>
-</tbody></table>
-<p>¹ ℹ️ <strong>Espaço por texto:</strong> com <code>'between'</code>, o primeiro elemento fica no começo, o último no fim e os outros se espalham com espaços iguais entre eles; com <code>'around'</code>, cada elemento tem o mesmo espaço dos dois lados; com <code>'evenly'</code>, todos os espaços (inclusive os das pontas) são iguais. Nesses três, o <code>Inline</code> ocupa a largura toda. Com números, o espaço pode mudar por tamanho de tela: <code>{mobile: 8, desktop: 16}</code> (sem <code>tablet</code>, o tablet usa o valor do celular).</p>
-<p>ℹ️ <strong>Espaço negativo:</strong> com um valor negativo (ex.: <code>space={-8}</code>), os elementos ficam sobrepostos (ex.: uma fileira de avatares encavalados).</p>
-<p>² ⚠️ <strong><code>fullWidth</code> sem <code>space</code> de texto:</strong> com <code>fullWidth</code> e um <code>space</code> numérico, os elementos ocupam toda a largura dividida em partes iguais, como colunas. Esse comportamento está marcado no código para mudar no futuro: para colunas iguais, prefira o <code>Grid</code>.</p>
-<p>³ ℹ️ <strong><code>expand</code>:</strong> útil para um texto que deve ocupar o espaço entre um ícone e um botão (ex.: <code>expand={1}</code> no meio de três elementos). A posição conta só os elementos que aparecem: <code>null</code> e <code>false</code> não contam.</p>
-<p>ℹ️ <strong>Figma:</strong> no design, o equivalente ao <code>Inline</code> é um frame com <strong>auto layout horizontal</strong>: o espaçamento do auto layout corresponde ao <code>space</code> (o "Auto" corresponde ao <code>'between'</code>), o <strong>Wrap</strong> corresponde ao <code>wrap</code> e o <strong>Fill container</strong> de um item corresponde ao <code>expand</code>.</p>
+<p class="resumo">O <strong>Inline</strong> coloca elementos lado a lado, na mesma linha, com um espaço fixo entre eles. Também pode distribuí-los pela largura, quebrar linha ou fazer um item crescer. Use para alinhar botões, chips ou um ícone e um texto. É o par horizontal do <a href="componente-stack.html">Stack</a>, que empilha na vertical.</p>
+<div class="meta">
+<p><strong>No Figma:</strong> não existe componente. O equivalente é um frame com auto layout horizontal.<br>
+<strong>No código (nomes para o handoff):</strong> <code>Inline</code>.<br>
+<strong>Também chamado de:</strong> lado a lado, linha, espaçamento horizontal.<br>
+<strong>Atualizado em:</strong> 08/12/2026.</p>
+<p>Legenda: 🎨 muda o visual · ♿ acessibilidade · ⚠️ ponto de atenção · ℹ️ informação.</p>
+</div>
+
+<nav class="sumario" aria-label="Nesta página">
+<h2 id="sumario">Nesta página</h2>
+<ol>
+<li><a href="#quando-usar">Quando usar o Inline</a></li>
+<li><a href="#anatomia">Anatomia do Inline</a></li>
+<li><a href="#comportamento">Comportamento do Inline</a></li>
+<li><a href="#cores">Cores do Inline</a></li>
+<li><a href="#acessibilidade">Acessibilidade do Inline</a></li>
+<li><a href="#figma">Inline no Figma (Desktop e Mobile)</a></li>
+<li><a href="#divergencias">Diferenças entre Figma e código (pontos de atenção no handoff)</a></li>
+<li><a href="#handoff">Handoff: o que informar para quem desenvolve</a></li>
+<li><a href="#suporte">Dúvidas reais respondidas pelo suporte</a></li>
+<li><a href="#faq">Perguntas frequentes sobre o Inline</a></li>
+<li><a href="#historico">Histórico de mudanças do Inline</a></li>
+</ol>
+</nav>
+
+<section id="quando-usar">
+<h2>Quando usar o Inline</h2>
+<h3>Use o Inline quando</h3>
+<ul>
+<li>Elementos ficam lado a lado com um espaço entre eles (ex.: botões, chips, um ícone e um texto, tags).</li>
+<li>Elementos se espalham pela largura (ex.: um título à esquerda e um link à direita).</li>
+</ul>
+<h3>Não use o Inline quando</h3>
+<ul>
+<li>Os elementos ficam um embaixo do outro: use o <a href="componente-stack.html">Stack</a>.</li>
+<li>Os elementos formam colunas iguais: use o <a href="componente-grid.html">Grid</a>.</li>
+<li>A fileira deve rolar: use o <a href="componente-horizontal-scroll.html">Horizontal Scroll</a>.</li>
+<li>São dois botões de ação de uma tela: use o <a href="componente-buttons-layout.html">Buttons Layout</a>.</li>
+</ul>
 </section>
+
+<section id="anatomia">
+<h2>Anatomia do Inline</h2>
+<table>
+<thead><tr><th>Opção</th><th>Valores</th><th>O que faz</th></tr></thead>
+<tbody>
+<tr><td>Espaço</td><td>-16, -12, -8, -4, -2, 0, 2, 4, 8, 12, 16, 24, 32, 40, 48, 56 ou 64px, ou distribuído (entre, em volta, por igual)</td><td>🎨 Espaço entre os elementos. Pode mudar por tamanho de tela.</td></tr>
+<tr><td>Espaço vertical</td><td>os mesmos valores numéricos</td><td>🎨 Espaço entre as linhas, quando há quebra de linha. Padrão: o mesmo do espaço.</td></tr>
+<tr><td>Alinhamento vertical</td><td>topo · base · centro · esticado (padrão) · linha de base do texto</td><td>🎨 Alinha os elementos entre si na altura.</td></tr>
+<tr><td>Largura toda</td><td>sim · não</td><td>🎨 Ocupa a largura disponível. Sem ela, fica da largura do conteúdo.</td></tr>
+<tr><td>Quebra de linha</td><td>sim · não</td><td>🎨 Quebra em várias linhas quando não cabe.</td></tr>
+<tr><td>Expandir</td><td>posição de um ou mais elementos</td><td>🎨 O elemento cresce para ocupar o espaço que sobra.</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="comportamento">
+<h2>Comportamento do Inline</h2>
+<ul>
+<li>↔️ <strong>Distribuído:</strong> “entre” põe o primeiro no começo, o último no fim e espalha os outros; “em volta” dá o mesmo espaço dos dois lados de cada um; “por igual” deixa todos os espaços iguais, inclusive nas pontas. Nesses três, o Inline ocupa a largura toda.</li>
+<li>🔁 <strong>Espaço negativo:</strong> os elementos se sobrepõem (ex.: avatares encavalados).</li>
+<li>↩️ <strong>Sem quebra de linha</strong> (padrão), todos ficam numa linha só, mesmo que passem da largura.</li>
+<li>📏 <strong>Expandir</strong> é útil para um texto entre um ícone e um botão. Não funciona com quebra de linha.</li>
+<li>⚠️ <strong>Largura toda com espaço numérico:</strong> os elementos dividem a largura em partes iguais, como colunas. Esse comportamento vai mudar no futuro: para colunas iguais, prefira o Grid.</li>
+<li>🚫 Elementos que não aparecem não ganham espaço, então não sobram buracos.</li>
+<li>📱 O espaço pode mudar por tamanho de tela (ex.: 8px no celular e 16px no desktop). Sem valor para o tablet, ele usa o do celular.</li>
+</ul>
+</section>
+
+<section id="cores">
+<h2>Cores do Inline</h2>
+<p>O Inline não tem cores: é um espaçamento invisível. As cores vêm dos elementos.</p>
+</section>
+
+<section id="acessibilidade">
+<h2>Acessibilidade do Inline</h2>
+<ul>
+<li>♿ O leitor de tela lê os elementos da esquerda para a direita, na ordem do conteúdo.</li>
+<li>♿ Uma fileira de itens parecidos (ex.: tags) pode ser marcada como lista, para o leitor de tela anunciar a quantidade.</li>
+</ul>
+</section>
+
+<section id="figma">
+<h2>Inline no Figma (Desktop e Mobile)</h2>
+<p>O Inline não existe nas bibliotecas Desktop e Mobile. No design, o equivalente é um frame com auto layout horizontal:</p>
+<table>
+<thead><tr><th>No Figma</th><th>No código</th><th>Status</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td>Espaçamento entre itens</td><td>Espaço</td><td>✅</td><td>Use um dos valores aceitos.</td></tr>
+<tr><td>Espaçamento “Auto”</td><td>Distribuído “entre”</td><td>✅</td><td></td></tr>
+<tr><td>Wrap</td><td>Quebra de linha</td><td>✅</td><td></td></tr>
+<tr><td>Espaçamento entre linhas (com Wrap)</td><td>Espaço vertical</td><td>✅</td><td></td></tr>
+<tr><td>Fill container num item</td><td>Expandir</td><td>✅</td><td></td></tr>
+<tr><td>Alinhamento do auto layout</td><td>Alinhamento vertical</td><td>⚠️</td><td>O padrão do código é esticado; no Figma, os itens não esticam sozinhos.</td></tr>
+<tr><td>Espaçamento negativo</td><td>Espaço negativo</td><td>✅</td><td>Até -16px.</td></tr>
+</tbody>
+</table>
+<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver <a href="#divergencias">Diferenças entre Figma e código</a>).</p>
+</section>
+
+<section id="divergencias">
+<h2>Diferenças entre Figma e código (pontos de atenção no handoff)</h2>
+<table>
+<thead><tr><th>#</th><th>Tema</th><th>No Figma</th><th>No código</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr id="dif-componente"><td>1</td><td>Componente</td><td>Não existe: é o auto layout horizontal.</td><td>Existe o <code>Inline</code>.</td><td>No handoff, informe o espaço e o alinhamento.</td></tr>
+<tr id="dif-valores"><td>2</td><td>Valores de espaço</td><td>Qualquer valor.</td><td>Só os da tabela; não há 20px nem acima de 64px.</td><td>Use um dos valores aceitos.</td></tr>
+<tr id="dif-alinhamento"><td>3</td><td>Alinhamento padrão</td><td>Depende do frame (geralmente topo ou centro).</td><td>Esticado: todos ficam com a altura do maior.</td><td>Informe o alinhamento vertical (ex.: centro).</td></tr>
+<tr id="dif-fullwidth"><td>4</td><td>Largura toda com espaço numérico</td><td>Os itens mantêm a própria largura.</td><td>Os itens dividem a largura em partes iguais.</td><td>Para itens na própria largura, com sobra no fim, não peça largura toda.</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ Sem diferença: espaço entre itens, distribuição “entre”, quebra de linha, item que cresce e sobreposição com espaço negativo.</p>
+</section>
+
+<section id="handoff">
+<h2>Handoff: o que informar para quem desenvolve</h2>
+<ul>
+<li>O espaço entre os elementos, em cada tamanho de tela se mudar.</li>
+<li>O alinhamento vertical.</li>
+<li>Se quebra linha, e o espaço entre as linhas.</li>
+<li>Qual elemento cresce, se houver.</li>
+</ul>
+</section>
+
+<section id="suporte">
+<h2>Dúvidas reais respondidas pelo suporte</h2>
+<p>Ainda não há dúvidas registradas sobre o Inline. Veja <a href="suporte-guias-e-duvidas.html">Suporte: guias e dúvidas</a>.</p>
+</section>
+
+<section id="faq">
+<h2>Perguntas frequentes sobre o Inline</h2>
+<dl>
+<dt>Qual a diferença entre Inline e Stack?</dt>
+<dd>O Inline coloca lado a lado; o Stack empilha um embaixo do outro. Os dois definem o espaço entre os elementos.</dd>
+<dt>Quais espaços posso usar no Inline?</dt>
+<dd>-16, -12, -8, -4, -2, 0, 2, 4, 8, 12, 16, 24, 32, 40, 48, 56 ou 64px, ou distribuído pela largura.</dd>
+<dt>Como espalho os elementos pela largura?</dt>
+<dd>Use o espaço “entre” (o “Auto” do auto layout): o primeiro vai para o começo e o último para o fim.</dd>
+<dt>Os elementos quebram linha?</dt>
+<dd>Só com a quebra de linha ligada. Sem ela, ficam numa linha só, mesmo que passem da largura.</dd>
+<dt>Como sobreponho avatares?</dt>
+<dd>Com espaço negativo (ex.: -8px). Para avatares, também há o <a href="componente-stacking-group.html">Stacking Group</a>.</dd>
+</dl>
+</section>
+
+<section id="historico">
+<h2>Histórico de mudanças do Inline</h2>
+<h3>Componente no código</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>17.1.0</td><td>Corrige o alinhamento ao centro.</td></tr>
+<tr><td>16.63.1</td><td>Elementos que crescem para ocupar o espaço.</td></tr>
+<tr><td>15.18.0</td><td>Quebra de linha também com o espaço distribuído.</td></tr>
+<tr><td>15.1.0</td><td>Pode ser marcado como lista.</td></tr>
+<tr><td>14.42.0</td><td>Melhora a largura toda.</td></tr>
+<tr><td>14.38.0</td><td>Corrige elementos cortados no iOS (ex.: chips).</td></tr>
+<tr><td>14.22.0</td><td>Evita conteúdo vazando com quebra de linha e espaço negativo.</td></tr>
+</tbody>
+</table>
+<h3>Bibliotecas do Figma</h3>
+<p>O Inline não existe nas bibliotecas do Figma.</p>
+</section>
+</article>
+</main>
 <nav class="vizinhos" aria-label="Outros componentes"><p><a href="componente-image.html" rel="prev">← Image</a> · <a href="index.html#componentes">Todos os componentes</a> · <a href="componente-integer.html" rel="next">Integer Field →</a></p></nav>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
-</body></html>
+</body>
+</html>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grid, GridItem, Grade, Galeria, Linhas e colunas · Design System</title>
-<meta name="description" content="Grid e GridItem (grade de itens, galeria) no Design System: organiza conteúdos em linhas e colunas com espaço entre eles. Props e regras de uso.">
+<title>Grid / GridItem, Grade de itens · Design System</title>
+<meta name="description" content="Grid e GridItem no Design System: grade para organizar itens em linhas e colunas (vitrines, galerias, painéis), colunas fixas ou automáticas, espaços, itens que ocupam várias células e o equivalente no Figma.">
 <link rel="canonical" href="https://agente-ops.vercel.app/componente-grid.html">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;color:#1a1a1a;max-width:1100px;margin:0 auto;padding:24px}
@@ -14,17 +14,24 @@ table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.92em}th,td{bo
 th{background:#f3eef7}code{background:#f2f2f2;padding:0 3px;border-radius:3px;font-size:.92em}
 blockquote{border-left:4px solid #c9b3dc;margin:.6em 0;padding:.2em 1em;background:#faf7fc}
 .cat{color:#666;margin-top:-.6em;font-size:.9em}.nota{color:#555;font-size:.9em}.meta{background:#f6f6f6;padding:10px 14px;border-radius:6px}
-nav ul{columns:3;font-size:.92em}nav li{break-inside:avoid}section.familia{border-top:4px solid #eee;margin-top:2em}
+nav.sumario ol{columns:2;font-size:.92em}nav.sumario li{break-inside:avoid}
+dt{font-weight:600;margin-top:.9em}dd{margin-left:0}
 sub{color:#777}
-.voltar{font-size:.9em}.resumo{font-size:1.08em}.desc{color:#555}</style>
+.voltar{font-size:.9em}.resumo{font-size:1.08em}</style>
 <script type="application/ld+json">
 [
  {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "Grid / GridItem",
-  "description": "Grid e GridItem (grade de itens, galeria) no Design System: organiza conteúdos em linhas e colunas com espaço entre eles. Props e regras de uso.",
+  "headline": "Grid",
+  "description": "Grid e GridItem no Design System: grade para organizar itens em linhas e colunas (vitrines, galerias, painéis), colunas fixas ou automáticas, espaços, itens que ocupam várias células e o equivalente no Figma.",
+  "keywords": "grid, griditem, grade, grade de itens, vitrine, galeria, colunas, linhas, gap, espaço entre itens, layout, auto layout wrap",
+  "audience": {
+   "@type": "Audience",
+   "audienceType": "Designers de produto"
+  },
   "inLanguage": "pt-BR",
+  "dateModified": "2026-12-08",
   "url": "https://agente-ops.vercel.app/componente-grid.html",
   "isPartOf": {
    "@type": "WebSite",
@@ -45,8 +52,54 @@ sub{color:#777}
    {
     "@type": "ListItem",
     "position": 2,
-    "name": "Grid / GridItem",
+    "name": "Grid",
     "item": "https://agente-ops.vercel.app/componente-grid.html"
+   }
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Existe o Grid no Figma?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. No design, use o auto layout com Wrap ou a layout grid do frame. No código, isso vira o Grid."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Como faço uma vitrine que se ajusta à tela?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Peça colunas automáticas com uma largura mínima (ex.: 160px): a grade cria quantas colunas couberem."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Um item pode ocupar duas colunas?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim. Com o GridItem, um item ocupa quantas colunas e linhas forem necessárias."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual é o espaço padrão entre os itens?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "0. Informe o espaço no handoff, com um dos valores aceitos."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Qual a diferença entre Grid e Grid Layout?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O Grid organiza itens em linhas e colunas livres. O Grid Layout divide a página em colunas com modelos prontos."
+    }
    }
   ]
  }
@@ -55,64 +108,160 @@ sub{color:#777}
 </head>
 <body>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
+<main>
+<article>
 <h1>Grid / GridItem</h1>
-<p class="resumo">O Grid organiza um grupo de conteúdos em linhas e colunas, com espaço entre eles, e o GridItem permite que um item ocupe mais de uma célula. Use para vitrines de produtos, galerias de fotos ou painéis de cards de tamanhos diferentes; para a estrutura da página, use o GridLayout.</p>
-<p class="cat">Parte 5 · Referência por componente</p><p>Cada página de componente tem: <strong>Resumo</strong>; <strong>Regras que não aparecem no Figma</strong>; <strong>Comportamento no código</strong> (o que acontece de fato na tela); <strong>No Figma</strong> (propriedades e diferenças Desktop × Mobile); e <strong>Dúvidas reais respondidas pelo suporte</strong>. Legenda: 🎨 muda o visual; ♿ acessibilidade; ⚠️ ponto de atenção; ℹ️ informação.</p><section class="familia" id="c-grid">
-<p class="cat">Layout</p>
-<h3>Resumo</h3>
-<p>Grade para organizar conteúdos em linhas e colunas, com espaço entre eles (ex.: uma vitrine de produtos, uma galeria de fotos, um painel com cartões de tamanhos diferentes).</p>
+<p class="resumo">O <strong>Grid</strong> organiza um grupo de conteúdos em linhas e colunas, com espaço entre eles. O <strong>GridItem</strong> permite que um item ocupe mais de uma célula. Use para vitrines de produtos, galerias de fotos ou painéis de cards de tamanhos diferentes. Para a estrutura da página, use o <a href="componente-grid-layout.html">Grid Layout</a>.</p>
+<div class="meta">
+<p><strong>No Figma:</strong> não existe componente. O equivalente é o auto layout com quebra de linha (Wrap) ou a layout grid do frame.<br>
+<strong>No código (nomes para o handoff):</strong> <code>Grid</code> e <code>GridItem</code>.<br>
+<strong>Também chamado de:</strong> grade, grade de itens, vitrine.<br>
+<strong>Atualizado em:</strong> 08/12/2026.</p>
+<p>Legenda: 🎨 muda o visual · ♿ acessibilidade · ⚠️ ponto de atenção · ℹ️ informação.</p>
+</div>
+
+<nav class="sumario" aria-label="Nesta página">
+<h2 id="sumario">Nesta página</h2>
+<ol>
+<li><a href="#quando-usar">Quando usar o Grid</a></li>
+<li><a href="#anatomia">Anatomia do Grid</a></li>
+<li><a href="#comportamento">Comportamento do Grid</a></li>
+<li><a href="#cores">Cores do Grid</a></li>
+<li><a href="#acessibilidade">Acessibilidade do Grid</a></li>
+<li><a href="#figma">Grid no Figma (Desktop e Mobile)</a></li>
+<li><a href="#divergencias">Diferenças entre Figma e código (pontos de atenção no handoff)</a></li>
+<li><a href="#handoff">Handoff: o que informar para quem desenvolve</a></li>
+<li><a href="#suporte">Dúvidas reais respondidas pelo suporte</a></li>
+<li><a href="#faq">Perguntas frequentes sobre o Grid</a></li>
+<li><a href="#historico">Histórico de mudanças do Grid</a></li>
+</ol>
+</nav>
+
+<section id="quando-usar">
+<h2>Quando usar o Grid</h2>
+<h3>Use o Grid quando</h3>
 <ul>
-<li><strong><code>Grid</code></strong>: a grade. Define as colunas e as linhas, o espaço entre elas e o alinhamento dos itens.
-</li>
-<li><strong><code>GridItem</code></strong>: um item da grade, quando ele precisa ocupar mais de uma célula, começar numa posição específica ou ter um alinhamento próprio. Itens simples não precisam de <code>GridItem</code>: qualquer conteúdo dentro do <code>Grid</code> já ocupa uma célula.
-</li></ul>
-<p>ℹ️ <strong>Tipo de layout:</strong> o Design System tem dois tipos de componentes de layout. Os <strong>orientados à página</strong> (<code>ResponsiveLayout</code> e <code>GridLayout</code>) montam a estrutura da tela: margens e colunas da página. Os <strong>orientados a componentes</strong> (<code>Grid</code> e <code>HorizontalScroll</code>) organizam um grupo de itens dentro dessa estrutura. O <code>Grid</code> é do segundo tipo.</p>
-<h3>Comportamento no código (versão 18.0.0)</h3>
-<p class="nota">Tabelas de propriedades sem as props só técnicas. "Padrão" é o valor usado quando nada é informado.</p>
-<h4>Grid / GridItem</h4><h5>Propriedades</h5><h6>Grid</h6>
-<table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>columns</code></td><td></td><td></td><td>🎨 Colunas da grade: um número fixo de colunas iguais, ou um tamanho mínimo e máximo para as colunas se repetirem até preencher a largura.¹</td></tr>
-<tr><td><code>rows</code></td><td></td><td></td><td>🎨 Linhas da grade, do mesmo jeito que as <code>columns</code>.¹</td></tr>
-<tr><td><code>gap</code></td><td></td><td><code>0</code></td><td>🎨 Espaço entre os itens, em pixels: <code>0</code>, <code>2</code>, <code>4</code>, <code>8</code>, <code>12</code>, <code>16</code>, <code>24</code>, <code>32</code>, <code>40</code>, <code>48</code>, <code>56</code>, <code>64</code>, <code>72</code> ou <code>80</code>. Pode mudar por tamanho de tela e ser diferente entre colunas e linhas.²</td></tr>
-<tr><td><code>flow</code></td><td><code>'row' | 'column' | 'row dense' | 'column dense'</code></td><td></td><td>🎨 Ordem em que os itens preenchem a grade: linha por linha (<code>'row'</code>) ou coluna por coluna (<code>'column'</code>). Com <code>dense</code>, os itens menores preenchem os buracos deixados pelos maiores.</td></tr>
-<tr><td><code>justifyItems</code></td><td><code>'start' | 'end' | 'center' | 'stretch'</code></td><td></td><td>🎨 Alinhamento horizontal de cada item dentro da sua célula.</td></tr>
-<tr><td><code>alignItems</code></td><td><code>'start' | 'end' | 'center' | 'stretch' | 'baseline'</code></td><td></td><td>🎨 Alinhamento vertical de cada item dentro da sua célula.</td></tr>
-<tr><td><code>justifyContent</code></td><td><code>'start' | 'end' | 'center' | 'stretch' | 'space-around' | 'space-between' | 'space-evenly'</code></td><td></td><td>🎨 Alinhamento horizontal da grade inteira, quando ela é mais estreita que o espaço.</td></tr>
-<tr><td><code>alignContent</code></td><td><code>'start' | 'end' | 'center' | 'stretch' | 'space-around' | 'space-between' | 'space-evenly'</code></td><td></td><td>🎨 Alinhamento vertical da grade inteira, quando ela é mais baixa que o espaço.</td></tr>
-<tr><td><code>height</code></td><td></td><td></td><td>🎨 Altura da grade.</td></tr>
-<tr><td><code>minHeight</code></td><td></td><td></td><td>🎨 Altura mínima da grade.</td></tr>
-<tr><td><code>children</code> (obrigatória)</td><td></td><td></td><td>Itens da grade.</td></tr>
-<tr><td><code>as</code></td><td></td><td><code>'div'</code></td><td>Elemento usado na grade (ex.: <code>'ul'</code> para uma lista).³</td></tr>
-</tbody></table>
-<h6>GridItem</h6>
-<table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>columnSpan</code></td><td><code>1</code> a <code>12</code> | <code>'full'</code></td><td></td><td>🎨 Quantas colunas o item ocupa. Com <code>'full'</code>, ocupa todas.</td></tr>
-<tr><td><code>rowSpan</code></td><td><code>1</code> a <code>12</code> | <code>'full'</code></td><td></td><td>🎨 Quantas linhas o item ocupa. Com <code>'full'</code>, ocupa todas.</td></tr>
-<tr><td><code>span</code></td><td></td><td></td><td>🎨 Atalho para <code>columnSpan</code> e <code>rowSpan</code> juntos: um valor para os dois, ou <code>[colunas, linhas]</code>. Tem prioridade sobre eles.</td></tr>
-<tr><td><code>columnStart</code></td><td></td><td></td><td>🎨 Coluna onde o item começa.</td></tr>
-<tr><td><code>rowStart</code></td><td></td><td></td><td>🎨 Linha onde o item começa.</td></tr>
-<tr><td><code>justifySelf</code></td><td><code>'start' | 'end' | 'center' | 'stretch'</code></td><td></td><td>🎨 Alinhamento horizontal deste item, no lugar do <code>justifyItems</code> da grade.</td></tr>
-<tr><td><code>alignSelf</code></td><td><code>'start' | 'end' | 'center' | 'stretch' | 'baseline'</code></td><td></td><td>🎨 Alinhamento vertical deste item, no lugar do <code>alignItems</code> da grade.</td></tr>
-<tr><td><code>order</code></td><td>número</td><td></td><td>🎨 Muda a posição do item na grade, sem mudar a ordem no código.⁴</td></tr>
-<tr><td><code>children</code></td><td></td><td></td><td>Conteúdo do item.</td></tr>
-<tr><td><code>as</code></td><td></td><td><code>'div'</code></td><td>Elemento usado no item (ex.: <code>'li'</code> dentro de um <code>Grid</code> com <code>as="ul"</code>).</td></tr>
-</tbody></table>
-<p>¹ ℹ️ <strong>Colunas automáticas:</strong> com <code>columns={{minSize: 160}}</code>, a grade cria quantas colunas de pelo menos 160px couberem na largura, e elas dividem o espaço que sobra. Em telas menores que o <code>minSize</code>, a coluna ocupa a largura toda. O <code>maxSize</code> limita o tamanho máximo (padrão: dividir o espaço igualmente). Sem <code>columns</code>, a grade tem uma coluna só.</p>
-<p>² ℹ️ <strong>Espaço por tamanho de tela:</strong> <code>gap={{mobile: 8, desktop: 24}}</code> usa 8px no celular e 24px no desktop; sem <code>tablet</code>, o tablet usa o valor do celular. <code>gap={[16, 24]}</code> usa 16px entre as colunas e 24px entre as linhas.</p>
-<p>³ ℹ️ <strong>Lista:</strong> para uma lista de itens (ex.: produtos), use <code>as="ul"</code> no <code>Grid</code> e <code>as="li"</code> em cada <code>GridItem</code>. O <code>role="list"</code> entra sozinho, para o leitor de tela anunciar a quantidade de itens também no Safari.</p>
-<p>⁴ ⚠️ <strong>Ordem:</strong> o <code>order</code> muda só a posição na tela. O leitor de tela e o teclado seguem a ordem do código, então use com cuidado para não confundir a navegação.</p>
-<p>ℹ️ <strong>Figma:</strong> o <code>Grid</code> não existe no Figma. No design, o mesmo resultado é feito com o <strong>auto layout</strong> do frame: a direção e a quebra de linha (<code>Wrap</code>) organizam os itens em linhas e colunas, e o espaçamento do auto layout equivale ao <code>gap</code>. Para colunas fixas, use as <strong>layout grids</strong> do frame. No handoff, diga o número de colunas (ou o tamanho mínimo de cada uma), o espaço entre os itens em cada tamanho de tela e quais itens ocupam mais de uma célula.</p>
-<p>ℹ️ <strong>Sem <code>testid</code> padrão:</strong> diferente da maioria dos componentes, o <code>Grid</code> e o <code>GridItem</code> não têm <code>testid</code> padrão.</p>
-<h5>Diferença entre GridLayout e Grid</h5><table><thead><tr><th></th><th><code>GridLayout</code></th><th><code>Grid</code></th></tr></thead><tbody>
-<tr><td><strong>Tipo de layout</strong></td><td>Orientado à página (como o <code>ResponsiveLayout</code>)</td><td>Orientado a componentes (como o <code>HorizontalScroll</code>)</td></tr>
-<tr><td><strong>Para que serve</strong></td><td>Dividir a <strong>página</strong> em uma ou duas colunas</td><td>Organizar <strong>itens</strong> em linhas e colunas (ex.: uma vitrine)</td></tr>
-<tr><td><strong>Colunas</strong></td><td>Sempre 12, com modelos prontos (<code>template</code>)</td><td>Livres: de 1 a 12 colunas, ou colunas automáticas por tamanho</td></tr>
-<tr><td><strong>No celular</strong></td><td>As colunas viram uma só, sozinhas</td><td>Mantém as colunas definidas (ou se ajustam, com colunas automáticas)</td></tr>
-<tr><td><strong>Espaço entre colunas</strong></td><td>Fixo: 24px no desktop e 16px no tablet</td><td>Escolhido com o <code>gap</code></td></tr>
-<tr><td><strong>Quando usar</strong></td><td>Estrutura da tela</td><td>Listas e grupos de conteúdo dentro da tela</td></tr>
-</tbody></table>
-<p>ℹ️ <strong>Componentes diferentes:</strong> os dois montam grades, mas para fins diferentes, e as props não se parecem. Cada um tem seu próprio arquivo. É comum usar um <code>Grid</code> dentro de uma coluna do <code>GridLayout</code>.</p>
+<li>Vários itens parecidos devem aparecer todos, em linhas e colunas (ex.: produtos, fotos, atalhos).</li>
+<li>Alguns itens são maiores e ocupam mais de uma célula (ex.: um card em destaque num painel).</li>
+</ul>
+<h3>Não use o Grid quando</h3>
+<ul>
+<li>Divide a página em colunas de conteúdo: use o <a href="componente-grid-layout.html">Grid Layout</a>.</li>
+<li>Os itens ficam numa fileira só, com rolagem: use o <a href="componente-horizontal-scroll.html">Horizontal Scroll</a> ou o <a href="componente-carousel.html">Carousel</a>.</li>
+<li>São elementos lado a lado sem formar colunas: use o <a href="componente-inline.html">Inline</a>.</li>
+</ul>
 </section>
+
+<section id="anatomia">
+<h2>Anatomia do Grid</h2>
+<ul>
+<li><strong>Colunas</strong>: um número fixo, de 1 a 12, ou automáticas (com um tamanho mínimo, a grade cria quantas colunas couberem). Sem colunas definidas, a grade tem uma só.</li>
+<li><strong>Linhas</strong>: definidas do mesmo jeito, ou criadas conforme os itens.</li>
+<li><strong>Espaço entre os itens</strong>: 0 (padrão), 2, 4, 8, 12, 16, 24, 32, 40, 48, 56, 64, 72 ou 80px. Pode mudar por tamanho de tela e ser diferente entre colunas e linhas.</li>
+<li><strong>Itens</strong>: cada conteúdo ocupa uma célula. Um GridItem pode ocupar várias colunas ou linhas, começar numa posição específica ou ter alinhamento próprio.</li>
+</ul>
+</section>
+
+<section id="comportamento">
+<h2>Comportamento do Grid</h2>
+<ul>
+<li>📐 <strong>Colunas automáticas:</strong> com um tamanho mínimo (ex.: 160px), a grade cria quantas colunas couberem e elas dividem o espaço que sobra. Em telas menores que o mínimo, a coluna ocupa a largura toda.</li>
+<li>📱 Com colunas fixas, a grade mantém o número de colunas em qualquer tela. Para mudar no celular, use colunas automáticas ou outra configuração por tamanho de tela.</li>
+<li>↕️ <strong>Ordem de preenchimento:</strong> linha por linha (padrão) ou coluna por coluna. Com a opção “densa”, itens menores preenchem os buracos deixados pelos maiores.</li>
+<li>🎯 <strong>Alinhamento:</strong> cada item pode ficar no começo, no centro, no fim ou esticado dentro da sua célula; a grade inteira também pode ser alinhada quando é menor que o espaço.</li>
+<li>⚠️ <strong>Ordem visual:</strong> um item pode mudar de posição na tela sem mudar a ordem do conteúdo. O leitor de tela e o teclado seguem a ordem do conteúdo, então use com cuidado.</li>
+</ul>
+</section>
+
+<section id="cores">
+<h2>Cores do Grid</h2>
+<p>O Grid não tem cores: é uma grade invisível. As cores vêm dos itens.</p>
+</section>
+
+<section id="acessibilidade">
+<h2>Acessibilidade do Grid</h2>
+<ul>
+<li>♿ Para uma lista de itens (ex.: produtos), a grade pode ser marcada como lista: o leitor de tela anuncia a quantidade de itens, também no Safari.</li>
+<li>♿ A grade pode ter um nome para o leitor de tela (ex.: “Ofertas”).</li>
+<li>♿ Não mude a ordem visual dos itens em relação à ordem do conteúdo: quem navega pelo teclado ou leitor de tela vai na ordem original.</li>
+</ul>
+</section>
+
+<section id="figma">
+<h2>Grid no Figma (Desktop e Mobile)</h2>
+<p>O Grid não existe nas bibliotecas Desktop e Mobile. No design, o mesmo resultado vem do frame em volta dos itens:</p>
+<table>
+<thead><tr><th>No Figma</th><th>No código</th><th>Status</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td>Auto layout com Wrap</td><td>Colunas automáticas</td><td>⚠️</td><td>No Wrap, os itens quebram conforme a própria largura; no Grid, as colunas dividem o espaço por igual.</td></tr>
+<tr><td>Espaçamento do auto layout (horizontal e vertical)</td><td>Espaço entre colunas e entre linhas</td><td>✅</td><td>Use um dos valores aceitos.</td></tr>
+<tr><td>Layout grid de colunas no frame</td><td>Colunas fixas</td><td>✅</td><td></td></tr>
+<tr><td>Item ocupando várias colunas</td><td>GridItem com várias colunas ou linhas</td><td>✅</td><td>Diga quantas colunas e linhas o item ocupa.</td></tr>
+</tbody>
+</table>
+<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver <a href="#divergencias">Diferenças entre Figma e código</a>).</p>
+</section>
+
+<section id="divergencias">
+<h2>Diferenças entre Figma e código (pontos de atenção no handoff)</h2>
+<table>
+<thead><tr><th>#</th><th>Tema</th><th>No Figma</th><th>No código</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr id="dif-componente"><td>1</td><td>Componente</td><td>Não existe: é o auto layout ou a layout grid do frame.</td><td>Existem o <code>Grid</code> e o <code>GridItem</code>.</td><td>No handoff, diga as colunas, os espaços e os itens maiores.</td></tr>
+<tr id="dif-wrap"><td>2</td><td>Quebra de linha</td><td>Com Wrap, cada item mantém a própria largura e a última linha pode ficar incompleta.</td><td>As colunas dividem a largura por igual; os itens esticam até a largura da coluna.</td><td>Informe o número de colunas, ou a largura mínima de cada uma.</td></tr>
+<tr id="dif-espacos"><td>3</td><td>Valores de espaço</td><td>Qualquer valor.</td><td>Só 0, 2, 4, 8, 12, 16, 24, 32, 40, 48, 56, 64, 72 ou 80px.</td><td>Use um desses valores.</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ Sem diferença: colunas fixas, itens que ocupam várias células e espaços diferentes entre colunas e linhas.</p>
+</section>
+
+<section id="handoff">
+<h2>Handoff: o que informar para quem desenvolve</h2>
+<ul>
+<li>O número de colunas em cada tamanho de tela, ou a largura mínima de cada coluna.</li>
+<li>O espaço entre os itens (colunas e linhas) em cada tamanho de tela.</li>
+<li>Quais itens ocupam mais de uma célula, e quantas.</li>
+<li>Se os itens formam uma lista (ex.: produtos), e o nome dela para o leitor de tela.</li>
+</ul>
+</section>
+
+<section id="suporte">
+<h2>Dúvidas reais respondidas pelo suporte</h2>
+<p>Ainda não há dúvidas registradas sobre o Grid. Veja <a href="suporte-guias-e-duvidas.html">Suporte: guias e dúvidas</a>.</p>
+</section>
+
+<section id="faq">
+<h2>Perguntas frequentes sobre o Grid</h2>
+<dl>
+<dt>Existe o Grid no Figma?</dt>
+<dd>Não. No design, use o auto layout com Wrap ou a layout grid do frame. No código, isso vira o Grid.</dd>
+<dt>Como faço uma vitrine que se ajusta à tela?</dt>
+<dd>Peça colunas automáticas com uma largura mínima (ex.: 160px): a grade cria quantas colunas couberem.</dd>
+<dt>Um item pode ocupar duas colunas?</dt>
+<dd>Sim. Com o GridItem, um item ocupa quantas colunas e linhas forem necessárias.</dd>
+<dt>Qual é o espaço padrão entre os itens?</dt>
+<dd>0. Informe o espaço no handoff, com um dos valores aceitos.</dd>
+<dt>Qual a diferença entre Grid e Grid Layout?</dt>
+<dd>O Grid organiza itens em linhas e colunas livres. O Grid Layout divide a página em colunas com modelos prontos.</dd>
+</dl>
+</section>
+
+<section id="historico">
+<h2>Histórico de mudanças do Grid</h2>
+<h3>Componente no código</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>16.35.0</td><td>Melhora a acessibilidade quando a grade é uma lista.</td></tr>
+<tr><td>14.11.0</td><td>Grid criado.</td></tr>
+</tbody>
+</table>
+<h3>Bibliotecas do Figma</h3>
+<p>O Grid não existe nas bibliotecas do Figma.</p>
+</section>
+</article>
+</main>
 <nav class="vizinhos" aria-label="Outros componentes"><p><a href="componente-form.html" rel="prev">← Form</a> · <a href="index.html#componentes">Todos os componentes</a> · <a href="componente-grid-layout.html" rel="next">GridLayout →</a></p></nav>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
-</body></html>
+</body>
+</html>

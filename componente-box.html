@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Box, Padding, Espaçamento interno, Layout · Design System</title>
-<meta name="description" content="Box (padding, espaçamento interno) no Design System: contêiner que adiciona espaço em volta do conteúdo, por tamanho de tela. Props e regras de uso.">
+<title>Box, Espaçamento interno · Design System</title>
+<meta name="description" content="Box no Design System: contêiner que adiciona espaço interno (padding) em volta do conteúdo, com valores que podem mudar entre celular, tablet e desktop; valores aceitos, prioridade dos lados e o equivalente no Figma.">
 <link rel="canonical" href="https://agente-ops.vercel.app/componente-box.html">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;color:#1a1a1a;max-width:1100px;margin:0 auto;padding:24px}
@@ -14,17 +14,24 @@ table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.92em}th,td{bo
 th{background:#f3eef7}code{background:#f2f2f2;padding:0 3px;border-radius:3px;font-size:.92em}
 blockquote{border-left:4px solid #c9b3dc;margin:.6em 0;padding:.2em 1em;background:#faf7fc}
 .cat{color:#666;margin-top:-.6em;font-size:.9em}.nota{color:#555;font-size:.9em}.meta{background:#f6f6f6;padding:10px 14px;border-radius:6px}
-nav ul{columns:3;font-size:.92em}nav li{break-inside:avoid}section.familia{border-top:4px solid #eee;margin-top:2em}
+nav.sumario ol{columns:2;font-size:.92em}nav.sumario li{break-inside:avoid}
+dt{font-weight:600;margin-top:.9em}dd{margin-left:0}
 sub{color:#777}
-.voltar{font-size:.9em}.resumo{font-size:1.08em}.desc{color:#555}</style>
+.voltar{font-size:.9em}.resumo{font-size:1.08em}</style>
 <script type="application/ld+json">
 [
  {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Box",
-  "description": "Box (padding, espaçamento interno) no Design System: contêiner que adiciona espaço em volta do conteúdo, por tamanho de tela. Props e regras de uso.",
+  "description": "Box no Design System: contêiner que adiciona espaço interno (padding) em volta do conteúdo, com valores que podem mudar entre celular, tablet e desktop; valores aceitos, prioridade dos lados e o equivalente no Figma.",
+  "keywords": "box, padding, espaço interno, espaçamento interno, contêiner, container, margem interna, layout, auto layout padding",
+  "audience": {
+   "@type": "Audience",
+   "audienceType": "Designers de produto"
+  },
   "inLanguage": "pt-BR",
+  "dateModified": "2026-12-08",
   "url": "https://agente-ops.vercel.app/componente-box.html",
   "isPartOf": {
    "@type": "WebSite",
@@ -49,40 +56,200 @@ sub{color:#777}
     "item": "https://agente-ops.vercel.app/componente-box.html"
    }
   ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Qual a diferença entre Box e Boxed?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O Box só adiciona espaço interno, sem fundo. O Boxed é uma caixa com fundo, cantos arredondados e cores próprias."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Quais valores de espaço interno posso usar?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "0, 2, 4, 8, 12, 16, 20, 24, 32, 40, 48, 56, 64, 72 ou 80px."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O espaço interno pode mudar entre celular e desktop?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim. Cada valor pode ser diferente no celular, no tablet e no desktop."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Se eu der 16px nos quatro lados e 24px em cima, o que vale?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "24px em cima e 16px nos outros lados: o lado específico tem prioridade."
+    }
+   }
+  ]
  }
 ]
 </script>
 </head>
 <body>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
+<main>
+<article>
 <h1>Box</h1>
-<p class="resumo">O Box é um contêiner que adiciona espaçamento interno (padding) em volta do conteúdo, com valores que podem mudar entre celular, tablet e desktop. Use quando um conteúdo precisa de respiro nas bordas sem ganhar fundo ou borda; para uma caixa com fundo, use o Boxed.</p>
-<p class="cat">Parte 5 · Referência por componente</p><p>Cada página de componente tem: <strong>Resumo</strong>; <strong>Regras que não aparecem no Figma</strong>; <strong>Comportamento no código</strong> (o que acontece de fato na tela); <strong>No Figma</strong> (propriedades e diferenças Desktop × Mobile); e <strong>Dúvidas reais respondidas pelo suporte</strong>. Legenda: 🎨 muda o visual; ♿ acessibilidade; ⚠️ ponto de atenção; ℹ️ informação.</p><section class="familia" id="c-box">
-<p class="cat">Customização</p>
-<h3>Resumo</h3>
-<p>Contêiner usado para adicionar espaçamento interno (padding) em volta do conteúdo. Os valores de padding podem variar por tamanho de tela (mobile, tablet e desktop).</p>
-<h3>Comportamento no código (versão 18.0.0)</h3>
-<p class="nota">Tabelas de propriedades sem as props só técnicas. "Padrão" é o valor usado quando nada é informado.</p>
-<h4>Box</h4><h5>Propriedades</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>width</code></td><td></td><td></td><td>🎨 Largura do contêiner. Quando definida, usa <code>box-sizing: border-box</code> (o padding fica dentro da largura).</td></tr>
-<tr><td><code>padding</code></td><td></td><td><code>0</code></td><td>🎨 Padding nos quatro lados.</td></tr>
-<tr><td><code>paddingX</code></td><td></td><td>valor de <code>padding</code></td><td>🎨 Padding à esquerda e à direita.</td></tr>
-<tr><td><code>paddingY</code></td><td></td><td>valor de <code>padding</code></td><td>🎨 Padding em cima e embaixo.</td></tr>
-<tr><td><code>paddingTop</code></td><td></td><td>valor de <code>paddingY</code></td><td>🎨 Padding em cima.</td></tr>
-<tr><td><code>paddingBottom</code></td><td></td><td>valor de <code>paddingY</code></td><td>🎨 Padding embaixo.</td></tr>
-<tr><td><code>paddingLeft</code></td><td></td><td>valor de <code>paddingX</code></td><td>🎨 Padding à esquerda.</td></tr>
-<tr><td><code>paddingRight</code></td><td></td><td>valor de <code>paddingX</code></td><td>🎨 Padding à direita.</td></tr>
-<tr><td><code>background</code></td><td></td><td></td><td>🎨 Cor ou imagem de fundo (valor CSS de <code>background</code>).</td></tr>
-<tr><td><code>children</code></td><td></td><td></td><td>Conteúdo.</td></tr>
-</tbody></table>
-<p><strong>Tipos usados:</strong></p>
+<p class="resumo">O <strong>Box</strong> é um contêiner que adiciona espaço interno (padding) em volta do conteúdo, com valores que podem mudar entre celular, tablet e desktop. Use quando um conteúdo precisa de respiro nas bordas sem ganhar fundo ou borda. Para uma caixa com fundo, use o <a href="componente-boxed.html">Boxed</a>.</p>
+<div class="meta">
+<p><strong>No Figma:</strong> não existe componente. O equivalente é o padding do auto layout do frame.<br>
+<strong>No código (nomes para o handoff):</strong> <code>Box</code>.<br>
+<strong>Também chamado de:</strong> padding, espaço interno, contêiner.<br>
+<strong>Atualizado em:</strong> 08/12/2026.</p>
+<p>Legenda: 🎨 muda o visual · ♿ acessibilidade · ⚠️ ponto de atenção · ℹ️ informação.</p>
+</div>
+
+<nav class="sumario" aria-label="Nesta página">
+<h2 id="sumario">Nesta página</h2>
+<ol>
+<li><a href="#quando-usar">Quando usar o Box</a></li>
+<li><a href="#anatomia">Anatomia do Box</a></li>
+<li><a href="#comportamento">Comportamento do Box</a></li>
+<li><a href="#cores">Cores do Box</a></li>
+<li><a href="#acessibilidade">Acessibilidade do Box</a></li>
+<li><a href="#figma">Box no Figma (Desktop e Mobile)</a></li>
+<li><a href="#divergencias">Diferenças entre Figma e código (pontos de atenção no handoff)</a></li>
+<li><a href="#handoff">Handoff: o que informar para quem desenvolve</a></li>
+<li><a href="#suporte">Dúvidas reais respondidas pelo suporte</a></li>
+<li><a href="#faq">Perguntas frequentes sobre o Box</a></li>
+<li><a href="#historico">Histórico de mudanças do Box</a></li>
+</ol>
+</nav>
+
+<section id="quando-usar">
+<h2>Quando usar o Box</h2>
+<h3>Use o Box quando</h3>
 <ul>
-<li><code>PadSize</code>: <code>0 \| 2 \| 4 \| 8 \| 12 \| 16 \| 20 \| 24 \| 32 \| 40 \| 48 \| 56 \| 64 \| 72 \| 80</code> (em px).
-</li>
-<li><code>ByBreakpoint&lt;T&gt;</code>: um valor único ou um objeto <code>{mobile, tablet?, desktop}</code>. Se <code>tablet</code> não for informado, usa o valor de <code>mobile</code>.
-</li></ul>
-<p><strong>Prioridade do padding:</strong> o lado específico (<code>paddingTop</code>, <code>paddingLeft</code>…) vence o eixo (<code>paddingX</code>, <code>paddingY</code>), que vence o <code>padding</code>.</p>
+<li>Um conteúdo precisa de espaço interno, sem fundo nem borda (ex.: 24px em cima e embaixo de uma seção).</li>
+<li>O espaço interno muda por tamanho de tela.</li>
+</ul>
+<h3>Não use o Box quando</h3>
+<ul>
+<li>Precisa de uma caixa com fundo e cantos arredondados: use o <a href="componente-boxed.html">Boxed</a>.</li>
+<li>Precisa de espaço entre elementos: use o <a href="componente-stack.html">Stack</a> ou o <a href="componente-inline.html">Inline</a>.</li>
+<li>Precisa das margens da página: use o <a href="componente-responsive-layout.html">Responsive Layout</a>.</li>
+</ul>
 </section>
+
+<section id="anatomia">
+<h2>Anatomia do Box</h2>
+<table>
+<thead><tr><th>Opção</th><th>Valores</th><th>O que faz</th></tr></thead>
+<tbody>
+<tr><td>Espaço interno nos quatro lados</td><td>0 (padrão), 2, 4, 8, 12, 16, 20, 24, 32, 40, 48, 56, 64, 72 ou 80px</td><td>🎨 Mesmo valor nos quatro lados.</td></tr>
+<tr><td>Espaço horizontal e vertical</td><td>os mesmos valores</td><td>🎨 Esquerda e direita; em cima e embaixo.</td></tr>
+<tr><td>Espaço de cada lado</td><td>os mesmos valores</td><td>🎨 Em cima, embaixo, à esquerda, à direita.</td></tr>
+<tr><td>Largura</td><td>pixels ou porcentagem</td><td>🎨 Largura do Box, com o espaço interno incluído.</td></tr>
+<tr><td>Fundo</td><td>cor ou imagem</td><td>🎨 Fundo do Box (uso raro).</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="comportamento">
+<h2>Comportamento do Box</h2>
+<ul>
+<li>🎯 <strong>Prioridade:</strong> o valor de um lado vence o do eixo (horizontal ou vertical), que vence o dos quatro lados. Ex.: 16px nos quatro lados e 24px em cima resulta em 24px em cima e 16px nos outros.</li>
+<li>📱 Cada valor pode mudar por tamanho de tela (ex.: 16px no celular e 24px no desktop). Sem valor para o tablet, ele usa o do celular.</li>
+<li>📏 Com uma largura definida, o espaço interno fica dentro dela.</li>
+<li>ℹ️ O fundo não muda as cores dos componentes dentro. Para fundo da marca ou escuro, use o Boxed ou o Responsive Layout.</li>
+</ul>
+</section>
+
+<section id="cores">
+<h2>Cores do Box</h2>
+<p>O Box não tem cores próprias: por padrão é transparente. Quem desenvolve pode dar um fundo, mas os componentes dentro não ajustam as cores. Para fundos com cor, use o <a href="componente-boxed.html#cores">Boxed</a>.</p>
+</section>
+
+<section id="acessibilidade">
+<h2>Acessibilidade do Box</h2>
+<ul>
+<li>♿ O Box não é lido pelo leitor de tela e não muda a ordem de leitura.</li>
+<li>♿ Se tiver fundo, confira o contraste do conteúdo: os componentes não ajustam as cores sozinhos.</li>
+</ul>
+</section>
+
+<section id="figma">
+<h2>Box no Figma (Desktop e Mobile)</h2>
+<p>O Box não existe nas bibliotecas Desktop e Mobile. No design, o equivalente é o padding do auto layout:</p>
+<table>
+<thead><tr><th>No Figma</th><th>No código</th><th>Status</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td>Padding do frame (por lado)</td><td>Espaço interno de cada lado</td><td>✅</td><td>Use um dos valores aceitos.</td></tr>
+<tr><td>Fill do frame</td><td>Fundo</td><td>⚠️</td><td>Prefira o Boxed para caixas com fundo.</td></tr>
+<tr><td>Largura fixa do frame</td><td>Largura</td><td>✅</td><td></td></tr>
+</tbody>
+</table>
+<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver <a href="#divergencias">Diferenças entre Figma e código</a>).</p>
+</section>
+
+<section id="divergencias">
+<h2>Diferenças entre Figma e código (pontos de atenção no handoff)</h2>
+<table>
+<thead><tr><th>#</th><th>Tema</th><th>No Figma</th><th>No código</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr id="dif-componente"><td>1</td><td>Componente</td><td>Não existe: é o padding do frame.</td><td>Existe o <code>Box</code>.</td><td>No handoff, informe o espaço interno de cada lado.</td></tr>
+<tr id="dif-valores"><td>2</td><td>Valores de espaço</td><td>Qualquer valor.</td><td>Só os da tabela; não há, por exemplo, 28px.</td><td>Use um dos valores aceitos.</td></tr>
+<tr id="dif-fundo"><td>3</td><td>Fundo</td><td>O frame pode ter qualquer fill, e os componentes dentro são escolhidos à mão.</td><td>O fundo do Box não muda as cores dos componentes.</td><td>Para fundo com cor, peça o Boxed ou um Responsive Layout com fundo.</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ Sem diferença: espaço interno por lado e largura fixa.</p>
+</section>
+
+<section id="handoff">
+<h2>Handoff: o que informar para quem desenvolve</h2>
+<ul>
+<li>O espaço interno de cada lado, em cada tamanho de tela se mudar.</li>
+<li>A largura, se for fixa.</li>
+</ul>
+</section>
+
+<section id="suporte">
+<h2>Dúvidas reais respondidas pelo suporte</h2>
+<p>Ainda não há dúvidas registradas sobre o Box. Veja <a href="suporte-guias-e-duvidas.html">Suporte: guias e dúvidas</a>.</p>
+</section>
+
+<section id="faq">
+<h2>Perguntas frequentes sobre o Box</h2>
+<dl>
+<dt>Qual a diferença entre Box e Boxed?</dt>
+<dd>O Box só adiciona espaço interno, sem fundo. O Boxed é uma caixa com fundo, cantos arredondados e cores próprias.</dd>
+<dt>Quais valores de espaço interno posso usar?</dt>
+<dd>0, 2, 4, 8, 12, 16, 20, 24, 32, 40, 48, 56, 64, 72 ou 80px.</dd>
+<dt>O espaço interno pode mudar entre celular e desktop?</dt>
+<dd>Sim. Cada valor pode ser diferente no celular, no tablet e no desktop.</dd>
+<dt>Se eu der 16px nos quatro lados e 24px em cima, o que vale?</dt>
+<dd>24px em cima e 16px nos outros lados: o lado específico tem prioridade.</dd>
+</dl>
+</section>
+
+<section id="historico">
+<h2>Histórico de mudanças do Box</h2>
+<h3>Componente no código</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>7.3.0</td><td>Espaços de 72 e 80px.</td></tr>
+</tbody>
+</table>
+<h3>Bibliotecas do Figma</h3>
+<p>O Box não existe nas bibliotecas do Figma.</p>
+</section>
+</article>
+</main>
 <nav class="vizinhos" aria-label="Outros componentes"><p><a href="componente-blocks.html" rel="prev">← Blocks</a> · <a href="index.html#componentes">Todos os componentes</a> · <a href="componente-boxed.html" rel="next">Boxed →</a></p></nav>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
-</body></html>
+</body>
+</html>
