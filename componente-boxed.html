@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Boxed, Caixa, Container com fundo, Box com fundo · Design System</title>
-<meta name="description" content="Boxed (caixa com fundo, container) no Design System: caixa com fundo e cantos arredondados que adapta o conteúdo ao tema. Regras, props e diferenças no Figma.">
+<title>Boxed, Caixa com fundo · Design System</title>
+<meta name="description" content="Boxed no Design System: caixa com fundo e cantos arredondados que agrupa conteúdo, variantes Default, Brand, Negative e Alternative, borda por skin, cores, diferenças entre Figma e código e dúvidas do suporte.">
 <link rel="canonical" href="https://agente-ops.vercel.app/componente-boxed.html">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;color:#1a1a1a;max-width:1100px;margin:0 auto;padding:24px}
@@ -14,17 +14,24 @@ table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.92em}th,td{bo
 th{background:#f3eef7}code{background:#f2f2f2;padding:0 3px;border-radius:3px;font-size:.92em}
 blockquote{border-left:4px solid #c9b3dc;margin:.6em 0;padding:.2em 1em;background:#faf7fc}
 .cat{color:#666;margin-top:-.6em;font-size:.9em}.nota{color:#555;font-size:.9em}.meta{background:#f6f6f6;padding:10px 14px;border-radius:6px}
-nav ul{columns:3;font-size:.92em}nav li{break-inside:avoid}section.familia{border-top:4px solid #eee;margin-top:2em}
+nav.sumario ol{columns:2;font-size:.92em}nav.sumario li{break-inside:avoid}
+dt{font-weight:600;margin-top:.9em}dd{margin-left:0}
 sub{color:#777}
-.voltar{font-size:.9em}.resumo{font-size:1.08em}.desc{color:#555}</style>
+.voltar{font-size:.9em}.resumo{font-size:1.08em}</style>
 <script type="application/ld+json">
 [
  {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Boxed",
-  "description": "Boxed (caixa com fundo, container) no Design System: caixa com fundo e cantos arredondados que adapta o conteúdo ao tema. Regras, props e diferenças no Figma.",
+  "description": "Boxed no Design System: caixa com fundo e cantos arredondados que agrupa conteúdo, variantes Default, Brand, Negative e Alternative, borda por skin, cores, diferenças entre Figma e código e dúvidas do suporte.",
+  "keywords": "boxed, caixa, caixa com fundo, contêiner, container, fundo da marca, brand, negative, alternative, theme context, borda, cantos arredondados",
+  "audience": {
+   "@type": "Audience",
+   "audienceType": "Designers de produto"
+  },
   "inLanguage": "pt-BR",
+  "dateModified": "2026-12-08",
   "url": "https://agente-ops.vercel.app/componente-boxed.html",
   "isPartOf": {
    "@type": "WebSite",
@@ -49,63 +56,232 @@ sub{color:#777}
     "item": "https://agente-ops.vercel.app/componente-boxed.html"
    }
   ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Qual a diferença entre Boxed e Box?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "O Boxed é uma caixa com fundo e cantos arredondados. O Box só adiciona espaço interno, sem fundo."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O Boxed tem espaço interno?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. Use um Box dentro dele para o espaço interno."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Quando o Boxed tem borda?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Só na variante Default. Na skin padrão, sobre fundo Default ou Alternative; na skin Evolution, só sobre fundo Default."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso mudar a cor do Boxed?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Só pelas variantes: Default, Brand, Negative, Alternative e Media. Não há propriedade para outra cor."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O texto dentro do Boxed Brand fica claro sozinho?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim, para componentes do sistema: a variante avisa o conteúdo qual é o fundo."
+    }
+   }
+  ]
  }
 ]
 </script>
 </head>
 <body>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
+<main>
+<article>
 <h1>Boxed</h1>
-<p class="resumo">O Boxed é uma caixa com fundo e cantos arredondados que agrupa conteúdo. A variante define a cor de fundo, e os textos e componentes de dentro se adaptam sozinhos a ela. Use para destacar ou separar um bloco de conteúdo do resto da página.</p>
-<p class="cat">Parte 5 · Referência por componente</p><p>Cada página de componente tem: <strong>Resumo</strong>; <strong>Regras que não aparecem no Figma</strong>; <strong>Comportamento no código</strong> (o que acontece de fato na tela); <strong>No Figma</strong> (propriedades e diferenças Desktop × Mobile); e <strong>Dúvidas reais respondidas pelo suporte</strong>. Legenda: 🎨 muda o visual; ♿ acessibilidade; ⚠️ ponto de atenção; ℹ️ informação.</p><section class="familia" id="c-boxed">
-<p class="cat">Customização</p>
-<h3>Resumo</h3>
-<p>Caixa com fundo e cantos arredondados que agrupa conteúdo. A variante define a cor de fundo e o tema aplicado ao conteúdo de dentro: textos e componentes internos se adaptam automaticamente (por exemplo, texto claro sobre caixa <code>brand</code>).</p>
-<h3>Regras que não aparecem no Figma (pontos de atenção no handoff)</h3>
-<h4>Boxed</h4><ul>
-<li>⚠️ <strong>Variantes a mais no código:</strong> se o design precisar de uma caixa com fundo alternativo ou sobre imagem, combine com quem desenvolve: as variantes <code>alternative</code> e <code>media</code> existem só no código.
-</li>
-<li>⚠️ <strong>Borda:</strong> no código, a borda só aparece na variante <code>Default</code> sobre fundo <code>Default</code> ou <code>Alternative</code>, e depende da configuração da marca.
-</li>
-<li>⚠️ <strong>Desktop:</strong> o Design System só tem ligação de código para o Boxed do Mobile. Se ele existir no biblioteca Desktop, o Dev Mode não mostra o trecho de código para ele.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><p>Nenhuma combinação de variantes do Figma conflita com o código.</p>
-<h3>Comportamento no código (versão 18.0.0)</h3>
-<p class="nota">Tabelas de propriedades sem as props só técnicas. "Padrão" é o valor usado quando nada é informado.</p>
-<h4>Boxed</h4><h5>Propriedades</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>variant</code></td><td><code>'default' | 'brand' | 'negative' | 'alternative' | 'media' | 'inverse'</code></td><td><code>'default'</code></td><td>🎨 Cor de fundo da caixa e tema aplicado ao conteúdo. <code>'inverse'</code> é <strong>obsoleta</strong> e equivale a <code>'brand'</code>.</td></tr>
-<tr><td><code>width</code></td><td></td><td></td><td>🎨 Largura. Números viram px.</td></tr>
-<tr><td><code>maxWidth</code></td><td></td><td></td><td>🎨 Largura máxima. Números viram px.</td></tr>
-<tr><td><code>minWidth</code></td><td></td><td></td><td>🎨 Largura mínima. Números viram px.</td></tr>
-<tr><td><code>height</code></td><td></td><td></td><td>🎨 Altura. Números viram px.</td></tr>
-<tr><td><code>minHeight</code></td><td></td><td></td><td>🎨 Altura mínima. Números viram px.</td></tr>
-<tr><td><code>borderRadius</code></td><td></td><td>raio de contêiner do tema (<code>vars.borderRadii.container</code>)</td><td>🎨 Arredondamento dos cantos. Números viram px (valores negativos viram <code>0</code>); um texto é usado como está (ex.: <code>'50%'</code> ou um token do tema).</td></tr>
-<tr><td><code>children</code> (obrigatória)</td><td></td><td></td><td>Conteúdo.</td></tr>
-</tbody></table>
-<p><code>ByBreakpoint&lt;T&gt;</code> aceita um valor único ou um objeto <code>{mobile, tablet?, desktop}</code>. Se <code>tablet</code> não for informado, usa o valor de <code>mobile</code>.</p>
-<p><strong>Cor de fundo por variante:</strong></p>
-<table><thead><tr><th><code>variant</code></th><th>Fundo</th></tr></thead><tbody>
-<tr><td><code>default</code></td><td><code>backgroundContainer</code></td></tr>
-<tr><td><code>brand</code></td><td><code>backgroundContainerBrand</code> (ou <code>backgroundContainerBrandOverBrand</code> quando a página já está sobre fundo <code>brand</code>, <code>negative</code> ou <code>media</code>)</td></tr>
-<tr><td><code>negative</code></td><td><code>backgroundContainerNegative</code></td></tr>
-<tr><td><code>alternative</code></td><td><code>backgroundContainerAlternative</code></td></tr>
-<tr><td><code>media</code></td><td><code>backgroundContainer</code></td></tr>
-</tbody></table>
-<p><strong>Borda:</strong> só aparece na variante <code>default</code>, quando a página está sobre fundo <code>default</code> ou <code>alternative</code>, e se a skin ativa estiver configurada para mostrar a borda.</p>
-<p>O conteúdo que passar das bordas é cortado (<code>overflow: hidden</code>). Sem <code>borderRadius</code>, o raio dos cantos usa o token <code>vars.borderRadii.container</code>.</p>
-<h3>No Figma: propriedades e diferenças Desktop × Mobile</h3>
-<h4>Boxed</h4><p><strong>Figma:</strong> biblioteca Mobile › Boxed</p>
-<p>ℹ️ O <strong>Box</strong> não tem componente no Figma (está marcado com 💻 no README), por isso não tem comparação.</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><table><thead><tr><th>Propriedade</th><th>Desktop</th><th>Mobile</th><th>Diferença</th></tr></thead><tbody>
-<tr><td>Boxed</td><td>Sem ligação de código</td><td>Existe</td><td>O Design System só liga ao código o Boxed do Mobile</td></tr>
-</tbody></table>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td><code>Slot</code> + <code>🔄 Replace slot</code></td><td>ligado/desligado + instância</td><td><code>children</code></td><td>✅</td><td>Conteúdo da caixa. No código, o conteúdo que passar das bordas é cortado.</td></tr>
-<tr><td><code>Variant</code></td><td><code>Default</code> · <code>Brand</code> · <code>Negative</code></td><td><code>variant</code></td><td>⚠️</td><td>O código também tem as variantes <code>alternative</code> e <code>media</code>, que não existem no Figma. A variante também define o tema do conteúdo (ex.: texto claro dentro da caixa <code>Brand</code>).</td></tr>
-<tr><td><code>Theme context</code></td><td><code>Default</code> · <code>Brand</code> · <code>Negative</code></td><td>sem prop</td><td>⚠️</td><td>No código, a caixa se ajusta sozinha ao <strong>fundo onde está</strong> (ex.: a caixa <code>Brand</code> sobre fundo <code>Brand</code> usa um tom diferente). O código também tem os fundos <code>Alternative</code> e <code>Media</code>.</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
+<p class="resumo">O <strong>Boxed</strong> é uma caixa com fundo e cantos arredondados que agrupa conteúdo. A variante define a cor de fundo, e os textos e componentes de dentro se adaptam sozinhos a ela (ex.: texto claro dentro da caixa Brand). Use para destacar ou separar um bloco de conteúdo do resto da página.</p>
+<div class="meta">
+<p><strong>No Figma:</strong> <code>Boxed</code> na biblioteca Mobile.<br>
+<strong>No código (nomes para o handoff):</strong> <code>Boxed</code>.<br>
+<strong>Também chamado de:</strong> caixa, caixa com fundo, contêiner.<br>
+<strong>Atualizado em:</strong> 08/12/2026.</p>
+<p>Legenda: 🎨 muda o visual · ♿ acessibilidade · ⚠️ ponto de atenção · ℹ️ informação.</p>
+</div>
+
+<nav class="sumario" aria-label="Nesta página">
+<h2 id="sumario">Nesta página</h2>
+<ol>
+<li><a href="#quando-usar">Quando usar o Boxed</a></li>
+<li><a href="#anatomia">Anatomia do Boxed</a></li>
+<li><a href="#comportamento">Comportamento do Boxed</a></li>
+<li><a href="#cores">Cores do Boxed</a></li>
+<li><a href="#acessibilidade">Acessibilidade do Boxed</a></li>
+<li><a href="#figma">Boxed no Figma (Desktop e Mobile)</a></li>
+<li><a href="#divergencias">Diferenças entre Figma e código (pontos de atenção no handoff)</a></li>
+<li><a href="#handoff">Handoff: o que informar para quem desenvolve</a></li>
+<li><a href="#suporte">Dúvidas reais respondidas pelo suporte</a></li>
+<li><a href="#faq">Perguntas frequentes sobre o Boxed</a></li>
+<li><a href="#historico">Histórico de mudanças do Boxed</a></li>
+</ol>
+</nav>
+
+<section id="quando-usar">
+<h2>Quando usar o Boxed</h2>
+<h3>Use o Boxed quando</h3>
+<ul>
+<li>Um bloco de conteúdo precisa de fundo próprio para se destacar ou se separar do resto (ex.: um resumo, um aviso de marca).</li>
+<li>Monta um conteúdo próprio que não existe como componente, dentro de uma caixa com as cores do sistema.</li>
+</ul>
+<h3>Não use o Boxed quando</h3>
+<ul>
+<li>Existe um componente pronto para o caso: <a href="componente-card.html">Card</a>, <a href="componente-callout.html">Callout</a> ou <a href="componente-list.html">Boxed Row</a>.</li>
+<li>Precisa só de espaço interno, sem fundo: use o <a href="componente-box.html">Box</a>.</li>
+<li>Precisa de uma faixa colorida de ponta a ponta: use o <a href="componente-responsive-layout.html">Responsive Layout</a> com fundo.</li>
+</ul>
 </section>
+
+<section id="anatomia">
+<h2>Anatomia do Boxed</h2>
+<ul>
+<li><strong>Caixa</strong>: fundo da variante, cantos de 24px (raio de contêiner) e, em alguns casos, borda de 1px.</li>
+<li><strong>Conteúdo</strong>: livre. O Boxed não tem espaço interno: use um <a href="componente-box.html">Box</a> dentro dele.</li>
+<li><strong>Variante</strong>: Default (padrão), Brand, Negative, Alternative ou Media.</li>
+<li><strong>Tamanho</strong>: largura, altura e mínimos e máximos podem ser definidos, e mudar por tamanho de tela. Sem isso, a caixa ocupa a largura disponível e tem a altura do conteúdo.</li>
+<li><strong>Raio</strong>: quem desenvolve pode mudar o arredondamento dos cantos.</li>
+</ul>
+</section>
+
+<section id="comportamento">
+<h2>Comportamento do Boxed</h2>
+<ul>
+<li>🎨 <strong>Conteúdo adaptado:</strong> a variante avisa os componentes de dentro qual é o fundo, e eles usam as cores certas (ex.: texto e botões claros na caixa Brand).</li>
+<li>🎨 <strong>Brand sobre fundo da marca:</strong> uma caixa Brand sobre uma faixa Brand, Negative ou Media usa um tom mais escuro, para se diferenciar do fundo.</li>
+<li>🔲 <strong>Borda:</strong> só aparece na variante Default. Na skin padrão, sobre fundo Default ou Alternative; na skin Evolution, só sobre fundo Default.</li>
+<li>✂️ O conteúdo que passar das bordas é cortado.</li>
+</ul>
+</section>
+
+<section id="cores">
+<h2>Cores do Boxed</h2>
+<table>
+<thead><tr><th>Elemento</th><th>Token</th><th>Skin padrão (claro · escuro)</th><th>Skin Evolution (claro · escuro)</th></tr></thead>
+<tbody>
+<tr><td>Fundo Default e Media</td><td><code>backgroundContainer</code></td><td>#FFFFFF · #242424</td><td>#FFFFFF · #252233</td></tr>
+<tr><td>Fundo Brand</td><td><code>backgroundContainerBrand</code></td><td>#660099 · #242424</td><td>#660099 · #252233</td></tr>
+<tr><td>Fundo Brand sobre faixa Brand, Negative ou Media</td><td><code>backgroundContainerBrandOverBrand</code></td><td>#461E5F · #242424</td><td>#7020A6 · #252233</td></tr>
+<tr><td>Fundo Negative</td><td><code>backgroundContainerNegative</code></td><td>#191919 a 40% · #242424</td><td>#16131E a 40% · #252233</td></tr>
+<tr><td>Fundo Alternative</td><td><code>backgroundContainerAlternative</code></td><td>#F6F6F6 · #242424</td><td>#F1EFF6 · #252233</td></tr>
+<tr><td>Borda (só Default)</td><td><code>border</code></td><td>#DDDDDD · #242424</td><td>#DCD8E5 · #252233</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="acessibilidade">
+<h2>Acessibilidade do Boxed</h2>
+<ul>
+<li>♿ O Boxed não é lido pelo leitor de tela; o conteúdo é lido na ordem.</li>
+<li>♿ Quem desenvolve pode dar um nome ao grupo (ex.: “Resumo do pedido”), quando a caixa forma uma região.</li>
+<li>♿ Use componentes do sistema dentro da caixa: eles ajustam o contraste ao fundo. Textos e ícones com cor fixa não ajustam.</li>
+</ul>
+</section>
+
+<section id="figma">
+<h2>Boxed no Figma (Desktop e Mobile)</h2>
+<p>O Boxed está na biblioteca Mobile, com um slot para o conteúdo. Só ele tem ligação de código.</p>
+<h3>Propriedades no Figma e equivalente no código</h3>
+<table>
+<thead><tr><th>Propriedade no Figma</th><th>Valores</th><th>No código</th><th>Status</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td><code>Slot</code> + <code>🔄 Replace slot</code></td><td>True · False + componente</td><td>conteúdo</td><td>✅</td><td>O conteúdo que passar das bordas é cortado no código.</td></tr>
+<tr><td><code>Variant</code></td><td>Default · Brand · Negative</td><td><code>variant</code></td><td>⚠️</td><td>O código também tem Alternative e Media.</td></tr>
+<tr><td><code>Theme context</code></td><td>Default · Brand · Negative</td><td>sem propriedade</td><td>⚠️</td><td>No código, a caixa percebe sozinha o fundo onde está. Também há os fundos Alternative e Media.</td></tr>
+<tr><td>Não existe</td><td></td><td>largura, altura, raio</td><td>⚠️</td><td>Só no código.</td></tr>
+</tbody>
+</table>
+<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver <a href="#divergencias">Diferenças entre Figma e código</a>).</p>
+</section>
+
+<section id="divergencias">
+<h2>Diferenças entre Figma e código (pontos de atenção no handoff)</h2>
+<table>
+<thead><tr><th>#</th><th>Tema</th><th>No Figma</th><th>No código</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr id="dif-brand"><td>1</td><td>Fundo da caixa Brand sobre fundo Default</td><td>Degradê.</td><td>Cor sólida (<code>backgroundContainerBrand</code>).</td><td>Sem ação: o código usa a cor sólida. Se o degradê for intencional, informe as cores.</td></tr>
+<tr id="dif-variantes"><td>2</td><td>Variantes Alternative e Media</td><td>Não existem.</td><td>Existem.</td><td>Se precisar, combine com quem desenvolve.</td></tr>
+<tr id="dif-borda-alt"><td>3</td><td>Borda sobre fundo Alternative</td><td>Não há Theme context Alternative.</td><td>Na skin padrão, a caixa Default tem borda; na skin Evolution, não.</td><td>Sem ação.</td></tr>
+<tr id="dif-desktop"><td>4</td><td>Desktop</td><td>Sem ligação de código no Desktop.</td><td>O mesmo componente para todas as telas.</td><td>Use o Boxed do Mobile como referência.</td></tr>
+<tr id="dif-tamanho"><td>5</td><td>Tamanho e raio</td><td>Ajustados à mão no frame.</td><td>Largura, altura e raio são opções, e podem mudar por tela.</td><td>Informe o tamanho e o raio, se não forem os padrões.</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ Sem diferença: raio de 24px, fundos Default, Brand sobre fundo da marca e Negative, e borda só na variante Default sobre fundo Default.</p>
+</section>
+
+<section id="handoff">
+<h2>Handoff: o que informar para quem desenvolve</h2>
+<ul>
+<li>A variante da caixa e o fundo onde ela está.</li>
+<li>O conteúdo, com o espaço interno (via Box).</li>
+<li>Largura, altura ou raio, se não forem os padrões.</li>
+</ul>
+</section>
+
+<section id="suporte">
+<h2>Dúvidas reais respondidas pelo suporte</h2>
+<dl>
+<dt>É possível aplicar o token background com 3% de opacidade num Boxed?</dt>
+<dd>Não existe token com opacidade, e o Boxed não tem propriedade para receber cor. Seria uma solução customizada do projeto. ⚠️ Limitação atual.<br><sub>Ref. #101 · 01/2025</sub></dd>
+</dl>
+</section>
+
+<section id="faq">
+<h2>Perguntas frequentes sobre o Boxed</h2>
+<dl>
+<dt>Qual a diferença entre Boxed e Box?</dt>
+<dd>O Boxed é uma caixa com fundo e cantos arredondados. O Box só adiciona espaço interno, sem fundo.</dd>
+<dt>O Boxed tem espaço interno?</dt>
+<dd>Não. Use um Box dentro dele para o espaço interno.</dd>
+<dt>Quando o Boxed tem borda?</dt>
+<dd>Só na variante Default. Na skin padrão, sobre fundo Default ou Alternative; na skin Evolution, só sobre fundo Default.</dd>
+<dt>Posso mudar a cor do Boxed?</dt>
+<dd>Só pelas variantes: Default, Brand, Negative, Alternative e Media. Não há propriedade para outra cor.</dd>
+<dt>O texto dentro do Boxed Brand fica claro sozinho?</dt>
+<dd>Sim, para componentes do sistema: a variante avisa o conteúdo qual é o fundo.</dd>
+</dl>
+</section>
+
+<section id="historico">
+<h2>Histórico de mudanças do Boxed</h2>
+<h3>Componente no código</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>17.9.0</td><td>Raio dos cantos personalizado.</td></tr>
+<tr><td>8.3.0</td><td>Boxed criado.</td></tr>
+</tbody>
+</table>
+<h3>Bibliotecas do Figma</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>22.0.0</td><td>Remove a borda sobre fundo Alternative na skin Evolution.</td></tr>
+</tbody>
+</table>
+</section>
+</article>
+</main>
 <nav class="vizinhos" aria-label="Outros componentes"><p><a href="componente-box.html" rel="prev">← Box</a> · <a href="index.html#componentes">Todos os componentes</a> · <a href="componente-breadcrumbs.html" rel="next">Breadcrumbs →</a></p></nav>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
-</body></html>
+</body>
+</html>

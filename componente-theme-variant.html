@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Theme Variant, Theme context, Cores do fundo · Design System</title>
-<meta name="description" content="Theme Variant (ThemeVariant, theme context, fundo da marca) no Design System: faz os componentes ajustarem as cores ao fundo. Props e regras.">
+<title>Theme Variant (fundo e cores) · Design System</title>
+<meta name="description" content="Theme Variant no Design System: informa aos componentes qual é o fundo onde estão (Default, Brand, Negative, Alternative ou Media) para que ajustem as cores sozinhos; equivalente à propriedade Theme context do Figma.">
 <link rel="canonical" href="https://agente-ops.vercel.app/componente-theme-variant.html">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;color:#1a1a1a;max-width:1100px;margin:0 auto;padding:24px}
@@ -14,17 +14,24 @@ table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.92em}th,td{bo
 th{background:#f3eef7}code{background:#f2f2f2;padding:0 3px;border-radius:3px;font-size:.92em}
 blockquote{border-left:4px solid #c9b3dc;margin:.6em 0;padding:.2em 1em;background:#faf7fc}
 .cat{color:#666;margin-top:-.6em;font-size:.9em}.nota{color:#555;font-size:.9em}.meta{background:#f6f6f6;padding:10px 14px;border-radius:6px}
-nav ul{columns:3;font-size:.92em}nav li{break-inside:avoid}section.familia{border-top:4px solid #eee;margin-top:2em}
+nav.sumario ol{columns:2;font-size:.92em}nav.sumario li{break-inside:avoid}
+dt{font-weight:600;margin-top:.9em}dd{margin-left:0}
 sub{color:#777}
-.voltar{font-size:.9em}.resumo{font-size:1.08em}.desc{color:#555}</style>
+.voltar{font-size:.9em}.resumo{font-size:1.08em}</style>
 <script type="application/ld+json">
 [
  {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "Theme Variant (fundo e cores)",
-  "description": "Theme Variant (ThemeVariant, theme context, fundo da marca) no Design System: faz os componentes ajustarem as cores ao fundo. Props e regras.",
+  "headline": "Theme Variant",
+  "description": "Theme Variant no Design System: informa aos componentes qual é o fundo onde estão (Default, Brand, Negative, Alternative ou Media) para que ajustem as cores sozinhos; equivalente à propriedade Theme context do Figma.",
+  "keywords": "theme variant, themevariant, theme context, fundo, contexto de tema, brand, negative, alternative, media, inverse, cores sobre fundo da marca",
+  "audience": {
+   "@type": "Audience",
+   "audienceType": "Designers de produto"
+  },
   "inLanguage": "pt-BR",
+  "dateModified": "2026-12-08",
   "url": "https://agente-ops.vercel.app/componente-theme-variant.html",
   "isPartOf": {
    "@type": "WebSite",
@@ -45,8 +52,54 @@ sub{color:#777}
    {
     "@type": "ListItem",
     "position": 2,
-    "name": "Theme Variant (fundo e cores)",
+    "name": "Theme Variant",
     "item": "https://agente-ops.vercel.app/componente-theme-variant.html"
+   }
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "O que é o Theme context do Figma no código?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "É o Theme Variant: avisa os componentes qual é o fundo onde estão."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O Theme Variant pinta o fundo?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. Ele só avisa os componentes. O fundo vem de um Responsive Layout, de um Boxed ou de outra cor aplicada à parte."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Preciso informar o Theme context de cada componente?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. Informe o fundo de cada seção: todos os componentes dentro dela usam esse contexto."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O que é o contexto Inverse?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Um nome antigo, descontinuado. Equivale a Brand."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Quando uso o contexto Media?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Quando os componentes ficam sobre uma imagem ou um vídeo."
+    }
    }
   ]
  }
@@ -55,30 +108,166 @@ sub{color:#777}
 </head>
 <body>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
+<main>
+<article>
 <h1>Theme Variant (fundo e cores)</h1>
-<p class="resumo">O Theme Variant informa aos componentes de dentro qual é o fundo onde eles estão, para que ajustem as cores sozinhos, como um botão sobre o fundo da marca. Use ao colocar componentes sobre fundos de marca ou alternativos; no Figma, equivale à propriedade Theme context.</p>
-<p class="cat">Parte 5 · Referência por componente</p><p>Cada página de componente tem: <strong>Resumo</strong>; <strong>Regras que não aparecem no Figma</strong>; <strong>Comportamento no código</strong> (o que acontece de fato na tela); <strong>No Figma</strong> (propriedades e diferenças Desktop × Mobile); e <strong>Dúvidas reais respondidas pelo suporte</strong>. Legenda: 🎨 muda o visual; ♿ acessibilidade; ⚠️ ponto de atenção; ℹ️ informação.</p><section class="familia" id="c-theme-variant">
-<p class="cat">Utilitários</p>
-<h3>Resumo</h3>
-<p>Informa aos componentes de dentro <strong>qual é o fundo onde eles estão</strong>, para que ajustem as cores sozinhos (ex.: um botão sobre fundo da marca usa as cores próprias para esse fundo). É o equivalente, no código, à propriedade <code>Theme context</code> dos componentes do Figma.</p>
+<p class="resumo">O <strong>Theme Variant</strong> informa aos componentes de dentro qual é o fundo onde eles estão, para que ajustem as cores sozinhos (ex.: um botão sobre o fundo da marca usa as cores próprias para esse fundo). É o equivalente, no código, à propriedade <code>Theme context</code> dos componentes do Figma.</p>
+<div class="meta">
+<p><strong>No Figma:</strong> não é um componente. O equivalente é a propriedade <code>Theme context</code> de cada componente.<br>
+<strong>No código (nomes para o handoff):</strong> <code>ThemeVariant</code>.<br>
+<strong>Também chamado de:</strong> theme context, contexto de tema, fundo.<br>
+<strong>Atualizado em:</strong> 08/12/2026.</p>
+<p>Legenda: 🎨 muda o visual · ♿ acessibilidade · ⚠️ ponto de atenção · ℹ️ informação.</p>
+</div>
+
+<nav class="sumario" aria-label="Nesta página">
+<h2 id="sumario">Nesta página</h2>
+<ol>
+<li><a href="#quando-usar">Quando usar o Theme Variant</a></li>
+<li><a href="#anatomia">Anatomia do Theme Variant</a></li>
+<li><a href="#comportamento">Comportamento do Theme Variant</a></li>
+<li><a href="#cores">Cores do Theme Variant</a></li>
+<li><a href="#acessibilidade">Acessibilidade do Theme Variant</a></li>
+<li><a href="#figma">Theme Variant no Figma (Desktop e Mobile)</a></li>
+<li><a href="#divergencias">Diferenças entre Figma e código (pontos de atenção no handoff)</a></li>
+<li><a href="#handoff">Handoff: o que informar para quem desenvolve</a></li>
+<li><a href="#suporte">Dúvidas reais respondidas pelo suporte</a></li>
+<li><a href="#faq">Perguntas frequentes sobre o Theme Variant</a></li>
+<li><a href="#historico">Histórico de mudanças do Theme Variant</a></li>
+</ol>
+</nav>
+
+<section id="quando-usar">
+<h2>Quando usar o Theme Variant</h2>
+<h3>Use o Theme Variant quando</h3>
 <ul>
-<li><strong><code>ThemeVariant</code></strong>: define o fundo para todo o conteúdo de dentro.
-</li>
-<li><strong><code>useThemeVariant</code></strong>: hook que devolve o fundo atual, para usar em componentes próprios.
-</li></ul>
-<h3>Comportamento no código (versão 18.0.0)</h3>
-<p class="nota">Tabelas de propriedades sem as props só técnicas. "Padrão" é o valor usado quando nada é informado.</p>
-<h4>ThemeVariant / useThemeVariant</h4><h5>Propriedades</h5><h6>ThemeVariant</h6>
-<table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>variant</code></td><td><code>'default' | 'brand' | 'negative' | 'alternative' | 'media' | 'inverse'</code></td><td><code>'default'</code></td><td>🎨 Fundo onde o conteúdo está. <code>'inverse'</code> está obsoleto: use <code>'brand'</code>.</td></tr>
-<tr><td><code>children</code> (obrigatória)</td><td></td><td></td><td>Conteúdo que vai usar as cores desse fundo.</td></tr>
-</tbody></table>
-<h6>useThemeVariant</h6>
-<p>Não recebe parâmetros. Devolve <code>'default'</code>, <code>'brand'</code>, <code>'negative'</code>, <code>'alternative'</code> ou <code>'media'</code>. Se o fundo foi definido como <code>'inverse'</code>, devolve <code>'brand'</code>.</p>
-<p>⚠️ <strong>O <code>ThemeVariant</code> não pinta o fundo:</strong> ele só avisa os componentes. A cor de fundo precisa ser aplicada à parte. Componentes que já têm fundo próprio, como o <code>Boxed</code> com <code>variant</code>, já definem o <code>ThemeVariant</code> para o conteúdo deles.</p>
-<p>ℹ️ O valor vale para tudo que está dentro, até o próximo <code>ThemeVariant</code>. Fora de qualquer <code>ThemeVariant</code>, o fundo é <code>'default'</code>.</p>
-<p>ℹ️ <strong>Figma:</strong> não é um componente no Figma. O equivalente é a propriedade <code>Theme context</code> de cada componente, com os valores <code>Default</code>, <code>Brand</code>, <code>Negative</code> e <code>Media</code> (o <code>Alternative</code> não existe em todos).</p>
+<li>Componentes ficam sobre um fundo que não é o padrão (marca, escuro, alternativo ou uma imagem), pintado por algo que não avisa os componentes.</li>
+</ul>
+<h3>Não precisa do Theme Variant quando</h3>
+<ul>
+<li>O fundo vem do <a href="componente-responsive-layout.html">Responsive Layout</a> ou do <a href="componente-boxed.html">Boxed</a> com variante: eles já avisam o conteúdo.</li>
+<li>O fundo vem de um componente com fundo próprio (ex.: cards, Hero): ele já avisa o conteúdo.</li>
+</ul>
 </section>
+
+<section id="anatomia">
+<h2>Anatomia do Theme Variant</h2>
+<table>
+<thead><tr><th>Fundo</th><th>Uso</th></tr></thead>
+<tbody>
+<tr><td>Default (padrão)</td><td>Fundo claro comum.</td></tr>
+<tr><td>Brand</td><td>Fundo da cor da marca.</td></tr>
+<tr><td>Negative</td><td>Fundo escuro.</td></tr>
+<tr><td>Alternative</td><td>Fundo cinza claro.</td></tr>
+<tr><td>Media</td><td>Sobre uma imagem ou vídeo.</td></tr>
+<tr><td>Inverse</td><td>Descontinuado: equivale a Brand.</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="comportamento">
+<h2>Comportamento do Theme Variant</h2>
+<ul>
+<li>⚠️ <strong>Não pinta o fundo:</strong> o Theme Variant só avisa os componentes. A cor de fundo precisa ser aplicada à parte.</li>
+<li>🧱 O valor vale para tudo que está dentro, até o próximo Theme Variant. Fora de qualquer um, o fundo é Default.</li>
+<li>🎨 Cada componente decide como mudar: textos, ícones, botões e links trocam de cor; algumas caixas mudam de tom (ex.: Boxed Brand sobre fundo Brand).</li>
+</ul>
+</section>
+
+<section id="cores">
+<h2>Cores do Theme Variant</h2>
+<p>O Theme Variant não tem cores próprias. As cores de fundo de cada contexto estão no <a href="componente-responsive-layout.html#cores">Responsive Layout</a>, e as cores de cada componente estão na página dele.</p>
+</section>
+
+<section id="acessibilidade">
+<h2>Acessibilidade do Theme Variant</h2>
+<ul>
+<li>♿ O Theme Variant garante o contraste dos componentes sobre o fundo informado. Se o fundo real for outro, o contraste pode falhar: o contexto precisa bater com o fundo.</li>
+<li>♿ Sobre imagens (Media), confira o contraste em toda a área da imagem.</li>
+</ul>
+</section>
+
+<section id="figma">
+<h2>Theme Variant no Figma (Desktop e Mobile)</h2>
+<p>O Theme Variant não é um componente no Figma. O equivalente é a propriedade <code>Theme context</code> dos componentes:</p>
+<table>
+<thead><tr><th>No Figma</th><th>No código</th><th>Status</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td><code>Theme context</code> = Default</td><td>Default</td><td>✅</td><td></td></tr>
+<tr><td><code>Theme context</code> = Brand</td><td>Brand</td><td>✅</td><td></td></tr>
+<tr><td><code>Theme context</code> = Negative</td><td>Negative</td><td>✅</td><td></td></tr>
+<tr><td><code>Theme context</code> = Media</td><td>Media</td><td>⚠️</td><td>Não existe em todos os componentes.</td></tr>
+<tr><td><code>Theme context</code> = Alternative</td><td>Alternative</td><td>⚠️</td><td>Não existe em todos os componentes.</td></tr>
+</tbody>
+</table>
+<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver <a href="#divergencias">Diferenças entre Figma e código</a>).</p>
+</section>
+
+<section id="divergencias">
+<h2>Diferenças entre Figma e código (pontos de atenção no handoff)</h2>
+<table>
+<thead><tr><th>#</th><th>Tema</th><th>No Figma</th><th>No código</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr id="dif-onde"><td>1</td><td>Onde se escolhe</td><td>Em cada componente (<code>Theme context</code>).</td><td>Uma vez, para todo o conteúdo de dentro.</td><td>No handoff, diga o fundo de cada seção, não de cada componente.</td></tr>
+<tr id="dif-valores"><td>2</td><td>Alternative e Media</td><td>Não existem em todos os componentes.</td><td>Valem para todos.</td><td>Se o componente não tiver a opção, desenhe com o contexto mais próximo e informe o fundo real.</td></tr>
+<tr id="dif-fundo"><td>3</td><td>Cor do fundo</td><td>O Theme context muda as cores do componente, e o fundo é desenhado à parte.</td><td>Igual: o Theme Variant não pinta o fundo.</td><td>Informe a cor do fundo da seção.</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ Sem diferença: os contextos Default, Brand e Negative, e as cores que cada componente usa neles.</p>
+</section>
+
+<section id="handoff">
+<h2>Handoff: o que informar para quem desenvolve</h2>
+<ul>
+<li>O fundo de cada seção: Default, Brand, Negative, Alternative ou Media (sobre imagem).</li>
+<li>Como esse fundo é pintado (ex.: uma faixa de Responsive Layout, um Boxed, uma imagem).</li>
+</ul>
+</section>
+
+<section id="suporte">
+<h2>Dúvidas reais respondidas pelo suporte</h2>
+<p>Ainda não há dúvidas registradas sobre o Theme Variant. Veja <a href="suporte-guias-e-duvidas.html">Suporte: guias e dúvidas</a>.</p>
+</section>
+
+<section id="faq">
+<h2>Perguntas frequentes sobre o Theme Variant</h2>
+<dl>
+<dt>O que é o Theme context do Figma no código?</dt>
+<dd>É o Theme Variant: avisa os componentes qual é o fundo onde estão.</dd>
+<dt>O Theme Variant pinta o fundo?</dt>
+<dd>Não. Ele só avisa os componentes. O fundo vem de um Responsive Layout, de um Boxed ou de outra cor aplicada à parte.</dd>
+<dt>Preciso informar o Theme context de cada componente?</dt>
+<dd>Não. Informe o fundo de cada seção: todos os componentes dentro dela usam esse contexto.</dd>
+<dt>O que é o contexto Inverse?</dt>
+<dd>Um nome antigo, descontinuado. Equivale a Brand.</dd>
+<dt>Quando uso o contexto Media?</dt>
+<dd>Quando os componentes ficam sobre uma imagem ou um vídeo.</dd>
+</dl>
+</section>
+
+<section id="historico">
+<h2>Histórico de mudanças do Theme Variant</h2>
+<h3>Componente no código</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>16.44.0</td><td>Inverse descontinuado (vira Brand) e novo contexto Negative.</td></tr>
+<tr><td>16.0.0</td><td>Novo contexto Media.</td></tr>
+<tr><td>14.7.0</td><td>Novo contexto Alternative.</td></tr>
+</tbody>
+</table>
+<h3>Bibliotecas do Figma</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>22.0.0</td><td>Contexto Alternative no Button Link.</td></tr>
+<tr><td>16.0.0</td><td>Theme context nos campos de formulário.</td></tr>
+</tbody>
+</table>
+</section>
+</article>
+</main>
 <nav class="vizinhos" aria-label="Outros componentes"><p><a href="componente-text-link.html" rel="prev">← Text Link</a> · <a href="index.html#componentes">Todos os componentes</a> · <a href="componente-timeline.html" rel="next">Timeline →</a></p></nav>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
-</body></html>
+</body>
+</html>

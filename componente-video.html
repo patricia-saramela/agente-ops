@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Video, Vídeo, Vídeos, Vídeo de fundo, Player · Design System</title>
-<meta name="description" content="Video (vídeo, vídeo de fundo) no Design System: vídeo com cantos do tema, autoplay sem som e capa. Regras, props no código e Figma.">
+<title>Video, Vídeo · Design System</title>
+<meta name="description" content="Video no Design System: vídeo com cantos arredondados que, por padrão, começa sozinho, sem som e em repetição; capa, proporções, legendas, regra de pausa, diferenças de padrão entre Figma e código e dúvidas do suporte.">
 <link rel="canonical" href="https://agente-ops.vercel.app/componente-video.html">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;color:#1a1a1a;max-width:1100px;margin:0 auto;padding:24px}
@@ -14,17 +14,24 @@ table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.92em}th,td{bo
 th{background:#f3eef7}code{background:#f2f2f2;padding:0 3px;border-radius:3px;font-size:.92em}
 blockquote{border-left:4px solid #c9b3dc;margin:.6em 0;padding:.2em 1em;background:#faf7fc}
 .cat{color:#666;margin-top:-.6em;font-size:.9em}.nota{color:#555;font-size:.9em}.meta{background:#f6f6f6;padding:10px 14px;border-radius:6px}
-nav ul{columns:3;font-size:.92em}nav li{break-inside:avoid}section.familia{border-top:4px solid #eee;margin-top:2em}
+nav.sumario ol{columns:2;font-size:.92em}nav.sumario li{break-inside:avoid}
+dt{font-weight:600;margin-top:.9em}dd{margin-left:0}
 sub{color:#777}
-.voltar{font-size:.9em}.resumo{font-size:1.08em}.desc{color:#555}</style>
+.voltar{font-size:.9em}.resumo{font-size:1.08em}</style>
 <script type="application/ld+json">
 [
  {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Video",
-  "description": "Video (vídeo, vídeo de fundo) no Design System: vídeo com cantos do tema, autoplay sem som e capa. Regras, props no código e Figma.",
+  "description": "Video no Design System: vídeo com cantos arredondados que, por padrão, começa sozinho, sem som e em repetição; capa, proporções, legendas, regra de pausa, diferenças de padrão entre Figma e código e dúvidas do suporte.",
+  "keywords": "video, vídeo, autoplay, loop, muted, sem som, capa, poster, proporção, legenda, pausa, mídia, primitivo",
+  "audience": {
+   "@type": "Audience",
+   "audienceType": "Designers de produto"
+  },
   "inLanguage": "pt-BR",
+  "dateModified": "2026-12-08",
   "url": "https://agente-ops.vercel.app/componente-video.html",
   "isPartOf": {
    "@type": "WebSite",
@@ -49,77 +56,240 @@ sub{color:#777}
     "item": "https://agente-ops.vercel.app/componente-video.html"
    }
   ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "O vídeo começa sozinho?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim, por padrão, depois de carregar o suficiente. Também é sem som e em repetição."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O Video tem botão de play e pausa?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. Os controles são desenhados à parte e ligados ao vídeo pelo time de desenvolvimento."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Por quanto tempo o vídeo pode tocar sozinho?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sem controles, até 5 segundos. Com botão de pausa, não há limite."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso deixar o vídeo com cantos retos?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. No código, os cantos são sempre arredondados."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O que aparece enquanto o vídeo carrega?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "A imagem de capa. Sem capa, uma caixa cinza."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O Video aceita legendas?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim, em um ou mais idiomas."
+    }
+   }
+  ]
  }
 ]
 </script>
 </head>
 <body>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
+<main>
+<article>
 <h1>Video</h1>
-<p class="resumo">O Video mostra um vídeo com os cantos arredondados do tema, que por padrão começa sozinho, sem som e em repetição, como um fundo animado. Use para vídeos decorativos ou de destaque; não tem controles na tela, e enquanto carrega mostra uma imagem de capa.</p>
-<p class="cat">Parte 5 · Referência por componente</p><p>Cada página de componente tem: <strong>Resumo</strong>; <strong>Regras que não aparecem no Figma</strong>; <strong>Comportamento no código</strong> (o que acontece de fato na tela); <strong>No Figma</strong> (propriedades e diferenças Desktop × Mobile); e <strong>Dúvidas reais respondidas pelo suporte</strong>. Legenda: 🎨 muda o visual; ♿ acessibilidade; ⚠️ ponto de atenção; ℹ️ informação.</p><section class="familia" id="c-video">
-<p class="cat">Primitivos</p>
-<h3>Resumo</h3>
-<p>Mostra um vídeo com os cantos arredondados do tema. Por padrão, o vídeo começa sozinho quando carrega, sem som e em repetição, como um fundo animado. <strong>Não tem controles na tela</strong> (play, pausa, volume): quem usa o componente controla o vídeo pela <code>ref</code>. Enquanto carrega, mostra uma imagem de capa (<code>poster</code>); se o vídeo não carregar, mostra uma caixa cinza com um ícone. O Hero e os cards do Design System usam o <code>Video</code> por dentro.</p>
-<h3>Regras que não aparecem no Figma (pontos de atenção no handoff)</h3>
-<h4>Video</h4><ul>
-<li>⚠️ <strong>Som, repetição e início:</strong> os padrões do Figma e do código são diferentes. Diga sempre se o vídeo tem som, se repete e se começa sozinho. Vídeos com som que começam sozinhos costumam ser bloqueados pelo navegador.
-</li>
-<li>⚠️ <strong>Pausa:</strong> um vídeo que toca sozinho por mais de 5 segundos precisa de um botão de pausa (acessibilidade). Desenhe esse botão.
-</li>
-<li>⚠️ <strong>Cantos retos:</strong> não use <code>Border radius=False</code>: no código, o vídeo tem sempre cantos arredondados.
-</li>
-<li>⚠️ <strong>Capa:</strong> informe a imagem de capa, que aparece enquanto o vídeo carrega e se ele não carregar.
-</li>
-<li>⚠️ <strong>Dev Mode:</strong> o trecho de código só escreve <code>loop</code>, <code>muted</code> e <code>autoPlay</code> quando estão ligados no design. Como no código os três já vêm ligados, <strong>desligar no Figma não muda nada no trecho</strong>: informe no handoff quando algum deles deve ficar desligado. O trecho também não leva a proporção, e o endereço do vídeo é sempre um exemplo.
-</li></ul>
-<h5>Combinações de propriedades: o que o código faz</h5><table><thead><tr><th>Combinação</th><th>Figma</th><th>Código</th></tr></thead><tbody>
-<tr><td>Vídeo com cantos retos (<code>Border radius=False</code>)</td><td>Existe</td><td>Não existe. ⚠️ Diferente.</td></tr>
-<tr><td>Carregando ou com erro (caixa cinza com ícone)</td><td>Não existe</td><td>Existe. ⚠️ Diferente.</td></tr>
-<tr><td>Vídeo com som tocando sozinho</td><td>Existe (<code>Autoplay=True</code>, <code>Muted=False</code>)</td><td>Pode não funcionar: os navegadores costumam bloquear vídeos com som que começam sozinhos. ⚠️ Diferente.</td></tr>
-<tr><td>Controles (play, pausa)</td><td>Não existe no componente</td><td>Não existe: os controles são feitos à parte, pela <code>ref</code>. Igual.</td></tr>
-</tbody></table>
-<h3>Comportamento no código (versão 18.0.0)</h3>
-<p class="nota">Tabelas de propriedades sem as props só técnicas. "Padrão" é o valor usado quando nada é informado.</p>
-<h4>Video</h4><h5>Propriedades</h5><table><thead><tr><th>Prop</th><th>Valores aceitos</th><th>Padrão</th><th>Descrição</th></tr></thead><tbody>
-<tr><td><code>width</code></td><td></td><td><code>'100%'</code> sem <code>width</code> e sem <code>height</code></td><td>🎨 Largura do vídeo.¹</td></tr>
-<tr><td><code>height</code></td><td></td><td></td><td>🎨 Altura do vídeo.¹</td></tr>
-<tr><td><code>aspectRatio</code></td><td><code>'1:1' | '16:9' | '4:3' | number</code></td><td><code>0</code> (proporção original do vídeo)</td><td>🎨 Proporção do vídeo (largura ÷ altura). Com <code>width</code> e <code>height</code> juntos, é ignorada.¹</td></tr>
-<tr><td><code>src</code> (obrigatória)</td><td></td><td></td><td>Endereço do vídeo. Aceita vários formatos do mesmo vídeo (ex.: WebM e MP4); o navegador usa o primeiro que conseguir tocar.</td></tr>
-<tr><td><code>poster</code></td><td></td><td></td><td>Imagem de capa, mostrada enquanto o vídeo carrega, antes de tocar, depois de parar (<code>stop</code>) e quando dá erro.²</td></tr>
-<tr><td><code>autoPlay</code></td><td><code>boolean | 'streaming' | 'when-loaded'</code></td><td><code>'when-loaded'</code></td><td>Quando o vídeo começa sozinho: <code>'when-loaded'</code> (ou <code>true</code>) depois de carregar o suficiente para tocar sem parar; <code>'streaming'</code> assim que dá para começar; <code>false</code> não começa sozinho.</td></tr>
-<tr><td><code>muted</code></td><td>sim/não</td><td><code>true</code></td><td>Vídeo sem som.</td></tr>
-<tr><td><code>loop</code></td><td>sim/não</td><td><code>true</code></td><td>Volta ao começo quando termina.</td></tr>
-<tr><td><code>preload</code></td><td><code>'none' | 'metadata' | 'auto'</code></td><td><code>'none'</code></td><td>Quanto do vídeo o navegador baixa antes de tocar.</td></tr>
-<tr><td><code>loadingTimeout</code></td><td>número</td><td><code>10000</code></td><td>Tempo máximo de carregamento, em milissegundos. Depois disso, o vídeo é tratado como erro.</td></tr>
-<tr><td><code>tracks</code></td><td></td><td></td><td>Legendas: cada uma com <code>src</code>, <code>kind</code> (<code>'subtitles'</code> ou <code>'captions'</code>), <code>srcLang</code> (ex.: <code>'pt-BR'</code>), <code>label</code> e <code>default</code>.</td></tr>
-<tr><td><code>onLoad</code></td><td></td><td></td><td>Chamada quando o vídeo termina de carregar.</td></tr>
-<tr><td><code>onPlay</code></td><td></td><td></td><td>Chamada quando o vídeo começa a tocar.</td></tr>
-<tr><td><code>onPause</code></td><td></td><td></td><td>Chamada quando o vídeo pausa.</td></tr>
-<tr><td><code>onError</code></td><td></td><td></td><td>Chamada quando o vídeo não carrega (inclusive depois do <code>loadingTimeout</code>).</td></tr>
-<tr><td><code>children</code></td><td></td><td></td><td>Não aceita <code>children</code>.</td></tr>
-</tbody></table>
-<p>¹ ℹ️ <strong>Tamanho:</strong> sem <code>width</code> e sem <code>height</code>, o vídeo ocupa a largura toda do espaço onde está. Com só um dos dois e uma proporção, o outro é calculado. Com os dois, o vídeo tem esse tamanho exato.</p>
-<p>² ℹ️ <strong>Capa e erro:</strong> sem <code>poster</code>, enquanto o vídeo carrega aparece uma caixa cinza; se der erro, a caixa ganha um ícone. A caixa só aparece quando o tamanho é conhecido antes de carregar (com <code>aspectRatio</code> ou com <code>width</code> e <code>height</code> juntos).</p>
-<p>³ ℹ️ <strong>Comandos pela <code>ref</code>:</strong> <code>play()</code>, <code>pause()</code>, <code>stop()</code> (para e volta a mostrar a capa), <code>load()</code> (recarrega), <code>setCurrentTime(segundos)</code>, <code>getCurrentTime()</code>, <code>getDuration()</code> e <code>setTrackMode(índice, 'showing' | 'disabled')</code> (liga ou desliga uma legenda). Use esses comandos com botões próprios para criar os controles.</p>
-<p>⚠️ <strong>Sem controles na tela:</strong> o vídeo não tem botão de play, pausa nem volume. Um vídeo que toca sozinho por mais de 5 segundos precisa de um jeito de ser pausado (regra de acessibilidade WCAG 2.2.2): coloque um botão de pausa que use o <code>pause()</code> da <code>ref</code>.</p>
-<p>ℹ️ <strong>No celular:</strong> o vídeo toca dentro da página, sem abrir em tela cheia. O modo picture-in-picture e o envio para outra tela (ex.: Chromecast) ficam desligados.</p>
-<h3>No Figma: propriedades e diferenças Desktop × Mobile</h3>
-<h4>Video</h4><p><strong>Figma:</strong> biblioteca Desktop › Video [D] · biblioteca Mobile › Video</p>
-<p>ℹ️ No Figma, o Video é um quadro com uma imagem (a capa) e as opções de proporção, cantos e reprodução (<code>Loop</code>, <code>Muted</code> e <code>Autoplay</code>). Como no código, não tem controles na tela.</p>
-<h5>Diferenças Desktop × Mobile (Figma)</h5><table><thead><tr><th>Propriedade</th><th>Desktop</th><th>Mobile</th><th>Diferença</th></tr></thead><tbody>
-<tr><td>Nome da propriedade de proporção</td><td><code>Image Fill</code></td><td><code>Aspect Ratio</code></td><td>Só o nome da propriedade</td></tr>
-</tbody></table>
-<h5>Propriedades do Figma → código</h5><table><thead><tr><th>Propriedade no Figma</th><th>Valores no Figma</th><th>Prop no código</th><th>Status</th><th>Observações</th></tr></thead><tbody>
-<tr><td><code>Type</code></td><td><code>Aspect Ratio</code> · <code>Free</code></td><td><code>aspectRatio</code> · <code>width</code> e <code>height</code></td><td>✅</td><td><code>Free</code> é o vídeo com largura e altura definidas (96 × 96 no Figma).</td></tr>
-<tr><td><code>Image Fill</code></td><td><code>16:9</code> · <code>1:1</code> · <code>4:3</code> · <code>21:9</code></td><td><code>aspectRatio</code></td><td>✅</td><td>No código, <code>21:9</code> não é uma opção pronta, mas funciona como número: <code>aspectRatio={21 / 9}</code>. O código também não tem <code>7:10</code>, que existe no Image.</td></tr>
-<tr><td><code>Border radius</code></td><td><code>True</code> · <code>False</code></td><td>sem prop</td><td>⚠️</td><td>No código, o vídeo tem sempre os cantos arredondados do tema. Não há como deixar os cantos retos.</td></tr>
-<tr><td><code>Autoplay</code></td><td><code>True</code> · <code>False</code></td><td><code>autoPlay</code></td><td>✅</td><td>Ligado por padrão nos dois.</td></tr>
-<tr><td><code>Loop</code></td><td><code>True</code> · <code>False</code></td><td><code>loop</code></td><td>⚠️</td><td>O padrão é o contrário: desligado no Figma, ligado no código.</td></tr>
-<tr><td><code>Muted</code></td><td><code>True</code> · <code>False</code></td><td><code>muted</code></td><td>⚠️</td><td>O padrão é o contrário: desligado no Figma (com som), ligado no código (sem som).</td></tr>
-</tbody></table>
-<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver observações)</p>
+<p class="resumo">O <strong>Video</strong> mostra um vídeo com os cantos arredondados do tema. Por padrão, começa sozinho, sem som e em repetição, como um fundo animado. Não tem controles na tela, e enquanto carrega mostra uma imagem de capa. O Hero e os cards usam o Video por dentro.</p>
+<div class="meta">
+<p><strong>No Figma:</strong> <code>Video [D]</code> na biblioteca Desktop e <code>Video</code> na biblioteca Mobile.<br>
+<strong>No código (nomes para o handoff):</strong> <code>Video</code>.<br>
+<strong>Também chamado de:</strong> vídeo, mídia, vídeo de fundo.<br>
+<strong>Atualizado em:</strong> 08/12/2026.</p>
+<p>Legenda: 🎨 muda o visual · ♿ acessibilidade · ⚠️ ponto de atenção · ℹ️ informação.</p>
+</div>
+
+<nav class="sumario" aria-label="Nesta página">
+<h2 id="sumario">Nesta página</h2>
+<ol>
+<li><a href="#quando-usar">Quando usar o Video</a></li>
+<li><a href="#anatomia">Anatomia do Video</a></li>
+<li><a href="#comportamento">Comportamento do Video</a></li>
+<li><a href="#cores">Cores do Video</a></li>
+<li><a href="#acessibilidade">Acessibilidade do Video</a></li>
+<li><a href="#figma">Video no Figma (Desktop e Mobile)</a></li>
+<li><a href="#divergencias">Diferenças entre Figma e código (pontos de atenção no handoff)</a></li>
+<li><a href="#handoff">Handoff: o que informar para quem desenvolve</a></li>
+<li><a href="#suporte">Dúvidas reais respondidas pelo suporte</a></li>
+<li><a href="#faq">Perguntas frequentes sobre o Video</a></li>
+<li><a href="#historico">Histórico de mudanças do Video</a></li>
+</ol>
+</nav>
+
+<section id="quando-usar">
+<h2>Quando usar o Video</h2>
+<h3>Use o Video quando</h3>
+<ul>
+<li>Um vídeo curto e decorativo dá vida a uma seção (ex.: um fundo animado sem som).</li>
+<li>Um vídeo de destaque é controlado por botões próprios da tela.</li>
+</ul>
+<h3>Não use o Video quando</h3>
+<ul>
+<li>O vídeo é longo e o usuário precisa de controles completos (play, volume, tela cheia): use um player próprio.</li>
+<li>O vídeo faz parte de um card ou de um Hero: o componente já tem o vídeo.</li>
+<li>Uma imagem resolve: use o <a href="componente-image.html">Image</a>.</li>
+</ul>
 </section>
+
+<section id="anatomia">
+<h2>Anatomia do Video</h2>
+<ul>
+<li><strong>Vídeo</strong>: com proporção (1:1, 4:3, 16:9 ou outra, como número) ou com largura e altura definidas. Sem nada, ocupa a largura toda.</li>
+<li><strong>Cantos</strong>: sempre os 24px do raio de contêiner (dentro de cards, o raio do card).</li>
+<li><strong>Capa</strong>: imagem mostrada enquanto o vídeo carrega, antes de tocar, depois de parar e quando dá erro.</li>
+<li><strong>Caixa de erro</strong>: caixa cinza com um ícone, quando não há capa.</li>
+<li><strong>Legendas</strong> (opcionais): uma ou mais, em idiomas diferentes.</li>
+</ul>
+</section>
+
+<section id="comportamento">
+<h2>Comportamento do Video</h2>
+<ul>
+<li>▶️ <strong>Padrões do código:</strong> começa sozinho depois de carregar o suficiente, sem som, e volta ao começo quando termina.</li>
+<li>⚠️ Vídeos com som que começam sozinhos costumam ser bloqueados pelo navegador.</li>
+<li>🎛️ <strong>Sem controles na tela:</strong> play, pausa, parar, avançar e legendas são feitos com botões próprios, desenhados à parte.</li>
+<li>⏱️ <strong>Tempo de carregamento:</strong> depois de 10 segundos sem carregar, o vídeo é tratado como erro.</li>
+<li>📱 No celular, o vídeo toca dentro da página, sem abrir em tela cheia. O modo picture-in-picture e o envio para outra tela ficam desligados.</li>
+<li>ℹ️ Sem capa, a caixa cinza só aparece quando o tamanho é conhecido antes de carregar (com proporção, ou com largura e altura).</li>
+</ul>
+</section>
+
+<section id="cores">
+<h2>Cores do Video</h2>
+<p>A caixa de carregamento e de erro usa as mesmas cores da caixa de erro do <a href="componente-image.html#cores">Image</a>.</p>
+</section>
+
+<section id="acessibilidade">
+<h2>Acessibilidade do Video</h2>
+<ul>
+<li>♿ <strong>Pausa:</strong> um vídeo que toca sozinho por mais de 5 segundos e não tem controles precisa de um jeito de ser pausado. Desenhe um botão de pausa.</li>
+<li>♿ Vídeos com fala ou informação precisam de legendas.</li>
+<li>♿ Não coloque informação importante só no vídeo: ela precisa estar também em texto.</li>
+</ul>
+</section>
+
+<section id="figma">
+<h2>Video no Figma (Desktop e Mobile)</h2>
+<p>No Figma, o Video é um quadro com uma imagem (a capa) e as opções de proporção, cantos e reprodução. Como no código, não tem controles na tela. A propriedade de proporção se chama <code>Image Fill</code> no Desktop e <code>Aspect Ratio</code> no Mobile.</p>
+<h3>Propriedades no Figma e equivalente no código</h3>
+<table>
+<thead><tr><th>Propriedade no Figma</th><th>Valores</th><th>No código</th><th>Status</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td><code>Type</code></td><td>Aspect Ratio · Free</td><td><code>aspectRatio</code> · largura e altura</td><td>✅</td><td>Free tem 96 × 96px no Figma.</td></tr>
+<tr><td><code>Image Fill</code> / <code>Aspect Ratio</code></td><td>16:9 (padrão) · 1:1 · 4:3 · 21:9</td><td><code>aspectRatio</code></td><td>⚠️</td><td>21:9 funciona como número.</td></tr>
+<tr><td><code>Border radius</code></td><td>True · False</td><td>sem propriedade</td><td>⚠️</td><td>No código, os cantos são sempre arredondados.</td></tr>
+<tr><td><code>Autoplay</code></td><td>True (padrão) · False</td><td><code>autoPlay</code></td><td>✅</td><td>Ligado nos dois.</td></tr>
+<tr><td><code>Loop</code></td><td>False (padrão) · True</td><td><code>loop</code></td><td>⚠️</td><td>Padrão contrário: ligado no código.</td></tr>
+<tr><td><code>Muted</code></td><td>False (padrão) · True</td><td><code>muted</code></td><td>⚠️</td><td>Padrão contrário: sem som no código.</td></tr>
+</tbody>
+</table>
+<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver <a href="#divergencias">Diferenças entre Figma e código</a>).</p>
+</section>
+
+<section id="divergencias">
+<h2>Diferenças entre Figma e código (pontos de atenção no handoff)</h2>
+<table>
+<thead><tr><th>#</th><th>Tema</th><th>No Figma</th><th>No código</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr id="dif-padroes"><td>1</td><td>Som e repetição</td><td>Com som e sem repetição, por padrão.</td><td>Sem som e em repetição, por padrão.</td><td>Diga sempre se o vídeo tem som, se repete e se começa sozinho.</td></tr>
+<tr id="dif-cantos"><td>2</td><td>Cantos retos</td><td>Existe (Border radius=False).</td><td>Não existe.</td><td>Não use cantos retos.</td></tr>
+<tr id="dif-erro"><td>3</td><td>Carregando e erro</td><td>Não existe.</td><td>Capa, ou caixa cinza com ícone.</td><td>Informe a imagem de capa.</td></tr>
+<tr id="dif-som-auto"><td>4</td><td>Vídeo com som tocando sozinho</td><td>Existe.</td><td>Pode ser bloqueado pelo navegador.</td><td>Evite; se precisar de som, comece pausado.</td></tr>
+<tr id="dif-devmode"><td>5</td><td>Dev Mode</td><td>O trecho só escreve Loop, Muted e Autoplay quando estão ligados. Como no código eles já vêm ligados, desligar no Figma não muda o trecho. Não leva a proporção.</td><td>Os três vêm ligados.</td><td>Informe quando algum deles deve ficar desligado, e a proporção.</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ Sem diferença: raio de 24px, proporções 1:1, 4:3 e 16:9, início automático e ausência de controles na tela.</p>
+</section>
+
+<section id="handoff">
+<h2>Handoff: o que informar para quem desenvolve</h2>
+<ul>
+<li>Se o vídeo tem som, se repete e se começa sozinho.</li>
+<li>A proporção ou o tamanho.</li>
+<li>A imagem de capa.</li>
+<li>Os botões de controle (pelo menos pausa, se tocar sozinho mais de 5 segundos) e as legendas.</li>
+</ul>
+</section>
+
+<section id="suporte">
+<h2>Dúvidas reais respondidas pelo suporte</h2>
+<dl>
+<dt>Qual a duração máxima de vídeo ou animação num hero com mídia?</dt>
+<dd>O limite de 5 segundos vale só para animações ou vídeos sem controles de pausar, parar ou ocultar. Com controles, não há limite de duração. Sugestão (não oficial) para conteúdo de CMS: 5 a 15 segundos, em loop, sem áudio, pausando ao sair da tela.<br><sub>Ref. #1259 · 08/2026</sub></dd>
+</dl>
+</section>
+
+<section id="faq">
+<h2>Perguntas frequentes sobre o Video</h2>
+<dl>
+<dt>O vídeo começa sozinho?</dt>
+<dd>Sim, por padrão, depois de carregar o suficiente. Também é sem som e em repetição.</dd>
+<dt>O Video tem botão de play e pausa?</dt>
+<dd>Não. Os controles são desenhados à parte e ligados ao vídeo pelo time de desenvolvimento.</dd>
+<dt>Por quanto tempo o vídeo pode tocar sozinho?</dt>
+<dd>Sem controles, até 5 segundos. Com botão de pausa, não há limite.</dd>
+<dt>Posso deixar o vídeo com cantos retos?</dt>
+<dd>Não. No código, os cantos são sempre arredondados.</dd>
+<dt>O que aparece enquanto o vídeo carrega?</dt>
+<dd>A imagem de capa. Sem capa, uma caixa cinza.</dd>
+<dt>O Video aceita legendas?</dt>
+<dd>Sim, em um ou mais idiomas.</dd>
+</dl>
+</section>
+
+<section id="historico">
+<h2>Histórico de mudanças do Video</h2>
+<h3>Componente no código</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>16.67.0</td><td>Duração e tempo atual do vídeo.</td></tr>
+<tr><td>16.65.0</td><td>Legendas.</td></tr>
+<tr><td>16.43.0</td><td>Novo estilo de ícone na caixa de erro.</td></tr>
+<tr><td>14.46.0</td><td>Comando de parar, que volta a mostrar a capa.</td></tr>
+<tr><td>14.26.0</td><td>Caixa de erro quando não há endereço do vídeo.</td></tr>
+</tbody>
+</table>
+<h3>Bibliotecas do Figma</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>8.1.0</td><td>Definição dos controles de vídeo nas specs.</td></tr>
+</tbody>
+</table>
+</section>
+</article>
+</main>
 <nav class="vizinhos" aria-label="Outros componentes"><p><a href="componente-tooltip.html" rel="prev">← Tooltip</a> · <a href="index.html#componentes">Todos os componentes</a> · <a href="componente-accordion.html" rel="next">Accordion →</a></p></nav>
 <p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
-</body></html>
+</body>
+</html>
