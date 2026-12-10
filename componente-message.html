@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Message, Mensagem de conversa, Balão de chat · Design System</title>
+<meta name="description" content="Message no Design System: balão de mensagem de conversa (recebida ou enviada), com remetente, texto, horário, avatar, ações, erro e posição no grupo; cores, acessibilidade, diferenças entre Figma e código e dúvidas do suporte.">
+<link rel="canonical" href="https://agente-ops.vercel.app/componente-message.html">
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;color:#1a1a1a;max-width:1100px;margin:0 auto;padding:24px}
+h1{font-size:1.9em;border-bottom:3px solid #660099;padding-bottom:6px}h2{margin-top:2.2em;border-bottom:1px solid #ccc;padding-bottom:4px}
+h3{margin-top:1.6em;color:#4b0070}h4{margin-top:1.2em}h5{margin:1em 0 .3em}
+table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.92em}th,td{border:1px solid #d0d0d0;padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#f3eef7}code{background:#f2f2f2;padding:0 3px;border-radius:3px;font-size:.92em}
+blockquote{border-left:4px solid #c9b3dc;margin:.6em 0;padding:.2em 1em;background:#faf7fc}
+.cat{color:#666;margin-top:-.6em;font-size:.9em}.nota{color:#555;font-size:.9em}.meta{background:#f6f6f6;padding:10px 14px;border-radius:6px}
+nav.sumario ol{columns:2;font-size:.92em}nav.sumario li{break-inside:avoid}
+dt{font-weight:600;margin-top:.9em}dd{margin-left:0}
+sub{color:#777}
+.voltar{font-size:.9em}.resumo{font-size:1.08em}</style>
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Message",
+  "description": "Message no Design System: balão de mensagem de conversa (recebida ou enviada), com remetente, texto, horário, avatar, ações, erro e posição no grupo; cores, acessibilidade, diferenças entre Figma e código e dúvidas do suporte.",
+  "keywords": "message, mensagem, balão, bubble, chat, conversa, mensagem recebida, mensagem enviada, incoming, outgoing, remetente, horário, avatar, erro de envio, assistente virtual",
+  "audience": {
+   "@type": "Audience",
+   "audienceType": "Designers de produto"
+  },
+  "inLanguage": "pt-BR",
+  "dateModified": "2026-12-10",
+  "url": "https://agente-ops.vercel.app/componente-message.html",
+  "isPartOf": {
+   "@type": "WebSite",
+   "name": "Base de conhecimento do Design System",
+   "url": "https://agente-ops.vercel.app/"
+  }
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Índice",
+    "item": "https://agente-ops.vercel.app/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Message",
+    "item": "https://agente-ops.vercel.app/componente-message.html"
+   }
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Qual a diferença entre mensagem recebida e enviada?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "A recebida fica à esquerda, com o avatar no alto; a enviada fica à direita, com o avatar embaixo. No código, o horário da enviada é preto e o da recebida é cinza."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Para que serve a posição (primeira, do meio, última)?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Para agrupar balões seguidos do mesmo remetente. O canto de 4px muda de lugar e os balões parecem uma sequência."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O balão tem largura fixa?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Não. No código, ele se ajusta ao conteúdo, até 80% da conversa por padrão. No Figma, a largura é fixa."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Quantas ações cabem numa mensagem?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Até 2 botões de ícone, abaixo do balão ou ao lado dele."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Posso usar o Message sem balão?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim. Sem balão, o conteúdo fica solto, sem fundo e sem margem interna (ex.: para uma resposta longa de um assistente)."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Como mostrar que uma mensagem não foi enviada?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Com o erro ligado: o balão fica rosado e uma mensagem de erro aparece abaixo, com ícone de alerta. Na mensagem enviada, o horário some."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "O leitor de tela diz quem enviou a mensagem?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim. Começa com “Mensagem” na recebida e “Você” na enviada, e depois lê o remetente, o conteúdo e o horário."
+    }
+   }
+  ]
+ }
+]
+</script>
+</head>
+<body>
+<p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
+<main>
+<article>
+<h1>Message</h1>
+<p class="resumo">O <strong>Message</strong> é um balão de mensagem de conversa, como num chat ou num assistente virtual. Pode ser <strong>recebido</strong> (à esquerda) ou <strong>enviado</strong> (à direita). Mostra o nome de quem enviou, o texto e o horário, e aceita avatar, ações, conteúdo extra e mensagem de erro. Balões seguidos do mesmo remetente formam um grupo, com um canto menos arredondado que indica a sequência.</p>
+<div class="meta">
+<p><strong>No Figma:</strong> <code>Message</code> nas bibliotecas Desktop e Mobile (página Message).<br>
+<strong>No código (nomes para o handoff):</strong> <code>Message</code>.<br>
+<strong>Também chamado de:</strong> mensagem, balão, bolha, bubble, mensagem de chat.<br>
+<strong>Atualizado em:</strong> 10/12/2026.</p>
+<p>Legenda: 🎨 muda o visual · ♿ acessibilidade · ⚠️ ponto de atenção · ℹ️ informação.</p>
+</div>
+
+<nav class="sumario" aria-label="Nesta página">
+<h2 id="sumario">Nesta página</h2>
+<ol>
+<li><a href="#quando-usar">Quando usar o Message</a></li>
+<li><a href="#anatomia">Anatomia do Message</a></li>
+<li><a href="#comportamento">Comportamento do Message</a></li>
+<li><a href="#cores">Cores do Message</a></li>
+<li><a href="#acessibilidade">Acessibilidade do Message</a></li>
+<li><a href="#figma">Message no Figma (Desktop e Mobile)</a></li>
+<li><a href="#divergencias">Diferenças entre Figma e código (pontos de atenção no handoff)</a></li>
+<li><a href="#handoff">Handoff: o que informar para quem desenvolve</a></li>
+<li><a href="#suporte">Dúvidas reais respondidas pelo suporte</a></li>
+<li><a href="#faq">Perguntas frequentes sobre o Message</a></li>
+<li><a href="#historico">Histórico de mudanças do Message</a></li>
+</ol>
+</nav>
+
+<section id="quando-usar">
+<h2>Quando usar o Message</h2>
+<h3>Use o Message quando</h3>
+<ul>
+<li>A tela mostra uma conversa: chat com atendimento, assistente virtual ou troca de mensagens.</li>
+<li>É preciso diferenciar o que o usuário enviou do que ele recebeu.</li>
+<li>Uma mensagem pode falhar no envio e o usuário precisa saber disso.</li>
+</ul>
+<h3>Não use o Message quando</h3>
+<ul>
+<li>O texto é um aviso do sistema, fora de uma conversa: use o <a href="componente-callout.html">Callout</a> ou o <a href="componente-snackbar.html">Snackbar</a>.</li>
+<li>O conteúdo é uma resposta de IA em formato de card: use o <a href="componente-ai-card.html">AI Card</a>.</li>
+<li>É uma dica sobre um elemento da tela: use o <a href="componente-tooltip.html">Tooltip</a>.</li>
+</ul>
+</section>
+
+<section id="anatomia">
+<h2>Anatomia do Message</h2>
+<ul>
+<li><strong>Tipo</strong>: recebida (à esquerda) ou enviada (à direita).</li>
+<li><strong>Balão</strong> (opcional, ligado por padrão): fundo cinza com cantos de 24px e um canto de 4px, do lado do remetente. Sem balão, o conteúdo fica solto, sem fundo e sem margem interna.</li>
+<li><strong>Nome do remetente</strong> (opcional): texto pequeno, em destaque, na cor da marca.</li>
+<li><strong>Texto</strong> da mensagem, ou um <strong>conteúdo livre</strong> no lugar dele (ex.: uma imagem, um card).</li>
+<li><strong>Horário</strong> (opcional): texto pequeno, abaixo do conteúdo.</li>
+<li><strong>Avatar ou ícone</strong> (opcional): ao lado do balão, com 40px. Na mensagem recebida fica à esquerda, no alto; na enviada fica à direita, embaixo.</li>
+<li><strong>Ações</strong> (opcionais): até 2 botões de ícone pequenos (ex.: copiar, curtir), abaixo do balão ou ao lado dele.</li>
+<li><strong>Conteúdo de rodapé</strong> (opcional): abaixo do balão.</li>
+<li><strong>Conteúdo lateral</strong> (opcional): ao lado do balão, com até 40% da largura.</li>
+<li><strong>Erro</strong> (opcional): balão rosado e, abaixo dele, uma mensagem de erro com ícone de alerta.</li>
+</ul>
+<h3>Medidas</h3>
+<ul>
+<li>Margem interna do balão: 12px em cima e embaixo, 16px nas laterais.</li>
+<li>Tamanho mínimo do balão: 48 × 48px. Largura máxima: 80% da conversa, por padrão.</li>
+<li>Espaço entre remetente, texto e horário: 4px.</li>
+<li>Espaço entre o avatar e o balão: 8px (12px sem balão).</li>
+<li>Espaço entre as ações: 16px.</li>
+</ul>
+</section>
+
+<section id="comportamento">
+<h2>Comportamento do Message</h2>
+<ul>
+<li>🎨 <strong>Posição no grupo:</strong> sozinha, primeira, do meio ou última. O canto de 4px muda conforme a posição, para os balões seguidos parecerem uma sequência:
+<ul>
+<li>Recebida: sozinha e última, canto de cima à esquerda; primeira, canto de baixo à esquerda; do meio, os dois cantos da esquerda.</li>
+<li>Enviada: sozinha e primeira, canto de baixo à direita; última, canto de cima à direita; do meio, os dois cantos da direita.</li>
+</ul></li>
+<li>📏 <strong>Largura:</strong> o balão se ajusta ao conteúdo, até a largura máxima (80% por padrão).</li>
+<li>🕐 <strong>Horário na mesma linha:</strong> com balão, sem conteúdo livre e com um texto bem curto (menos de 48px), o horário fica ao lado do texto, e não embaixo.</li>
+<li>👆 <strong>Balão clicável</strong> (opcional): mostra um fundo de hover e de pressionado.</li>
+<li>👆 <strong>Avatar clicável</strong> (opcional): ex.: para abrir o perfil de quem enviou.</li>
+<li>⚠️ <strong>Erro:</strong> o balão fica rosado e a mensagem de erro aparece abaixo, em vermelho, com um ícone de alerta. Na mensagem enviada com erro, o horário some. O balão com erro tem pelo menos 184px de largura.</li>
+<li>ℹ️ O texto respeita as quebras de linha digitadas.</li>
+</ul>
+</section>
+
+<section id="cores">
+<h2>Cores do Message</h2>
+<table>
+<thead><tr><th>Elemento</th><th>Token</th><th>Skin padrão (claro · escuro)</th><th>Skin Evolution (claro · escuro)</th></tr></thead>
+<tbody>
+<tr><td>Balão (recebida e enviada)</td><td><code>messageBubbleBackgroundIncoming</code> · <code>messageBubbleBackgroundOutgoing</code></td><td>#F6F6F6 · #242424</td><td>#F1EFF6 · #252233</td></tr>
+<tr><td>Balão recebido sobre fundo de marca, alternativo, negativo ou mídia</td><td><code>messageBubbleBackgroundIncomingBrand</code> e variações</td><td>#FFFFFF · #242424</td><td>#FFFFFF · #252233</td></tr>
+<tr><td>Balão com erro</td><td><code>backgroundContainerError</code></td><td>#FCE4EF · #242424</td><td>#FCE4EF · #252233</td></tr>
+<tr><td>Nome do remetente</td><td><code>textBrand</code></td><td>#660099 · #8433AD</td><td>#660099 · #7A2FB3</td></tr>
+<tr><td>Texto e horário da mensagem enviada</td><td><code>textPrimary</code></td><td>#000000 · #EEEEEE</td><td>#0E0C14 · #EAE6F0</td></tr>
+<tr><td>Horário da mensagem recebida</td><td><code>textSecondary</code></td><td>#666666 · #DDDDDD</td><td>#665D7A · #DCD8E5</td></tr>
+<tr><td>Mensagem de erro e ícone</td><td><code>textError</code></td><td>#CC1F59 · #CC1F59</td><td>#CC1F59 · #CC1F59</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ Sem balão, sobre fundo de marca, negativo ou mídia, o nome do remetente usa <code>textPrimary</code> do fundo, e não a cor da marca. Balão clicável: hover em <code>backgroundContainerHover</code> e pressionado em <code>backgroundContainerPressed</code>.</p>
+</section>
+
+<section id="acessibilidade">
+<h2>Acessibilidade do Message</h2>
+<ul>
+<li>♿ O leitor de tela começa cada mensagem dizendo de quem ela é: “Mensagem” para a recebida e “Você” para a enviada. Depois lê o remetente, o conteúdo, o horário e o erro.</li>
+<li>♿ Dá para trocar o texto lido para o remetente e para o horário (ex.: “enviada às 14h30” em vez de “14:30”).</li>
+<li>♿ A mensagem de erro é anunciada assim que aparece.</li>
+<li>♿ Avatar clicável e ações precisam de um nome para o leitor de tela (ex.: “Ver perfil”, “Copiar mensagem”).</li>
+<li>♿ Não diferencie recebida e enviada só pela posição na tela: o nome do remetente ou o avatar ajudam.</li>
+</ul>
+</section>
+
+<section id="figma">
+<h2>Message no Figma (Desktop e Mobile)</h2>
+<p>No Figma, o <code>Message</code> é um componente com 120 variantes, igual nas bibliotecas Desktop e Mobile. O balão, o conteúdo, as ações e o avatar são componentes internos: a posição no grupo fica no balão interno (<code>_resource/Boxed</code>), e as camadas de remetente, texto e horário são ligadas e desligadas no conteúdo interno (<code>_Bubble content</code>).</p>
+<h3>Propriedades no Figma e equivalente no código</h3>
+<table>
+<thead><tr><th>Propriedade no Figma</th><th>Valores</th><th>No código</th><th>Status</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td><code>Type</code></td><td>Incoming · Outgoing</td><td><code>type</code></td><td>✅</td><td>Recebida ou enviada.</td></tr>
+<tr><td><code>Boxed</code></td><td>True · False</td><td><code>boxed</code></td><td>✅</td><td>Ligado por padrão nos dois.</td></tr>
+<tr><td><code>Variant outside</code></td><td>Default · Brand · Alternative · Negative · Media</td><td>vem do fundo onde está</td><td>✅</td><td>No código, o fundo da tela define as cores.</td></tr>
+<tr><td><code>Error</code></td><td>True · False</td><td><code>error</code> + <code>errorMessage</code></td><td>⚠️</td><td>No código, some o horário da enviada com erro.</td></tr>
+<tr><td><code>Position</code> (no balão interno)</td><td>Standalone · First · Middle · Last</td><td><code>position</code></td><td>⚠️</td><td>Fica no componente interno, não no principal.</td></tr>
+<tr><td><code>Asset</code></td><td>True (padrão) · False</td><td><code>asset</code></td><td>⚠️</td><td>No Figma: imagem, ícone em círculo, avatar ou ícone. No código, qualquer conteúdo; o avatar fica com 40px.</td></tr>
+<tr><td><code>Actions position</code></td><td>None (padrão) · Footer · Side</td><td><code>actionsPosition</code></td><td>✅</td><td>No código, abaixo do balão por padrão.</td></tr>
+<tr><td><code>Footer actions</code> · <code>Side actions</code></td><td>True · False</td><td><code>actions</code></td><td>✅</td><td>Até 2 ações.</td></tr>
+<tr><td><code>Footer slot</code> · <code>Side slot</code></td><td>True · False</td><td><code>footerSlot</code> · <code>sideSlot</code></td><td>✅</td><td>Conteúdo livre.</td></tr>
+<tr><td><code>Sender name</code> · <code>Text</code> · <code>Timestamp</code> · <code>Content slot</code> (no conteúdo interno)</td><td>True · False</td><td><code>senderName</code> · <code>contentText</code> · <code>timestamp</code> · <code>contentSlot</code></td><td>⚠️</td><td>Ficam no componente interno.</td></tr>
+<tr><td>sem propriedade</td><td>—</td><td><code>maxWidth</code></td><td>⚠️</td><td>No Figma, a largura é fixa.</td></tr>
+<tr><td>sem propriedade</td><td>—</td><td>balão clicável · avatar clicável</td><td>⚠️</td><td>Só no código.</td></tr>
+</tbody>
+</table>
+<p><strong>Status:</strong> ✅ igual no Figma e no código · ⚠️ funciona de outro jeito no código (ver <a href="#divergencias">Diferenças entre Figma e código</a>).</p>
+</section>
+
+<section id="divergencias">
+<h2>Diferenças entre Figma e código (pontos de atenção no handoff)</h2>
+<table>
+<thead><tr><th>#</th><th>Tema</th><th>No Figma</th><th>No código</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr id="dif-horario-cor"><td>1</td><td>Cor do horário na mensagem enviada</td><td>Cinza (<code>textSecondary</code>), como na recebida.</td><td>Preto (<code>textPrimary</code>); na recebida, cinza.</td><td>Considere o código.</td></tr>
+<tr id="dif-largura"><td>2</td><td>Largura do balão</td><td>Fixa (305px no componente padrão).</td><td>Ajusta ao conteúdo, até 80% da conversa.</td><td>Desenhe balões curtos e longos, e informe se a largura máxima muda.</td></tr>
+<tr id="dif-horario-linha"><td>3</td><td>Horário na mesma linha</td><td>Sempre embaixo, alinhado à direita.</td><td>Ao lado do texto quando o texto é bem curto.</td><td>Espere essa variação em respostas curtas (ex.: “Ok”).</td></tr>
+<tr id="dif-clique"><td>4</td><td>Balão e avatar clicáveis</td><td>Não existe.</td><td>Existe, com hover e pressionado no balão.</td><td>Informe o que acontece no clique.</td></tr>
+<tr id="dif-remetente"><td>5</td><td>Remetente sem balão sobre fundo de cor</td><td>Não existe.</td><td>Usa a cor de texto do fundo, e não a da marca.</td><td>Considere o código.</td></tr>
+<tr id="dif-erro"><td>6</td><td>Erro na mensagem enviada</td><td>O horário pode ficar visível.</td><td>O horário some. O balão tem pelo menos 184px.</td><td>Escreva uma mensagem de erro curta e diga como reenviar.</td></tr>
+<tr id="dif-posicao"><td>7</td><td>Posição no grupo</td><td>No balão interno (<code>_resource/Boxed</code>).</td><td>Propriedade do próprio Message.</td><td>Informe a posição de cada balão na sequência.</td></tr>
+<tr id="dif-asset"><td>8</td><td>Avatar e ícone</td><td>4 tipos: imagem, ícone em círculo, avatar, ícone.</td><td>Conteúdo livre; o avatar é ajustado para 40px.</td><td>Informe o tipo e a imagem.</td></tr>
+<tr id="dif-desktop"><td>9</td><td>Biblioteca Desktop</td><td>Usa os estilos de texto do Mobile e a descrição diz “Mobile Message”.</td><td>Os textos seguem o tamanho de cada tela.</td><td>Use os tamanhos de texto do código.</td></tr>
+<tr id="dif-devmode"><td>10</td><td>Dev Mode</td><td>Não mostra trecho de código para o Message.</td><td>—</td><td>Informe tipo, posição, remetente, horário, erro e ações.</td></tr>
+</tbody>
+</table>
+<p class="nota">ℹ️ Sem diferença: margens internas (12/16px), tamanho mínimo de 48px, raio de 24px com um canto de 4px em cada posição, cores dos balões, avatar de 40px e até 2 ações.</p>
+</section>
+
+<section id="handoff">
+<h2>Handoff: o que informar para quem desenvolve</h2>
+<ul>
+<li>O tipo (recebida ou enviada) e a posição de cada balão na sequência.</li>
+<li>Se tem balão, e a largura máxima, se não for 80%.</li>
+<li>Se mostra remetente, horário, avatar ou ícone, e o texto lido para o horário.</li>
+<li>As ações (até 2), onde ficam e o nome de cada uma para o leitor de tela.</li>
+<li>Se o balão ou o avatar são clicáveis, e o que acontece no clique.</li>
+<li>A mensagem de erro e como o usuário reenvia.</li>
+</ul>
+</section>
+
+<section id="suporte">
+<h2>Dúvidas reais respondidas pelo suporte</h2>
+<dl>
+<dt>O balão de mensagem (Bubble Message da biblioteca Extended) tem 375px fixos no Figma, mas no código se adapta ao conteúdo. Qual está certo?</dt>
+<dd>O código. Largura e altura se ajustam ao conteúdo; os 375px são só a largura total do componente quando ele vem da biblioteca Extended. O mesmo vale para o Message: no código, o balão se ajusta ao conteúdo até a largura máxima.<br><sub>Ref. #385 · 06/2025</sub></dd>
+</dl>
+</section>
+
+<section id="faq">
+<h2>Perguntas frequentes sobre o Message</h2>
+<dl>
+<dt>Qual a diferença entre mensagem recebida e enviada?</dt>
+<dd>A recebida fica à esquerda, com o avatar no alto; a enviada fica à direita, com o avatar embaixo. No código, o horário da enviada é preto e o da recebida é cinza.</dd>
+<dt>Para que serve a posição (primeira, do meio, última)?</dt>
+<dd>Para agrupar balões seguidos do mesmo remetente. O canto de 4px muda de lugar e os balões parecem uma sequência.</dd>
+<dt>O balão tem largura fixa?</dt>
+<dd>Não. No código, ele se ajusta ao conteúdo, até 80% da conversa por padrão. No Figma, a largura é fixa.</dd>
+<dt>Quantas ações cabem numa mensagem?</dt>
+<dd>Até 2 botões de ícone, abaixo do balão ou ao lado dele.</dd>
+<dt>Posso usar o Message sem balão?</dt>
+<dd>Sim. Sem balão, o conteúdo fica solto, sem fundo e sem margem interna (ex.: para uma resposta longa de um assistente).</dd>
+<dt>Como mostrar que uma mensagem não foi enviada?</dt>
+<dd>Com o erro ligado: o balão fica rosado e uma mensagem de erro aparece abaixo, com ícone de alerta. Na mensagem enviada, o horário some.</dd>
+<dt>O leitor de tela diz quem enviou a mensagem?</dt>
+<dd>Sim. Começa com “Mensagem” na recebida e “Você” na enviada, e depois lê o remetente, o conteúdo e o horário.</dd>
+</dl>
+</section>
+
+<section id="historico">
+<h2>Histórico de mudanças do Message</h2>
+<h3>Componente no código</h3>
+<table>
+<thead><tr><th>Versão</th><th>Mudança</th></tr></thead>
+<tbody>
+<tr><td>17.10.0</td><td>Criação do Message, componente de mensagem de conversa.</td></tr>
+</tbody>
+</table>
+<h3>Bibliotecas do Figma</h3>
+<p>O histórico de versões das bibliotecas ainda não registra mudanças do Message.</p>
+</section>
+</article>
+</main>
+<nav class="vizinhos" aria-label="Outros componentes"><p><a href="componente-menu.html" rel="prev">← Menu</a> · <a href="index.html#componentes">Todos os componentes</a> · <a href="componente-meter.html" rel="next">Meter →</a></p></nav>
+<p class="voltar"><a href="index.html">← Índice da base de conhecimento</a></p>
+</body>
+</html>

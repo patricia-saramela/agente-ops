@@ -1,0 +1,3 @@
+# scripts locais: não vão para o repositório
+*.py
+__pycache__/
